@@ -10,6 +10,7 @@ import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
 import { esNuevo, fechaLarga, proximos, publicados } from '@/lib/catalog'
 import { PASARELA, textosPrecio } from '@/lib/pricing'
+import { TONOS } from '@/lib/tonos'
 
 
 /** La oferta entra y sale por fecha, asi que la pagina se rehace sola cada 10
@@ -17,11 +18,29 @@ import { PASARELA, textosPrecio } from '@/lib/pricing'
 export const revalidate = 600
 const PALABRAS = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince']
 
-// Los precios se leen en cada render (no al cargar el módulo) para que la oferta entre y salga sola.
-const steps = (lista: string) => [
-  { n: '01', title: 'Elige tus créditos', body: `${lista}. Pagas una vez y los usas cuando quieras.` },
-  { n: '02', title: 'Responde a tu ritmo', body: 'Cada crédito abre un test completo durante 24 horas. Sin prisas, desde cualquier dispositivo.' },
-  { n: '03', title: 'Recibe tu resultado', body: 'Tu perfil y un plan de desarrollo al terminar. Repítelo cuando quieras o regálale un test a alguien que amas.' },
+// Los tres pasos, cada uno con el color de una familia de tests.
+const STEPS = [
+  {
+    n: '1',
+    c: TONOS.amor.c,
+    title: 'Elige tu test',
+    body: 'El que más te hable hoy: sobre ti, tu pareja, tus hijos o tu equipo. Pagas una sola vez, sin suscripción.',
+    icon: 'M4 6h16M4 12h10M4 18h7',
+  },
+  {
+    n: '2',
+    c: TONOS.familia.c,
+    title: 'Responde con calma',
+    body: 'Desde tu celular, a tu ritmo. Tienes 24 horas: puedes cerrar y volver sin pagar otra vez.',
+    icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  },
+  {
+    n: '3',
+    c: TONOS.autoconocimiento.c,
+    title: 'Recibe tu lectura',
+    body: 'Apenas terminas: tu resultado explicado en palabras sencillas y pasos concretos para vivirlo en casa.',
+    icon: 'M5 12l4 4L19 6',
+  },
 ]
 
 const FAQ = [
@@ -39,7 +58,6 @@ export default function Home() {
   const cuantos = PALABRAS[CATALOGO.length] ?? String(CATALOGO.length)
   const Cuantos = cuantos.charAt(0).toUpperCase() + cuantos.slice(1)
   const precio = textosPrecio()
-  const STEPS = steps(precio.lista)
   return (
     <>
       <Header tone="dark" />
@@ -194,21 +212,33 @@ export default function Home() {
           </div>
         </section>
 
-        {/* How it works */}
+        {/* Cómo funciona */}
         <section className="bg-white py-24 sm:py-32">
           <div className="container-x">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow">Cómo funciona</p>
-              <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">Simple. Como debe ser.</h2>
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">Tres pasos. Nada más.</h2>
             </div>
-            <div className="mt-16 grid gap-5 md:grid-cols-3">
+            <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+              {/* La línea que une los pasos, solo en pantallas anchas. */}
+              <div aria-hidden="true" className="absolute left-[16%] right-[16%] top-8 hidden h-0.5 md:block" style={{ background: `linear-gradient(90deg, ${STEPS[0].c}, ${STEPS[1].c}, ${STEPS[2].c})`, opacity: 0.35 }} />
               {STEPS.map((s) => (
-                <div key={s.n} className="rounded-4xl bg-ink-100 p-8 sm:p-10">
-                  <span className="font-display text-sm font-semibold text-brand-deep">{s.n}</span>
-                  <h3 className="mt-6 text-2xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-500">{s.body}</p>
-                </div>
+                <li key={s.n} className="relative text-center">
+                  <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lift ring-8 ring-white" style={{ background: s.c }}>
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d={s.icon} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: s.c }}>Paso {s.n}</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
+                  <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-ink-500">{s.body}</p>
+                </li>
               ))}
+            </ol>
+            <div className="mt-14 text-center">
+              <Link href="/tests" className="btn-primary px-7 py-3.5 text-base">
+                Elegir mi test
+              </Link>
             </div>
           </div>
         </section>
