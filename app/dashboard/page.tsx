@@ -9,6 +9,7 @@ import { useAuth } from '@/components/AuthProvider'
 import { supabase } from '@/lib/supabase'
 import { getCatalogTest } from '@/lib/catalog'
 import { getPack } from '@/lib/pricing'
+import MisCodigosPase from '@/components/MisCodigosPase'
 
 interface AttemptRow {
   id: string
@@ -97,6 +98,8 @@ export default function DashboardPage() {
                 </div>
               </div>
 
+              <MisCodigosPase />
+
               {active.length > 0 && (
                 <Section title="Continúa donde quedaste">
                   <div className="grid gap-4 md:grid-cols-2">
@@ -158,7 +161,7 @@ export default function DashboardPage() {
                       <li key={p.id} className="flex items-center justify-between gap-4 px-6 py-4">
                         <span>
                           <span className="block font-medium">
-                            Paquete {getPack(p.pack_id)?.name ?? ''} · {p.delta} {p.delta === 1 ? 'crédito' : 'créditos'}
+                            {p.pack_id === 'pase' ? 'Pase total Black Friday · un código por test' : `Paquete ${getPack(p.pack_id)?.name ?? ''} · ${p.delta} ${p.delta === 1 ? 'crédito' : 'créditos'}`}
                           </span>
                           <span className="text-sm text-ink-400">{dateFmt(p.created_at)}</span>
                         </span>

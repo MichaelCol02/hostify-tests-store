@@ -3,6 +3,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import TestCard from '@/components/TestCard'
 import PricingCards from '@/components/PricingCards'
+import PaseTotal from '@/components/PaseTotal'
 import ReportPreview from '@/components/ReportPreview'
 import QueQuieresEntender from '@/components/QueQuieresEntender'
 import TeamContactButton from '@/components/TeamContactButton'
@@ -255,6 +256,9 @@ export default function Home() {
                 Más tests. <span className="text-gradient">Menos por cada uno.</span>
               </h2>
               <p className="mt-5 text-lg text-ink-500">Pagas una sola vez, sin suscripción. Si compras varios, para ti, tu pareja o tus hijos, cada test sale más barato.</p>
+            </div>
+            <div className="mt-16">
+              <PaseTotal />
             </div>
             <div className="mt-16">
               <PricingCards />

@@ -7,6 +7,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { useAuth } from '@/components/AuthProvider'
 import { supabase } from '@/lib/supabase'
+import MisCodigosPase from '@/components/MisCodigosPase'
 
 function SuccessContent() {
   const params = useSearchParams()
@@ -104,6 +105,7 @@ function SuccessContent() {
   }, [loading, user, sessionId, referencia, refreshCredits])
 
   const confirmed = added !== null
+  const esPase = !!referencia && referencia.startsWith('HT-PASE-')
 
   // El pago ya quedó abonado a una cuenta que existía: entrar exige su contraseña o su correo.
   if (requiereIngreso && !user) {
@@ -122,7 +124,7 @@ function SuccessContent() {
   }
 
   return (
-    <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[2.5rem] bg-white px-6 py-16 text-center shadow-lift ring-1 ring-black/[0.05] sm:px-12 sm:py-20">
+    <div className={`relative mx-auto ${esPase ? 'max-w-4xl' : 'max-w-2xl'} overflow-hidden rounded-[2.5rem] bg-white px-6 py-16 text-center shadow-lift ring-1 ring-black/[0.05] sm:px-12 sm:py-20`}>
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[80%] -translate-x-1/2 rounded-full bg-brand/20 blur-3xl" />
       <div className="relative">
         <div className={`mx-auto flex h-20 w-20 items-center justify-center rounded-full ${confirmed ? 'bg-gradient-to-b from-brand to-brand-deep shadow-glow' : 'bg-ink-100'}`}>
@@ -136,15 +138,19 @@ function SuccessContent() {
         </div>
 
         <h1 className="mt-8 text-4xl font-semibold tracking-tightest sm:text-5xl">
-          {confirmed ? '¡Pago confirmado!' : timedOut ? 'Pago recibido.' : 'Confirmando tu pago…'}
+          {confirmed ? (esPase ? '¡Tu pase total está listo!' : '¡Pago confirmado!') : timedOut ? 'Pago recibido.' : 'Confirmando tu pago…'}
         </h1>
         <p className="mx-auto mt-4 max-w-md text-lg text-ink-500">
-          {confirmed
+          {confirmed && esPase
+            ? 'Aquí están tus códigos, uno por cada test. También quedan guardados en tu panel.'
+            : confirmed
             ? `Sumamos ${added} ${added === 1 ? 'crédito' : 'créditos'} a tu cuenta. Tienes ${credits ?? '…'} disponibles.`
             : timedOut
               ? 'Tus créditos aparecerán en tu panel en unos minutos. Si no, escríbenos y lo resolvemos.'
               : 'Esto toma solo unos segundos.'}
         </p>
+
+        {confirmed && user && esPase && <MisCodigosPase esperar />}
 
         {confirmed && user && <DefinirClave email={user.email ?? ''} />}
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import PricingCards from '@/components/PricingCards'
+import PaseTotal from '@/components/PaseTotal'
 import { CREDIT_PACKS, PASARELA, textosPrecio } from '@/lib/pricing'
 import { publicados } from '@/lib/catalog'
 
@@ -43,6 +44,9 @@ export default function PreciosPage() {
 
         <section className="pb-20">
           <div className="container-x delay-3 animate-fade-up">
+            <div className="mb-16">
+              <PaseTotal />
+            </div>
             <PricingCards />
           </div>
         </section>

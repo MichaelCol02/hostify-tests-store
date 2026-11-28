@@ -1,7 +1,7 @@
-import { CAMPANA, campanaActiva } from './campana'
+import { CAMPANA, PASE, campanaActiva } from './campana'
 import { getProducto } from './productos'
 
-export type PackId = 'single' | 'trio' | 'team' | 'pareja'
+export type PackId = 'single' | 'trio' | 'team' | 'pareja' | 'pase'
 
 export interface CreditPack {
   id: PackId
@@ -103,6 +103,12 @@ export function textosPrecio(packs: CreditPack[] = packsVigentes()) {
  *  Devuelve el paquete con la oferta ya aplicada: el cobro y los créditos que
  *  entrega salen de aquí, nunca de lo que mande el navegador. */
 export function getPack(id: unknown, ahora?: number): CreditPack | undefined {
+  // El pase total solo se vende durante la campaña. No entrega créditos sueltos:
+  // entrega códigos, uno por test, y eso lo resuelve quien abona la compra.
+  if (id === PASE.id) {
+    if (!campanaActiva(ahora)) return undefined
+    return { id: PASE.id, credits: 0, priceCop: PASE.priceCop, priceUsd: PASE.priceUsd, name: PASE.nombre, tagline: 'Todos los tests, un código por cada uno.' }
+  }
   const base = BASE_PACKS.find((p) => p.id === id)
   if (base) return conCampana(base, ahora)
 

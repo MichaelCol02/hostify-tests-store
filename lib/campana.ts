@@ -27,6 +27,16 @@ export const CAMPANA = {
   } as Record<PackId, Oferta>,
 }
 
+/** Pase total: un pago y un código por cada test a la venta. Solo durante la campaña. */
+export const PASE = {
+  id: 'pase' as const,
+  nombre: 'Pase total Black Friday',
+  priceCop: 99000,
+  priceUsd: 25,
+  /** Meses que duran los códigos antes de vencer. */
+  meses: 12,
+}
+
 export function campanaActiva(ahora: number = Date.now()) {
   return ahora >= CAMPANA.desde && ahora <= CAMPANA.hasta
 }
