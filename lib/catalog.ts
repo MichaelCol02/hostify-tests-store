@@ -60,7 +60,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-01-15',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'intimidad-matrimonio',
@@ -78,7 +78,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-02-01',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'listo-para-amar',
@@ -96,7 +96,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-02-15',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'cronotipo',
@@ -114,7 +114,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-03-01',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'nivel-enfoque',
@@ -132,7 +132,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-03-15',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'calidez-firmeza',
@@ -150,7 +150,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-04-01',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'inteligencias-hijo',
@@ -168,7 +168,7 @@ export const CATALOG: CatalogTest[] = [
     audience: ['colaborador', 'lider', 'gerente'],
     credits: 1,
     people: 1,
-    lanzamiento: '2027-01-01',
+    lanzamiento: '2026-11-28',
   },
   {
     id: 'lenguajes-amor',

@@ -4,6 +4,7 @@ import Footer from '@/components/Footer'
 import TestCard from '@/components/TestCard'
 import PricingCards from '@/components/PricingCards'
 import PaseTotal from '@/components/PaseTotal'
+import BannerBlackFriday from '@/components/BannerBlackFriday'
 import ReportPreview from '@/components/ReportPreview'
 import QueQuieresEntender from '@/components/QueQuieresEntender'
 import TeamContactButton from '@/components/TeamContactButton'
@@ -66,6 +67,8 @@ export default function Home() {
     <>
       <Header tone="dark" />
       <main className="flex-grow">
+        <BannerBlackFriday />
+
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink-900 pb-24 pt-16 text-white sm:pb-32 sm:pt-24">
           <div aria-hidden="true" className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />

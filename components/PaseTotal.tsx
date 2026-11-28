@@ -37,17 +37,19 @@ export default function PaseTotal() {
             Black Friday · solo hasta el {cierre}
           </p>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
-            Todos los tests. Hoy y en 2027.
+            {nuevos.length ? 'Todos los tests. Hoy y en 2027.' : `Los ${tests.length} tests.`}
             <br />
             <span className="text-gradient">Un solo pago.</span>
           </h2>
           <p className="mt-5 max-w-xl text-lg text-white/65">
-            Recibes {tests.length} códigos: uno por cada uno de los {hoy} tests de hoy y de los {nuevos.length} nuevos que salen en
-            2027. Hazlos tú o regálalos a tu pareja, tus hijos o tus amigos: cada código abre su test.
+            {nuevos.length
+              ? `Recibes ${tests.length} códigos: uno por cada uno de los ${hoy} tests de hoy y de los ${nuevos.length} nuevos que salen en 2027.`
+              : `Recibes ${tests.length} códigos, uno por cada test, incluidos los 7 recién lanzados.`}{' '}
+            Hazlos tú o regálalos a tu pareja, tus hijos o tus amigos: cada código abre su test.
           </p>
           <ul className="mt-7 grid gap-3 text-[15px] text-white/80 sm:grid-cols-2">
             {[
-              `${hoy} tests de hoy + ${nuevos.length} nuevos de 2027`,
+              nuevos.length ? `${hoy} tests de hoy + ${nuevos.length} nuevos de 2027` : `${tests.length} tests, uno por código`,
               pareja ? `Los ${pareja} de pareja valen por los dos` : 'Cada código abre un test completo',
               'Úsalos tú o regálalos',
               `Duran ${PASE.meses} meses`,
