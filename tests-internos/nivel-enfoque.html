@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu nivel de enfoque · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#5f6b70;--tenue:#7f8a8f;--marca:#0F7C9C;--marca2:#0A5870;--marcasuave:#E4F4F8;--acento:#F2C14E;--acentosuave:#fdf5e1;
+ --fondo:#f3f7f8;--linea:#e1e9ec;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#b47a0e;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;--azul:#0F7C9C;--azulsuave:#E4F4F8;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#071a21 0%,#0a2e3a 55%,#0d4a5e 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c4d3d8;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p{color:#c4d3d8;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#9fb4bb}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em;color:var(--marca2)}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfdfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fbfdfd;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca2);color:#fff;border-color:var(--marca2)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfdfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfdfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--marca2);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#071a21 0%,#0a3442 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.55;filter:blur(50px)}
+.res-hero .ceja{color:var(--acento);position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem;color:#fff;position:relative;z-index:1}
+.res-hero .lema{color:#d3e2e6;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.indice{display:flex;align-items:baseline;gap:.4rem;margin-top:1rem;position:relative;z-index:1}
+.indice b{font-size:2.4rem;line-height:1;color:var(--acento)}
+.indice span{color:#9fb4bb;font-size:.9rem}
+.escalera{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-top:1rem;position:relative;z-index:1}
+.escalera div{border-radius:10px;padding:.45rem .3rem;font-size:.7rem;line-height:1.2;text-align:center;background:rgba(255,255,255,.08);color:#9fb4bb}
+.escalera div.on{background:var(--acento);color:#0A5870;font-weight:700}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.6rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;color:var(--marca2)}
+.fuerte{background:var(--verdesuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.fuerte b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.zona{background:var(--fondo);border-radius:14px;padding:.9rem 1rem}
+.zona h4{font-size:.95rem;margin-bottom:.35rem;color:var(--marca2)}
+.zona ul{padding-left:1rem;font-size:.92rem}
+.zona li{margin-bottom:.35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--azulsuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.bloque{counter-reset:paso}
+.fase{display:flex;gap:.9rem;padding:.8rem 0;border-bottom:1px dashed var(--linea)}
+.fase:last-child{border-bottom:0}
+.fase .t{flex:0 0 5.2rem;font-weight:700;color:var(--marca);font-size:.9rem;line-height:1.3}
+.fase .t small{display:block;color:var(--tenue);font-weight:500}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.nota{background:var(--acentosuave);border-radius:16px;padding:1rem 1.1rem;margin-top:1rem;font-size:.93rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.grid3,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}.escalera div{font-size:.6rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Productividad y bienestar</div>
+    <h1>Tu nivel de <em>enfoque</em></h1>
+    <p>¿Sientes que el día se te va entre notificaciones, pendientes y tareas a medias? Descubre cómo está tu atención hoy, qué te la roba y cómo recuperarla con cambios pequeños en tu celular, tu espacio y tu agenda.</p>
+    <div class="stats">
+      <div><b>44</b><span>preguntas</span></div>
+      <div><b>10–12 min</b><span>de respuesta</span></div>
+      <div><b>6</b><span>dimensiones</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Tu atención no está dañada. Está mal acompañada.</h2>
+    <p>Casi nadie se distrae por falta de fuerza de voluntad. Nos distraemos porque el celular está diseñado para llamarnos, porque el espacio no ayuda, porque no está claro qué es lo importante o porque llegamos a la tarea sin energía. Este test mira todo eso junto.</p>
+    <p>Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>36 afirmaciones</b> sobre tu día a día.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías.</li>
+    </ul>
+    <p>Responde pensando en las <b>últimas dos o tres semanas</b>, no en tu mejor día ni en el peor.</p>
+    <p class="suave">Se inspira en la investigación sobre control atencional (Derryberry y Reed), en las ideas de trabajo profundo de Cal Newport y en los estudios sobre hábitos, interrupciones y uso del celular. Todas las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">¿Dónde necesitas más tu enfoque?</span>
+      <div class="chips" id="usos"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Inspirado en la investigación sobre control atencional, trabajo profundo y hábitos. Preguntas e interpretación propias. Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU NIVEL DE ENFOQUE · Hostify Tests
+   Dos fuentes que se contrastan:
+   1) 36 afirmaciones 1–5 en 6 dimensiones (6 cada una; 15 se puntúan al
+      revés para cortar la tendencia a responder todo «de acuerdo»).
+   2) 8 situaciones con 4 opciones graduadas de 0 a 3: lo que haces cuando
+      la distracción aparece de verdad.
+   Puntaje de cada dimensión: 75 % afirmaciones + 25 % situaciones.
+   El índice global (0–100) es el promedio de las 6 dimensiones y define
+   el nivel. Todo está en este archivo; no hay servidor ni dependencias.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var USOS=[{id:'trabajo',n:'Trabajo'},{id:'estudio',n:'Estudio'},{id:'emprender',n:'Mi emprendimiento'},{id:'personal',n:'Hogar y proyectos personales'}];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_DIM=['atencion','digital','prioridades','energia','ambiente','recuperacion'];
+
+/* ---------- las seis dimensiones ---------- */
+var DIM={
+ atencion:{ajuste:'ten al lado tu hoja de distracciones y decide de antemano cuántos minutos vas a sostener la tarea.',n:'Atención sostenida',corto:'Atención',c:'#0F7C9C',
+  mide:'Tu capacidad de quedarte en una sola tarea el tiempo suficiente para avanzar de verdad, y de volver a ella cuando te interrumpen.',
+  importa:'La atención funciona como un músculo: se entrena con práctica y se debilita con el salto constante de una cosa a otra. Cada vez que cambias de tarea, una parte de tu mente se queda pegada en la anterior; por eso, después de una interrupción, cuesta varios minutos volver a estar del todo.',
+  celular:['Activa el modo «No molestar» o «Concentración» cada vez que empieces una tarea importante.','Quita de la pantalla de inicio las apps que más te llaman; que abrirlas exija buscarlas.','Usa el cronómetro del celular para medir cuánto aguantas en una sola tarea y ve subiendo poco a poco.'],
+  espacio:['Ten una hoja al lado para anotar lo que se te cruza por la cabeza («llamar a…», «buscar…») y seguir sin salirte de la tarea.','Deja en el escritorio solo lo de la tarea que estás haciendo.','Si trabajas en computador, una sola ventana a pantalla completa.'],
+  agenda:['Empieza con bloques cortos de 20 a 25 minutos y súbelos cinco minutos cada semana.','Pon la tarea más exigente al comienzo de tu día, antes de abrir mensajes.','Agrupa las tareas pequeñas (correos, pagos, llamadas) en un solo bloque, en vez de regarlas por todo el día.'],
+  evita:'Hacer varias cosas a la vez creyendo que avanzas más. Saltar entre tareas da sensación de movimiento, pero cansa más y deja todo a medias.',
+  libro:{t:'Céntrate (Deep Work)',a:'Cal Newport',d:'Por qué la capacidad de concentrarse sin distracciones es cada vez más rara y valiosa, y cómo entrenarla con reglas concretas.'},
+  fuerte:'Sostengo mi atención en lo importante',
+  retos:['Mide cuántos minutos logras quedarte en una tarea antes de distraerte. Solo anótalo.','Haz un bloque de 20 minutos con una sola ventana abierta.','Usa la hoja de distracciones: anota lo que se te cruce y sigue.','Lee 15 minutos en papel, sin el celular en el cuarto.','Haz un bloque de 25 minutos y, al terminar, otro igual.','Escoge una conversación de hoy y escucha sin mirar ninguna pantalla.','Compara tu tiempo de hoy con el del lunes. Celebra la diferencia.']},
+ digital:{ajuste:'deja el celular en otro cuarto, no solo bocabajo. Ese gesto vale más que cualquier propósito.',n:'Resistencia a la distracción digital',corto:'Celular',c:'#4f6fd6',
+  mide:'Qué tanto decides tú cuándo usar el celular y las redes, y qué tanto deciden ellos por ti.',
+  importa:'Las apps están diseñadas para que vuelvas una y otra vez: notificaciones, contenido infinito y recompensas impredecibles. No es debilidad tuya; es un diseño muy eficaz. La buena noticia es que no tienes que ganarle con fuerza de voluntad, sino con fricción: poner pasos de más entre tú y el impulso.',
+  celular:['Apaga todas las notificaciones que no sean de personas (llamadas y mensajes directos). Las de redes, compras y noticias, fuera.','Pon la pantalla en escala de grises durante tu horario de trabajo o estudio: el celular se vuelve mucho menos llamativo.','Cierra la sesión de la red que más te atrapa o usa solo su versión web: ese paso de más corta el automático.'],
+  espacio:['Cuando trabajes, deja el celular en otro cuarto o en un cajón, no bocabajo en la mesa: verlo ya te cuesta atención.','Compra un despertador sencillo y carga el celular fuera de la habitación.','Ten un «lugar del celular» en la casa (una canasta, un cargador fijo) donde vive cuando no lo estás usando.'],
+  agenda:['Define dos o tres momentos al día para revisar redes y mensajes, en vez de revisarlos a cada rato.','Nada de celular los primeros 30 minutos del día ni la última media hora antes de dormir.','Usa los límites de tiempo por app del propio celular y respétalos cuando avisen.'],
+  evita:'Revisar «solo un momentico». Ese gesto, repetido decenas de veces al día, es lo que más fragmenta tu atención.',
+  libro:{t:'Indistraíble',a:'Nir Eyal',d:'Cómo funcionan los disparadores que te llevan a distraerte, internos y externos, y cómo poner barreras para elegir en qué usas tu tiempo.'},
+  fuerte:'Mi celular no manda en mi atención',
+  retos:['Revisa tu tiempo de pantalla de ayer. Solo míralo, sin juzgarte.','Apaga hoy todas las notificaciones que no sean de personas.','Saca de la pantalla de inicio las tres apps que más te atrapan.','Celular fuera del cuarto esta noche; usa otro despertador.','Pon la pantalla en escala de grises durante tu jornada.','Tres momentos fijos para revisar redes hoy, y ninguno más.','Compara tu tiempo de pantalla con el del primer día.']},
+ prioridades:{ajuste:'escribe en una frase el resultado que quieres al terminar el bloque. Si no cabe en una frase, la tarea es muy grande: divídela.',n:'Claridad de prioridades',corto:'Prioridades',c:'#c9962a',
+  mide:'Si sabes qué es lo más importante de tu día y de tu semana, y si lo proteges frente a lo urgente y lo que piden los demás.',
+  importa:'Buena parte de la distracción nace de la confusión: cuando no está claro qué sigue, la mente busca algo fácil y cercano, y el celular siempre está ahí. Una prioridad clara funciona como un ancla: la atención se va, pero sabe a dónde volver.',
+  celular:['Ten una sola lista de pendientes en una app o nota, no en cinco lugares distintos.','Fija en la pantalla de bloqueo o en un widget tu tarea más importante del día.','Silencia los grupos de chat que te piden respuestas inmediatas y revísalos en horarios definidos.'],
+  espacio:['Escribe en un papel o una nota adhesiva la única tarea que hoy tiene que salir, y ponla frente a ti.','Saca de tu escritorio los papeles de proyectos que no son de esta semana.','Ten a la vista un tablero simple con tres columnas: por hacer, haciendo y hecho.'],
+  agenda:['Cada noche, o a primera hora, escoge las tres tareas que harían de mañana un buen día. Solo tres.','Bloquea en tu calendario el tiempo para lo importante, como si fuera una cita con otra persona.','Una vez por semana, 15 minutos para revisar qué avanzaste y qué sigue.'],
+  evita:'Empezar el día abriendo correos y mensajes. Así tu agenda la deciden las prioridades de los demás antes que las tuyas.',
+  libro:{t:'Esencialismo',a:'Greg McKeown',d:'Cómo distinguir lo vital de lo trivial, decir que no con elegancia y poner tu energía en lo que de verdad importa.'},
+  fuerte:'Tengo claro qué es lo importante',
+  retos:['Escribe todo lo que tienes pendiente en una sola lista.','Escoge tus tres tareas más importantes de mañana.','Bloquea en el calendario una hora para la tarea número uno.','Di «ahora no» a un pedido que te desvía de lo importante.','Divide un proyecto grande en el primer paso más pequeño posible y hazlo.','Empieza el día con tu tarea principal, antes de abrir mensajes.','Revisa la semana: ¿qué avanzó gracias a tener claras tus prioridades?']},
+ energia:{ajuste:'pon tus bloques en tus horas de más energía y toma un vaso de agua antes de empezar.',n:'Gestión de la energía',corto:'Energía',c:'#e07a3f',
+  mide:'Cómo cuidas el combustible de tu atención: sueño, movimiento, comida y el uso de tus mejores horas del día.',
+  importa:'La atención gasta energía. Cuando duermes poco o llegas a la tarea con el cuerpo agotado, la mente busca estímulos rápidos para mantenerse despierta y la distracción gana. No se trata de hacer más horas, sino de poner la tarea correcta en la hora correcta.',
+  celular:['Activa el modo de descanso o «hora de dormir» para que el celular se silencie y se oscurezca a la misma hora cada noche.','Pon una alarma suave para tomar agua y pararte cada 90 minutos.','Usa el celular para anotar durante una semana a qué horas te sientes con más energía.'],
+  espacio:['Ten agua a la vista en tu lugar de trabajo o estudio.','Busca luz natural: trabaja cerca de una ventana o sal unos minutos al sol en la mañana.','Prepara snacks sencillos (fruta, frutos secos) para no depender del dulce de media tarde.'],
+  agenda:['Guarda tus dos o tres horas de más energía para lo más exigente; deja reuniones y trámites para cuando la energía baja.','Acuéstate y levántate a horas parecidas, también el fin de semana.','Agenda movimiento como agendas el trabajo: aunque sea una caminata de 20 minutos.'],
+  evita:'Compensar el cansancio con más café y más pantalla. Funciona unas horas y después cobra con intereses en tu sueño y tu concentración.',
+  libro:{t:'Por qué dormimos',a:'Matthew Walker',d:'Lo que la ciencia sabe del sueño y por qué dormir bien es la base de la memoria, la concentración y el ánimo.'},
+  fuerte:'Cuido la energía que alimenta mi mente',
+  retos:['Anota tres veces hoy cómo está tu energía, de 1 a 10.','Acuéstate 30 minutos antes de lo habitual.','Haz tu tarea más difícil en tu mejor hora del día.','Camina 20 minutos, idealmente con luz natural.','Cambia el dulce de la tarde por fruta y un vaso de agua.','Último café antes de las 2 de la tarde.','Revisa tus anotaciones: ¿cuáles son tus horas de oro?']},
+ ambiente:{ajuste:'dedica dos minutos a preparar tu lugar: agua, cargador, materiales y una sola pestaña abierta.',n:'Ambiente',corto:'Ambiente',c:'#2f9e6b',
+  mide:'Si el lugar donde trabajas o estudias, físico y digital, te ayuda a concentrarte o te pone obstáculos.',
+  importa:'El ambiente decide más de lo que creemos. Es mucho más fácil concentrarse en un espacio que invita a hacerlo que obligarse a resistir cada estímulo. Diseñar tu entorno es una forma de tomar la decisión una vez, en vez de tomarla cien veces al día.',
+  celular:['Crea un perfil o modo de concentración que solo deje pasar a las personas importantes.','Usa una lista de música sin letra o ruido suave, siempre la misma: tu cerebro la asociará con concentrarse.','Si usas el celular para trabajar, una pantalla de inicio solo con herramientas de trabajo.'],
+  espacio:['Define un lugar fijo para concentrarte, aunque sea un rincón de la mesa, y úsalo solo para eso.','Despeja la superficie: entre menos cosas a la vista, menos llamados a tu atención.','Acuerda una señal con quienes viven o trabajan contigo (audífonos puestos, puerta cerrada) que signifique «ahora no me interrumpan».'],
+  agenda:['Antes de cada bloque, dos minutos para preparar todo: agua, cargador, materiales y una sola pestaña abierta.','Al final del día, cinco minutos para dejar tu espacio listo para mañana.','Si en casa no se puede, agenda tus bloques importantes en una biblioteca, un café tranquilo o un horario con menos gente.'],
+  evita:'Trabajar en la cama, en el sofá frente a la televisión o en el mismo lugar donde descansas. Tu mente no sabe qué modo encender.',
+  libro:{t:'Hábitos atómicos',a:'James Clear',d:'Cómo funcionan los hábitos y por qué diseñar tu entorno es más eficaz que depender de la fuerza de voluntad.'},
+  fuerte:'Mi espacio me ayuda a concentrarme',
+  retos:['Escoge tu lugar fijo de concentración.','Despeja ese lugar: deja solo lo necesario.','Cierra todas las pestañas que no estés usando.','Acuerda con tu familia o equipo la señal de «ahora no me interrumpan».','Prueba un bloque con música sin letra o ruido suave.','Prepara tu espacio la noche anterior.','Revisa: ¿qué cambio de tu espacio hizo más diferencia?']},
+ recuperacion:{ajuste:'decide desde ya qué harás en la pausa (caminar, estirarte, mirar por la ventana) para que no termine en el celular.',n:'Recuperación',corto:'Descanso',c:'#8a5cc2',
+  mide:'Si de verdad descansas: pausas que recargan, momentos sin pantallas y la capacidad de desconectarte del trabajo o el estudio.',
+  importa:'El enfoque no se sostiene sin descanso. La mente necesita pausas para consolidar lo aprendido y recuperar su capacidad de concentrarse. Pero una pausa con el celular no descansa: cambia un estímulo por otro. Descansar bien es parte del trabajo, no un premio al final.',
+  celular:['Programa el celular para que se silencie al terminar tu jornada.','Saca el correo y los chats de trabajo de la pantalla de inicio en tu tiempo libre.','Prueba un día a la semana con mucho menos celular: avisa a tu gente y deja solo llamadas.'],
+  espacio:['Ten un lugar de descanso distinto al de trabajo, aunque sea otra silla o la ventana.','Deja a la mano algo que te descanse sin pantalla: un libro, un instrumento, una libreta.','Sal al aire libre al menos unos minutos al día.'],
+  agenda:['Después de cada bloque de enfoque, una pausa de 5 a 15 minutos sin pantalla: estírate, camina, mira lejos.','Ponle una hora de cierre a tu jornada y un pequeño ritual para marcarla (anotar qué sigue mañana y cerrar el computador).','Agenda cada semana algo que te recargue de verdad: deporte, amigos, naturaleza, un hobby.'],
+  evita:'Usar las redes como descanso. Llenan los minutos libres, pero dejan la mente igual de saturada o más.',
+  libro:{t:'El valor de la atención',a:'Johann Hari',d:'Una investigación sobre las causas de la crisis de atención, del sueño a las pantallas, y lo que podemos hacer para recuperarla.'},
+  fuerte:'Sé descansar para volver con foco',
+  retos:['Haz hoy tres pausas de 5 minutos sin pantalla.','Define tu hora de cierre y respétala.','Crea tu ritual de cierre: anota qué sigue mañana y apaga.','Sal a caminar 15 minutos sin audífonos.','Una comida completa sin pantallas.','Dedica una hora a algo que te recargue de verdad.','Revisa: ¿con qué tipo de pausa volviste con más foco?']}
+};
+
+/* ---------- las 36 afirmaciones (r = se puntúa al revés) ---------- */
+var ITEMS=[
+ {d:'atencion',t:'Cuando empiezo una tarea importante, logro sostenerla al menos media hora sin saltar a otra cosa.'},
+ {d:'atencion',r:1,t:'Leo un párrafo y al terminar me doy cuenta de que no entendí nada porque mi mente estaba en otro lado.'},
+ {d:'atencion',t:'Cuando alguien me habla, sigo la conversación completa sin perder el hilo.'},
+ {d:'atencion',r:1,t:'Dejo tareas a medias porque me aburro o algo más me llama la atención.'},
+ {d:'atencion',t:'Puedo leer un texto largo o ver una clase completa sin tener que devolverme a cada rato.'},
+ {d:'atencion',t:'Si me interrumpen, retomo lo que estaba haciendo en poco tiempo.'},
+ {d:'digital',r:1,t:'Desbloqueo el celular sin un motivo claro, casi en automático.'},
+ {d:'digital',t:'Tengo silenciadas las notificaciones que no son urgentes.'},
+ {d:'digital',r:1,t:'Abro una app para algo puntual y termino un buen rato viendo otra cosa.'},
+ {d:'digital',t:'Cuando trabajo o estudio, dejo el celular fuera de mi vista.'},
+ {d:'digital',r:1,t:'Lo primero que hago al despertar y lo último antes de dormir es mirar el celular.'},
+ {d:'digital',t:'Si me dan ganas de revisar redes, puedo esperar y terminar primero lo que estoy haciendo.'},
+ {d:'prioridades',t:'Empiezo el día sabiendo cuál es mi tarea más importante.'},
+ {d:'prioridades',r:1,t:'Paso el día apagando incendios y al final siento que no avancé en lo que de verdad importaba.'},
+ {d:'prioridades',t:'Sé decir «no» o «ahora no» a pedidos que me desvían de lo importante.'},
+ {d:'prioridades',t:'Divido los proyectos grandes en pasos concretos, de modo que sé por dónde empezar.'},
+ {d:'prioridades',r:1,t:'Tengo tantos pendientes en la cabeza que no sé por cuál empezar.'},
+ {d:'prioridades',t:'Al final del día o de la semana reviso qué logré y qué sigue.'},
+ {d:'energia',t:'Conozco las horas del día en que mi mente está más despierta y guardo para ellas lo más exigente.'},
+ {d:'energia',r:1,t:'Duermo menos de lo que necesito y lo noto en mi concentración.'},
+ {d:'energia',t:'Como y tomo agua de forma que mi energía se mantiene estable durante el día.'},
+ {d:'energia',r:1,t:'Después del almuerzo o a media tarde me cuesta muchísimo concentrarme.'},
+ {d:'energia',t:'Me muevo o hago ejercicio varias veces a la semana.'},
+ {d:'energia',r:1,t:'Necesito café, dulce o bebidas energizantes para poder rendir.'},
+ {d:'ambiente',t:'Tengo un lugar donde puedo trabajar o estudiar con pocas interrupciones.'},
+ {d:'ambiente',r:1,t:'Donde trabajo o estudio hay cosas que me distraen: desorden, ruido o la televisión prendida.'},
+ {d:'ambiente',t:'Antes de empezar, dejo a mano todo lo que voy a necesitar para no levantarme a cada rato.'},
+ {d:'ambiente',r:1,t:'En el computador tengo muchas pestañas y programas abiertos al mismo tiempo.'},
+ {d:'ambiente',t:'Las personas con las que vivo o trabajo saben cuándo necesito que no me interrumpan.'},
+ {d:'ambiente',t:'Cuando lo necesito, uso algo que me aísla del ruido: audífonos, música sin letra o un lugar silencioso.'},
+ {d:'recuperacion',t:'Hago pausas cortas entre bloques de trabajo, aunque sea para estirarme o mirar lejos.'},
+ {d:'recuperacion',r:1,t:'En mis pausas cojo el celular y vuelvo con la cabeza más llena que antes.'},
+ {d:'recuperacion',t:'Tengo momentos del día sin ninguna pantalla.'},
+ {d:'recuperacion',r:1,t:'Me cuesta desconectarme del trabajo o del estudio, incluso en mi tiempo libre.'},
+ {d:'recuperacion',t:'Dedico tiempo a cosas que me recargan: caminar, conversar, un hobby, estar al aire libre.'},
+ {d:'recuperacion',r:1,t:'Termino el día con la sensación de no haber descansado en ningún momento.'}
+];
+/* Presentación intercalada: nunca dos seguidas de la misma dimensión. */
+var ORDEN_ITEMS=[];
+(function(){for(var k=0;k<6;k++)for(var d=0;d<6;d++)ORDEN_ITEMS.push(d*6+((k+d)%6))})();
+
+/* ---------- las 8 situaciones (v = 0 a 3; 3 es la respuesta más enfocada) ---------- */
+var ESCENARIOS=[
+ {d:'atencion',t:'Llevas 15 minutos en una tarea que te exige pensar y sientes ganas de pararte o mirar otra cosa.',o:[
+  {v:3,t:'Noto las ganas, las dejo pasar unos segundos y sigo hasta terminar el bloque que me propuse.'},
+  {v:1,t:'Me paro «un momentico» por algo de tomar y al volver me cuesta arrancar otra vez.'},
+  {v:0,t:'Cambio a una tarea más fácil y dejo la difícil para después.'},
+  {v:2,t:'Anoto en un papel lo que me distrajo y vuelvo a la tarea, aunque me cuesta.'}]},
+ {d:'digital',t:'Estás en algo importante y el celular vibra con una notificación.',o:[
+  {v:0,t:'Lo reviso de inmediato; podría ser algo importante.'},
+  {v:3,t:'No me entero: el celular estaba en silencio y en otro lugar.'},
+  {v:1,t:'Le echo un vistazo rápido a la pantalla y sigo, aunque me quedo pensando en eso.'},
+  {v:2,t:'Lo dejo quieto y lo reviso cuando termine lo que estoy haciendo.'}]},
+ {d:'prioridades',t:'Lunes en la mañana: tienes diez pendientes y te llega un mensaje que te pide algo «para ya».',o:[
+  {v:1,t:'Respondo primero el mensaje para quitármelo de encima, y después veo.'},
+  {v:3,t:'Miro mi lista, escojo las una o dos tareas que más importan esta semana y les bloqueo tiempo; el mensaje lo atiendo en mi horario de mensajes, salvo que sea de verdad urgente.'},
+  {v:0,t:'Empiezo por lo primero que se me ocurre y voy viendo sobre la marcha.'},
+  {v:2,t:'Hago una lista con todo, aunque no tengo muy claro el orden.'}]},
+ {d:'energia',t:'Son las 3 de la tarde, te sientes sin energía y todavía te falta algo exigente.',o:[
+  {v:1,t:'Me tomo otro café y sigo a la fuerza.'},
+  {v:0,t:'Me pongo a ver el celular «para descansar» y se me va el resto de la tarde.'},
+  {v:3,t:'Camino unos minutos, tomo agua y hago ahora tareas livianas; lo exigente lo muevo para mi mejor hora.'},
+  {v:2,t:'Hago una pausa corta y lo intento de nuevo, aunque no sea mi mejor momento.'}]},
+ {d:'ambiente',t:'Vas a trabajar o estudiar desde la casa y hay ruido, gente y la televisión prendida.',o:[
+  {v:3,t:'Busco el lugar más tranquilo, aviso cuánto tiempo necesito sin interrupciones y me pongo audífonos.'},
+  {v:0,t:'Me siento en la sala y trato de concentrarme como pueda.'},
+  {v:2,t:'Me pongo audífonos y sigo ahí mismo.'},
+  {v:1,t:'Lo dejo para la noche, cuando todos duerman, aunque esté con sueño.'}]},
+ {d:'recuperacion',t:'Terminas un bloque largo de trabajo y tienes 10 minutos libres antes del siguiente.',o:[
+  {v:0,t:'Abro redes sociales y sigo con la cabeza llena de estímulos.'},
+  {v:2,t:'Me quedo en el escritorio, cierro los ojos o descanso la vista.'},
+  {v:3,t:'Me paro, camino, miro por la ventana o salgo un momento, sin pantalla.'},
+  {v:1,t:'Aprovecho para responder los mensajes pendientes.'}]},
+ {d:'digital',t:'Es de noche, ya estás en la cama y vas a mirar el celular «solo un momento».',o:[
+  {v:0,t:'Termino viendo videos hasta mucho más tarde de lo que quería.'},
+  {v:2,t:'Pongo una alarma de 10 minutos y lo suelto cuando suena.'},
+  {v:3,t:'No pasa: el celular se carga fuera del cuarto y en la cama leo o duermo.'},
+  {v:1,t:'Me digo «el último» varias veces, hasta que por fin lo suelto.'}]},
+ {d:'atencion',t:'Estás en una reunión o clase larga que al comienzo te interesa poco.',o:[
+  {v:2,t:'Tomo notas para obligarme a seguir el hilo.'},
+  {v:0,t:'Abro otra pestaña o el celular y escucho por encima.'},
+  {v:3,t:'Me propongo sacar al menos una idea útil para mí y hago una pregunta.'},
+  {v:1,t:'Intento poner atención, pero me pierdo y termino pensando en otras cosas.'}]}
+];
+
+/* ---------- los cinco niveles ---------- */
+var NIVELES=[
+ {id:'dispersa',min:0,n:'Mente dispersa',
+  lema:'Hoy tu atención va para todos lados. No es un defecto tuyo: es un entorno que tira de ti más fuerte de lo que te deja avanzar.',
+  tarjeta:'Ya di el paso más importante: mirar de frente cómo está mi atención.',
+  desc:['Si este es tu resultado, respira. Hoy la mayoría de los días se te van entre notificaciones, pendientes que se cruzan y tareas que empiezas y no terminas. Probablemente sientes que trabajas mucho y avanzas poco, y eso cansa y frustra.','Quizá te has dicho que eres «así», que no sirves para concentrarte. Lo más probable es otra cosa: tu atención está compitiendo contra un celular diseñado para llamarte, un espacio que no ayuda, pocas horas de sueño o la falta de una prioridad clara. Cambia esas condiciones y tu atención cambia.','La buena noticia es que este es el nivel donde los primeros cambios se notan más rápido. No necesitas una transformación total: necesitas uno o dos ajustes sostenidos durante tres semanas.'],
+  vives:'Llegas al final del día con la sensación de haber hecho mil cosas y ninguna importante.',
+  dur:20,pausa:5,bloques:'1 bloque al día para empezar'},
+ {id:'intermitente',min:35,n:'Enfoque intermitente',
+  lema:'Logras concentrarte, pero se te va y vuelve. Tienes ratos buenos; el reto es que dejen de depender de la suerte.',
+  tarjeta:'Tengo momentos de foco real y estoy aprendiendo a hacerlos más largos.',
+  desc:['Tu atención funciona a ratos. Hay días o momentos en los que te concentras de verdad y sacas mucho trabajo, y otros en los que se te va la mañana sin saber en qué. Esa diferencia suele depender más de las condiciones (cómo dormiste, dónde estaba el celular, si sabías qué hacer) que de ti.','Probablemente ya sabes qué te funciona, pero no lo haces de forma constante. La distracción entra por las rendijas: una notificación, un chat, una pausa que se alarga.','Tu siguiente paso es convertir esos buenos momentos en una rutina: cuándo, dónde y cómo te concentras, para que el foco no dependa del día.'],
+  vives:'Hay días en que todo fluye y días en que nada sale, y no siempre sabes por qué.',
+  dur:25,pausa:5,bloques:'2 bloques al día'},
+ {id:'construccion',min:50,n:'Enfoque en construcción',
+  lema:'Ya tienes bases sólidas. Te falta ajustar algunas piezas para que tu enfoque sea constante.',
+  tarjeta:'Estoy construyendo un enfoque que me lleva a donde quiero ir.',
+  desc:['Tienes una relación bastante sana con tu atención. Sabes concentrarte cuando lo necesitas y has desarrollado algunos buenos hábitos. Pero hay una o dos áreas que te frenan y hacen que tu rendimiento suba y baje.','Es el nivel de mucha gente que funciona bien, pero siente que podría rendir más y con menos desgaste. La diferencia entre estar aquí y tener un enfoque sólido no es más esfuerzo: es más intención en las áreas más bajas de tu mapa.','Revisa tus dos dimensiones más bajas. Ahí está tu mayor oportunidad, y con cambios pequeños puedes notar resultados en pocas semanas.'],
+  vives:'Rindes bien, pero sabes que una parte de tu tiempo se va en distracciones que podrías evitar.',
+  dur:45,pausa:10,bloques:'2 bloques al día'},
+ {id:'solido',min:65,n:'Enfoque sólido',
+  lema:'Tu atención es una herramienta confiable. Sabes concentrarte y sabes proteger tu foco.',
+  tarjeta:'Mi atención es una herramienta confiable: sé concentrarme y proteger mi foco.',
+  desc:['Tienes hábitos de enfoque que muchos quisieran. Logras sostener la atención, tienes claras tus prioridades y el celular no te domina. Probablemente otros te ven como alguien que cumple y que termina lo que empieza.','Tu reto ya no es aprender a concentrarte, sino cuidar lo que construiste: que una época de más trabajo, menos sueño o más presión no te devuelva a viejos hábitos, y que tu enfoque no se coma tu descanso.','Desde aquí puedes apuntar a bloques de trabajo profundo más largos y más ambiciosos, donde se hace el trabajo que de verdad marca la diferencia.'],
+  vives:'Cuando te sientas a hacer algo, por lo general lo sacas.',
+  dur:60,pausa:10,bloques:'2 a 3 bloques al día'},
+ {id:'profundo',min:80,n:'Enfoque profundo',
+  lema:'Tienes una capacidad de concentración poco común. Tu atención es tuya y la pones donde decides.',
+  tarjeta:'Mi atención es mía y la pongo donde decido.',
+  desc:['Tu resultado está entre los más altos. Puedes concentrarte por largos periodos, decides tú cuándo usar el celular, cuidas tu energía y sabes descansar. En un mundo diseñado para distraer, esa capacidad es muy valiosa.','Lo que te diferencia no es solo la fuerza de voluntad: es que has armado un sistema. Tu espacio, tu agenda y tus hábitos trabajan a favor de tu atención.','Tu reto es no convertir el enfoque en rigidez ni en exceso de trabajo. Las mejores ideas también llegan en los momentos de pausa, y tu capacidad puede ayudar a otros: compártela.'],
+  vives:'Te sumerges en lo que haces y el tiempo se te pasa sin darte cuenta.',
+  dur:90,pausa:15,bloques:'2 a 4 bloques al día'}
+];
+var NIVEL_ORDEN=['dispersa','intermitente','construccion','solido','profundo'];
+function nivelDe(p){var n=NIVELES[0];NIVELES.forEach(function(x){if(p>=x.min)n=x});return n}
+
+/* Ejemplos de tarea para el bloque, según dónde necesitas el enfoque. */
+var TAREA={trabajo:'el informe, la propuesta o la tarea que vienes aplazando',estudio:'un capítulo, un taller o el repaso para el parcial',emprender:'la estrategia, el contenido o los números de tu negocio',personal:'el trámite, las cuentas o ese proyecto personal que nunca encuentra espacio'};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',uso:''};
+var R={};   // 'i0'..'i35' → 1..5 ; 's0'..'s7' → índice de opción
+var paso=0,N1=ITEMS.length,N2=ESCENARIOS.length,TOTAL=N1+N2;
+var CLAVE='hostify_nivel_enfoque_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function pintarChips(){
+  $('usos').innerHTML=USOS.map(function(u){return '<button type="button" class="chip'+(persona.uso===u.id?' on':'')+'" onclick="uso(\''+u.id+'\')">'+u.n+'</button>'}).join('');
+}
+function uso(id){persona.uso=id;pintarChips()}
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim();
+  if(!persona.uso){$('avisoIntro').textContent='Elige dónde necesitas más tu enfoque.';return}
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Tu día a día';
+    var it=ITEMS[ORDEN_ITEMS[paso]];
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Piensa en las últimas semanas. No hay respuestas buenas ni malas: entre más honesta sea tu respuesta, más útil será tu resultado.</p>':'')+'<div class="preg">'+esc(it.t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var si=paso-N1,sc=ESCENARIOS[si];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(si===0?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que sabes que deberías hacer. Nadie te está mirando.</p>':'')+'<div class="preg">'+esc(sc.t)+'</div><div class="opciones">'+
+      sc.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function promedio(o){var s=0;ORDEN_DIM.forEach(function(d){s+=o[d]});return Math.round(s/ORDEN_DIM.length)}
+function calcular(){
+  var suma={},n={},sit={},nsit={};ORDEN_DIM.forEach(function(d){suma[d]=0;n[d]=0;sit[d]=0;nsit[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v;n[it.d]++});
+  ESCENARIOS.forEach(function(sc,i){var o=sc.o[R['s'+i]];nsit[sc.d]++;sit[sc.d]+=o?o.v:1.5});
+  var pObs={},pSit={},pct={};
+  ORDEN_DIM.forEach(function(d){
+    pObs[d]=Math.round((suma[d]-n[d])/(4*n[d])*100);
+    pSit[d]=Math.round(sit[d]/(3*nsit[d])*100);
+    pct[d]=Math.round(pObs[d]*.75+pSit[d]*.25);
+  });
+  var orden=ORDEN_DIM.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]});
+  var bajas=ORDEN_DIM.slice().sort(function(a,b){return pct[a]-pct[b]||pObs[a]-pObs[b]}).slice(0,2);
+  var indice=promedio(pct),iObs=promedio(pObs),iSit=promedio(pSit);
+  var brecha=ORDEN_DIM.slice().sort(function(a,b){return Math.abs(pSit[b]-pObs[b])-Math.abs(pSit[a]-pObs[a])})[0];
+  return {pct:pct,pObs:pObs,pSit:pSit,orden:orden,top:orden[0],bajas:bajas,indice:indice,iObs:iObs,iSit:iSit,nivel:nivelDe(indice),nObs:nivelDe(iObs),nSit:nivelDe(iSit),brecha:brecha};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En desarrollo'}:{k:'p',n:'Por fortalecer'})}
+
+function patrones(p){
+  var out=[];
+  if(p.digital<45&&p.ambiente<45)out.push(['El celular manda en tu espacio','Tu entorno no te protege y el celular aprovecha cada hueco. Aquí la solución es física: sacar el celular de la vista y crear un lugar fijo de concentración hará más que cualquier propósito.']);
+  if(p.energia<45&&p.recuperacion<45)out.push(['Funcionas en reserva','Duermes o descansas menos de lo que tu mente necesita. Antes de pedirle más foco a tu cabeza, dale combustible: sueño, pausas sin pantalla y un cierre claro del día.']);
+  if(p.prioridades>=65&&p.atencion<50)out.push(['Sabes qué hacer, te cuesta sostenerlo','Tienes claro lo importante, pero tu atención no aguanta el tiempo que la tarea pide. Bloques cortos y crecientes son tu mejor entrenamiento.']);
+  if(p.atencion>=65&&p.recuperacion<45)out.push(['Un enfoque que se agota','Te concentras bien, pero no recuperas. Ese ritmo funciona un tiempo y después pasa la cuenta. El descanso no le quita a tu productividad: la sostiene.']);
+  if(p.prioridades<45&&p.atencion>=55)out.push(['Mucho foco, poco rumbo','Puedes concentrarte, pero no siempre en lo que más importa. Cinco minutos al día para escoger tus tres tareas clave pueden multiplicar lo que logras.']);
+  if(p.digital<45&&p.recuperacion<50)out.push(['Pausas que no descansan','Es probable que tus descansos terminen en el celular. Cambiar la pausa con pantalla por una pausa en movimiento es uno de los cambios con más efecto sobre tu foco.']);
+  if(p.digital>=70&&p.ambiente>=70)out.push(['Un sistema que te protege','Tu celular y tu espacio trabajan a favor de tu atención. Esa es la base del trabajo profundo: cuídala aunque cambien tus rutinas.']);
+  if(p.energia>=70&&p.atencion<50)out.push(['Energía disponible, atención por entrenar','El cuerpo te acompaña; lo que falta es práctica de concentración. Tu energía es la mejor plataforma para entrenarla.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function guiaDim(id,k){
+  var d=DIM[id];
+  function zona(t,arr){return '<div class="zona"><h4>'+t+'</h4><ul>'+arr.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}
+  return '<div class="guia"><div class="ceja">Prioridad '+k+'</div><h3>'+d.n+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<div class="grid3">'+zona('📱 En tu celular',d.celular)+zona('🪴 En tu espacio',d.espacio)+zona('🗓️ En tu agenda',d.agenda)+'</div>'+
+   '<h3>Evita</h3><p>'+esc(d.evita)+'</p>'+
+   '<div class="libro"><i>📖</i><div><b>'+esc(d.libro.t)+'</b> · '+esc(d.libro.a)+'<br><span class="suave">'+esc(d.libro.d)+'</span></div></div></div>';
+}
+
+function terminar(){
+  var c=calcular(),nv=c.nivel,top=DIM[c.top];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var b1=DIM[c.bajas[0]],b2=DIM[c.bajas[1]];
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' nivel de enfoque</div><h2>'+esc(nv.n)+'</h2>'+
+     '<p class="lema">'+esc(nv.lema)+'</p>'+
+     '<div class="indice"><b>'+c.indice+'</b><span>de 100 · índice de enfoque</span></div>'+
+     '<div class="escalera">'+NIVELES.map(function(x){return '<div class="'+(x.id===nv.id?'on':'')+'">'+esc(x.n)+'</div>'}).join('')+'</div></div>';
+
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+esc(nv.n)+'</h2>'+nv.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="cita">Lo que probablemente vives: '+esc(nv.vives)+'</div>'+
+     '<p>Tu dimensión más fuerte es <b>'+top.n.toLowerCase()+'</b> y las que más te frenan hoy son <b>'+b1.n.toLowerCase()+'</b> y <b>'+b2.n.toLowerCase()+'</b>. Ahí está tu mayor oportunidad.</p></div>';
+
+  // mapa de dimensiones
+  h+='<div class="card"><div class="ceja">Tu mapa de enfoque</div><h2>Las 6 dimensiones de tu atención</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Combina lo que dices de tu día a día (75 %) con lo que elegiste en las situaciones (25 %). Por encima de 70 es una fortaleza; por debajo de 45, un área para trabajar ya.</p>';
+  ORDEN_DIM.forEach(function(id){var p=c.pct[id],b=banda(p);
+    h+='<div class="dim"><div class="cab"><b>'+DIM[id].n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+DIM[id].c+'"></span></div></div>'});
+  h+='</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  h+='<div class="card"><div class="ceja">Tus fortalezas</div><h2>'+(fuertes.length?'Lo que ya juega a tu favor':'Por dónde empezar a construir')+'</h2>';
+  if(fuertes.length){
+    h+=fuertes.map(function(id){return '<div class="fuerte"><b>'+esc(DIM[id].fuerte)+' · '+c.pct[id]+'</b>'+esc(DIM[id].mide)+'</div>'}).join('')+
+       '<p class="suave">Apóyate en '+(fuertes.length>1?'estas fortalezas':'esta fortaleza')+' para trabajar lo demás: lo que ya te funciona en un área se puede trasladar a otra.</p>';
+  }else{
+    h+='<div class="fuerte"><b>'+esc(top.n)+' · tu punto de partida</b>Es tu dimensión más alta hoy ('+c.pct[c.top]+'). Todavía no es una fortaleza, pero es la base más firme que tienes para empezar.</div>'+
+       '<p class="suave">Haber respondido 44 preguntas con honestidad sobre tu atención ya dice algo: te importa recuperarla. Eso es lo que hace que los cambios funcionen.</p>';
+  }
+  h+='</div>';
+
+  var pat=patrones(c.pct);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  // contraste
+  var gap=c.iSit-c.iObs,mismo=c.nObs.id===c.nSit.id,br=DIM[c.brecha],dg=c.pSit[c.brecha]-c.pObs[c.brecha];
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(mismo?'Lo que dices y lo que eliges coinciden':(gap<0?'En el momento de la verdad, la distracción gana más':'En el momento de la verdad, eliges mejor de lo que crees'))+'</h2>'+
+     '<div class="contraste"><div><small>En tu día a día</small><strong>'+esc(c.nObs.n)+' · '+c.iObs+'</strong></div><div><small>En las situaciones reales</small><strong>'+esc(c.nSit.n)+' · '+c.iSit+'</strong></div></div>';
+  if(mismo)h+='<p>Lo que contaste de tus hábitos y lo que elegiste ante distracciones concretas apuntan al mismo nivel. Tu foto es consistente: puedes confiar en este resultado.</p>';
+  else if(gap<0)h+='<p>Cuando describes tus hábitos sales mejor que cuando te enfrentas a situaciones concretas. Es muy común: sabemos lo que funciona, pero en el momento (la notificación, el cansancio, el ruido) gana el impulso. Por eso tu plan se apoya en cambiar el entorno, no en exigirte más fuerza de voluntad.</p>';
+  else h+='<p>En las situaciones concretas elegiste respuestas más enfocadas que las que describen tu día a día. Sabes qué hacer; lo que falta es que esas decisiones se vuelvan hábito y no dependan de que te acuerdes. Tu plan de 21 días está pensado para eso.</p>';
+  if(Math.abs(dg)>=20)h+='<p class="suave">La mayor diferencia está en <b>'+br.n.toLowerCase()+'</b>: '+(dg<0?'dices tener buenos hábitos, pero en la situación concreta te costó más.':'en la situación concreta respondiste mejor de lo que describe tu rutina.')+'</p>';
+  h+='</div>';
+
+  // guía práctica
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos dimensiones para fortalecer</h2><p>Escogimos las dos dimensiones más bajas de tu mapa. Para cada una encontrarás qué cambiar en tu celular, en tu espacio y en tu agenda. No hagas todo a la vez: escoge una acción de cada columna y empieza esta semana.</p>'+guiaDim(c.bajas[0],1)+guiaDim(c.bajas[1],2)+'</div>';
+
+  // bloque de enfoque
+  var tarea=TAREA[persona.uso]||'la tarea que más te importa hoy';
+  h+='<div class="card"><div class="ceja">Tu rutina ideal</div><h2>Tu bloque de enfoque</h2><p>Un bloque de enfoque es un tiempo protegido para una sola tarea importante. Según tu nivel, el tuyo empieza así: <b>'+nv.dur+' minutos de foco + '+nv.pausa+' de pausa</b>, '+nv.bloques+'. Cuando te quede fácil, súbele cinco minutos.</p>'+
+     '<div class="bloque">'+
+     '<div class="fase"><div class="t">Antes<small>3 minutos</small></div><div>Escoge una sola tarea y escríbela en una frase (por ejemplo, '+esc(tarea)+'). Celular en silencio y fuera de tu vista. Agua a la mano, una sola ventana abierta y una hoja para anotar distracciones.</div></div>'+
+     '<div class="fase"><div class="t">Foco<small>'+nv.dur+' minutos</small></div><div>Pon un temporizador y trabaja solo en esa tarea. Si se te cruza algo, anótalo en la hoja y vuelve. Si te quedas en blanco, quédate con la tarea igual: el aburrimiento también se entrena.</div></div>'+
+     '<div class="fase"><div class="t">Pausa<small>'+nv.pausa+' minutos</small></div><div>Sin pantalla. Párate, estírate, mira por la ventana, toma agua o camina. Es la parte que recarga tu atención para el siguiente bloque.</div></div>'+
+     '<div class="fase"><div class="t">Cierre<small>2 minutos</small></div><div>Anota dónde quedaste y cuál es el siguiente paso. Así retomar mañana te costará la mitad.</div></div>'+
+     '</div>'+
+     '<div class="nota"><b>Tu ajuste personal.</b> Como tu dimensión más baja es '+b1.n.toLowerCase()+', antes de cada bloque '+esc(b1.ajuste)+'</div></div>';
+
+  // plan 21 días
+  var dias=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  function semana(t,sub,retos){return '<div class="semana"><h3>'+t+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>'+dias[i]+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Haz tu primer bloque de enfoque completo: antes, foco, pausa y cierre.','Dos bloques de enfoque hoy, con su pausa sin pantalla.','Escoge la acción de la semana 1 que mejor te funcionó y vuélvela fija.','Escoge la acción de la semana 2 que mejor te funcionó y vuélvela fija.','Súbele cinco minutos a tu bloque de enfoque.','Medio día con el celular lejos: solo llamadas.','Vuelve a hacer este test y compara tu mapa.'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña por día</h2><p>La atención se recupera con cambios pequeños y repetidos, no con propósitos gigantes. Imprime esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+b1.n,b1.mide,b1.retos)+semana('Semana 2 · '+b2.n,b2.mide,b2.retos)+semana('Semana 3 · Tu bloque de enfoque','Juntar lo aprendido en una rutina que se quede.',integra)+'</div>';
+
+  // biblioteca
+  var orden=c.bajas.concat(ORDEN_DIM.filter(function(d){return c.bajas.indexOf(d)<0}));
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir entrenando tu atención</h2><p class="suave">Ordenados según tu mapa: primero los de tus dimensiones más bajas.</p>'+
+     orden.map(function(id){var l=DIM[id].libro;return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+DIM[id].n+' · '+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>La atención se entrena</h2>'+
+     '<p>Ningún resultado de este test te define. Es una foto de las últimas semanas, no una sentencia. La atención cambia con el sueño, el estrés, la etapa de la vida y, sobre todo, con los hábitos. Por eso se puede entrenar.</p>'+
+     '<div class="nota"><b>Importante:</b> este test no es un diagnóstico de TDAH ni de ningún otro trastorno. Si la dificultad para concentrarte es muy intensa, te ha acompañado desde siempre, afecta tu trabajo, tus estudios o tus relaciones, o viene con mucha ansiedad, tristeza o problemas de sueño, consulta con un profesional de la salud. Pedir ayuda también es cuidar tu atención.</div></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu nivel de enfoque y tus fortalezas. Solo muestra lo bueno; tus áreas por trabajar se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  return 'Mi nivel de enfoque (Hostify Tests): '+c.nivel.n+' · '+c.indice+'/100.\n'+ORDEN_DIM.map(function(id){return DIM[id].n+': '+c.pct[id]}).join(' · ');
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: nada por encima de y=218 ni por debajo de H−400.
+   Solo muestra fortalezas reales (60 o más). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,nv=c.nivel;
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#061820');g.addColorStop(.55,'#0a2e3a');g.addColorStop(1,'#0d4a5e');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,640);r.addColorStop(0,'rgba(15,124,156,.75)');r.addColorStop(1,'rgba(15,124,156,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#F2C14E';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c4d3d8';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=330;fuente(38,800);espacio(6);x.fillStyle='#F2C14E';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI NIVEL DE ENFOQUE').slice(0,40),M,y);
+
+  espacio(-2);var tm=124,ls;fuente(tm,800);ls=lineas(nv.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,800);ls=lineas(nv.n,ancho)}
+  x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+
+  espacio(0);fuente(44,400);x.fillStyle='#d3e2e6';y+=20;
+  lineas(nv.tarjeta,ancho).slice(0,2).forEach(function(l){y+=56;x.fillText(l,M,y)});
+
+  y+=50;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  if(fuertes.length){
+    y+=76;fuente(34,800);espacio(6);x.fillStyle='#F2C14E';x.fillText('MIS FORTALEZAS',M,y);espacio(0);
+    fuertes.forEach(function(id){var p=c.pct[id];y+=72;
+      fuente(48,700);x.fillStyle='#fff';x.fillText(DIM[id].corto,M,y);
+      fuente(48,300);x.textAlign='right';x.fillStyle='#d3e2e6';x.fillText(String(p),W-M,y);x.textAlign='left';
+      y+=22;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+      x.fillStyle=DIM[id].c==='#0F7C9C'?'#3fb6d6':DIM[id].c;redondo(M,y,Math.max(20,ancho*p/100),16,8);x.fill();
+      y+=50;fuente(36,400);x.fillStyle='#9fb4bb';x.fillText(DIM[id].fuerte,M,y);
+    });
+  }else{
+    y+=84;fuente(34,800);espacio(6);x.fillStyle='#F2C14E';x.fillText('MI PRÓXIMO PASO',M,y);espacio(0);
+    fuente(46,600);x.fillStyle='#fff';
+    lineas('21 días para entrenar mi atención, una acción pequeña cada día.',ancho).slice(0,3).forEach(function(l){y+=64;x.fillText(l,M,y)});
+  }
+
+  var BOX=170,by=Math.min(H-400-BOX,y+60);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,BOX,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Qué tan enfocada está tu mente?',M+48,by+74);
+  fuente(36,600);x.fillStyle='#F2C14E';x.fillText('Descúbrelo en '+SITIO,M+48,by+128);
+  window._tarjetaLayout={contenidoFin:y,cajaInicio:by,cajaFin:by+BOX};
+  return cv;
+}
+function nombreArchivo(){return 'mi-nivel-de-enfoque.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es mi nivel de enfoque. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',uso:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

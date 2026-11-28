@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>¿Listo para amar? · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#E5466F;--marca2:#B8284F;--marcasuave:#FDEBF0;
+ --fondo:#f5f5f7;--linea:#e8e8ed;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;--azul:#3a6ea5;--azulsuave:#eaf1f9;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0d0d0d 0%,#1d0f14 55%,#3b1624 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9c9ce;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--marca);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--marca)}
+.hero p{color:#c9c9ce;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a1a1a6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fbfbfd;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:var(--tinta);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.35;filter:blur(50px)}
+.res-hero .ceja{color:var(--marca)}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem}
+.res-hero .lema{color:#d2d2d7;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.indice{display:flex;align-items:baseline;gap:.5rem;margin-top:1rem;position:relative;z-index:1}
+.indice b{font-size:2.4rem;line-height:1;font-weight:800}
+.indice span{color:#a1a1a6;font-size:.9rem}
+.cita{border-left:3px solid var(--marca);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1.15rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.dim p{font-size:.9rem;color:var(--suave);margin-top:.35rem}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.fuerte{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px dashed var(--linea)}
+.fuerte:last-child{border-bottom:0}
+.fuerte i{font-style:normal;font-size:1.3rem;line-height:1.3}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h3+p{margin-top:0}
+.guia .sub{margin-top:1.1rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.momento{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.dos{margin:.9rem 0}
+.dos .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.92rem;margin-bottom:.3rem}
+.dos .riel{height:7px;margin-top:.25rem}
+.dos small{display:flex;justify-content:space-between;color:var(--tenue);font-size:.76rem;margin-top:.15rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Amor y pareja</div>
+    <h1>¿Listo para <em>amar</em>?</h1>
+    <p>Para solteros, separados y viudos que quieren una relación sana. Descubre qué tan preparado está tu corazón hoy, qué patrones repites al elegir pareja y qué hacer para que la próxima historia sea distinta.</p>
+    <div class="stats">
+      <div><b>50</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>6</b><span>dimensiones</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>El amor sano no se encuentra: se prepara.</h2>
+    <p>Muchas personas creen que el problema es no haber encontrado a la persona correcta. A veces es eso. Pero muchas otras veces el problema es que, sin darnos cuenta, llegamos al amor con heridas abiertas, sin claridad de lo que buscamos o eligiendo una y otra vez el mismo tipo de persona.</p>
+    <p>Este test tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>42 afirmaciones</b> sobre cómo te ves a ti en el amor.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías, no lo que deberías hacer.</li>
+    </ul>
+    <p>Al final vas a ver las dos fuentes lado a lado: <b>lo que crees de ti</b> y <b>lo que eliges cuando la situación es real</b>. Ahí suele estar lo más revelador.</p>
+    <p class="suave">Está basado en la teoría del apego de John Bowlby y Mary Ainsworth, y en los estudios de Cindy Hazan y Phillip Shaver, que mostraron que la forma en que nos vinculamos de niños se refleja en cómo amamos de adultos. Las preguntas y la interpretación son propias de Hostify. Es una herramienta de autoconocimiento, no un diagnóstico.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">Respondes como</span>
+      <div class="chips" id="generos"></div>
+    </div>
+    <div class="campo">
+      <span class="lab">Tu momento</span>
+      <div class="chips" id="estados"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Responde pensando en cómo eres hoy, no en cómo eras hace años ni en cómo te gustaría ser.</p>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en la teoría del apego (Bowlby, Ainsworth) y el apego adulto (Hazan y Shaver). Preguntas e interpretación propias de Hostify. Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   ¿LISTO PARA AMAR? · Hostify Tests
+   Para solteros, separados y viudos que quieren una relación sana.
+   Dos fuentes que se contrastan:
+   1) 42 afirmaciones 1–5 (7 por dimensión, r = se puntúa al revés):
+      lo que la persona cree de sí misma.
+   2) 8 situaciones con 4 opciones. Cada opción es una tendencia de apego
+      (S segura, A se aferra, E toma distancia, T ida y vuelta) y suma
+      0–3 puntos a las dos dimensiones que toca la situación.
+   Puntaje final por dimensión: 75 % afirmaciones + 25 % situaciones.
+   Modelo: teoría del apego (Bowlby, Ainsworth) y apego adulto (Hazan y
+   Shaver). Ningún ítem viene de cuestionarios comerciales.
+   Textos con marcas: {o} o/a según cómo responde la persona.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var GENEROS=[{id:'f',n:'Mujer'},{id:'m',n:'Hombre'},{id:'x',n:'Prefiero no decirlo'}];
+var ESTADOS=[{id:'soltero',n:'Soltero o soltera'},{id:'separado',n:'Separado, separada o en divorcio'},{id:'viudo',n:'Viudo o viuda'}];
+var ORDEN_DIM=['seg','her','cla','pro','pat','dis'];
+var SITIO='hostifycol.netlify.app';
+
+/* ---------- las seis dimensiones ---------- */
+var DIM={
+ seg:{n:'Seguridad para vincularte',corto:'Seguridad',ico:'🤍',c:'#E5466F',
+  mide:'Qué tan tranquilo se siente tu corazón cuando alguien se acerca: si puedes confiar, pedir y dar cercanía sin que el miedo tome el control.',
+  importa:'Es el corazón de la teoría del apego. Las personas con un apego más seguro disfrutan la cercanía sin perderse en ella y toleran la distancia sin entrar en pánico. La buena noticia es que el apego adulto no es una sentencia: con conciencia y con relaciones sanas, la seguridad se puede ganar.',
+  niv:{a:'Te acercas a las personas con confianza. Puedes pedir, dar y esperar sin que el miedo a perder a alguien te gobierne.',m:'Casi siempre te vinculas con calma, pero hay momentos (un mensaje que no llega, una conversación seria) en que el miedo se activa más de lo que quisieras.',b:'Cuando alguien te importa, tu sistema de alarma se enciende rápido: o te aferras, o te proteges tomando distancia. No es un defecto: es una forma de cuidarte que aprendiste y que hoy puedes actualizar.'},
+  fortaleza:'Te vinculas desde la confianza, no desde el miedo. Eso le da a cualquier relación un piso firme para crecer.',
+  practicas:['Cuando sientas la alarma (un silencio, una demora, un cambio de tono), nómbrala por dentro: «esto es mi miedo, no un hecho». Espera 20 minutos antes de reaccionar.','Practica pedir algo pequeño y concreto a alguien de confianza: una llamada, un favor, un abrazo. Pedir sin culpa también se entrena.','Haz una lista de las relaciones (de amistad o familia) en las que te sientes seguro o segura. Pregúntate qué tienen en común y búscalo en una pareja.'],
+  frases:['«Puedo sentir miedo y aun así no actuar desde el miedo.»','«Merezco una relación en la que no tenga que adivinar si me quieren.»','«Acercarme no me hace débil. Alejarme no me hace fuerte.»'],
+  evita:'Poner a prueba a la otra persona para ver si de verdad le importas (desaparecer, celar, provocar). Las pruebas crean justo la inseguridad que temes.',
+  libro:'levine',
+  retos:['Escribe qué situaciones encienden tu alarma en el amor (silencios, planes cancelados, distancia).','Cuando sientas ansiedad por alguien, espera 20 minutos antes de escribir o reaccionar.','Pídele algo pequeño a una persona de confianza y recibe la respuesta sin justificarte.','Recuerda una relación en la que te sentiste seguro o segura. ¿Qué hacía esa persona?','Practica decir una necesidad en voz alta: «me gusta que me avisen si cambian los planes».','Observa hoy si reaccionaste desde el miedo o desde la calma. Sin juzgarte, solo nota.','Escribe cómo se vería para ti una relación en la que te sientas en paz.']},
+ her:{n:'Heridas sanadas',corto:'Heridas',ico:'🌿',c:'#8a5cc2',
+  mide:'Si tus relaciones pasadas ya están cerradas por dentro: si puedes recordarlas sin que el dolor, la rabia o la culpa manejen tus decisiones de hoy.',
+  importa:'Las heridas que no se cierran no desaparecen: viajan con nosotros a la siguiente relación. Aparecen como desconfianza, comparaciones, miedo a repetir o prisa por llenar el vacío. Cerrar no es olvidar: es poder mirar atrás sin que duela igual y quedarte con lo aprendido.',
+  niv:{a:'Tu pasado está en paz. Puedes recordarlo, entender tu parte y quedarte con lo aprendido, sin que te pese en lo que vives hoy.',m:'Has avanzado mucho en cerrar tu historia, pero todavía hay recuerdos o comparaciones que aparecen y te mueven más de lo que quisieras.',b:'Hay una historia que todavía duele o que sigue abierta. Darle su tiempo y su cierre no es quedarse atrás: es la mejor forma de llegar libre a lo que viene.'},
+  fortaleza:'Tu pasado ya no decide por ti. Llegas a una nueva relación sin cargar cuentas pendientes de otra.',
+  practicas:['Escribe una carta (que no vas a enviar) a esa persona de tu pasado: lo que te dolió, lo que agradeces y lo que hoy sueltas.','Reduce el contacto con lo que reabre la herida: silencia sus redes, archiva fotos, deja de preguntar por su vida.','Identifica tu parte en lo que no funcionó, sin culparte: «yo callaba lo que necesitaba», «yo me quedé demasiado tiempo».'],
+  frases:['«Lo que pasó me enseñó; no me define.»','«Puedo recordar con cariño y aun así soltar.»','«No necesito que me pidan perdón para estar en paz.»'],
+  evita:'Empezar una relación nueva para tapar el vacío de la anterior. El corazón que no ha cerrado tiende a elegir a alguien que lo distraiga, no a alguien que le convenga.',
+  libro:'riso_morir',
+  retos:['Escribe en una hoja qué relación de tu pasado todavía te pesa y por qué.','Silencia o archiva lo que te reabre la herida: redes, fotos, chats.','Escribe la carta que nunca vas a enviar: lo que te dolió, lo que agradeces y lo que sueltas.','Anota tres cosas que aprendiste de esa historia sobre lo que necesitas.','Escribe tu parte en lo que no funcionó, sin culparte, solo para entender.','Haz algo simbólico de cierre: guarda, dona o bota algo que te ate a ese pasado.','Escribe una frase de despedida y léela en voz alta.']},
+ cla:{n:'Claridad de lo que buscas',corto:'Claridad',ico:'🧭',c:'#3a6ea5',
+  mide:'Si sabes qué tipo de relación quieres construir, cuáles son tus valores no negociables y cómo te gusta dar y recibir amor.',
+  importa:'Quien no sabe lo que busca termina aceptando lo que llega. La claridad no es tener una lista rígida de requisitos: es saber qué es esencial para ti (compromiso, fe, hijos, ritmo de vida, respeto) para reconocerlo cuando aparece y para no negociarlo cuando falta.',
+  niv:{a:'Sabes lo que buscas y lo puedes decir con palabras. Eso te ayuda a reconocer a la persona correcta y a no quedarte donde no es.',m:'Tienes una idea de lo que quieres, pero cuando alguien te gusta mucho tus prioridades se vuelven flexibles, a veces más de la cuenta.',b:'Hoy no está muy claro qué tipo de relación quieres ni qué es innegociable para ti. Sin esa brújula, es fácil que la química decida por ti.'},
+  fortaleza:'Tienes una brújula clara: sabes qué buscas, qué valoras y qué no estás dispuesto o dispuesta a negociar.',
+  practicas:['Escribe tus 5 valores no negociables en una pareja y, al lado de cada uno, cómo se vería en la vida real.','Define qué tipo de relación quieres: ritmo, compromiso, convivencia, hijos, fe. Escríbelo como si se lo contaras a un amigo.','Revisa tus últimas relaciones: ¿qué te atrajo al principio y qué te hizo falta al final? La diferencia es tu lista real.'],
+  frases:['«Puedo querer a alguien y aun así decir que esto no es lo que busco.»','«Tener claro lo que quiero no es exigir demasiado.»','«Lo que es esencial para mí no se negocia por química.»'],
+  evita:'Ajustar tus prioridades a las de cada persona que te gusta. Si cambias de lista cada vez que conoces a alguien, no es una lista: es una forma de no perder.',
+  libro:'chapman',
+  retos:['Escribe 5 valores no negociables en una pareja.','Escribe cómo se vería cada valor en la vida diaria, con un ejemplo concreto.','Define el tipo de relación que quieres: ritmo, compromiso, convivencia, hijos, fe.','Identifica cómo te gusta recibir amor: palabras, tiempo, detalles, ayuda o contacto.','Revisa tus relaciones pasadas: ¿qué te atrajo y qué te faltó?','Cuéntale a un amigo de confianza lo que buscas y escucha qué le parece.','Resume en una frase lo que buscas y guárdala en el celular.']},
+ pro:{n:'Amor propio',corto:'Amor propio',ico:'🌷',c:'#c98512',
+  mide:'Si puedes estar bien contigo sin pareja, si cuidas tu vida propia y si buscas a alguien que te acompañe, no que te complete.',
+  importa:'Cuando sentimos que nos falta una mitad, cualquier persona que llegue a llenarla parece suficiente, y es fácil aguantar lo que no deberíamos. El amor propio no es egoísmo: es lo que te permite elegir desde la libertad y no desde la necesidad.',
+  niv:{a:'Estás bien contigo. Buscas a alguien que sume a una vida que ya disfrutas, no a alguien que la rescate.',m:'En general te cuidas y te valoras, pero el rechazo o la falta de respuesta de alguien que te gusta todavía mueve mucho tu ánimo.',b:'Hoy sientes que una pareja te haría sentir completo o completa, y eso te lleva a dar de más o a aguantar de más. Volver a ti es el primer paso para elegir bien.'},
+  fortaleza:'Te quieres y te cuidas. Buscas compañía, no rescate, y eso te permite elegir desde la libertad.',
+  practicas:['Agenda una cita contigo esta semana: algo que disfrutes, solo o sola, sin celular.','Revisa en qué das más de lo que recibes (tiempo, dinero, atención) y ajusta una cosa.','Cuando alguien te rechace o no responda, separa el hecho de la conclusión: «no respondió» no es lo mismo que «no valgo».'],
+  frases:['«Mi vida ya empezó, con o sin pareja.»','«No tengo que ganarme el amor de nadie dando de más.»','«Que alguien no me elija no dice nada de mi valor.»'],
+  evita:'Abandonar tus amistades, tus proyectos o tu salud cuando alguien te interesa. Una persona sana se va a enamorar justamente de la vida que tienes.',
+  libro:'riso_depender',
+  retos:['Escribe 5 cosas que te gustan de ti y que no dependen de nadie.','Ten una cita contigo: un plan que disfrutes, solo o sola.','Identifica una situación en la que das más de lo que recibes y ajusta un detalle.','Retoma una actividad que dejaste por una relación pasada.','Practica decir «no» a algo pequeño sin dar mil explicaciones.','Cuida tu cuerpo hoy: duerme bien, camina, come con calma.','Escribe cómo es la vida que ya tienes y que te gustaría compartir.']},
+ pat:{n:'Patrón de elección',corto:'Patrón',ico:'🔍',c:'#1f9aa8',
+  mide:'A quién eliges y por qué: si te atraen personas disponibles y coherentes, o si tiendes a engancharte con quien te hace dudar, te necesita o no está.',
+  importa:'Muchas personas repiten la misma historia con nombres distintos. No es mala suerte: la atracción se aprende, y a veces lo que se siente como «química» es solo lo familiar. Reconocer tu patrón es lo que permite romperlo y darle una oportunidad a quien sí puede quererte bien.',
+  niv:{a:'Eliges con el corazón y con la cabeza. Te atraen personas disponibles y coherentes, y te das tiempo antes de entregar tu confianza.',m:'Reconoces algunas señales de alerta, pero a veces la emoción del principio te lleva a justificarlas. Tu patrón está en revisión.',b:'Hay un patrón que se repite: personas que no están disponibles, que te hacen dudar o que necesitan ser rescatadas. Verlo con claridad es el primer paso para elegir distinto.'},
+  fortaleza:'Eliges bien: te fijas en personas disponibles y coherentes, y sabes leer las señales a tiempo.',
+  practicas:['Haz una tabla con tus 3 últimas relaciones o enamoramientos: cómo empezó, qué te atrajo, cómo terminó. Busca lo que se repite.','Cuando sientas una química intensa e inmediata, tómala como una señal para ir más despacio, no más rápido.','Dale una segunda cita a alguien amable y coherente que no te generó «mariposas» de entrada. La calma también puede ser atracción.'],
+  frases:['«Lo que se siente familiar no siempre es lo que me hace bien.»','«No me toca rescatar a nadie para que me quiera.»','«Las señales de alerta no se justifican: se escuchan.»'],
+  evita:'Confundir intensidad con amor. Si alguien te hace sentir en una montaña rusa (hoy todo, mañana nada), lo que sientes es incertidumbre, no conexión.',
+  libro:'cloud',
+  retos:['Haz una lista de tus últimas 3 relaciones o enamoramientos.','Escribe qué te atrajo de cada persona al principio.','Escribe cómo terminó cada historia. Busca lo que se repite.','Identifica tu señal de alerta más frecuente y escríbela en grande.','Piensa en alguien amable que descartaste por «aburrido». ¿Qué te alejó de verdad?','Escribe qué haría distinto tu yo de hoy al conocer a alguien.','Define una regla personal para ir despacio al inicio de una relación.']},
+ dis:{n:'Disponibilidad real',corto:'Disponibilidad',ico:'🚪',c:'#2f9e6b',
+  mide:'Si de verdad tienes tiempo, energía y apertura para una relación: no solo las ganas, sino el espacio en tu vida y la disposición a dar pasos.',
+  importa:'Querer pareja y estar disponible para una no son lo mismo. A veces la agenda, el miedo o la comodidad de estar solo o sola cierran la puerta sin que lo notemos. Una relación sana necesita espacio real: tiempo para conocerse, prioridad en la agenda y apertura a alguien que quizá no es tu «tipo».',
+  niv:{a:'Tienes espacio real en tu vida para alguien: tiempo, energía y apertura para dar pasos cuando aparece una persona valiosa.',m:'Hay ganas y algo de espacio, pero también excusas, agenda llena o dudas que a veces frenan el siguiente paso.',b:'Hoy tu vida tiene poco espacio para una relación, o la puerta está cerrada aunque digas que quieres abrirla. Reconocerlo te permite decidir si es momento de hacer espacio o de esperar con tranquilidad.'},
+  fortaleza:'Tu puerta está abierta de verdad: tienes tiempo, energía y disposición para darle espacio a alguien.',
+  practicas:['Revisa tu agenda de la semana y bloquea un espacio fijo para la vida social o para conocer gente.','Di sí a una invitación o un plan nuevo (un grupo, un curso, una actividad) donde puedas conocer personas.','Si alguien valioso muestra interés, da un paso pequeño en lugar de buscar razones para esperar.'],
+  frases:['«Si quiero amor, le hago espacio.»','«No tengo que tener todo resuelto para conocer a alguien.»','«Puedo abrir la puerta despacio, pero la abro.»'],
+  evita:'Decir que quieres pareja mientras llenas cada espacio de trabajo, pendientes o pantallas. A veces la agenda llena es una forma elegante de no arriesgarse.',
+  libro:'fromm',
+  retos:['Revisa tu semana: ¿cuánto tiempo real tendrías para una relación?','Bloquea en tu agenda un espacio fijo para tu vida social.','Acepta una invitación que normalmente rechazarías.','Inscríbete o averigua por una actividad donde puedas conocer gente nueva.','Conversa con alguien nuevo, sin expectativa: solo practica la apertura.','Identifica tu excusa más frecuente para no dar el siguiente paso.','Escribe qué cambiarías en tu rutina para que alguien quepa en ella.']}
+};
+
+/* Cómo se dice cada dimensión cuando es una fortaleza: es lo que sale en la
+   imagen para Instagram, en primera persona y en positivo. */
+var FUERTE={seg:'Me vinculo con confianza',her:'Mi pasado está en paz',cla:'Sé lo que busco en el amor',
+ pro:'Me quiero y me cuido',pat:'Elijo con el corazón y la cabeza',dis:'Tengo espacio para alguien'};
+
+/* ---------- libros (todos reales) ---------- */
+var LIBROS={
+ levine:{t:'Maneras de amar',a:'Amir Levine y Rachel Heller',d:'La ciencia del apego adulto explicada en lenguaje sencillo: cómo reconocer tu estilo, el de la otra persona y por qué algunas combinaciones duelen tanto.'},
+ chapman:{t:'Los 5 lenguajes del amor',a:'Gary Chapman',d:'Para saber cómo das y cómo necesitas recibir amor. Saberlo antes de empezar una relación ahorra muchos malentendidos.'},
+ cloud:{t:'Límites en el noviazgo (Boundaries in Dating)',a:'Henry Cloud y John Townsend',d:'Cómo poner límites sanos desde el inicio, reconocer señales de alerta y no perderte a ti al conocer a alguien.'},
+ riso_depender:{t:'Amar o depender',a:'Walter Riso',d:'Sobre la diferencia entre amar y necesitar a alguien, y cómo construir un amor que no te cueste tu dignidad ni tu libertad.'},
+ riso_morir:{t:'Manual para no morir de amor',a:'Walter Riso',d:'Principios prácticos para no repetir las historias que duelen y para soltar lo que ya terminó.'},
+ fromm:{t:'El arte de amar',a:'Erich Fromm',d:'El clásico que explica que amar no es solo un sentimiento: es una práctica que pide tiempo, atención y disposición.'}
+};
+var LIBROS_BASE=['levine','chapman','cloud'];
+
+/* ---------- parte 1: 42 afirmaciones (7 por dimensión) ---------- */
+var ITEMS=[
+ {d:'seg',t:'Cuando alguien me empieza a gustar, puedo disfrutar el proceso sin angustiarme por si me va a dejar.'},
+ {d:'seg',r:1,t:'Si la persona que me interesa tarda en responder un mensaje, empiezo a imaginar que hice algo mal o que perdió el interés.'},
+ {d:'seg',t:'Puedo pedirle apoyo a alguien cercano sin sentir que me estoy volviendo una carga.'},
+ {d:'seg',r:1,t:'Cuando una relación empieza a ponerse seria, siento ganas de tomar distancia o de buscarle defectos a la otra persona.'},
+ {d:'seg',t:'Puedo decir lo que necesito en una relación sin miedo a que eso la arruine.'},
+ {d:'seg',r:1,t:'Me cuesta creer que alguien me quiera de verdad; siento que en algún momento se va a cansar de mí.'},
+ {d:'seg',t:'Si hay un conflicto con alguien que quiero, confío en que se puede hablar y arreglar.'},
+
+ {d:'her',t:'Puedo pensar en mi última relación importante sin que me invada la rabia, la tristeza o la culpa.'},
+ {d:'her',r:1,t:'Sigo pendiente de la vida de alguien de mi pasado (redes, noticias, amigos en común) más de lo que quisiera.'},
+ {d:'her',t:'Entiendo qué aprendí de mis relaciones pasadas, también de mi parte en lo que no funcionó.'},
+ {d:'her',r:1,t:'Comparo a las personas que conozco con alguien de mi pasado.'},
+ {d:'her',r:1,t:'Hay una historia de amor que me sigue doliendo como si hubiera terminado hace poco.'},
+ {d:'her',t:'Ya hice las paces con la forma en que terminó mi última historia de amor, aunque no haya sido como yo quería.'},
+ {d:'her',r:1,t:'Siento que si vuelvo a abrir el corazón me van a lastimar igual que antes.'},
+
+ {d:'cla',t:'Sé qué tipo de relación quiero construir: el ritmo, el compromiso, la convivencia, si quiero hijos.'},
+ {d:'cla',t:'Tengo claros los valores que no negociaría en una pareja.'},
+ {d:'cla',r:1,t:'He terminado en relaciones que en realidad no quería porque no tenía claro qué buscaba.'},
+ {d:'cla',t:'Podría explicar en pocas palabras cómo me gusta recibir amor.'},
+ {d:'cla',r:1,t:'Cuando alguien me gusta mucho, dejo de lado lo que antes dije que era importante para mí.'},
+ {d:'cla',t:'Distingo entre lo que me atrae de alguien y lo que de verdad necesito para estar bien a su lado.'},
+ {d:'cla',r:1,t:'Si me preguntan qué busco en una pareja, respondo con generalidades como «que sea buena persona».'},
+
+ {d:'pro',t:'Disfruto mi propia compañía; estar sin pareja no me hace sentir que me falta una mitad.'},
+ {d:'pro',r:1,t:'Siento que mi vida empezará de verdad cuando tenga pareja.'},
+ {d:'pro',r:1,t:'Para que alguien se quede, tiendo a dar mucho más de lo que recibo.'},
+ {d:'pro',t:'Puedo decirle «no» a alguien que me gusta sin sentir que lo estoy arriesgando todo.'},
+ {d:'pro',r:1,t:'Mi ánimo del día depende mucho de cómo me trate la persona que me interesa.'},
+ {d:'pro',t:'Cuido mi salud, mis amistades y mis proyectos, con o sin alguien a mi lado.'},
+ {d:'pro',r:1,t:'Cuando alguien me rechaza, pienso que hay algo malo en mí.'},
+
+ {d:'pat',r:1,t:'Me suelen atraer personas que no están disponibles: comprometidas, distantes o que «no saben lo que quieren».'},
+ {d:'pat',r:1,t:'Me engancho más con quien me hace dudar que con quien me demuestra interés de forma clara.'},
+ {d:'pat',t:'Me tomo el tiempo de conocer a alguien antes de entregarle mi confianza.'},
+ {d:'pat',r:1,t:'Veo señales de alerta al principio, pero las justifico porque la persona me gusta.'},
+ {d:'pat',t:'Las personas que me atraen suelen ser amables y coherentes entre lo que dicen y lo que hacen.'},
+ {d:'pat',r:1,t:'Tiendo a fijarme en personas que necesitan ser rescatadas o que siento que puedo cambiar.'},
+ {d:'pat',t:'Reconozco un patrón en mis relaciones pasadas y estoy haciendo algo concreto para no repetirlo.'},
+
+ {d:'dis',t:'Hoy tengo tiempo y energía para conocer a alguien con calma.'},
+ {d:'dis',r:1,t:'Digo que quiero pareja, pero en la práctica no hago nada para conocer gente nueva.'},
+ {d:'dis',t:'Si conozco a alguien valioso, puedo hacerle espacio en mi agenda y en mis prioridades.'},
+ {d:'dis',r:1,t:'Mi trabajo, mis estudios u otras responsabilidades no dejan espacio real para una relación.'},
+ {d:'dis',t:'Me abro a conocer personas que no encajan del todo en mi «tipo» de siempre.'},
+ {d:'dis',r:1,t:'Cuando alguien muestra un interés serio, encuentro razones para posponer el siguiente paso.'},
+ {d:'dis',t:'Tengo ganas de compartir mi vida diaria con alguien, no solo los momentos bonitos.'}
+];
+/* Orden de presentación intercalado: nunca dos seguidas de la misma dimensión. */
+var ORDEN_ITEMS=(function(){var o=[];for(var k=0;k<7;k++)for(var d=0;d<6;d++)o.push(d*7+k);return o})();
+
+/* ---------- parte 2: 8 situaciones ----------
+   d = las dos dimensiones que toca; cada opción trae su tendencia (s) y los
+   puntos (v, de 0 a 3) que suma a cada una de esas dos dimensiones. */
+var SIT=[
+ {d:['seg','pro'],t:'Llevas dos semanas saliendo con alguien que te gusta. Hoy no te ha escrito en todo el día.',o:[
+  {s:'A',v:[0,0],t:'Reviso el celular cada rato, miro si estuvo en línea y le mando varios mensajes.'},
+  {s:'S',v:[3,3],t:'Sigo con mi día. Si me nace, le escribo algo tranquilo, sin reclamo.'},
+  {s:'T',v:[0,1],t:'Le escribo algo frío o con ironía, y después me arrepiento de haberlo mandado.'},
+  {s:'E',v:[1,1],t:'Me digo que mejor así y empiezo a enfriarme para no ilusionarme.'}]},
+ {d:['her','pat'],t:'Conoces a alguien que se parece mucho a una persona importante de tu pasado: la forma de hablar, de reír, hasta el tipo de trabajo.',o:[
+  {s:'E',v:[1,1],t:'Me alejo de inmediato. No quiero nada que me recuerde lo que ya viví.'},
+  {s:'A',v:[0,0],t:'Siento una conexión inmediata, como volver a casa, y me lanzo.'},
+  {s:'S',v:[3,3],t:'Lo noto, me pregunto qué es lo que realmente me atrae y voy despacio para conocer a la persona que es.'},
+  {s:'T',v:[0,1],t:'Me atrae y me asusta a la vez. Me acerco y me alejo varias veces sin saber bien qué quiero.'}]},
+ {d:['cla','pro'],t:'En la tercera cita, la persona te dice que no quiere nada serio, que «fluyan». Tú sí buscas algo estable.',o:[
+  {s:'S',v:[3,3],t:'Le agradezco la honestidad, le digo con calma lo que yo busco y, si no coincidimos, me retiro con cariño.'},
+  {s:'E',v:[1,0],t:'Le digo que yo tampoco quiero nada serio, para no quedar en desventaja.'},
+  {s:'A',v:[0,0],t:'Sigo saliendo con la esperanza de que, con el tiempo, cambie de opinión.'},
+  {s:'T',v:[1,1],t:'Sigo saliendo, pero me pongo a la defensiva y, al primer roce, desaparezco.'}]},
+ {d:['pat','seg'],t:'Alguien te escribe con muchísima intensidad desde el primer día: dice que eres la persona de su vida, quiere verte a diario y ya habla de viajes juntos.',o:[
+  {s:'T',v:[0,0],t:'Me dejo llevar unos días y después me asusto y corto de golpe.'},
+  {s:'S',v:[3,3],t:'Disfruto el interés, pero propongo un ritmo más calmado: la confianza se construye con tiempo.'},
+  {s:'A',v:[0,0],t:'Me encanta sentir tanto interés. Por fin alguien que va en serio.'},
+  {s:'E',v:[1,0],t:'Me agobio y dejo de responder sin explicar nada.'}]},
+ {d:['her','dis'],t:'Una amiga o un amigo te quiere presentar a alguien que, según dice, «es perfecto para ti».',o:[
+  {s:'A',v:[1,1],t:'Acepto, y antes de conocer a la persona ya estoy imaginando cómo sería la relación.'},
+  {s:'E',v:[1,0],t:'Digo que ahora no tengo tiempo, aunque en realidad sí lo tengo.'},
+  {s:'T',v:[0,1],t:'Acepto, pero en el fondo pienso que me va a pasar lo de siempre y voy con la guardia arriba.'},
+  {s:'S',v:[3,3],t:'Acepto con curiosidad. No espero que sea perfecto: solo conocer a alguien nuevo.'}]},
+ {d:['seg','cla'],t:'Llevas un mes saliendo con alguien y hace un comentario que te molestó.',o:[
+  {s:'S',v:[3,3],t:'Se lo digo pronto y con calma: qué me molestó y qué necesito.'},
+  {s:'A',v:[0,1],t:'No digo nada para no arruinar las cosas, pero me quedo dándole vueltas varios días.'},
+  {s:'T',v:[0,1],t:'Me aguanto y, después, exploto con un reclamo grande y termino pidiendo perdón por exagerar.'},
+  {s:'E',v:[1,0],t:'No digo nada y empiezo a responder con menos ganas, sin explicar por qué.'}]},
+ {d:['pro','dis'],t:'Tienes un fin de semana libre y no hay ningún plan romántico a la vista.',o:[
+  {s:'E',v:[1,0],t:'Me lleno de trabajo o de pendientes. Así no tengo que pensar en eso.'},
+  {s:'T',v:[0,0],t:'Le escribo a alguien de mi pasado, «solo para saludar».'},
+  {s:'S',v:[3,3],t:'Lo disfruto: veo amigos, hago algo que me gusta y, si sale un plan para conocer gente, me animo.'},
+  {s:'A',v:[0,1],t:'Me siento mal y paso el tiempo en aplicaciones o escribiéndole a alguien para no sentir la soledad.'}]},
+ {d:['her','pat'],t:'Alguien de tu pasado te busca para «intentarlo otra vez». Nada importante ha cambiado.',o:[
+  {s:'T',v:[0,0],t:'Le digo que no, pero sigo hablándole y dejo la puerta entreabierta.'},
+  {s:'A',v:[0,0],t:'Le digo que sí. Prefiero eso a empezar de cero con alguien.'},
+  {s:'E',v:[1,1],t:'No le respondo y me quedo con la rabia guardada.'},
+  {s:'S',v:[3,3],t:'Le respondo con respeto y le digo que no: esa historia ya cerró.'}]}
+];
+
+/* ---------- tendencias de apego en las situaciones ---------- */
+var TEND={
+ S:{n:'Tendencia segura',clasico:'Apego seguro',
+  txt:'Cuando la situación se vuelve real, respondes con calma: dices lo que necesitas, das espacio y no te pierdes en el miedo. Es la tendencia que más ayuda a construir relaciones estables.'},
+ A:{n:'Tendencia a aferrarte',clasico:'Apego ansioso',
+  txt:'Cuando alguien te importa, tu alarma se enciende rápido: buscas señales, necesitas confirmación y te cuesta tolerar la incertidumbre. No es exceso de amor; es miedo a perderlo. Con calma y con alguien consistente, esa alarma se apaga.'},
+ E:{n:'Tendencia a tomar distancia',clasico:'Apego evitativo',
+  txt:'Cuando algo te incomoda o se pone serio, te proteges alejándote, enfriándote o llenándote de ocupaciones. Esa independencia te ha cuidado, pero también puede dejar afuera a quien sí podría quererte bien.'},
+ T:{n:'Tendencia de ida y vuelta',clasico:'Apego temeroso',
+  txt:'Quieres cercanía y, al mismo tiempo, te da miedo. Por eso a veces te acercas con fuerza y luego te alejas de golpe. Suele venir de experiencias donde amar y doler estuvieron juntos. Nombrarlo ya es empezar a cambiarlo.'}
+};
+var ORDEN_TEND=['S','A','E','T'];
+
+/* ---------- los cinco tipos de resultado ---------- */
+var TIPOS={
+ listo:{n:'Corazón listo',ico:'💗',
+  lema:'Te conoces, te cuidas y tienes espacio para alguien más. Estás en un gran momento para amar.',
+  tarjeta:'Me conozco, me cuido y tengo espacio para un amor sano.',
+  desc:['Tu resultado muestra un corazón preparado para una relación sana. No quiere decir que no tengas miedos ni heridas, sino que hoy no son ellos los que toman las decisiones. Sabes lo que buscas, te tratas con respeto y tienes espacio real en tu vida para alguien más.','Lo más valioso de tu perfil es el equilibrio: puedes disfrutar tu propia compañía y, al mismo tiempo, desear compartir tu vida. Esa es la base de lo que la teoría del apego llama un vínculo seguro: cercanía sin perderte, independencia sin cerrarte.','Esto se nota en la forma en que eliges. Es probable que hoy te atraigan personas más disponibles y coherentes que antes, y que puedas leer las señales de alerta sin justificarlas. Eso no es suerte: es el resultado de un trabajo personal, aunque no siempre lo hayas llamado así.','Tu reto ahora es no endurecer los criterios hasta que nadie quepa en ellos, y darte permiso de arriesgar. Un corazón listo también necesita salir a conocer gente, equivocarse a veces y confiar en que puede cuidarse si algo no funciona.'],
+  encuentran:'Alguien que sabe lo que quiere, que dice lo que necesita y que no necesita que lo completen: solo que lo acompañen.',
+  fortalezas:['Eliges desde la libertad, no desde la necesidad.','Puedes estar con alguien sin dejar de ser tú.','Sabes poner límites sin cerrar el corazón.','Tienes una vida propia que vale la pena compartir.'],
+  cuidar:['Volverte tan exigente que nadie te alcance.','Esperar a la persona perfecta en lugar de construir con una persona real.','Confiarte y dejar de escuchar las señales de alerta.','Olvidar que tener el corazón listo no es lo mismo que salir a conocer gente.'],
+  pasos:['Da un paso concreto para conocer gente nueva este mes.','Revisa tus dos dimensiones más bajas: ahí está tu siguiente nivel.','Comparte con alguien de confianza lo que buscas; decirlo en voz alta lo vuelve más real.']},
+ flor:{n:'Corazón en flor',ico:'🌸',
+  lema:'Casi todo está en su lugar. Unos pocos ajustes y vas a estar en tu mejor momento para amar.',
+  tarjeta:'Estoy floreciendo: cada día más cerca de un amor sano.',
+  desc:['Tu resultado muestra un corazón que ya hizo buena parte del camino. Hay bases sólidas en tu forma de vincularte y señales claras de que no quieres repetir historias que dolieron. Hoy estás en ese punto en que el amor sano ya es posible, aunque todavía hay un par de cosas que pulir.','Probablemente te pasa que en lo cotidiano te sientes bien y tienes claro lo que quieres, pero ciertas situaciones (alguien que te gusta mucho, un silencio, un recuerdo) te mueven más de lo que esperabas. Eso es normal: los patrones viejos no se van de un día para otro, se van debilitando.','Lo importante de tu perfil es que tus dimensiones más bajas no son murallas, son pendientes. Con un poco de atención y unas semanas de práctica, pueden convertirse en fortalezas. El plan de 21 días que encontrarás más abajo está pensado justo para eso.','Mientras tanto, no tienes que esperar a estar perfecto o perfecta para conocer a alguien. Puedes abrirte a conocer gente y, al mismo tiempo, seguir trabajando en ti. La clave es ir despacio y escucharte.'],
+  encuentran:'Alguien con ganas reales de amar bien, que se conoce cada vez más y que no quiere repetir lo que ya le dolió.',
+  fortalezas:['Tienes conciencia de tus patrones, y eso ya cambia mucho.','Hay bases sólidas en varias de tus dimensiones.','Quieres una relación sana, no cualquier relación.','Estás en movimiento: no te quedaste en el pasado.'],
+  cuidar:['Que la emoción del principio te haga olvidar lo que ya aprendiste.','Postergar lo que te falta trabajar porque «ya casi».','Exigirte estar perfecto o perfecta antes de conocer a alguien.','Volver a viejos hábitos en los momentos de soledad.'],
+  pasos:['Enfócate en tus dos dimensiones más bajas durante las próximas tres semanas.','Ve despacio al conocer a alguien: la calma te deja ver mejor.','Celebra lo que ya cambiaste: no eres la misma persona de tus relaciones pasadas.']},
+ sana:{n:'Corazón que sana',ico:'🌿',
+  lema:'Todavía hay una historia cerrándose dentro de ti. Darle su tiempo también es amor propio.',
+  tarjeta:'Me estoy dando el tiempo de sanar para amar mejor.',
+  desc:['Tu resultado muestra un corazón que todavía está cerrando una historia importante. Puede ser una ruptura, un divorcio, una pérdida o una relación que te marcó más de lo que esperabas. Lo que viviste sigue presente en tus pensamientos, en tus comparaciones o en el miedo a que te vuelva a pasar.','Esto no es un fracaso ni significa que te quedaste atrás. El duelo amoroso es un proceso real y necesario, y cada persona lo vive a su ritmo. Lo que sí es importante es no saltártelo: las heridas que no se cierran suelen viajar con nosotros a la siguiente relación.','Es posible que en esta etapa sientas una de dos cosas: ganas de llenar el vacío rápido con alguien nuevo, o ganas de cerrar la puerta para que no te vuelvan a lastimar. Las dos son formas de protegerte, y las dos pueden alejarte de lo que de verdad necesitas: sanar primero, y amar después, sin prisa.','La buena noticia es que sanar tiene pasos concretos: entender tu parte, soltar lo que te ata, cerrar simbólicamente y volver a ti. Más abajo encontrarás una guía práctica y un plan de 21 días para empezar. Cuando ese capítulo cierre, vas a llegar al siguiente con más sabiduría y menos peso.'],
+  encuentran:'Alguien que ya amó de verdad, que conoce el valor de lo que se construye y que está aprendiendo a cuidar su corazón.',
+  fortalezas:['Has amado de verdad, y eso habla de tu capacidad de entregarte.','Tienes la honestidad de reconocer que algo todavía duele.','Lo que estás viviendo te está enseñando mucho sobre lo que necesitas.','Estás buscando sanar, no solo olvidar.'],
+  cuidar:['Empezar una relación nueva para tapar el vacío.','Comparar a cada persona con quien ya no está.','Cerrarte por completo para no volver a sufrir.','Culparte de todo o, al revés, no ver tu parte.'],
+  pasos:['Dale prioridad al cierre de tu historia antes de buscar una nueva.','Reduce el contacto con lo que reabre la herida.','Si el dolor es muy intenso o lleva mucho tiempo, busca acompañamiento profesional: no tienes que hacerlo solo o sola.']},
+ guardian:{n:'Corazón guardián',ico:'🛡️',
+  lema:'Aprendiste a protegerte muy bien. Ahora toca abrir la puerta, poco a poco y a tu ritmo.',
+  tarjeta:'Aprendí a cuidar mi corazón; ahora lo abro a mi ritmo.',
+  desc:['Tu resultado muestra un corazón que aprendió a cuidarse. En algún momento de tu historia, acercarte a alguien te costó caro, o simplemente aprendiste que es más seguro contar contigo que con los demás. Esa protección te ha servido, y probablemente te ha hecho una persona fuerte e independiente.','El problema es que la misma muralla que te protege del dolor también deja por fuera a quien podría quererte bien. Es posible que digas que quieres pareja, pero que en la práctica no haya espacio en tu agenda, o que cuando alguien se acerca de verdad aparezcan dudas, defectos o ganas de tomar distancia.','La teoría del apego explica que este patrón no es frialdad ni falta de amor: es un sistema de protección que se activa justo cuando la cercanía aumenta. Por eso el reto no es forzarte a confiar de golpe, sino abrir la puerta de a poco, con personas que demuestren con hechos que son seguras.','No tienes que dejar de ser independiente para amar. Lo que sí vale la pena es diferenciar entre la distancia que te cuida y la que te aísla. Más abajo encontrarás pasos pequeños, a tu ritmo, para empezar a hacer espacio.'],
+  encuentran:'Alguien leal, independiente y con criterio, que cuando decide abrir el corazón lo hace en serio.',
+  fortalezas:['Eres una persona autosuficiente y con criterio.','No te lanzas a cualquier relación.','Sabes cuidarte y poner límites.','Cuando confías, tu compromiso es profundo.'],
+  cuidar:['Confundir independencia con aislamiento.','Buscarle defectos a quien se acerca de verdad.','Llenar la agenda para no tener que arriesgar.','Esperar garantías antes de dar el primer paso.'],
+  pasos:['Haz espacio real en tu semana para conocer gente.','Cuando sientas ganas de alejarte, pregúntate: ¿esto me cuida o me aísla?','Practica compartir algo personal con alguien de confianza; la cercanía también se entrena.']},
+ encuentra:{n:'Corazón que se encuentra',ico:'🌱',
+  lema:'Antes de encontrar a alguien, te estás encontrando a ti. Ese es el mejor comienzo posible.',
+  tarjeta:'Me estoy encontrando a mí para elegir mejor en el amor.',
+  desc:['Tu resultado muestra un corazón que está en búsqueda, pero no solo de pareja: también de sí mismo. Es posible que hoy no tengas del todo claro qué tipo de relación quieres, que sientas que una pareja te haría sentir completo o completa, o que notes que terminas una y otra vez con el mismo tipo de persona.','Esto es mucho más común de lo que parece. A muchos nadie nos enseñó a preguntarnos qué necesitamos en el amor; aprendimos a elegir por química, por costumbre o por miedo a estar solos. Y la atracción se aprende: muchas veces lo que se siente como «química» es simplemente lo familiar.','Lo valioso de este momento es que tienes la oportunidad de cambiar la forma en que eliges. Cuando conoces tus valores, cuidas tu vida propia y reconoces tu patrón, dejas de elegir desde la necesidad y empiezas a elegir desde la libertad. Y eso cambia todo: el tipo de persona que te atrae, lo que aceptas y lo que ya no.','No se trata de dejar de buscar el amor, sino de buscarte primero a ti. Más abajo encontrarás una guía práctica para tus dos dimensiones más bajas y un plan de 21 días para empezar a elegir distinto.'],
+  encuentran:'Alguien con un corazón grande y generoso, que está aprendiendo a darse a sí mismo el amor que siempre ha dado a otros.',
+  fortalezas:['Tienes una gran capacidad de entrega.','Estás haciendo preguntas que muchas personas nunca se hacen.','Quieres romper patrones, no repetirlos.','Tu deseo de amar es genuino.'],
+  cuidar:['Dar mucho más de lo que recibes para que alguien se quede.','Dejar que la química decida por ti.','Aguantar señales de alerta por miedo a estar solo o sola.','Poner tu valor en manos de la respuesta de otra persona.'],
+  pasos:['Escribe tus valores no negociables y tu tipo de relación ideal.','Revisa tus últimas relaciones y busca el patrón que se repite.','Invierte en tu vida propia: amistades, salud, proyectos. Ahí empieza el amor sano.']}
+};
+
+/* ---------- según tu momento ---------- */
+var MOMENTO={
+ soltero:{n:'Si nunca te has casado',clave:'Elegir con conciencia',
+  txt:'Tu ventaja es que puedes construir desde cero la relación que quieres, sin acuerdos previos ni historias legales detrás. Tu riesgo es repetir los noviazgos de siempre o sentir la presión de «ya es hora» por la edad, la familia o los amigos que se están casando.',
+  tips:['La presión de los demás no es una buena razón para elegir. Tu tiempo es tuyo.','Revisa tus noviazgos pasados: ¿qué tipo de persona se repite?','Conversa desde el principio sobre lo esencial: compromiso, hijos, fe, proyecto de vida.','Disfruta esta etapa: la vida que construyes hoy es la que vas a compartir mañana.']},
+ separado:{n:'Si vienes de una separación o un divorcio',clave:'Cerrar antes de abrir',
+  txt:'Una separación es un duelo, aunque haya sido tu decisión. No es lineal: hay días de alivio y días de tristeza, rabia o culpa. Si hay hijos, la relación con tu expareja no termina, se transforma, y eso hace que cerrar por dentro sea todavía más importante.',
+  tips:['Date tiempo antes de una relación seria; el rebote suele repetir lo que acabas de vivir.','Separa la relación de coparentalidad (si hay hijos) de la historia de pareja: lo primero sigue, lo segundo ya cerró.','Si tienes hijos, no los involucres pronto en una relación nueva; espera a que haya estabilidad.','Pregúntate qué aprendiste de ti en el matrimonio o la relación, no solo qué hizo la otra persona.']},
+ viudo:{n:'Si perdiste a tu pareja',clave:'Amar de nuevo sin olvidar',
+  txt:'El duelo por la muerte de una pareja no tiene calendario. Es muy común sentir culpa al pensar en volver a amar, como si fuera una traición. No lo es. Un nuevo amor no reemplaza a quien se fue ni borra lo que vivieron: ocupa su propio lugar.',
+  tips:['No hay un tiempo correcto para volver a amar; hay un tiempo tuyo. Escúchalo.','Evita comparar: la nueva persona no tiene que parecerse ni competir con quien se fue.','Habla de tu historia con naturalidad; quien llegue a tu vida debe poder convivir con ese recuerdo.','Si la tristeza no cede o te aísla, busca acompañamiento en duelo. Es un acto de amor propio.']}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',genero:'',estado:''};
+var R={},paso=0,N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+var CLAVE='hostify_listo_para_amar_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function t(s){var g=persona.genero;return String(s).replace(/\{o\}/g,g==='f'?'a':(g==='m'?'o':'o/a'))}
+function pintarChips(){
+  $('generos').innerHTML=GENEROS.map(function(g){return '<button type="button" class="chip'+(persona.genero===g.id?' on':'')+'" onclick="gen(\''+g.id+'\')">'+g.n+'</button>'}).join('');
+  $('estados').innerHTML=ESTADOS.map(function(e){return '<button type="button" class="chip'+(persona.estado===e.id?' on':'')+'" onclick="est(\''+e.id+'\')">'+e.n+'</button>'}).join('');
+}
+function gen(id){persona.genero=id;pintarChips()}
+function est(id){persona.estado=id;pintarChips()}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  if(!persona.genero){$('avisoIntro').textContent='Elige cómo respondes.';return}
+  if(!persona.estado){$('avisoIntro').textContent='Elige tu momento: soltero o soltera, separado o viudo.';return}
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo te ves en el amor';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Responde según cómo eres hoy. No hay respuestas buenas ni malas: entre más honesta sea, más útil será tu resultado.</p>':'')+'<div class="preg">'+esc(t(ITEMS[ORDEN_ITEMS[paso]].t))+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=SIT[paso-N1];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer. Si nunca te ha pasado, piensa en lo que te saldría primero.</p>':'')+'<div class="preg">'+esc(t(s.t))+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(t(o.t))+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var suma={},sit={},max={};ORDEN_DIM.forEach(function(d){suma[d]=0;sit[d]=0;max[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v});
+  var votos={S:0,A:0,E:0,T:0};
+  SIT.forEach(function(s,j){
+    s.d.forEach(function(d){max[d]+=3});
+    var o=s.o[R['s'+j]];
+    if(o){votos[o.s]++;s.d.forEach(function(d,k){sit[d]+=o.v[k]})}
+    else{s.d.forEach(function(d){sit[d]+=1.5})}
+  });
+  var pObs={},pSit={},pct={},tot=0;
+  ORDEN_DIM.forEach(function(d){
+    pObs[d]=Math.round((suma[d]-7)/28*100);
+    pSit[d]=Math.round(sit[d]/max[d]*100);
+    pct[d]=Math.round(pObs[d]*.75+pSit[d]*.25);tot+=pct[d];
+  });
+  var indice=Math.round(tot/ORDEN_DIM.length);
+  var orden=ORDEN_DIM.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]});
+  var bajas=orden.slice().reverse().slice(0,2);
+  var minimo=pct[orden[orden.length-1]];
+  var oObs=Math.round(ORDEN_DIM.reduce(function(a,d){return a+pObs[d]},0)/6);
+  var oSit=Math.round(ORDEN_DIM.reduce(function(a,d){return a+pSit[d]},0)/6);
+  var tv=ORDEN_TEND.slice().sort(function(a,b){return votos[b]-votos[a]});
+  var tend=tv[0],tend2=votos[tv[1]]===votos[tv[0]]?tv[1]:null;
+  var tipo;
+  if(indice>=72&&minimo>=55)tipo='listo';
+  else if(indice>=58&&minimo>=40)tipo='flor';
+  else{
+    var grupos={sana:pct.her,guardian:(pct.seg+pct.dis)/2,encuentra:(pct.pro+pct.pat+pct.cla)/3};
+    tipo=['sana','guardian','encuentra'].sort(function(a,b){return grupos[a]-grupos[b]})[0];
+  }
+  return {pct:pct,pObs:pObs,pSit:pSit,votos:votos,indice:indice,orden:orden,bajas:bajas,alta:orden[0],oObs:oObs,oSit:oSit,tend:tend,tend2:tend2,tipo:tipo};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En camino'}:{k:'p',n:'Para cuidar'})}
+function nivel(p){return p>=70?'a':(p>=45?'m':'b')}
+
+function patrones(p,c){
+  var out=[];
+  if(p.seg<45&&p.pro<45)out.push(['Amor que se aferra','Cuando alguien te importa, tu tranquilidad queda en sus manos: su respuesta define tu día y tu valor. El camino no es querer menos, sino volver a ti para que el miedo a perder deje de elegir por ti.']);
+  if(p.seg<45&&p.dis<45)out.push(['La puerta con seguro','Quieres amor, pero cuando se acerca de verdad, algo en ti cierra la puerta: falta tiempo, aparecen dudas o defectos. No es que no puedas amar; es que tu sistema de protección todavía no confía.']);
+  if(p.her<45&&p.dis>=60)out.push(['Disponible, pero con el pasado a cuestas','Tienes espacio y ganas para alguien nuevo, pero hay una historia que todavía no cierra. Ten cuidado con las relaciones de rebote: tienden a repetir lo que acabas de vivir.']);
+  if(p.pat<45&&p.cla>=60)out.push(['Sabes lo que quieres, pero eliges otra cosa','Tienes claridad en el papel, pero en la vida real te atrae justo lo contrario. Tu reto no es pensar más, sino detenerte cuando sientas esa química intensa que ya conoces.']);
+  if(p.cla<45&&p.pat<45)out.push(['Te elige quien llega','Sin una brújula clara, la química y las circunstancias deciden por ti. Definir lo que buscas es lo que más va a cambiar el tipo de persona que entra en tu vida.']);
+  if(p.pro>=70&&p.dis<45)out.push(['Tan bien a solas que no hay espacio','Tu independencia es una fortaleza real, pero puede estar ocupando todo el espacio. Pregúntate si de verdad quieres pareja y, si la respuesta es sí, hazle un lugar concreto en tu vida.']);
+  if(p.seg>=70&&p.her>=70)out.push(['Base firme','Te vinculas con confianza y tu pasado está en paz. Esa combinación es la base más sólida para una relación sana. Cuídala.']);
+  if(p.pro>=70&&p.pat>=70)out.push(['Te eliges y eliges bien','Te quieres lo suficiente para no conformarte, y eso se nota en a quién le das entrada. Es una de las combinaciones que más protege de las relaciones que duelen.']);
+  if(c.votos.A+c.votos.T>=5&&p.seg>=60)out.push(['Segura en la teoría, alerta en la práctica','En tus afirmaciones te ves con bastante seguridad, pero en las situaciones reales aparece el miedo. Es muy común: el apego se activa justo cuando la persona importa. Ahí es donde vale la pena trabajar.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function guiaDim(id,n){
+  var d=DIM[id],l=LIBROS[d.libro];
+  return '<div class="guia"><div class="ceja">Prioridad '+n+'</div><h3>'+d.ico+' '+d.n+'</h3>'+
+   '<p>'+esc(t(d.mide))+'</p><p class="suave">'+esc(t(d.importa))+'</p>'+
+   '<h3 class="sub">Qué hacer estas semanas</h3><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul>'+
+   '<h3 class="sub">Frases para decirte</h3>'+d.frases.map(function(x){return '<div class="frase">'+esc(t(x))+'</div>'}).join('')+
+   '<h3 class="sub">Qué evitar</h3><p>'+esc(t(d.evita))+'</p>'+
+   '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div></div>';
+}
+
+function terminar(){
+  var c=calcular(),tp=TIPOS[c.tipo],td=TEND[c.tend];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var alta=DIM[c.alta],b1=DIM[c.bajas[0]],b2=DIM[c.bajas[1]];
+  var h='';
+
+  // portada
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' momento para amar</div><h2>'+tp.ico+' '+tp.n+'</h2>'+
+     '<p class="lema">'+esc(t(tp.lema))+'</p>'+
+     '<div class="indice"><b>'+c.indice+'</b><span>de 100 · tu preparación para una relación sana hoy</span></div>'+
+     '<p style="color:#a1a1a6;font-size:.88rem;margin-top:.5rem;position:relative;z-index:1">En situaciones reales: '+esc(td.n.toLowerCase())+(c.tend2?' y '+esc(TEND[c.tend2].n.toLowerCase()):'')+'</p></div>';
+
+  // lectura amplia
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+tp.n+'</h2>'+tp.desc.map(function(x){return '<p>'+esc(t(x))+'</p>'}).join('')+
+     '<p>Hoy tu dimensión más fuerte es <b>'+alta.n.toLowerCase()+'</b> ('+c.pct[c.alta]+'). '+esc(t(alta.niv[nivel(c.pct[c.alta])]))+' Las que más te conviene cuidar son <b>'+b1.n.toLowerCase()+'</b> ('+c.pct[c.bajas[0]]+') y <b>'+b2.n.toLowerCase()+'</b> ('+c.pct[c.bajas[1]]+').</p>'+
+     '<div class="cita">Lo que alguien va a encontrar en ti: '+esc(t(tp.encuentran))+'</div>'+
+     '<div class="grid2"><div><h3>Lo que ya tienes</h3><ul class="lista">'+tp.fortalezas.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div>'+
+     '<div><h3>A lo que conviene estar atento</h3><ul class="lista">'+tp.cuidar.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div></div>'+
+     '<h3>Tus próximos pasos</h3><ol class="lista">'+tp.pasos.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ol></div>';
+
+  // mapa
+  h+='<div class="card"><div class="ceja">Tu mapa completo</div><h2>Las 6 dimensiones de tu preparación</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Combina lo que crees de ti (75 %) con lo que eliges en situaciones reales (25 %). Por encima de 70 es una fortaleza; por debajo de 45, un área para cuidar ya.</p>';
+  ORDEN_DIM.forEach(function(id){var p=c.pct[id],b=banda(p),d=DIM[id];
+    h+='<div class="dim"><div class="cab"><b>'+d.ico+' '+d.n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+d.c+'"></span></div><p>'+esc(t(d.niv[nivel(p)]))+'</p></div>'});
+  h+='</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60});
+  h+='<div class="card"><div class="ceja">Tus fortalezas para amar</div><h2>'+(fuertes.length?'Lo que ya juega a tu favor':'Tus fortalezas están en construcción')+'</h2>';
+  if(fuertes.length){h+=fuertes.map(function(id){var d=DIM[id];return '<div class="fuerte"><i>'+d.ico+'</i><div><b>'+esc(FUERTE[id])+'</b> · '+c.pct[id]+'<br><span class="suave">'+esc(t(d.fortaleza))+'</span></div></div>'}).join('')}
+  else{h+='<p>Hoy ninguna dimensión llega a 60, y eso está bien: es una foto de este momento, no de quien eres. Tu dimensión más alta es <b>'+alta.n.toLowerCase()+'</b>. Empieza por apoyarte en ella mientras trabajas las demás.</p>'}
+  h+='</div>';
+
+  // contraste
+  var gaps=ORDEN_DIM.map(function(d){return {d:d,g:c.pObs[d]-c.pSit[d]}}).sort(function(a,b){return Math.abs(b.g)-Math.abs(a.g)});
+  var mg=gaps[0],dif=c.oObs-c.oSit,parecido=Math.abs(dif)<12;
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>Lo que crees de ti vs. lo que eliges en situaciones reales</h2>'+
+     '<div class="contraste"><div><small>Lo que crees de ti</small><strong>'+c.oObs+' de 100</strong></div><div><small>Lo que eliges en la vida real</small><strong>'+c.oSit+' de 100</strong></div></div>';
+  if(parecido)h+='<p>Las dos fuentes se parecen mucho. Lo que piensas de ti y lo que haces cuando la situación es real van en la misma dirección. Eso habla de un buen autoconocimiento.</p>';
+  else if(dif>0)h+='<p>Te ves con más preparación de la que aparece cuando la situación es concreta. Es muy común: en calma sabemos lo que es sano, pero cuando alguien nos importa, el apego se activa y aparecen las reacciones de siempre. Esas reacciones son las que la otra persona va a ver, por eso vale la pena trabajarlas.</p>';
+  else h+='<p>En las situaciones reales eliges mejor de lo que crees de ti. Probablemente eres más duro o dura contigo de lo necesario. Date crédito: cuando llega el momento, tiendes a responder de forma más sana de lo que piensas.</p>';
+  h+='<h3>'+esc(td.n)+(c.tend2?' / '+esc(TEND[c.tend2].n):'')+' <span class="suave" style="font-weight:400;font-size:.88rem">· '+esc(td.clasico.toLowerCase())+'</span></h3><p>'+esc(t(td.txt))+'</p>'+
+     (c.tend2?'<p>'+esc(t(TEND[c.tend2].txt))+'</p>':'')+
+     '<p class="suave" style="font-size:.88rem">Tus elecciones en las 8 situaciones: segura '+c.votos.S+' · aferrarte '+c.votos.A+' · tomar distancia '+c.votos.E+' · ida y vuelta '+c.votos.T+'. El apego adulto no es una etiqueta de por vida: con conciencia y con relaciones sanas, la seguridad se puede ganar.</p>';
+  h+='<h3>Dimensión por dimensión</h3>';
+  ORDEN_DIM.forEach(function(d){
+    h+='<div class="dos"><div class="cab"><b>'+DIM[d].ico+' '+DIM[d].corto+'</b></div>'+
+       '<div class="riel"><span style="width:'+Math.max(3,c.pObs[d])+'%;background:'+DIM[d].c+'"></span></div>'+
+       '<div class="riel"><span style="width:'+Math.max(3,c.pSit[d])+'%;background:'+DIM[d].c+';opacity:.45"></span></div>'+
+       '<small><span>Crees: '+c.pObs[d]+'</span><span>Eliges: '+c.pSit[d]+'</span></small></div>'});
+  if(Math.abs(mg.g)>=20){var dm=DIM[mg.d];
+    h+='<p>La diferencia más grande está en <b>'+dm.n.toLowerCase()+'</b>. '+(mg.g>0?'En el papel te ves bien, pero en las situaciones reales esta dimensión baja bastante. Es justo ahí donde el miedo o la costumbre toman el control.':'En las situaciones reales respondes mejor de lo que tú misma o tú mismo crees. Confía un poco más en ti en este punto.')+'</p>'}
+  h+='</div>';
+
+  // patrones
+  var pat=patrones(c.pct,c);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(t(x[1]))+'</div>'}).join('')+'</div>'}
+
+  // momento
+  var mo=MOMENTO[persona.estado];
+  if(mo){h+='<div class="card"><div class="ceja">Según tu momento</div><h2>Lo que más necesitas ahora</h2><div class="momento"><b>'+esc(mo.n)+' · '+esc(mo.clave)+'</b><p style="margin-top:.4rem">'+esc(t(mo.txt))+'</p><ul class="lista" style="margin-top:.5rem">'+mo.tips.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div></div>'}
+
+  // guías
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos dimensiones para cuidar</h2><p>Escogimos las dos dimensiones más bajas de tu perfil. Trabajar en ellas es lo que más va a cambiar tu próxima historia de amor.</p>'+guiaDim(c.bajas[0],1)+guiaDim(c.bajas[1],2)+'</div>';
+
+  // plan 21 días
+  function semana(ti,sub,retos,ini){return '<div class="semana"><h3>'+ti+'</h3><p class="suave">'+esc(t(sub))+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(t(r))+'</span></div>'}).join('')+'</div>'}
+  var integra=['Relee lo que escribiste en estas dos semanas y subraya lo que más te sorprendió.','Escribe la frase que más te ayudó y ponla donde la veas todos los días.','Repite el reto de la semana 1 que mejor te funcionó.','Repite el reto de la semana 2 que mejor te funcionó.','Haz un plan que te haga feliz, sin pensar en pareja: solo para ti.','Escribe una carta a tu próxima pareja contándole quién eres hoy y qué aprendiste.','Vuelve a hacer este test en unos meses y compara: ¿qué cambió?'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña cada día</h2><p>Los cambios en el amor no llegan con grandes decisiones, sino con pequeñas acciones repetidas. Imprime esta página o tómale foto y marca cada día. Ten a mano una libreta: varios retos son para escribir.</p>'+
+     semana('Semana 1 · '+b1.n,b1.mide,b1.retos,1)+semana('Semana 2 · '+b2.n,b2.mide,b2.retos,8)+semana('Semana 3 · Integrar','Juntar lo aprendido y hacerlo parte de tu forma de amar.',integra,15)+'</div>';
+
+  // biblioteca
+  var ids=[];c.orden.slice().reverse().forEach(function(d){var l=DIM[d].libro;if(ids.indexOf(l)<0)ids.push(l)});
+  var lista=ids.slice(0,2);LIBROS_BASE.forEach(function(l){if(lista.indexOf(l)<0)lista.push(l)});
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir aprendiendo</h2><p class="suave">Ordenados según tu perfil: primero los de tus dimensiones más bajas.</p>'+
+     lista.map(function(id){var l=LIBROS[id];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  // cierre
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Amar bien se aprende</h2>'+
+     '<p>Ningún resultado de este test te define. Es una foto de este momento, no una sentencia. El solo hecho de preguntarte si estás listo o lista para amar, en lugar de esperar a que alguien llegue a resolverlo, ya dice mucho de ti.</p>'+
+     '<p>El amor sano no empieza cuando aparece la persona correcta. Empieza cuando tú te conviertes en alguien que sabe elegir, cuidarse y quedarse donde le hacen bien.</p>'+
+     '<p class="suave">Esta es una herramienta de autoconocimiento, no un diagnóstico. Si has vivido violencia en una relación, si el dolor de una pérdida no cede con el tiempo o si sientes que la ansiedad o la tristeza te sobrepasan, busca acompañamiento profesional. Pedir ayuda también es amor propio.</p>'+
+     '<div class="btns no-imprimir"><a class="btn sec" style="text-decoration:none" href="/tests/lenguajes-amor" target="_top">Descubre tu lenguaje del amor →</a></div></div>';
+
+  // compartir
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu tipo de corazón y tus fortalezas para amar. Solo muestra lo bueno; lo que estás trabajando se queda aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  var s='Mi resultado en «¿Listo para amar?» (Hostify Tests): '+TIPOS[c.tipo].n+' · '+c.indice+' de 100.\n';
+  s+='En situaciones reales: '+TEND[c.tend].n.toLowerCase()+'.\n';
+  s+=ORDEN_DIM.map(function(d){return DIM[d].corto+': '+c.pct[d]}).join(' · ');
+  return s+'\n¿Y tú? Descúbrelo en '+SITIO;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo el contenido entre y=218 y y=H−400. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,tp=TIPOS[c.tipo],ROSA='#E5466F',CLARO='#ff8fab';
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0d0d0d');g.addColorStop(.55,'#1d0f14');g.addColorStop(1,'#3b1624');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,620);r.addColorStop(0,'rgba(229,70,111,.55)');r.addColorStop(1,'rgba(229,70,111,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+
+  x.fillStyle=ROSA;redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c9c9ce';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  // Primero se mide el bloque para centrarlo entre la marca y la invitación final.
+  espacio(-2);var tm=124;fuente(tm,800);var ls=lineas(tp.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,800);ls=lineas(tp.n,ancho)}
+  espacio(0);fuente(44,400);var lm=lineas(tp.tarjeta,ancho).slice(0,2);
+  fuente(44,500);var vacio=lineas('Estoy en el camino de conocerme para amar mejor.',ancho);
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  var alto=160,by=H-400-alto;
+  var bloque=ls.length*(tm+6)+24+lm.length*60+56+86+(fuertes.length?fuertes.length*128:vacio.length*66);
+  var y=360+Math.max(0,Math.floor((by-90-360-bloque)/2));
+  fuente(38,800);espacio(6);x.fillStyle=CLARO;
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI MOMENTO PARA AMAR').slice(0,38),M,y);
+
+  espacio(-2);fuente(tm,800);x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+
+  espacio(0);fuente(44,400);x.fillStyle='#d2d2d7';y+=24;
+  lm.forEach(function(l){y+=60;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=86;fuente(34,800);espacio(6);x.fillStyle=CLARO;x.fillText('MIS FORTALEZAS PARA AMAR',M,y);espacio(0);
+
+  // Solo dimensiones que de verdad son fuertes (60+), máximo tres.
+  if(fuertes.length){
+    fuertes.forEach(function(id){var p=c.pct[id];y+=76;
+      fuente(46,700);x.fillStyle='#fff';x.fillText(FUERTE[id],M,y);
+      fuente(46,300);x.textAlign='right';x.fillStyle='#d2d2d7';x.fillText(String(p),W-M,y);x.textAlign='left';
+      y+=28;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+      x.fillStyle=ROSA;redondo(M,y,Math.max(20,ancho*p/100),16,8);x.fill();y+=24;
+    });
+  }else{
+    fuente(44,500);x.fillStyle='#fff';
+    vacio.forEach(function(l){y+=66;x.fillText(l,M,y)});
+  }
+
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Tu corazón está listo para amar?',M+48,by+70);
+  fuente(36,600);x.fillStyle=CLARO;x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.fin=by+alto;
+  return cv;
+}
+function nombreArchivo(){return 'listo-para-amar.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es mi momento para amar. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var s=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copia el resumen:',s)})}else{prompt('Copia el resumen:',s)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',genero:'',estado:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

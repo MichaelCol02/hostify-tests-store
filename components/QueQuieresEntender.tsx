@@ -10,11 +10,11 @@ import Portada from './Portada'
 // En vez de comparar todos los tests en una tabla, la persona dice qué quiere
 // entender y solo ve los que le sirven para eso.
 const INTENCIONES = [
-  { id: 'yo', label: 'Entenderme', frase: 'Quiero entenderme a mí', c: TONOS.autoconocimiento.c, tests: ['eneagrama', '5-heridas', '5-casas', 'disc'] },
-  { id: 'pareja', label: 'Amar mejor', frase: 'Quiero amar mejor a mi pareja', c: TONOS.amor.c, tests: ['lenguajes-amor', 'lenguajes-amor-pareja', 'eneagrama-pareja'] },
+  { id: 'yo', label: 'Entenderme', frase: 'Quiero entenderme a mí', c: TONOS.autoconocimiento.c, tests: ['eneagrama', '5-heridas', 'calidez-firmeza', '5-casas', 'disc'] },
+  { id: 'pareja', label: 'Amar mejor', frase: 'Quiero amar mejor a mi pareja', c: TONOS.amor.c, tests: ['lenguajes-amor', 'lenguajes-amor-pareja', 'intimidad-matrimonio', 'listo-para-amar', 'eneagrama-pareja'] },
   { id: 'hijos', label: 'Criar mejor', frase: 'Quiero criar con más intención', c: TONOS.familia.c, tests: ['estilo-crianza', 'inteligencias-hijo'] },
   { id: 'equipo', label: 'Liderar mejor', frase: 'Quiero liderar mejor a mi equipo', c: TONOS.liderazgo.c, tests: ['5-niveles-liderazgo', 'checkbox-5-niveles', 'disc', 'hii'] },
-  { id: 'vida', label: 'Ordenar mi vida', frase: 'Quiero ordenar mi vida y mi dinero', c: TONOS.bienestar.c, tests: ['areas-vida', 'finanzas'] },
+  { id: 'vida', label: 'Ordenar mi vida', frase: 'Quiero ordenar mi vida y mi dinero', c: TONOS.bienestar.c, tests: ['florecimiento', 'areas-vida', 'finanzas', 'nivel-enfoque', 'cronotipo'] },
 ] as const
 
 export default function QueQuieresEntender() {

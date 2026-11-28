@@ -2,7 +2,7 @@
 
 import { useCheckout } from '@/lib/hooks'
 import { formatPrecio, MONEDA } from '@/lib/pricing'
-import { FIN_PASE, PASE, paseActivo, precioPase, testsDelPase, valorNormalPase } from '@/lib/pase'
+import { FIN_PASE, PASE, nuevosDelPase, paseActivo, precioPase, testsDelPase, valorNormalPase } from '@/lib/pase'
 import Portada from './Portada'
 
 /** La oferta del pase total: todos los tests en un solo pago, con un código por
@@ -12,6 +12,8 @@ export default function PaseTotal() {
   if (!paseActivo()) return null
 
   const tests = testsDelPase()
+  const nuevos = nuevosDelPase()
+  const hoy = tests.length - nuevos.length
   const normal = valorNormalPase()
   const precio = precioPase()
   const ahorro = Math.round((1 - precio / normal) * 100)
@@ -35,17 +37,17 @@ export default function PaseTotal() {
             Black Friday · solo hasta el {cierre}
           </p>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
-            Todos los tests.
+            Todos los tests. Hoy y en 2027.
             <br />
             <span className="text-gradient">Un solo pago.</span>
           </h2>
           <p className="mt-5 max-w-xl text-lg text-white/65">
-            Recibes un código por cada uno de los {tests.length} tests. Hazlos tú o regálalos a tu pareja, tus hijos o tus
-            amigos: cada código abre su test.
+            Recibes {tests.length} códigos: uno por cada uno de los {hoy} tests de hoy y de los {nuevos.length} nuevos que salen en
+            2027. Hazlos tú o regálalos a tu pareja, tus hijos o tus amigos: cada código abre su test.
           </p>
           <ul className="mt-7 grid gap-3 text-[15px] text-white/80 sm:grid-cols-2">
             {[
-              `${tests.length} códigos, uno por test`,
+              `${hoy} tests de hoy + ${nuevos.length} nuevos de 2027`,
               pareja ? `Los ${pareja} de pareja valen por los dos` : 'Cada código abre un test completo',
               'Úsalos tú o regálalos',
               `Duran ${PASE.meses} meses`,
@@ -77,7 +79,9 @@ export default function PaseTotal() {
           >
             {pending === PASE.id ? 'Abriendo pago seguro…' : 'Quiero el pase total'}
           </button>
-          <p className="mt-3 text-xs text-white/45">Por separado costarían {formatPrecio(normal)}. Los códigos llegan apenas pagas.</p>
+          <p className="mt-3 text-xs text-white/45">
+            Por separado costarían {formatPrecio(normal)}. Los códigos llegan apenas pagas; los de tests nuevos se usan desde el día en que salen.
+          </p>
           {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
         </div>
       </div>

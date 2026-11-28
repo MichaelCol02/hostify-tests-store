@@ -1,5 +1,5 @@
 import { CAMPANA, PASE, campanaActiva } from './campana'
-import { publicados, type CatalogTest } from './catalog'
+import { estaPublicado, getCatalogTest, type CatalogTest } from './catalog'
 import { CREDIT_PACKS, CONTEXTUAL_PACKS, COBRO_EN_PESOS } from './pricing'
 
 /** Pase total de Black Friday: un solo pago y un código por cada test que hay
@@ -12,9 +12,38 @@ export function paseActivo(ahora?: number) {
   return campanaActiva(ahora)
 }
 
-/** Los tests que entran en el pase: los que están a la venta en este momento. */
-export function testsDelPase(ahora?: number): CatalogTest[] {
-  return publicados(ahora === undefined ? new Date() : new Date(ahora))
+/** Los tests que entran en el pase, fijos: los 13 a la venta en Black Friday y
+ *  los 7 nuevos de 2027. Los que todavía no salen se pueden usar desde su fecha. */
+export const PASE_INCLUYE = [
+  'lenguajes-amor',
+  'lenguajes-amor-pareja',
+  'estilo-crianza',
+  'areas-vida',
+  'finanzas',
+  '5-heridas',
+  'hii',
+  'disc',
+  '5-niveles-liderazgo',
+  'checkbox-5-niveles',
+  '5-casas',
+  'eneagrama',
+  'eneagrama-pareja',
+  'inteligencias-hijo',
+  'florecimiento',
+  'intimidad-matrimonio',
+  'listo-para-amar',
+  'cronotipo',
+  'nivel-enfoque',
+  'calidez-firmeza',
+]
+
+export function testsDelPase(): CatalogTest[] {
+  return PASE_INCLUYE.map((id) => getCatalogTest(id)).filter((t): t is CatalogTest => t !== undefined)
+}
+
+/** Los del pase que todavía no salen a la venta. */
+export function nuevosDelPase(ahora = new Date()): CatalogTest[] {
+  return testsDelPase().filter((t) => !estaPublicado(t, ahora))
 }
 
 export function precioPase() {
@@ -22,11 +51,11 @@ export function precioPase() {
 }
 
 /** Lo que costarían esos mismos tests comprados uno a uno, a precio normal (sin oferta). */
-export function valorNormalPase(ahora?: number) {
+export function valorNormalPase() {
   const suelto = CREDIT_PACKS[0]
   const pareja = CONTEXTUAL_PACKS.find((p) => p.id === 'pareja')!
   const precio = (p: { priceCop: number; priceUsd: number }) => (COBRO_EN_PESOS ? p.priceCop : p.priceUsd)
-  return testsDelPase(ahora).reduce((s, t) => s + (t.credits >= 2 ? precio(pareja) : precio(suelto) * t.credits), 0)
+  return testsDelPase().reduce((s, t) => s + (t.credits >= 2 ? precio(pareja) : precio(suelto) * t.credits), 0)
 }
 
 /** Fin de la venta del pase, para mostrarlo en pantalla. */

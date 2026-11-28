@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La intimidad en tu matrimonio · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#A32E52;--marca2:#7A1C3A;--marcasuave:#FBEAF0;--acento:#E8B4A0;--acentosuave:#fbf1ec;
+ --fondo:#f7f4f5;--linea:#ece5e8;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#c0392b;--rojosuave:#fdece8;--azul:#3a6ea5;--azulsuave:#eaf1f9;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#140a0e 0%,#2a0f1a 55%,#5a1a33 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#d9c9cf;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p{color:#d9c9cf;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#b9a6ad}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfafb}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfafb;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca2);color:#fff;border-color:var(--marca2)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--acento));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfafb;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfafb;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--marca2);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#1c0a12,#3d1224);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.55;filter:blur(55px)}
+.res-hero .ceja{color:var(--acento);position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .lema{color:#e6d6dc;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.indice{display:flex;align-items:baseline;gap:.5rem;margin-top:1rem;position:relative;z-index:1}
+.indice b{font-size:2.4rem;line-height:1;color:var(--acento)}
+.indice span{color:#c9b3bb;font-size:.9rem}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.dim small{display:block;color:var(--tenue);font-size:.8rem;margin-top:.25rem}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;color:var(--marca2)}
+.fuerte{background:var(--acentosuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.fuerte b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h3+p{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem;color:var(--marca2)}
+.frase{background:var(--marcasuave);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--acentosuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.edad{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.ritual{counter-reset:r;margin-top:.6rem}
+.ritual div{position:relative;padding:.6rem 0 .6rem 2.6rem;border-bottom:1px dashed var(--linea)}
+.ritual div:last-child{border-bottom:0}
+.ritual div:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.6rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.alerta{background:#fff7f5;border:1px solid #f3c9bf}
+.alerta .ceja{color:var(--rojo)}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(60,10,30,.22);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Amor y pareja</div>
+    <h1>La intimidad en tu <em>matrimonio</em></h1>
+    <p>La intimidad es mucho más que lo físico. Es sentirse conocido, poder hablar de lo difícil, compartir la fe, reírse juntos y saberse en un lugar seguro. Descubre cómo está cada una de esas formas en tu matrimonio hoy y qué hacer para que crezcan.</p>
+    <div class="stats">
+      <div><b>50</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>6</b><span>formas de intimidad</span></div>
+      <div><b>21 días</b><span>de plan en pareja</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Un matrimonio no se desgasta de golpe. Se distancia en lo pequeño.</h2>
+    <p>Este test mide la intimidad de tu matrimonio en <b>seis formas</b>: emocional, comunicación, espiritual, física y afectiva, tiempo y juego, y confianza. Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>42 afirmaciones</b> sobre cómo se viven hoy como pareja.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías, no lo que deberías hacer.</li>
+    </ul>
+    <p>Lo respondes tú, sobre tu propio matrimonio y desde tu experiencia. Piensa en los <b>últimos meses</b>, no en el mejor momento ni en la peor pelea. Lo ideal es que tu pareja también lo haga por su lado y después comparen sus resultados con calma.</p>
+    <p class="suave">Algunas preguntas tocan la vida afectiva y sexual. Lo hacen con respeto y sin detalles. El test es un modelo propio de Hostify, inspirado en la investigación pública sobre intimidad en el matrimonio y en los estudios de John Gottman sobre la amistad en la pareja y la importancia de responder a los pequeños llamados del otro. Todas las preguntas son originales.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">¿Cuánto tiempo llevan de casados?</span>
+      <div class="chips" id="anios"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve, tampoco tu pareja.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Modelo propio inspirado en la investigación pública sobre intimidad marital y en los estudios de John Gottman. Herramienta de autoconocimiento: no es un diagnóstico ni reemplaza la consejería de pareja.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   LA INTIMIDAD EN TU MATRIMONIO · Hostify Tests
+   Lo responde un cónyuge sobre su propio matrimonio. Dos fuentes:
+   1) 42 afirmaciones 1–5 (7 por dimensión, 2 de ellas al revés).
+   2) 8 situaciones con 4 opciones de calidad distinta (3, 2, 1, 0).
+      Cada situación mide una dimensión principal (peso 1) y una
+      secundaria (peso 0,5).
+   Puntaje final de cada dimensión: 75 % afirmaciones + 25 % situaciones.
+   Textos neutros: siempre «tu pareja», nunca adjetivos con género.
+   ===================================================================== */
+
+var ESCALA=[null,'Nada cierto','Poco cierto','A medias','Bastante cierto','Totalmente cierto'];
+var ANIOS=[{id:'y0',n:'Menos de 2 años'},{id:'y2',n:'2 a 7 años'},{id:'y8',n:'8 a 15 años'},{id:'y15',n:'Más de 15 años'}];
+var ORDEN_DIM=['emocional','comunicacion','espiritual','fisica','juego','confianza'];
+var SITIO='hostifycol.netlify.app';
+
+/* ---------- las seis formas de intimidad ---------- */
+var DIM={
+ emocional:{n:'Intimidad emocional',corto:'Emocional',c:'#A32E52',
+  mide:'Qué tanto se conocen por dentro hoy: sueños, miedos, alegrías y lo que a cada uno le pesa.',
+  importa:'Las parejas que mejor resisten las crisis se conocen en detalle y se mantienen al día. Las personas cambian con los años, los hijos y el trabajo; si dejan de preguntarse, terminan compartiendo la casa con alguien que ya no conocen. Sentirse conocido es una de las formas más profundas de sentirse amado.',
+  don:'Se conocen por dentro y se mantienen al día. Cuídenlo: sigan preguntando, porque las personas cambian.',
+  practicas:['Hagan cada noche la pregunta de los diez minutos: «¿qué fue lo mejor y lo más pesado de tu día?». Sin celular y sin hablar de logística.','Actualiza tu mapa: pregúntale a tu pareja qué le preocupa hoy, qué sueña para los próximos cinco años y qué le gustaría que entendieras mejor de su vida.','Cuando te cuente algo, primero valida («tiene sentido que te sientas así») y después, solo si te lo pide, aconseja.'],
+  frases:['«Quiero conocerte otra vez, como eres hoy.»','«Cuéntame más, te estoy escuchando.»','«Gracias por confiarme eso.»'],
+  evita:'Convertir cada conversación en una solución rápida, minimizar lo que siente («eso no es nada») o usar en una pelea algo que te confió en un momento vulnerable.',
+  retos:['Pregúntale: «¿qué te tiene preocupado esta semana?» y solo escucha.','Cuéntale un miedo o una ilusión tuya que no le hayas contado.','Pregúntale cuál es su mejor recuerdo de la infancia y por qué.','Diez minutos de conversación sin celulares antes de dormir.','Escríbele a mitad del día preguntando cómo va eso que le preocupaba.','Pregúntale: «¿qué sueño tienes que todavía no hemos hablado?».','Díganse uno al otro: «algo nuevo que descubrí de ti esta semana fue…».'],
+  ritual:'diez minutos en los que cada uno cuenta cómo está de verdad, sin interrupciones ni consejos.'},
+ comunicacion:{n:'Comunicación',corto:'Comunicación',c:'#3a6ea5',
+  mide:'Si pueden hablar de lo difícil sin herirse: reclamar sin atacar, escuchar sin defenderse y reparar después de pelear.',
+  importa:'Todas las parejas discuten; lo que marca la diferencia es cómo. La investigación sobre matrimonios muestra que la crítica, el desprecio, la actitud defensiva y el silencio prolongado desgastan más que el tema de la pelea. Y que las parejas estables no son las que nunca pelean, sino las que saben reparar.',
+  don:'Pueden hablar de lo difícil sin destruirse y saben reparar. Es uno de los mayores seguros de un matrimonio.',
+  practicas:['Empiecen los temas difíciles con suavidad: habla de ti («me siento…, necesito…») en lugar de acusar («tú siempre…, tú nunca…»).','Acuerden una señal de pausa. Si alguno se acelera, paran veinte minutos, respiran y retoman. Retomar es parte del acuerdo.','Antes de responder, resume lo que entendiste: «lo que te molesta es…, ¿es así?».'],
+  frases:['«No quiero ganar esta discusión, quiero entenderte.»','«Me equivoqué en cómo te lo dije. ¿Lo intentamos otra vez?»','«Necesito una pausa. Volvamos a esto en veinte minutos.»'],
+  evita:'El sarcasmo, los ojos en blanco, las palabras «siempre» y «nunca», sacar el historial de errores y el silencio de castigo. Hieren más que cualquier tema.',
+  retos:['Acuerden juntos su señal de pausa para cuando una conversación se caliente.','Hoy, cambia un reclamo por una petición: «me ayudaría mucho que…».','Pregúntale: «¿hay algo que te cuesta decirme?». Recibe la respuesta sin defenderte.','Antes de responder cualquier queja, resume lo que entendiste.','Pide perdón por algo concreto de una discusión pasada.','Hablen quince minutos de un tema pendiente pequeño, con las reglas de esta semana.','Díganse qué les funcionó mejor esta semana para hablar sin herirse.'],
+  ritual:'un solo tema pendiente por semana, con señal de pausa y sin «siempre» ni «nunca».'},
+ espiritual:{n:'Intimidad espiritual',corto:'Espiritual',c:'#c98512',
+  mide:'Si comparten fe, valores y un propósito que le da sentido a su matrimonio y orienta sus decisiones.',
+  importa:'Varios estudios encuentran que las parejas que comparten prácticas espirituales, como orar juntos, reportan más unión y más facilidad para perdonarse. Más allá de los datos, un matrimonio con propósito tiene un «para qué» que lo sostiene cuando el sentimiento baja: no son solo dos personas que se gustan, son dos personas que caminan hacia el mismo lugar. Si tu pareja vive la fe a otro ritmo, empieza por lo que sí comparten: gratitud, valores y servicio.',
+  don:'Comparten fe y propósito. Tienen un «para qué» que los sostiene cuando el sentimiento baja.',
+  practicas:['Empiecen pequeño: un minuto de oración o de gratitud juntos antes de dormir. Mejor corto y constante que largo y de vez en cuando.','Conversen sobre su propósito como pareja: ¿para qué estamos juntos?, ¿qué queremos construir y dejar a otros?','Sirvan juntos a alguien: una familia que lo necesita, un ministerio, un vecino. Servir une.'],
+  frases:['«¿Puedo orar por ti hoy? ¿Qué necesitas?»','«Me gusta que caminemos juntos en esto.»','«¿Qué crees que Dios nos está enseñando con lo que estamos viviendo?»'],
+  evita:'Usar la fe como arma («si de verdad fueras creyente…»), presionar a tu pareja a vivirla a tu ritmo o comparar su matrimonio con el de otros en la iglesia.',
+  retos:['Oren o den gracias juntos un minuto antes de dormir.','Pregúntale: «¿cómo está tu relación con Dios en este momento?».','Lean juntos un pasaje o una reflexión corta y comenten qué les dice.','Escriban en una frase el propósito de su matrimonio.','Hagan juntos algo por otra persona: una visita, una ayuda, una comida.','Cuéntale un momento en que sentiste el cuidado de Dios en su historia como pareja.','Asistan juntos a un servicio o encuentro y conversen después sobre lo que les quedó.'],
+  ritual:'cerrar el encuentro orando el uno por el otro o dando gracias juntos.'},
+ fisica:{n:'Intimidad física y afectiva',corto:'Física y afectiva',c:'#D4697A',
+  mide:'La cercanía del cuerpo en todas sus formas: caricias, abrazos, ternura diaria y una vida sexual vivida con respeto, cuidado y disfrute mutuo.',
+  importa:'El contacto físico cariñoso baja el estrés y refuerza el vínculo. En el matrimonio, la intimidad sexual es una forma de entrega y de unión, pero florece mejor cuando no es el único momento de cercanía: las parejas que se acarician, se abrazan y se buscan con ternura durante el día suelen sentirse más unidas también en la intimidad.',
+  don:'Hay ternura y cercanía física, vividas con respeto mutuo. Es un lenguaje de unión que vale la pena proteger.',
+  practicas:['Suban el cariño sin agenda: abrazos largos, tomarse de la mano, un beso al salir y al llegar, sin que tenga que llevar a algo más.','Hablen con calma, fuera del cuarto y fuera del momento, de cómo se sienten con su vida íntima: qué les gusta, qué necesitan y qué les cuesta.','Cuiden el ambiente: el cansancio, las pantallas en la cama y los conflictos sin resolver apagan la cercanía. Protejan un tiempo solo para ustedes.'],
+  frases:['«Me encanta estar cerca de ti.»','«Quiero que los dos nos sintamos bien y en confianza en esto.»','«¿Qué te hace sentir más querido o querida cuando estamos cerca?»'],
+  evita:'Presionar, reprochar o usar la intimidad como premio o castigo. También compararse con otras parejas o con lo que muestran las redes: cada matrimonio tiene su ritmo.',
+  retos:['Abrazo de veinte segundos al despedirse y al reencontrarse.','Tómense de la mano en algún momento del día: en el carro, viendo televisión, caminando.','Un beso de verdad al saludarse, no solo uno rápido.','Dile algo que te atrae de tu pareja o de cómo te mira.','Saquen el celular de la cama esta noche y hablen un rato abrazados.','Conversen con calma: «¿qué te hace sentir cerca de mí?».','Regálense una noche sin prisas, solo para los dos.'],
+  ritual:'terminar el encuentro con un rato de cercanía y ternura, sin prisa ni expectativas.'},
+ juego:{n:'Tiempo y juego',corto:'Tiempo y juego',c:'#2f9e6b',
+  mide:'La amistad del matrimonio: disfrutarse, reírse, tener tiempo a solas y responder con interés a los pequeños llamados del otro.',
+  importa:'Una de las conclusiones más repetidas en la investigación de John Gottman es que la amistad es la base de los matrimonios que duran. Y la amistad se construye en lo pequeño: cuando tu pareja te dice «mira esto» y tú volteas a mirar. Las parejas que responden con interés a esos pequeños llamados la mayoría de las veces tienen muchas más probabilidades de seguir juntas y felices.',
+  don:'Son amigos de verdad: se disfrutan, se ríen y se buscan. Esa amistad es la base de todo lo demás.',
+  practicas:['Agenden una cita a la semana, aunque sea en casa: una hora sin hijos, sin pantallas y sin hablar de pendientes.','Voltea hacia tu pareja: cuando te comente algo pequeño, deja lo que estás haciendo y responde con interés.','Hagan algo nuevo juntos una vez al mes: un lugar, una receta, un deporte, un paseo. La novedad compartida reaviva la chispa.'],
+  frases:['«Me encanta reírme contigo.»','«Tengo ganas de hacer un plan solo tú y yo.»','«Cuéntame, quiero saber.»'],
+  evita:'Que todas las conversaciones sean sobre pendientes, que el celular sea el tercero en la mesa o que el tiempo juntos quede para «cuando haya tiempo».',
+  retos:['Agenden en el calendario la cita de esta semana.','Respondan con interés a cada «mira esto» del otro durante todo el día.','Recuerden juntos la historia de cómo se conocieron.','Hagan algo que hace mucho no hacían: bailar, jugar, cocinar juntos.','Comida o desayuno sin celulares, con una pregunta divertida.','Sueñen juntos un viaje o un proyecto, aunque sea a futuro.','Vivan la cita y díganse qué fue lo que más disfrutaron.'],
+  ritual:'planear juntos la cita de la semana y un plan nuevo para el mes.'},
+ confianza:{n:'Confianza y seguridad',corto:'Confianza',c:'#5a6b7d',
+  mide:'Si tu matrimonio es un lugar seguro: fidelidad, palabra cumplida, transparencia, respeto y heridas que se han ido sanando.',
+  importa:'Sin confianza, las demás formas de intimidad no tienen dónde apoyarse: nadie se abre, se acerca o habla de lo difícil con alguien de quien tiene que cuidarse. La confianza se construye en momentos pequeños y repetidos, cuando el otro elige estar de tu lado. Cuando se rompe, se reconstruye con verdad, tiempo y perdón, casi siempre con acompañamiento.',
+  don:'Su matrimonio es un lugar seguro. Hay palabra cumplida y transparencia, y eso permite abrirse sin miedo.',
+  practicas:['Cumple lo pequeño: llegar a la hora que dijiste, avisar si cambias de plan, hacer lo que prometiste. La confianza se construye con hechos repetidos.','Hablen de transparencia sin acusaciones: ¿qué necesita cada uno para sentirse en paz con el dinero, el celular y las amistades?','Si hay una herida del pasado sin sanar, pónganle nombre y busquen acompañamiento: un pastor, un consejero o un terapeuta de pareja.'],
+  frases:['«Puedes contar conmigo.»','«Estoy de tu lado, también cuando no estamos de acuerdo.»','«Quiero que te sientas en paz conmigo. ¿Qué necesitas de mí?»'],
+  evita:'Las mentiras pequeñas «para no pelear», hablar mal de tu pareja con otros, los secretos con el dinero o el celular y las amenazas en medio de una discusión. Y nunca, en ninguna circunstancia, la violencia o la intimidación.',
+  retos:['Cumple hoy algo que prometiste y estaba pendiente.','Dile a tu pareja algo en lo que confías por completo de su forma de ser.','Habla bien de tu pareja delante de otra persona.','Cuéntale algo que te ha costado contarle.','Acuerden juntos un compromiso de transparencia (dinero, celular o amistades).','Pide perdón por algo que hayas hecho que debilitó la confianza.','Díganse: «esta semana me sentí en paz contigo cuando…».'],
+  ritual:'renovar un compromiso concreto que se hayan hecho y revisar cómo va.'}
+};
+/* Frase de cada fortaleza para la imagen de Instagram. La dimensión física
+   nunca sale en la imagen: es privada. */
+var FUERTE={emocional:'Nos conocemos de verdad',comunicacion:'Hablamos de lo difícil con respeto',
+ espiritual:'Compartimos fe y propósito',juego:'Somos amigos y nos divertimos',confianza:'Nuestro hogar es un lugar seguro'};
+
+/* ---------- las 42 afirmaciones (r = al revés) ---------- */
+var ITEMS=[
+ {d:'emocional',t:'Mi pareja sabe qué es lo que más me preocupa en este momento de mi vida.'},
+ {d:'emocional',t:'Puedo mostrarle a mi pareja mis miedos y debilidades sin sentir que me juzga.'},
+ {d:'emocional',t:'Conozco los sueños que mi pareja tiene para los próximos años.'},
+ {d:'emocional',r:1,t:'Últimamente siento que vivimos bajo el mismo techo, pero cada uno lleva su vida por dentro.'},
+ {d:'emocional',t:'Cuando mi pareja tiene un mal día, lo noto aunque no me lo diga.'},
+ {d:'emocional',t:'Nos contamos lo que nos pasa por dentro, no solo lo práctico (pagos, horarios, hijos).'},
+ {d:'emocional',r:1,t:'Hay cosas importantes de lo que siento que prefiero no contarle a mi pareja.'},
+
+ {d:'comunicacion',t:'Podemos hablar de temas difíciles (dinero, familia, hijos, intimidad) sin que termine en pelea.'},
+ {d:'comunicacion',r:1,ofensa:1,t:'Cuando discutimos, aparecen el sarcasmo, los gritos o las ofensas.'},
+ {d:'comunicacion',t:'Cuando mi pareja me reclama algo, intento entender su punto antes de defenderme.'},
+ {d:'comunicacion',t:'Después de una discusión, alguno de los dos da el primer paso para arreglar las cosas.'},
+ {d:'comunicacion',r:1,t:'Hay temas que evitamos tocar porque sabemos que van a terminar mal.'},
+ {d:'comunicacion',t:'Le digo a mi pareja lo que necesito de forma clara, sin esperar a que lo adivine.'},
+ {d:'comunicacion',t:'Cuando uno de los dos se altera mucho, sabemos hacer una pausa y retomar la conversación con calma.'},
+
+ {d:'espiritual',t:'Mi pareja y yo compartimos una fe o unos valores que orientan nuestras decisiones.'},
+ {d:'espiritual',t:'Oramos juntos, o tenemos algún momento espiritual en pareja, con frecuencia.'},
+ {d:'espiritual',t:'Siento que nuestro matrimonio tiene un propósito más grande que nosotros dos.'},
+ {d:'espiritual',r:1,t:'La fe y los valores son temas de los que casi no hablamos como pareja.'},
+ {d:'espiritual',t:'Cuando enfrentamos una decisión importante, la pensamos, la consultamos o la oramos juntos.'},
+ {d:'espiritual',t:'Tenemos tradiciones que le dan sentido a nuestra vida en común: celebraciones, servir a otros, momentos de gratitud.'},
+ {d:'espiritual',r:1,t:'En lo espiritual siento que cada uno camina por su lado.'},
+
+ {d:'fisica',t:'Tenemos gestos de cariño casi todos los días: un abrazo, un beso, tomarnos de la mano.'},
+ {d:'fisica',t:'Siento que mi pareja me busca con cariño y que le atraigo.'},
+ {d:'fisica',t:'Nuestra vida sexual es un espacio de cercanía y disfrute para los dos.'},
+ {d:'fisica',r:1,t:'El contacto físico entre nosotros aparece casi solo cuando hay intimidad sexual.'},
+ {d:'fisica',t:'Podemos hablar con confianza de lo que cada uno necesita y disfruta en la intimidad.'},
+ {d:'fisica',r:1,t:'Siento distancia física con mi pareja, aunque compartamos la misma cama.'},
+ {d:'fisica',t:'Cuando uno de los dos no tiene ganas, el otro lo recibe con respeto, sin reproches ni presión.'},
+
+ {d:'juego',t:'Mi pareja es una de las personas con las que más disfruto pasar el tiempo.'},
+ {d:'juego',t:'Nos reímos juntos con frecuencia.'},
+ {d:'juego',t:'Tenemos tiempo a solas como pareja, sin hijos ni pantallas, al menos una vez por semana.'},
+ {d:'juego',r:1,t:'Nuestras conversaciones giran casi siempre alrededor de pendientes, problemas u obligaciones.'},
+ {d:'juego',t:'Cuando mi pareja me comenta algo pequeño (una noticia, un chiste, algo que vio), le presto atención y le respondo con interés.'},
+ {d:'juego',r:1,t:'Hace mucho que no hacemos algo nuevo o divertido juntos.'},
+ {d:'juego',t:'Tenemos planes, sueños o proyectos que nos emocionan a los dos.'},
+
+ {d:'confianza',t:'Confío plenamente en la fidelidad de mi pareja.'},
+ {d:'confianza',seg:1,t:'Con mi pareja me siento en un lugar seguro: no le tengo miedo a su reacción cuando no estamos de acuerdo.'},
+ {d:'confianza',t:'Mi pareja cumple lo que promete.'},
+ {d:'confianza',r:1,t:'Siento la necesidad de revisar el celular o las cuentas de mi pareja para quedarme en paz.'},
+ {d:'confianza',t:'Sé que mi pareja me defiende y habla bien de mí cuando no estoy.'},
+ {d:'confianza',r:1,t:'Hay heridas del pasado entre nosotros que todavía no hemos sanado ni perdonado.'},
+ {d:'confianza',t:'Con el dinero, el celular y las amistades, entre nosotros no hay secretos.'}
+];
+/* Orden intercalado: nunca dos seguidas de la misma dimensión. */
+var ORDEN_ITEMS=[];(function(){for(var k=0;k<7;k++)for(var d=0;d<6;d++)ORDEN_ITEMS.push(d*7+k)})();
+
+/* ---------- las 8 situaciones: v = calidad de la respuesta (0 a 3) ---------- */
+var SIT=[
+ {d:['emocional','comunicacion'],t:'Tu pareja llega a casa con un mal día y quiere contarte. Tú también vienes con cansancio.',o:[
+  {v:1,t:'Le escucho mientras termino lo que estoy haciendo y le doy una solución rápida para que no se preocupe más.'},
+  {v:3,t:'Le digo que también vengo con cansancio, pero que quiero escucharle. Dejo el celular, le pregunto qué pasó y no doy consejos hasta que me los pida.'},
+  {v:0,t:'Le digo que ahora no puedo con más problemas, que hablemos otro día.'},
+  {v:2,t:'Le pido media hora para descansar y después nos sentamos a hablar con calma.'}]},
+ {d:['juego','emocional'],t:'Estás en medio de algo en el celular y tu pareja te dice: «¡Mira esto que encontré!».',o:[
+  {v:2,t:'Le digo «dame un minuto y ya te pongo atención», y cumplo.'},
+  {v:0,t:'Le digo que me deje terminar, que no es el momento.'},
+  {v:3,t:'Levanto la mirada, me intereso de verdad y le sigo la conversación un rato.'},
+  {v:1,t:'Le respondo «ajá, qué bien» sin dejar de mirar el celular.'}]},
+ {d:['comunicacion','confianza'],t:'Vuelve a salir la discusión de siempre: el dinero, la familia de uno de los dos o el orden de la casa.',o:[
+  {v:0,t:'Saco la lista de todas las veces que mi pareja ha fallado en lo mismo.'},
+  {v:1,t:'Me quedo en silencio y espero a que pase; ya sé cómo termina.'},
+  {v:2,t:'Propongo dejarlo para el fin de semana y hablarlo con calma, y de verdad lo retomamos.'},
+  {v:3,t:'Hablo de lo que siento y necesito («me preocupa…, necesito…») y busco entender por qué para mi pareja es tan importante.'}]},
+ {d:['espiritual','comunicacion'],t:'Tienen que tomar una decisión importante: un cambio de trabajo, una mudanza o una inversión.',o:[
+  {v:3,t:'Nos sentamos a hablarlo, oramos o reflexionamos juntos a la luz de nuestros valores y decidimos en unidad.'},
+  {v:1,t:'Lo decido yo, porque es mi área, y después le cuento a mi pareja.'},
+  {v:0,t:'Evito el tema hasta que la decisión se toma sola.'},
+  {v:2,t:'Cada uno lo piensa por su lado y después comparamos opiniones.'}]},
+ {d:['fisica','confianza'],t:'Al final del día tu pareja se acerca con cariño buscando intimidad, pero tú no tienes ganas.',o:[
+  {v:1,t:'Accedo sin ganas para evitar problemas, aunque por dentro me aleje.'},
+  {v:2,t:'Le digo que hoy no y le doy un beso, pero no hablamos más del tema.'},
+  {v:0,t:'Le rechazo con frialdad o me molesta que me busque.'},
+  {v:3,t:'Le digo con ternura que hoy no, le cuento cómo me siento y le propongo otro momento o un rato de abrazos.'}]},
+ {d:['confianza','emocional'],t:'Te enteras de que tu pareja te ocultó algo que no era grave, pero que te dolió: un gasto, una conversación o un plan.',o:[
+  {v:0,t:'Empiezo a revisar sus cosas para ver qué más me oculta.'},
+  {v:3,t:'Se lo digo pronto y con calma: le cuento lo que sentí y le pregunto por qué no me lo dijo.'},
+  {v:2,t:'Espero a que se me pase el enojo y luego lo hablo, aunque me cuesta decir lo que sentí.'},
+  {v:1,t:'No digo nada, pero me lo guardo y lo saco en la próxima pelea.'}]},
+ {d:['juego','fisica'],t:'Por fin tienen una tarde libre los dos solos.',o:[
+  {v:2,t:'Nos quedamos en casa viendo una serie juntos, en el sofá y cerca.'},
+  {v:1,t:'La usamos para adelantar pendientes de la casa.'},
+  {v:3,t:'Planeamos algo que disfrutemos los dos, sin celulares, con tiempo para hablar, reír y estar cerca.'},
+  {v:0,t:'Cada uno aprovecha para hacer sus cosas o descansar con su pantalla.'}]},
+ {d:['espiritual','emocional'],t:'Llega una crisis fuerte: una enfermedad, la pérdida de un trabajo o un duelo.',o:[
+  {v:1,t:'Me encargo de lo práctico y no hablo de cómo me siento para no preocupar a mi pareja.'},
+  {v:0,t:'Cada uno lo vive por su lado; es tan difícil que casi no hablamos.'},
+  {v:3,t:'Nos apoyamos el uno en el otro, nos sostenemos en la fe y hablamos de cómo se siente cada uno.'},
+  {v:2,t:'Busco apoyo en mi fe o en otras personas, pero me cuesta hablarlo en pareja.'}]}
+];
+
+/* ---------- perfiles generales ---------- */
+var PERFILES={
+ R:{n:'Raíces profundas',tarjeta:'Raíces profundas',lema:'Su matrimonio tiene intimidad en casi todas sus formas. Lo que tienen no se da por hecho: se cuida.',
+  lemaT:'Nos conocemos, nos cuidamos y caminamos juntos hacia el mismo lugar.',
+  desc:['Tu matrimonio, según tu mirada, tiene una intimidad amplia y profunda. No es solo que se quieran: se conocen, pueden hablar de lo difícil, tienen momentos para disfrutarse y sienten que están en un lugar seguro. Eso no es suerte; es el resultado de muchas decisiones pequeñas repetidas durante años.','Los matrimonios con raíces profundas no son los que no tienen problemas, sino los que tienen dónde sostenerse cuando llegan. Cuando aparece una crisis, ustedes tienen de dónde agarrarse: amistad, conversación, fe y confianza.','Tu reto no es arreglar algo roto, sino no caer en el piloto automático. Las raíces también se secan si se dejan de regar. Fíjate en las dos áreas más bajas de tu mapa: aunque estén bien, ahí está su siguiente nivel.'],
+  fortalezas:['Hay una base de amistad y confianza que sostiene lo demás.','Pueden atravesar crisis sin perderse el uno al otro.','La intimidad se vive en varias formas, no solo en una.','Tienen algo valioso para inspirar a otros matrimonios.'],
+  riesgos:['Dar por hecho lo que tienen y dejar de invertir.','Que el trabajo, los hijos o el servicio les quiten el tiempo de pareja.','Suponer que tu pareja lo vive igual que tú sin preguntarle.'],
+  pasos:['Pídanle a su pareja que haga el test y comparen sus mapas: ¿lo viven igual?','Protejan la cita semanal aunque todo esté bien.','Consideren acompañar a un matrimonio más joven: enseñar también fortalece.']},
+ F:{n:'Un amor que florece',tarjeta:'Un amor que florece',lema:'Hay una base sólida y varias áreas fuertes. Lo que sigue es llevar la cercanía a todos los rincones.',
+  lemaT:'Nuestro amor está creciendo y lo estamos cuidando con intención.',
+  desc:['Tu matrimonio tiene una base buena: hay cariño, hay áreas en las que se sienten muy cerca y, en general, se eligen el uno al otro. Es el lugar donde están la mayoría de los matrimonios que funcionan: bien, con zonas que todavía pueden crecer.','Lo típico en este perfil es que algunas formas de intimidad estén fuertes y otras se hayan quedado atrás por la rutina, el cansancio o temas que han preferido no tocar. No es una alarma; es una invitación. Las áreas más bajas de tu mapa son justo las que, si las trabajan, más van a cambiar cómo se sienten juntos.','La buena noticia: cuando un matrimonio ya tiene una base de cariño y respeto, los cambios pequeños rinden muchísimo. Veintiún días de acciones concretas pueden notarse más de lo que imaginas.'],
+  fortalezas:['Hay una base de cariño y compromiso.','Tienen áreas de verdadera cercanía para apoyarse.','Están en el mejor momento para crecer sin esperar una crisis.','Que hayas hecho este test ya habla de tu interés por cuidar el matrimonio.'],
+  riesgos:['Acostumbrarse a «estar bien» y dejar las áreas débiles para después.','Que una de las áreas bajas se vuelva la fuente de las peleas.','Vivir en modo socios: muy buenos en lo práctico, menos en lo íntimo.'],
+  pasos:['Empiecen el plan de 21 días esta misma semana.','Instalen el ritual semanal de «La hora de los dos».','Hablen con calma de las dos áreas más bajas, sin culpas.']},
+ C:{n:'Compañeros que se extrañan',tarjeta:'Cultivando nuestro amor',lema:'Funcionan como equipo, pero la cercanía se ha ido quedando en pausa. Se extrañan, aunque estén juntos.',
+  lemaT:'Estamos invirtiendo tiempo y corazón en lo que más importa: nosotros.',
+  desc:['Tu mapa muestra un matrimonio que sigue en pie, pero en el que varias formas de intimidad se han ido apagando. Muchas parejas llegan aquí sin darse cuenta: los hijos, el trabajo, las deudas y el cansancio van ocupando el espacio que antes era de los dos, hasta que se vuelven buenos compañeros de logística que se extrañan.','No suele haber un gran problema, sino muchas pequeñas distancias: conversaciones que se evitan, menos caricias, menos risas, menos tiempo sin pantallas. Cada una parece pequeña, pero juntas pesan. Y casi siempre, los dos sienten lo mismo: que falta algo.','La buena noticia es que la distancia que se formó en lo pequeño también se recupera en lo pequeño. No necesitan un viaje ni una gran conversación para empezar. Necesitan volver a buscarse a diario, con intención, y hablar con honestidad de lo que cada uno necesita.'],
+  fortalezas:['Siguen eligiéndose y funcionan como equipo.','Hay una historia compartida de la que se puede volver a partir.','Reconocer la distancia es el primer paso para acortarla.'],
+  riesgos:['Que la distancia se vuelva la forma normal de la relación.','Que la soledad dentro del matrimonio busque salida en otro lado.','Acumular resentimientos por necesidades que no se dicen.'],
+  pasos:['Cuéntale a tu pareja, sin culpas, que hiciste este test y qué te gustaría recuperar.','Empiecen por el área más baja con una sola acción diaria.','Si en un mes no notan cambios, busquen un consejero o un taller para matrimonios.']},
+ E:{n:'Tiempo de reencontrarse',tarjeta:'Cultivando nuestro amor',lema:'Hoy hay distancia en varias áreas. No es el final: es una señal clara para volver a buscarse, con ayuda si hace falta.',
+  lemaT:'Estamos invirtiendo tiempo y corazón en lo que más importa: nosotros.',
+  desc:['Si este es tu resultado, respira. Tu mapa muestra que hoy el matrimonio está atravesando una etapa de mucha distancia: en lo que se cuentan, en cómo discuten, en la cercanía o en la confianza. Probablemente lo sientes desde hace tiempo, y quizá te duele leerlo.','Esto no dice que no haya amor ni que no tenga arreglo. Muchos matrimonios que hoy están bien pasaron por un momento así. Lo que sí dice es que esperar a que se arregle solo no va a funcionar, y que vale la pena pedir ayuda: un consejero de parejas, un pastor con formación o un terapeuta pueden ayudarles a ver lo que solos no ven.','Mientras tanto, empieza por lo que depende de ti: un gesto amable al día, una conversación sin reproches, una petición clara en lugar de una queja. No puedes cambiar a tu pareja, pero sí puedes cambiar el clima que llevas al matrimonio.'],
+  fortalezas:['Te importa tu matrimonio: si no, no habrías llegado hasta aquí.','Siguen teniendo una historia y un compromiso que se pueden rescatar.','Reconocer la verdad es el comienzo de cualquier restauración.'],
+  riesgos:['Que el dolor se vuelva resentimiento y el resentimiento, desprecio.','Que alguno de los dos busque refugio fuera del matrimonio.','Aislarse y no pedir ayuda por vergüenza.'],
+  pasos:['Busca acompañamiento profesional o pastoral para tu matrimonio, aunque al principio vayas solo tú.','Haz una acción amable diaria hacia tu pareja, sin esperar nada a cambio.','Si hay miedo, violencia o abuso, pon primero tu seguridad: busca ayuda hoy mismo.']}
+};
+
+/* ---------- según el tiempo de casados ---------- */
+var ETAPAS={
+ y0:{n:'Menos de 2 años de casados',clave:'Construir la base',txt:'Están aprendiendo a ser un «nosotros». Es la mejor etapa para crear los hábitos que van a sostenerlos toda la vida: cómo discuten, cómo se reconcilian, cómo se buscan.',tips:['Definan juntos cómo van a manejar el dinero, la familia extendida y el tiempo con amigos.','Instalen desde ya la cita semanal: después llegan los hijos y es más difícil.','Aprendan a reparar rápido: una pelea mal cerrada en esta etapa pesa mucho.']},
+ y2:{n:'Entre 2 y 7 años de casados',clave:'Sostener el vínculo en medio de la vida',txt:'Es la etapa de los hijos pequeños, el trabajo exigente y las deudas. La investigación muestra que la satisfacción suele bajar en estos años, sobre todo con la llegada de los hijos. El riesgo es volverse socios de logística.',tips:['Protejan quince minutos diarios de conversación que no sea sobre pendientes.','Repártanse la carga de la casa de forma visible y justa: el cansancio desigual apaga la intimidad.','Busquen ayuda para tener tiempo a solas: abuelos, amigos, otras parejas.']},
+ y8:{n:'Entre 8 y 15 años de casados',clave:'Volver a elegirse',txt:'La rutina ya está instalada y es fácil vivir en piloto automático. Muchas parejas se dan cuenta aquí de que se conocen menos de lo que creen, porque los dos cambiaron.',tips:['Pregúntense como si fuera la primera cita: ¿qué sueñas hoy?, ¿qué te preocupa?','Metan novedad: un plan, un viaje, un curso juntos.','Revisen las heridas viejas que nunca hablaron. Ya tienen la madurez para hacerlo.']},
+ y15:{n:'Más de 15 años de casados',clave:'Una historia que se renueva',txt:'Tienen una historia larga, con logros y heridas. Llegan cambios grandes: hijos que se van, cambios en el cuerpo, la salud y el trabajo. Es una etapa para redescubrirse y decidir cómo quieren vivir lo que viene.',tips:['Hablen de la etapa que viene: ¿qué queremos vivir juntos ahora?','Cuiden la cercanía física con paciencia; el cuerpo cambia y la ternura también se adapta.','Celebren su historia: recuerden juntos lo que han superado.']}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',anios:''};
+var R={},paso=0,N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+var CLAVE='hostify_intimidad_matrimonio_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pintarChips(){
+  $('anios').innerHTML=ANIOS.map(function(a){return '<button type="button" class="chip'+(persona.anios===a.id?' on':'')+'" onclick="anio(\''+a.id+'\')">'+a.n+'</button>'}).join('');
+}
+function anio(id){persona.anios=id;pintarChips()}
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  if(!persona.anios){$('avisoIntro').textContent='Cuéntanos cuánto tiempo llevan de casados.';return}
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo se viven hoy';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">¿Qué tan cierta es cada frase en tu matrimonio hoy? Responde por lo que vives, no por lo que te gustaría vivir.</p>':'')+
+      '<div class="preg">'+esc(ITEMS[ORDEN_ITEMS[paso]].t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=SIT[paso-N1];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, o lo que más se parece a lo que sueles hacer. No lo que crees que deberías hacer.</p>':'')+
+      '<div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var suma={},n={},sp={},sm={};
+  ORDEN_DIM.forEach(function(d){suma[d]=0;n[d]=0;sp[d]=0;sm[d]=0});
+  var seguridadBaja=false,ofensas=false;
+  ITEMS.forEach(function(it,i){
+    var v=R['i'+i];if(v==null)v=3;
+    suma[it.d]+=it.r?6-v:v;n[it.d]++;
+    if(it.seg&&v<=2)seguridadBaja=true;
+    if(it.ofensa&&v>=5)ofensas=true;
+  });
+  SIT.forEach(function(s,j){
+    var o=s.o[R['s'+j]],v=o?o.v:1.5;
+    s.d.forEach(function(d,k){var w=k===0?1:.5;sp[d]+=w*v;sm[d]+=w*3});
+  });
+  var pIt={},pSit={},pct={};
+  ORDEN_DIM.forEach(function(d){
+    pIt[d]=Math.round((suma[d]-n[d])/(4*n[d])*100);
+    pSit[d]=sm[d]?Math.round(sp[d]/sm[d]*100):pIt[d];
+    pct[d]=Math.round(pIt[d]*.75+pSit[d]*.25);
+  });
+  function media(o){return Math.round(ORDEN_DIM.reduce(function(a,d){return a+o[d]},0)/ORDEN_DIM.length)}
+  var indice=media(pct);
+  var orden=ORDEN_DIM.slice().sort(function(a,b){return pct[b]-pct[a]||pIt[b]-pIt[a]});
+  var perfil=indice>=78?'R':(indice>=62?'F':(indice>=45?'C':'E'));
+  var alerta=seguridadBaja||(ofensas&&pct.confianza<45);
+  return {pct:pct,pIt:pIt,pSit:pSit,indice:indice,mIt:media(pIt),mSit:media(pSit),orden:orden,
+    alta:orden[0],bajas:[orden[5],orden[4]],perfil:perfil,alerta:alerta,
+    rango:pct[orden[0]]-pct[orden[5]]};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En crecimiento'}:{k:'p',n:'Prioridad'})}
+
+function patrones(p,c){
+  var out=[];
+  if(p.fisica>=65&&p.emocional<50)out.push(['Cerca en el cuerpo, lejos en el alma','Hay cercanía física, pero no siempre se sienten conocidos por dentro. Con el tiempo, el cuerpo también necesita que el corazón lo acompañe: hablar de lo que sienten le dará más profundidad a su cercanía.']);
+  if(p.emocional>=65&&p.fisica<50)out.push(['Almas cercanas, cuerpos distantes','Se conocen y se entienden, pero la cercanía física se ha quedado atrás. Ya tienen lo más difícil: confianza para hablar. Úsenla para conversar con ternura sobre esta área.']);
+  if(p.espiritual>=70&&p.comunicacion<50)out.push(['Oran juntos, pero callan lo difícil','La fe los une, pero hay temas que se evitan. La fe compartida es una gran base para aprender a hablar de lo difícil con gracia y verdad.']);
+  if(p.confianza>=65&&p.comunicacion<45)out.push(['La confianza aguanta, la conversación se atasca','Se sienten seguros el uno con el otro, pero discutir les cuesta. Esa confianza es justo lo que les permite aprender a pelear mejor.']);
+  if(p.juego<45&&(c.indice*6-p.juego)/5>=60)out.push(['Mucho deber, poco juego','Funcionan bien en casi todo, pero se están olvidando de disfrutarse. La amistad y la diversión no son un lujo: son el combustible de todo lo demás.']);
+  if(p.juego>=70&&p.emocional>=70)out.push(['Amigos de verdad','Se disfrutan y se conocen. La investigación sobre matrimonios señala la amistad como la base de las relaciones que duran. Ustedes la tienen.']);
+  if(p.comunicacion>=70&&p.confianza>=70)out.push(['Un lugar seguro para hablar','Pueden decirse lo difícil sin miedo. Pocas cosas protegen más a un matrimonio en las crisis.']);
+  if(p.confianza<45)out.push(['La confianza pide atención primero','Cuando la confianza está baja, todo lo demás se siente frágil. Antes de cualquier otra área, vale la pena atender esto, idealmente con acompañamiento.']);
+  if(c.rango>=35&&out.length<3)out.push(['Un matrimonio de contrastes','Entre tu área más fuerte y la más baja hay más de 35 puntos. Hay rincones muy cuidados y otros casi olvidados. Apóyense en lo fuerte para llegar a lo débil.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function guiaDim(id,n){
+  var d=DIM[id];
+  return '<div class="guia"><div class="ceja">Prioridad '+n+'</div><h3>'+esc(d.n)+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h4>Qué hacer esta semana</h4><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h4>Frases para decirle</h4>'+d.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Qué evitar</h4><p>'+esc(d.evita)+'</p></div>';
+}
+
+function terminar(){
+  var c=calcular(),pf=PERFILES[c.perfil],nombre=persona.nombre?esc(persona.nombre):'';
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', así está la':'Así está la')+' intimidad en tu matrimonio</div><h2>'+esc(pf.n)+'</h2>'+
+     '<p class="lema">'+esc(pf.lema)+'</p><div class="indice"><b>'+c.indice+'</b><span>de 100 · índice general de intimidad</span></div></div>';
+
+  if(c.alerta){
+    h+='<div class="card alerta"><div class="ceja">Antes de todo: tu seguridad</div><h2>Lo más importante es que estés a salvo</h2>'+
+       '<p>En tus respuestas aparece que no siempre te sientes en un lugar seguro con tu pareja, o que en las discusiones hay gritos u ofensas con mucha frecuencia. Un test no puede evaluar esto a fondo, pero sí queremos decirte algo con claridad: el miedo, la intimidación, los golpes, el control o el maltrato con palabras no son una etapa normal del matrimonio, y no se arreglan con un plan de 21 días.</p>'+
+       '<p>Si vives algo así, habla con alguien de confianza y busca ayuda profesional. En Colombia puedes acudir a una Comisaría de Familia, llamar a la <b>Línea 155</b> (orientación gratuita a mujeres víctimas de violencia, las 24 horas) o, si hay una emergencia, a la <b>Línea 123</b>. Pedir ayuda no es traicionar tu matrimonio: es cuidarte.</p></div>';
+  }
+
+  // lectura general
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+esc(pf.n)+'</h2>'+pf.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="grid2"><div><h3>Lo que tienen a favor</h3><ul class="lista">'+pf.fortalezas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+     '<div><h3>Lo que deben cuidar</h3><ul class="lista">'+pf.riesgos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+     '<h3>Sus próximos pasos</h3><ol class="lista">'+pf.pasos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+     '<p class="suave" style="font-size:.88rem;margin-top:1rem">Este resultado refleja tu mirada. Tu pareja puede vivir el mismo matrimonio de otra forma; por eso vale tanto que haga el test por su lado.</p></div>';
+
+  // mapa
+  h+='<div class="card"><div class="ceja">Tu mapa completo</div><h2>Las 6 formas de intimidad</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Por encima de 70 es una fortaleza; por debajo de 45, una prioridad para atender ya.</p>';
+  c.orden.forEach(function(id){var p=c.pct[id],b=banda(p);
+    h+='<div class="dim"><div class="cab"><b>'+esc(DIM[id].n)+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+DIM[id].c+'"></span></div><small>'+esc(DIM[id].mide)+'</small></div>'});
+  h+='</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=70});
+  var fuertesTxt=fuertes.length?fuertes.slice(0,3):c.orden.slice(0,2);
+  h+='<div class="card"><div class="ceja">Sus fortalezas</div><h2>'+(fuertes.length?'Lo que hace fuerte a su matrimonio':'Por dónde empezar: lo que mejor funciona hoy')+'</h2>'+
+     (fuertes.length?'':'<p class="suave">Ninguna área llega todavía a 70, pero estas son las más firmes. Apóyense en ellas para trabajar las demás.</p>')+
+     fuertesTxt.map(function(id){return '<div class="fuerte"><b>'+esc(DIM[id].n)+' · '+c.pct[id]+'</b>'+esc(DIM[id].don)+'</div>'}).join('')+'</div>';
+
+  // contraste
+  var dif=c.mSit-c.mIt,gaps=ORDEN_DIM.filter(function(d){return Math.abs(c.pSit[d]-c.pIt[d])>=25});
+  var tit=Math.abs(dif)<12?'Lo que crees y lo que haces van de la mano':(dif<0?'En el papel están mejor que en los momentos difíciles':'En la práctica lo hacen mejor de lo que crees');
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+tit+'</h2>'+
+     '<div class="contraste"><div><small>En tus afirmaciones</small><strong>'+c.mIt+' de 100</strong></div><div><small>En las situaciones reales</small><strong>'+c.mSit+' de 100</strong></div></div>';
+  if(Math.abs(dif)<12)h+='<p>Lo que dices de tu matrimonio y lo que eliges hacer en momentos concretos apuntan en la misma dirección. Tu mirada sobre la relación es bastante realista.</p>';
+  else if(dif<0)h+='<p>Cuando piensas en tu matrimonio en general, lo ves mejor que cuando eliges qué harías en un momento concreto de cansancio, tensión o crisis. Es muy común: todos tenemos una idea de cómo somos y otra forma de reaccionar cuando la situación aprieta. Esas reacciones son las que tu pareja vive, por eso pesan tanto.</p>';
+  else h+='<p>En las situaciones concretas eliges respuestas más sanas de lo que tus afirmaciones dejan ver. Puede que estés siendo muy exigente con tu matrimonio, o que sepas qué hacer pero hoy no se esté dando con frecuencia. Lo que sabes hacer es tu mejor punto de partida.</p>';
+  if(gaps.length){h+='<p>Aun así, en '+(gaps.length===1?'esta área':'estas áreas')+' las dos fuentes no coinciden:</p><ul class="lista" style="margin-top:.6rem">'+gaps.map(function(d){var a=c.pIt[d],s=c.pSit[d];
+      return '<li><b>'+esc(DIM[d].n)+':</b> '+a+' en las afirmaciones y '+s+' en las situaciones. '+(s<a?'Aquí lo que crees va por delante de lo que haces.':'Aquí reaccionas mejor de lo que crees.')+'</li>'}).join('')+'</ul>'}
+  h+='</div>';
+
+  var pat=patrones(c.pct,c);
+  if(pat.length)h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>';
+
+  // guías
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Sus dos áreas para fortalecer</h2><p>Son las dos formas de intimidad más bajas de tu mapa. Trabajar en ellas es lo que más va a cambiar cómo se sienten juntos en las próximas semanas.</p>'+guiaDim(c.bajas[0],1)+guiaDim(c.bajas[1],2)+'</div>';
+
+  // plan 21 días
+  var s1=DIM[c.bajas[0]],s2=DIM[c.bajas[1]];
+  function semana(t,sub,retos,ini){return '<div class="semana"><h3>'+t+'</h3><p class="suave">'+sub+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Cuéntale a tu pareja qué fue lo que más disfrutaste de estas dos semanas.','Repitan juntos el reto de la semana 1 que mejor les funcionó.','Repitan juntos el reto de la semana 2 que mejor les funcionó.','Hagan un plan divertido, sin ningún propósito más que disfrutarse.','Escríbele una carta corta con tres cosas que admiras de tu pareja.','Definan juntos cuáles de estos hábitos se quedan para siempre.','Vivan «La hora de los dos» y celebren el camino recorrido.'];
+  h+='<div class="card"><div class="ceja">Plan de 21 días</div><h2>Una acción pequeña cada día, en pareja</h2><p>La intimidad no se recupera con un gran gesto, sino con pequeñas decisiones repetidas. Imprime esta página o tómale foto y marquen cada día.</p>'+
+     semana('Semana 1 · '+esc(s1.n),esc(s1.mide),s1.retos,1)+semana('Semana 2 · '+esc(s2.n),esc(s2.mide),s2.retos,8)+semana('Semana 3 · Integrar','Juntar lo aprendido y volverlo parte de su matrimonio.',integra,15)+'</div>';
+
+  // ritual
+  h+='<div class="card"><div class="ceja">Ritual semanal</div><h2>La hora de los dos</h2><p>Un encuentro fijo de 45 minutos a la semana, siempre el mismo día, sin hijos y sin celulares. No es para resolver todo, es para no dejar de encontrarse.</p><div class="ritual">'+
+     '<div><b>Gratitud (5 min).</b> Cada uno dice tres cosas que valoró del otro esta semana. Concretas: «me gustó cuando…».</div>'+
+     '<div><b>¿Cómo estás de verdad? (15 min).</b> Cada uno cuenta cómo se siente, qué le preocupa y qué le alegra. El otro solo escucha y pregunta.</div>'+
+     '<div><b>Un tema pendiente (15 min).</b> Uno solo. Hablen de ustedes («me siento…, necesito…»), sin atacar. Si se calienta, pausa y retoman otro día.</div>'+
+     '<div><b>Planear y soñar (5 min).</b> Acuerden la cita o el plan de la semana y un detalle que cada uno quiere tener con el otro.</div>'+
+     '<div><b>Cerrar juntos (5 min).</b> Oren el uno por el otro, den gracias o terminen con un abrazo largo.</div></div>'+
+     '<p style="margin-top:.8rem"><b>Para tu matrimonio, súmenle esto:</b> '+esc(s1.ritual)+'</p></div>';
+
+  // etapa
+  var et=ETAPAS[persona.anios];
+  if(et)h+='<div class="card"><div class="ceja">Según su etapa</div><h2>'+esc(et.clave)+'</h2><div class="edad"><b>'+esc(et.n)+'</b><p style="margin-top:.4rem">'+esc(et.txt)+'</p><ul class="lista" style="margin-top:.5rem">'+et.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
+
+  // libros
+  var libros=[
+   {t:'Los siete principios para hacer que el matrimonio funcione',a:'John M. Gottman y Nan Silver',d:'Basado en décadas de investigación con parejas: cómo cultivar la amistad, manejar los conflictos que no tienen solución y responder a los pequeños llamados del otro. En español también se publica como «Siete reglas de oro para vivir en pareja».'},
+   {t:'El significado del matrimonio',a:'Timothy Keller con Kathy Keller',d:'Una mirada cristiana y honesta al matrimonio como un pacto de amistad, servicio y crecimiento mutuo. Ideal para leer en pareja.'},
+   {t:'Los 5 lenguajes del amor',a:'Gary Chapman',d:'Cada persona entiende el amor de una forma: palabras, tiempo, regalos, servicio o contacto físico. Descubrir el de tu pareja cambia cómo se sienten amados.'}];
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para leer en pareja</h2>'+libros.map(function(l){return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  // mensaje final
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>La intimidad se construye a diario</h2>'+
+     '<p>Ningún resultado define tu matrimonio. Es una foto de los últimos meses, vista desde tus ojos, no una sentencia. El solo hecho de haberlo respondido con honestidad dice mucho de cuánto te importa.</p>'+
+     '<p>Lo ideal ahora es que tu pareja haga el test por su lado y que comparen sus mapas en «La hora de los dos», con curiosidad y sin culpas: no para ver quién tiene la razón, sino para entender cómo vive cada uno el matrimonio.</p>'+
+     '<p class="suave">Este test es una herramienta de autoconocimiento y no reemplaza la consejería de pareja. Si hay violencia, abuso, infidelidad o heridas que no logran sanar, busquen ayuda profesional o pastoral. Pedir ayuda también es amar.</p>'+
+     '<div class="btns no-imprimir"><a class="btn sec" style="text-decoration:none" href="/tests/lenguajes-amor" target="_top">Descubre sus lenguajes del amor →</a></div></div>';
+
+  // compartir
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: solo muestra lo bueno de su matrimonio, sus fortalezas más altas. Tus áreas por trabajar y todo lo íntimo se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  return 'La intimidad en mi matrimonio (Hostify Tests): '+PERFILES[c.perfil].n+' · '+c.indice+'/100.\n'+
+    ORDEN_DIM.map(function(id){return DIM[id].corto+': '+c.pct[id]}).join(' · ');
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo entre y=218 y y=1520 (H−400). Solo fortalezas de 60
+   o más y nunca la dimensión física. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,LIM=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,pf=PERFILES[c.perfil];
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#140a0e');g.addColorStop(.55,'#2a0f1a');g.addColorStop(1,'#5a1a33');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,280,0,W-60,280,640);r.addColorStop(0,'rgba(163,46,82,.75)');r.addColorStop(1,'rgba(163,46,82,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(80,H-300,0,80,H-300,560);r2.addColorStop(0,'rgba(232,180,160,.22)');r2.addColorStop(1,'rgba(232,180,160,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#E8B4A0';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#d9c9cf';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=360;fuente(36,800);espacio(6);x.fillStyle='#E8B4A0';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase().slice(0,14)+' · ':'')+'NUESTRO MATRIMONIO'),M,y);
+
+  espacio(-2);var tm=104;fuente(tm,800);var ls=lineas(pf.tarjeta,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,800);ls=lineas(pf.tarjeta,ancho)}
+  x.fillStyle='#fff';ls.forEach(function(l){y+=tm+8;x.fillText(l,M,y)});
+
+  espacio(0);fuente(40,400);x.fillStyle='#e6d6dc';y+=20;
+  lineas(pf.lemaT,ancho).slice(0,3).forEach(function(l){y+=54;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.16)';x.fillRect(M,y,ancho,2);
+  y+=84;fuente(34,800);espacio(6);x.fillStyle='#E8B4A0';x.fillText('LO QUE NOS HACE FUERTES',M,y);espacio(0);
+
+  var fuertes=c.orden.filter(function(id){return id!=='fisica'&&c.pct[id]>=60}).slice(0,3);
+  var by=LIM-160;   // caja final: termina justo en el límite seguro
+  var COLT={emocional:'#E8B4A0',comunicacion:'#7fa7d6',espiritual:'#e0a84a',juego:'#4cc38e',confianza:'#9fb0c2'};
+  if(fuertes.length){
+    var top=y+16,alto=Math.min(150,Math.floor((by-24-top)/fuertes.length));
+    fuertes.forEach(function(id,i){
+      var p=c.pct[id],b=top+i*alto;
+      fuente(46,700);x.fillStyle='#fff';x.fillText(DIM[id].corto,M,b+46);
+      fuente(46,300);x.textAlign='right';x.fillStyle='#e6d6dc';x.fillText(String(p),W-M,b+46);x.textAlign='left';
+      x.fillStyle='rgba(255,255,255,.12)';redondo(M,b+64,ancho,16,8);x.fill();
+      x.fillStyle=COLT[id];redondo(M,b+64,Math.max(24,ancho*p/100),16,8);x.fill();
+      fuente(34,400);x.fillStyle='#c9b3bb';x.fillText(FUERTE[id],M,b+116);
+    });
+  }else{
+    fuente(46,500);x.fillStyle='#fff';y+=20;
+    lineas('Elegimos invertir en lo que más importa: nuestro matrimonio.',ancho).slice(0,3).forEach(function(l){y+=64;x.fillText(l,M,y)});
+  }
+
+  x.fillStyle='rgba(255,255,255,.09)';redondo(M,by,ancho,160,36);x.fill();
+  var cta='¿Y la intimidad en tu matrimonio?',ct=42;fuente(ct,700);while(x.measureText(cta).width>ancho-96&&ct>30){ct-=2;fuente(ct,700)}
+  x.fillStyle='#fff';x.fillText(cta,M+48,by+68);
+  fuente(36,600);x.fillStyle='#E8B4A0';x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  return cv;
+}
+function nombreArchivo(){return 'la-intimidad-en-mi-matrimonio.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Lo que hace fuerte nuestro matrimonio. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',anios:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

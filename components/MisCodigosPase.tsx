@@ -12,6 +12,8 @@ interface Codigo {
   paraDos: boolean
   usado: boolean
   vence: string | null
+  /** Fecha de lanzamiento si el test todavía no sale. */
+  disponibleDesde: string | null
 }
 
 /** Los códigos del pase total: uno por test, para usar o regalar.
@@ -61,7 +63,7 @@ export default function MisCodigosPase({ esperar = false }: { esperar?: boolean 
   }
   const regalo = (c: Codigo) =>
     `https://wa.me/?text=${encodeURIComponent(
-      `Te regalo el test «${c.test}» de Hostify${c.paraDos ? ', para hacerlo en pareja' : ''}. Entra a ${base}/tests/${c.testId}, toca «¿Tienes un cupón?» y escribe este código: ${c.codigo}`,
+      `Te regalo el test «${c.test}» de Hostify${c.paraDos ? ', para hacerlo en pareja' : ''}${c.disponibleDesde ? ` (sale el ${c.disponibleDesde})` : ''}. Entra a ${base}/tests/${c.testId}, toca «¿Tienes un cupón?» y escribe este código: ${c.codigo}`,
     )}`
   const libres = codigos.filter((c) => !c.usado).length
 
@@ -84,7 +86,10 @@ export default function MisCodigosPase({ esperar = false }: { esperar?: boolean 
               <span aria-hidden="true" className="h-10 w-1.5 shrink-0 rounded-full" style={{ background: tono.c }} />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold leading-snug">{c.test}</p>
-                <p className="mt-0.5 text-xs text-ink-400">{c.paraDos ? 'Vale por los dos' : 'Para una persona'}</p>
+                <p className="mt-0.5 text-xs text-ink-400">
+                  {c.paraDos ? 'Vale por los dos' : 'Para una persona'}
+                  {c.disponibleDesde && <span className="ml-1.5 font-semibold" style={{ color: tono.texto }}>· Nuevo, sale el {c.disponibleDesde}</span>}
+                </p>
               </div>
               <code className="rounded-xl bg-ink-100 px-3 py-1.5 font-mono text-sm font-semibold tracking-wider">{c.codigo}</code>
               {c.usado ? (
@@ -97,9 +102,11 @@ export default function MisCodigosPase({ esperar = false }: { esperar?: boolean 
                   <a href={regalo(c)} target="_blank" rel="noopener noreferrer" className="rounded-full px-3 py-1.5 text-sm font-semibold text-white" style={{ background: tono.c }}>
                     Regalar
                   </a>
-                  <Link href={`/tests/${c.testId}`} className="rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-black/10 hover:bg-ink-100">
-                    Usar
-                  </Link>
+                  {!c.disponibleDesde && (
+                    <Link href={`/tests/${c.testId}`} className="rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-black/10 hover:bg-ink-100">
+                      Usar
+                    </Link>
+                  )}
                 </span>
               )}
             </li>
@@ -107,7 +114,7 @@ export default function MisCodigosPase({ esperar = false }: { esperar?: boolean 
         })}
       </ul>
       <p className="mt-3 text-xs text-ink-400">
-        Para usar un código: abre el test, toca «¿Tienes un cupón?» y escríbelo. Cada código sirve una vez y dura 12 meses.
+        Para usar un código: abre el test, toca «¿Tienes un cupón?» y escríbelo. Cada código sirve una vez y dura 12 meses; los de tests nuevos se pueden usar desde el día en que salen.
       </p>
     </section>
   )

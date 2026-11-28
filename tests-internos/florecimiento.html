@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu nivel de florecimiento · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#2F9E5B;--marca2:#227843;--marcasuave:#E7F5EC;--acento:#F08BA5;--acentosuave:#fdeef2;
+ --fondo:#f5f5f7;--linea:#e8e8ed;--blanco:#fff;--verde:#2f9e5b;--verdesuave:#e7f5ec;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;--azul:#3a6ea5;--azulsuave:#eaf1f9;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0b120e 0%,#112418 55%,#1d4a30 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:var(--acento);opacity:.22;filter:blur(60px);pointer-events:none}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem;position:relative;z-index:1}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9c9ce;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--marca);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:#5fd08d}
+.hero p{color:#c9c9ce;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a1a1a6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--acento));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:#0f1f15;color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:before{content:"";position:absolute;left:-80px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:var(--marca);opacity:.35;filter:blur(50px)}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--acento);opacity:.35;filter:blur(50px)}
+.res-hero .ceja{color:#7fdca4;position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .lema{color:#d2d2d7;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.res-hero .indice{position:relative;z-index:1;display:flex;align-items:baseline;gap:.5rem;margin-top:1rem}
+.res-hero .indice b{font-size:2.4rem;line-height:1}
+.res-hero .indice span{color:#a1a1a6;font-size:.9rem}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--marca2)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--acentosuave);color:#b4405f}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.fortalezas{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.fortalezas div{border-radius:18px;padding:1rem .9rem;text-align:center}
+.fortalezas i{font-style:normal;font-size:1.8rem;display:block}
+.fortalezas b{display:block;margin-top:.3rem;font-size:.95rem;line-height:1.25}
+.fortalezas small{display:block;color:var(--suave);font-size:.82rem;margin-top:.3rem;line-height:1.35}
+.cuidado{background:var(--acentosuave);border:1px solid #f6c6d3;border-radius:18px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.cuidado b{display:block;margin-bottom:.2rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}.fortalezas{grid-template-columns:1fr}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:inherit}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Bienestar y vida plena</div>
+    <h1>Tu nivel de <em>florecimiento</em></h1>
+    <p>Qué tan plena y bien vivida se siente tu vida hoy. No es un test de ánimo del día: es una mirada a fondo a las seis raíces que sostienen una vida que florece.</p>
+    <div class="stats">
+      <div><b>50</b><span>preguntas</span></div>
+      <div><b>10–12 min</b><span>de respuesta</span></div>
+      <div><b>6</b><span>pilares del bienestar</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Estar bien no es estar feliz todo el tiempo.</h2>
+    <p>Es tener una vida con alegrías, con cosas que te absorben, con gente que te sostiene, con un para qué, con avances que te hacen sentir capaz y con un cuerpo que te acompaña. Eso es lo que este test mira.</p>
+    <p>Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>42 afirmaciones</b> sobre cómo te sientes con tu vida hoy.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías. Ahí se ve cómo vives, no solo cómo te sientes.</li>
+    </ul>
+    <p>Responde pensando en las <b>últimas semanas</b>, no en tu mejor día ni en el peor.</p>
+    <p class="suave">Está basado en el modelo PERMA de Martin Seligman, uno de los fundadores de la psicología positiva: emociones positivas, compromiso, relaciones, sentido y logro. Le sumamos un sexto pilar, la vitalidad, porque el cuerpo también florece o se marchita. Las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos (opcional)" autocomplete="given-name">
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Si sales, tu progreso se guarda y puedes seguir después.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en el modelo PERMA de Martin Seligman, más el pilar de vitalidad. Preguntas e interpretación propias de Hostify. Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU NIVEL DE FLORECIMIENTO · Hostify Tests
+   Dos fuentes que se contrastan:
+   1) 42 afirmaciones 1–5 (7 por pilar, 2 de ellas al revés): cómo te sientes.
+   2) 8 situaciones con 4 opciones. Cada situación toca dos pilares y cada
+      opción suma de 0 a 3 en cada uno: cómo vives cuando toca decidir.
+   Puntaje por pilar: 75 % afirmaciones + 25 % situaciones.
+   Índice de florecimiento: promedio de los 6 pilares.
+   Modelo base: PERMA (Martin Seligman). Ítems escritos desde cero.
+   ===================================================================== */
+
+var ESCALA=[null,'Nada que ver','Poco','En parte','Bastante','Totalmente'];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_P=['P','E','R','S','L','V'];
+
+/* ---------- los seis pilares ---------- */
+var PIL={
+ P:{n:'Emociones positivas',corto:'Alegría',ico:'☀️',c:'#F08BA5',f:'#fdeef2',
+  mide:'La alegría, la gratitud, la calma y la esperanza que de verdad sientes en tu día a día.',
+  importa:'Las emociones positivas no son un lujo: amplían la mirada, te ayudan a pensar con más creatividad y construyen reservas para los días difíciles. No se trata de fingir que todo está bien, sino de que lo bueno también tenga espacio.',
+  alta:'Sabes ver y saborear lo bueno. La gratitud y la alegría tienen lugar en tu vida, y eso te da un colchón para lo que duele.',
+  semana:['Cada noche escribe tres cosas buenas del día y por qué pasaron. Aunque sean pequeñas.','Cuando te pase algo bueno, quédate diez segundos más ahí: nótalo, cuéntalo, disfrútalo.','Agenda una cosa que te guste de verdad (una comida, una canción, un lugar) y vívela sin pantalla.'],
+  preguntas:['¿Qué me hizo sonreír esta semana y lo pasé por alto?','¿Qué estoy esperando para permitirme disfrutar?','¿Qué tengo hoy que antes pedía?'],
+  evita:'Aplazar la alegría para cuando todo esté resuelto. Ese día casi nunca llega, y mientras tanto la vida pasa.',
+  retos:['Escribe tres cosas buenas de hoy antes de dormir.','Escucha completa una canción que te ponga de buen ánimo.','Dale las gracias a alguien con detalle: qué hizo y qué te significó.','Sal cinco minutos a mirar el cielo, sin celular.','Recuerda un momento feliz y cuéntaselo a alguien.','Haz algo solo por gusto, sin que tenga que servir para nada.','Relee tus tres cosas buenas de la semana.'],
+  fuerte:'Sé ver y disfrutar lo bueno'},
+ E:{n:'Compromiso',corto:'Flow',ico:'🎯',c:'#2F9E5B',f:'#e7f5ec',
+  mide:'Qué tanto te metes de lleno en lo que haces: esos momentos de flow en los que se te pasa el tiempo sin darte cuenta y usas tus mejores talentos.',
+  importa:'El psicólogo Mihaly Csikszentmihalyi llamó flow a ese estado de concentración total en algo que te reta y te gusta. Las personas que lo viven seguido se sienten más vivas y menos en piloto automático. Y el flow no depende de grandes cosas: aparece cocinando, conversando o trabajando.',
+  alta:'Sabes meterte de lleno en lo que haces. Usas tus talentos y conoces la sensación de que el tiempo se va volando porque algo te absorbe.',
+  semana:['Haz una lista de tus 3 talentos más fuertes y usa uno de forma nueva esta semana.','Protege 45 minutos sin interrupciones (celular en otro cuarto) para algo que te guste o te rete.','Retoma una actividad que antes te absorbía: un instrumento, un deporte, un hobby olvidado.'],
+  preguntas:['¿Cuándo fue la última vez que se me pasó el tiempo volando? ¿Qué estaba haciendo?','¿Qué talento tengo que hoy casi no uso?','¿Qué me roba la atención durante el día?'],
+  evita:'Llenar cada minuto libre con el celular. Las pantallas dan entretenimiento, pero casi nunca dan flow.',
+  retos:['Escribe tus tres talentos más fuertes.','Haz 30 minutos de algo que te absorba, con el celular lejos.','Pregúntale a alguien cercano en qué te ve brillar.','Usa uno de tus talentos para ayudar a alguien.','Aprende algo nuevo durante 20 minutos.','Haz una tarea cotidiana con atención total, como si fuera un arte.','Anota qué actividad de la semana te dio más flow.'],
+  fuerte:'Me entrego de lleno a lo que hago'},
+ R:{n:'Relaciones',corto:'Vínculos',ico:'🤝',c:'#E5677F',f:'#fdebef',
+  mide:'La calidad de tus vínculos: si tienes gente que te quiere, te sostiene y con quien puedes ser quien eres.',
+  importa:'De todo lo que se ha estudiado sobre el bienestar, las relaciones son quizá lo que más pesa. Un estudio de Harvard que siguió a personas durante más de 80 años encontró que la calidad de los vínculos predice mejor la salud y la felicidad en la vejez que el dinero o la fama.',
+  alta:'Tienes vínculos que te nutren. Hay gente con quien compartes alegrías y que te sostiene cuando las cosas se ponen difíciles.',
+  semana:['Escríbele a una persona que extrañas y propón un plan concreto, con día y hora.','En tu próxima conversación importante, deja el celular boca abajo y haz dos preguntas antes de opinar.','Cuando alguien te cuente algo bueno, celébralo con entusiasmo y pídele detalles.'],
+  preguntas:['¿Con quién puedo ser yo sin máscaras?','¿Qué vínculo he descuidado y vale la pena recuperar?','¿Qué relación me está quitando más de lo que me da?'],
+  evita:'Esperar a que los demás te busquen. Los vínculos se riegan: casi siempre alguien tiene que dar el primer paso, y puedes ser tú.',
+  retos:['Escríbele a alguien que extrañas.','Llama, en vez de escribir, a una persona querida.','Pregúntale a alguien cercano cómo está de verdad, y escucha.','Comparte una comida sin pantallas.','Dile a alguien qué admiras de esa persona.','Haz un favor sin que te lo pidan.','Agenda el próximo encuentro con alguien importante para ti.'],
+  fuerte:'Tengo vínculos que me sostienen'},
+ S:{n:'Sentido',corto:'Propósito',ico:'🧭',c:'#8A6FC2',f:'#f2eefa',
+  mide:'Si sientes que tu vida tiene un para qué: algo más grande que tú a lo que aportas y que le da dirección a tus días.',
+  importa:'Viktor Frankl, que sobrevivió a los campos de concentración, observó que quien tiene un porqué puede soportar casi cualquier cómo. El sentido no siempre hace la vida más fácil, pero sí la hace más firme. Puede venir de la fe, la familia, el trabajo, el servicio o una causa.',
+  alta:'Tu vida tiene un para qué. Sabes qué te importa, y eso te da dirección y te sostiene en los días difíciles.',
+  semana:['Escribe en un párrafo qué te gustaría que dijeran de ti las personas que más quieres.','Identifica una actividad de tu semana que conecte con lo que valoras y hazla con más intención.','Dedica una hora a servir o ayudar a alguien, sin esperar nada a cambio.'],
+  preguntas:['¿Para qué me levanto en las mañanas, además de las obligaciones?','¿Qué es lo que de verdad me importa, y cuánto de mi semana se parece a eso?','¿Qué me ha enseñado lo que más me ha dolido?'],
+  evita:'Creer que el sentido es una gran revelación que llega de golpe. Casi siempre se construye con decisiones pequeñas y coherentes.',
+  retos:['Escribe tus tres valores más importantes.','Revisa tu semana: ¿qué actividad se conecta con esos valores?','Haz algo por alguien que no te lo pueda devolver.','Dedica 15 minutos a tu fuente de sentido: oración, meditación, lectura o silencio.','Escribe qué te enseñó un momento difícil de tu vida.','Conversa con alguien sobre lo que le da sentido a su vida.','Escribe en una frase tu para qué de este año.'],
+  fuerte:'Mi vida tiene un para qué'},
+ L:{n:'Logro',corto:'Logro',ico:'🏔️',c:'#D9982B',f:'#fcf4e4',
+  mide:'La sensación de avanzar, de ser capaz y de cumplir metas que te importan, grandes o pequeñas.',
+  importa:'Las personas florecen cuando sienten que avanzan. No se trata de éxito ante los demás, sino de dominio: ver que puedes, que mejoras y que terminas lo que empiezas. Esa sensación alimenta la confianza en ti y las ganas de seguir.',
+  alta:'Te sientes capaz y en movimiento. Avanzas hacia lo que te importa y sabes levantarte cuando algo no sale.',
+  semana:['Escoge una meta que llevas tiempo aplazando y define el primer paso más pequeño posible. Hazlo esta semana.','Cada noche anota un avance del día, por pequeño que sea.','Termina una cosa pendiente antes de empezar otra nueva.'],
+  preguntas:['¿Qué meta me haría sentir orgullo si la cumpliera este año?','¿Qué me está frenando de verdad: el miedo, el tiempo o la falta de claridad?','¿Qué logros míos paso por alto?'],
+  evita:'Ponerte metas enormes sin primer paso, o medirte solo por los resultados de los demás. Compárate con quien eras hace un año.',
+  retos:['Escribe una meta que te importe para los próximos 3 meses.','Define el primer paso, de menos de 15 minutos, y hazlo hoy.','Termina una tarea pendiente que llevas días evitando.','Anota tres logros de tu último año, aunque nadie los haya visto.','Dale 20 minutos a tu meta, a la misma hora.','Cuéntale a alguien tu meta para que te acompañe.','Revisa la semana: ¿qué avanzaste? Celébralo.'],
+  fuerte:'Avanzo hacia lo que me importa'},
+ V:{n:'Vitalidad',corto:'Energía',ico:'🌿',c:'#1F9AA8',f:'#e6f5f7',
+  mide:'Tu energía y tu salud: dormir, moverte, comer bien, descansar y tener un cuerpo que te acompaña.',
+  importa:'El bienestar no vive solo en la cabeza. Con sueño, movimiento y descanso, todo lo demás se vuelve más fácil: el ánimo, la paciencia, la concentración. Sin ellos, hasta lo bueno pesa. Por eso lo sumamos como sexto pilar al modelo.',
+  alta:'Cuidas tu cuerpo y tu energía. Duermes, te mueves y te das espacio para recargar, y eso se nota en todo lo demás.',
+  semana:['Fija una hora para apagar pantallas y acostarte, y cúmplela cinco días.','Camina 20 minutos al día, mejor si es con luz natural.','Toma más agua y agrega una comida con verduras o frutas al día.'],
+  preguntas:['¿Qué le estoy pidiendo a mi cuerpo sin devolverle descanso?','¿Qué me quita el sueño: el celular, las preocupaciones o los horarios?','¿Cuándo me sentí con más energía y qué hacía distinto?'],
+  evita:'Compensar el cansancio con más café, azúcar o pantallas. Eso da energía prestada, y al otro día se paga con intereses.',
+  retos:['Acuéstate 30 minutos más temprano.','Camina 20 minutos al aire libre.','Toma un vaso de agua apenas te levantes.','Haz 5 minutos de estiramiento antes de dormir.','Deja el celular fuera de la habitación esta noche.','Prepara una comida sencilla y nutritiva.','Regálate una pausa de descanso real, sin culpa.'],
+  fuerte:'Cuido mi energía y mi cuerpo'}
+};
+
+/* ---------- parte 1: 42 afirmaciones (r = se puntúa al revés) ---------- */
+var ITEMS=[
+ {p:'P',t:'En un día normal, siento alegría o gusto por cosas pequeñas.'},
+ {p:'P',t:'Me río de verdad varias veces a la semana.'},
+ {p:'P',t:'Siento gratitud por lo que tengo, aunque no todo esté resuelto.'},
+ {p:'P',r:1,t:'La mayor parte del tiempo mi ánimo está apagado, como en gris.'},
+ {p:'P',t:'Cuando me pasa algo bueno, me doy tiempo para disfrutarlo antes de saltar a lo siguiente.'},
+ {p:'P',r:1,t:'Me cuesta sentir tranquilidad; vivo con una preocupación de fondo casi constante.'},
+ {p:'P',t:'Miro el futuro con esperanza, aunque sea con cautela.'},
+
+ {p:'E',t:'Hago cosas en las que me concentro tanto que se me pasa el tiempo sin darme cuenta.'},
+ {p:'E',t:'En mi día a día uso los talentos que mejor me salen.'},
+ {p:'E',r:1,t:'Siento que vivo en piloto automático: hago las cosas sin estar ahí del todo.'},
+ {p:'E',t:'Hay actividades que me entusiasman y me dan ganas de levantarme.'},
+ {p:'E',t:'Cuando aprendo algo nuevo, me meto de lleno y lo disfruto.'},
+ {p:'E',r:1,t:'Casi todo lo que hago me aburre o me da igual.'},
+ {p:'E',t:'Logro estar presente en lo que hago sin saltar a cada rato al celular.'},
+
+ {p:'R',t:'Tengo al menos una persona a la que llamaría a cualquier hora si algo grave me pasara.'},
+ {p:'R',t:'Siento que la gente cercana me quiere y me valora tal como soy.'},
+ {p:'R',r:1,t:'Aunque tenga gente alrededor, muchas veces siento soledad.'},
+ {p:'R',t:'Paso tiempo de calidad, sin pantallas, con personas que me importan.'},
+ {p:'R',t:'Me sale natural dar apoyo a otros y también pedirlo cuando lo necesito.'},
+ {p:'R',r:1,t:'Mis relaciones más cercanas hoy me desgastan más de lo que me nutren.'},
+ {p:'R',t:'Celebro de corazón las alegrías de otras personas.'},
+
+ {p:'S',t:'Siento que mi vida tiene un propósito, algo que le da dirección.'},
+ {p:'S',t:'Lo que hago a diario se conecta con lo que de verdad valoro.'},
+ {p:'S',r:1,t:'A veces me pregunto para qué hago lo que hago y no encuentro respuesta.'},
+ {p:'S',t:'Siento que aporto algo valioso a otras personas o a algo más grande que yo.'},
+ {p:'S',t:'Tengo una fuente de sentido (fe, familia, vocación, servicio o comunidad) que me sostiene en los días difíciles.'},
+ {p:'S',r:1,t:'Siento que mi vida va a la deriva, sin un rumbo claro.'},
+ {p:'S',t:'Puedo encontrarle un aprendizaje o un sentido incluso a lo que me ha dolido.'},
+
+ {p:'L',t:'Avanzo hacia metas que son importantes para mí.'},
+ {p:'L',t:'En la mayoría de los casos, termino lo que empiezo.'},
+ {p:'L',r:1,t:'Siento que llevo mucho tiempo sin avanzar en nada que me importe.'},
+ {p:'L',t:'Me siento capaz de manejar las responsabilidades de mi vida.'},
+ {p:'L',t:'Reconozco mis logros, también los pequeños, en vez de pasarlos por alto.'},
+ {p:'L',r:1,t:'Aplazo una y otra vez lo que sé que me haría bien empezar.'},
+ {p:'L',t:'Cuando algo no me sale, me levanto y lo vuelvo a intentar.'},
+
+ {p:'V',t:'Duermo lo suficiente para sentir descanso la mayoría de los días.'},
+ {p:'V',t:'Me muevo o hago ejercicio varias veces por semana.'},
+ {p:'V',r:1,t:'Me siento sin energía casi todo el día, incluso después de descansar.'},
+ {p:'V',t:'Como de una forma que me da energía y me hace sentir bien.'},
+ {p:'V',t:'En general, estoy en paz con mi salud física.'},
+ {p:'V',r:1,t:'El estrés me pasa factura en el cuerpo: tensión, dolores o mal sueño.'},
+ {p:'V',t:'Durante la semana tengo momentos para desconectarme y recargar.'}
+];
+/* Orden intercalado: una de cada pilar por ronda, nunca dos seguidas del mismo. */
+var ORDEN_ITEMS=(function(){var o=[];for(var k=0;k<7;k++){ORDEN_P.forEach(function(p){var idx=ITEMS.map(function(it,i){return it.p===p?i:-1}).filter(function(i){return i>=0});o.push(idx[k])})}return o})();
+
+/* ---------- parte 2: 8 situaciones (cada opción suma 0–3 en dos pilares) ---------- */
+var ESCENARIOS=[
+ {t:'Es sábado, no tienes compromisos y el día es tuyo. Lo más probable es que…',p:['E','V'],o:[
+  {t:'Me quede en la cama con el celular y, cuando me doy cuenta, se fue el día.',v:{E:0,V:0}},
+  {t:'Me dedique a algo que me apasiona (cocinar, crear, tocar, arreglar algo) y se me pase la mañana volando.',v:{E:3,V:2}},
+  {t:'Adelante pendientes del trabajo o de la casa, porque no sé estar sin hacer nada.',v:{E:1,V:1}},
+  {t:'Salga a caminar, a montar bici o a moverme, y después descanse sin culpa.',v:{E:1,V:3}}]},
+ {t:'Una persona cercana te escribe: «estoy pasando un momento muy duro».',p:['R','S'],o:[
+  {t:'La llamo o la busco ese mismo día, aunque tenga que mover cosas.',v:{R:3,S:2}},
+  {t:'Le respondo con un mensaje bonito y quedo de llamarla, pero se me pasa.',v:{R:1,S:1}},
+  {t:'La escucho y la ayudo a ver qué cosas todavía le dan sentido; le cuento lo que a mí me ha sostenido.',v:{R:2,S:3}},
+  {t:'Me pesa. Ya tengo suficiente con lo mío y no sé qué decirle.',v:{R:0,S:0}}]},
+ {t:'A mitad de un proyecto importante, algo se complica y el plan no está funcionando.',p:['L','E'],o:[
+  {t:'Lo dejo quieto «mientras tanto», y el mientras tanto se alarga semanas.',v:{L:0,E:0}},
+  {t:'Pido consejo a alguien que sepa, ajusto el plan y sigo.',v:{L:3,E:1}},
+  {t:'Me meto tanto en resolverlo que pierdo la noción del tiempo: me gusta ese tipo de reto.',v:{L:2,E:3}},
+  {t:'Lo saco adelante como sea, pero sin ganas y contando las horas.',v:{L:1,E:0}}]},
+ {t:'Recibes una buena noticia que llevabas tiempo esperando.',p:['P','R'],o:[
+  {t:'Me alegra un momento, pero enseguida pienso en lo siguiente que falta.',v:{P:1,R:0}},
+  {t:'Me quedo con la sensación un buen rato, la disfruto y le doy gracias a quienes me ayudaron.',v:{P:3,R:1}},
+  {t:'Casi no lo cuento; siento que si celebro, algo malo podría pasar.',v:{P:0,R:0}},
+  {t:'La celebro con la gente que quiero: una alegría compartida sabe mejor.',v:{P:2,R:3}}]},
+ {t:'Llegas a casa con el cansancio de una semana pesada.',p:['V','P'],o:[
+  {t:'Sigo con pendientes; descansar me hace sentir culpa.',v:{V:0,P:0}},
+  {t:'Hago algo que me suelta: música, una caminata corta o hablar con alguien que quiero.',v:{V:2,P:3}},
+  {t:'Me tiro al sofá con pantallas hasta tarde, aunque al otro día me arrepienta.',v:{V:0,P:1}},
+  {t:'Me preparo algo rico, me doy una ducha y me acuesto temprano.',v:{V:3,P:2}}]},
+ {t:'Alguien te pregunta en serio: «¿y tú para qué haces lo que haces?».',p:['S','L'],o:[
+  {t:'Hablo de lo que estoy construyendo y de las metas que me tienen en movimiento.',v:{S:2,L:3}},
+  {t:'Me quedo pensando: sé lo que me importa, pero hoy mi día casi no se parece a eso.',v:{S:1,L:0}},
+  {t:'Tengo la respuesta clara y me emociona contarla.',v:{S:3,L:2}},
+  {t:'Respondo con lo práctico («para pagar las cuentas») y cambio de tema, porque no lo he pensado.',v:{S:0,L:1}}]},
+ {t:'Tienes una meta personal que llevas meses aplazando: aprender algo, un proyecto o un hábito.',p:['L','E'],o:[
+  {t:'La paso a la lista de «el próximo año», otra vez.',v:{L:0,E:0}},
+  {t:'La dejo ir, porque descubrí que ya no me importa, y me enfoco en otra que sí me entusiasma.',v:{L:1,E:3}},
+  {t:'Busco a alguien que quiera lograrla conmigo para no soltarla.',v:{L:2,E:2}},
+  {t:'Esta semana la parto en un primer paso pequeño y lo hago.',v:{L:3,E:2}}]},
+ {t:'Es domingo en la noche y piensas en la semana que viene.',p:['P','S'],o:[
+  {t:'Hago un plan sencillo, agradezco lo bueno de esta semana y me duermo en paz.',v:{P:3,S:2}},
+  {t:'Me da igual: una semana más, como todas.',v:{P:1,S:0}},
+  {t:'Siento ganas: hay cosas que me importan y quiero vivirlas.',v:{P:2,S:3}},
+  {t:'Me invade una angustia pesada desde ya.',v:{P:0,S:0}}]}
+];
+
+/* ---------- los cinco niveles ---------- */
+var NIVELES=[
+ {min:0,id:'invierno',n:'En invierno',ico:'❄️',
+  lema:'Tu vida está en una estación de pausa y frío. No es el final: en invierno las raíces siguen vivas.',
+  desc:['Tus respuestas muestran que hoy varias áreas de tu vida se sienten apagadas o pesadas. Puede que haya cansancio, soledad, falta de rumbo o la sensación de que los días pasan sin que nada te llene. Si es así, lo primero: no es tu culpa y no te define.','Los inviernos llegan por muchas razones: pérdidas, estrés prolongado, problemas de salud, rupturas, épocas en que todo se acumula. En invierno no se le pide a la planta que florezca; se le pide que cuide sus raíces. Para ti eso significa lo básico: descanso, una persona con quien hablar y un paso pequeño a la vez.','Este resultado es una invitación a no cargar esto en soledad. Hablar con alguien de confianza, y si el peso es grande, con un profesional, es una de las decisiones más valientes que puedes tomar.'],
+  pasos:['Cuida lo básico esta semana: dormir, comer y salir un rato a la luz del día.','Cuéntale a una persona de confianza cómo te estás sintiendo de verdad.','Si la tristeza no se va o pesa mucho, busca acompañamiento psicológico. Pedir ayuda también es cuidar tus raíces.'],
+  tarjeta:'Estoy en una estación de pausa, cuidando mis raíces para volver a florecer.'},
+ {min:35,id:'brotando',n:'Brotando',ico:'🌱',
+  lema:'Hay vida asomándose. Algunas raíces están firmes y otras piden cuidado.',
+  desc:['Estás en un momento de transición: hay cosas que te sostienen y otras que hoy pesan más de lo que quisieras. Es probable que tengas buenos días y días grises, y que sientas que podrías estar mejor, aunque no siempre sepas por dónde empezar.','La buena noticia es que los brotes crecen rápido cuando reciben lo que necesitan. No tienes que cambiar tu vida entera: con cuidar bien uno o dos pilares, los demás suelen mejorar por arrastre. La alegría llega más fácil cuando duermes mejor; el sentido aparece cuando ayudas a alguien.','Tu perfil te muestra cuáles son esos dos pilares. Empieza por ahí, con acciones pequeñas y constantes.'],
+  pasos:['Escoge uno de tus pilares más bajos y trabájalo con el plan de 21 días.','Apóyate en tu pilar más fuerte: es tu punto de partida.','Sé paciente: los brotes no se estiran a la fuerza, se riegan.'],
+  tarjeta:'Algo nuevo está brotando en mí, y lo estoy cuidando.'},
+ {min:50,id:'creciendo',n:'Creciendo',ico:'🌿',
+  lema:'Tu vida tiene raíces firmes y va tomando forma. Hay espacio para florecer más.',
+  desc:['Estás en buen camino. Tienes pilares que funcionan y te sostienen, y tu vida en general se siente con más luz que sombra. Probablemente hay áreas que sabes que podrías cuidar mejor, pero no estás en crisis: estás en crecimiento.','En esta etapa el riesgo no es caer, es quedarse en «bien» cuando podrías estar «pleno». Muchas personas se acomodan aquí porque nada duele tanto como para cambiar. Pero los pequeños ajustes en este punto son los que convierten una vida que funciona en una vida que florece.','Mira tus dos pilares más bajos: son tus siguientes ramas.'],
+  pasos:['Elige tu pilar más bajo y conviértelo en tu proyecto de este mes.','Cuida lo que ya funciona: no des por sentados tus pilares fuertes.','Repite este test en tres meses para ver tu crecimiento.'],
+  tarjeta:'Mi vida tiene raíces firmes y sigue creciendo.'},
+ {min:65,id:'floreciendo',n:'Floreciendo',ico:'🌸',
+  lema:'Tu vida se siente plena en la mayoría de sus áreas. Estás floreciendo.',
+  desc:['Felicidades: tus respuestas muestran una vida con alegría, vínculos, propósito y avance. No significa que no tengas problemas, sino que tienes con qué enfrentarlos. Tus días tienen más sentido que piloto automático.','Las personas que florecen no son las que nunca sufren, sino las que tienen raíces en varios lugares: si una se sacude, las otras sostienen. Eso es lo que tienes hoy.','Tu reto es cuidar este momento sin darlo por hecho, y usar tu bienestar para ayudar a otros a florecer. El bienestar se contagia.'],
+  pasos:['Identifica qué está funcionando y protégelo en tu agenda.','Fortalece tu pilar más bajo: es lo que puede llevarte a plena flor.','Comparte lo que te funciona con alguien que esté pasando un invierno.'],
+  tarjeta:'Mi vida se siente plena: estoy floreciendo.'},
+ {min:80,id:'plena',n:'En plena flor',ico:'🌺',
+  lema:'Tu vida está en plena flor: hay alegría, entrega, vínculos, propósito, logro y energía.',
+  desc:['Tus respuestas muestran un nivel de bienestar alto y equilibrado. Vives con gratitud, te entregas a lo que haces, tienes gente que te sostiene, sabes para qué vives, avanzas y cuidas tu cuerpo. Es un momento para reconocer y agradecer.','Que estés en plena flor no quiere decir que todo sea perfecto. Quiere decir que tienes una vida con raíces profundas, capaz de atravesar las tormentas sin perder lo esencial.','Toda flor pasa por estaciones. El reto en este punto es cuidar tus hábitos cuando lleguen épocas difíciles, y ser para otros la persona que ayuda a florecer.'],
+  pasos:['Anota qué hábitos sostienen este momento para volver a ellos cuando llegue una época dura.','Pon tu bienestar al servicio de otros: escucha, acompaña, enseña.','Sigue cuidando tus seis pilares: la plenitud también se riega.'],
+  tarjeta:'Mi vida está en plena flor y quiero compartirlo.'}
+];
+
+/* ---------- libros (todos reales) ---------- */
+var LIBROS=[
+ {t:'La auténtica felicidad',a:'Martin E. P. Seligman',p:['P','E'],d:'El libro que dio a conocer la psicología positiva: cómo cultivar las emociones positivas y usar tus fortalezas para vivir mejor.'},
+ {t:'La vida que florece',a:'Martin E. P. Seligman',p:['R','L'],d:'Aquí Seligman presenta el modelo PERMA: por qué el bienestar no es solo sentirse bien, sino florecer en emociones, compromiso, relaciones, sentido y logro.'},
+ {t:'El hombre en busca de sentido',a:'Viktor E. Frankl',p:['S'],d:'El clásico de un psiquiatra que sobrevivió a los campos de concentración: incluso en el peor sufrimiento, el sentido nos sostiene.'},
+ {t:'Fluir (Flow): una psicología de la felicidad',a:'Mihaly Csikszentmihalyi',p:['E'],d:'Qué es el flow, por qué nos hace sentir tan vivos y cómo encontrarlo en el trabajo, el ocio y las relaciones.'}
+];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:''};
+var R={},paso=0,N1=ITEMS.length,N2=ESCENARIOS.length,TOTAL=N1+N2;
+var CLAVE='hostify_florecimiento_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo te sientes';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">¿Qué tanto se parece cada frase a tu vida en las últimas semanas? No hay respuestas buenas ni malas.</p>':'')+'<div class="preg">'+esc(ITEMS[ORDEN_ITEMS[paso]].t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=ESCENARIOS[paso-N1];
+    $('parte').textContent='Parte 2 · Cómo vives';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer. Si dudas, piensa en lo que haces con más frecuencia.</p>':'')+'<div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var suma={},n={},sit={},max={};
+  ORDEN_P.forEach(function(p){suma[p]=0;n[p]=0;sit[p]=0;max[p]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.p]+=it.r?6-v:v;n[it.p]++});
+  ESCENARIOS.forEach(function(s,j){var o=s.o[R['s'+j]];s.p.forEach(function(p){max[p]+=3;sit[p]+=o?(o.v[p]||0):1})});
+  var pObs={},pSit={},pct={},tot=0,tObs=0,tSit=0;
+  ORDEN_P.forEach(function(p){
+    pObs[p]=Math.round((suma[p]-n[p])/(4*n[p])*100);
+    pSit[p]=max[p]?Math.round(sit[p]/max[p]*100):pObs[p];
+    pct[p]=Math.round(pObs[p]*.75+pSit[p]*.25);
+    tot+=pct[p];tObs+=pObs[p];tSit+=pSit[p];
+  });
+  var indice=Math.round(tot/6),iObs=Math.round(tObs/6),iSit=Math.round(tSit/6);
+  var orden=ORDEN_P.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]||ORDEN_P.indexOf(a)-ORDEN_P.indexOf(b)});
+  var bajas=orden.slice().reverse().slice(0,2);
+  var brecha=ORDEN_P.slice().sort(function(a,b){return Math.abs(pObs[b]-pSit[b])-Math.abs(pObs[a]-pSit[a])})[0];
+  var nivel=NIVELES[0];NIVELES.forEach(function(l){if(indice>=l.min)nivel=l});
+  return {pct:pct,pObs:pObs,pSit:pSit,indice:indice,iObs:iObs,iSit:iSit,orden:orden,top:orden[0],bajas:bajas,brecha:brecha,nivel:nivel};
+}
+function banda(p){return p>=70?{k:'f',n:'En flor'}:(p>=45?{k:'d',n:'Creciendo'}:{k:'p',n:'Por regar'})}
+
+function patrones(p){
+  var out=[];
+  if(p.L>=65&&p.P<45)out.push(['Logras mucho, disfrutas poco','Avanzas y cumples, pero la alegría no siempre te acompaña en el camino. Celebrar lo que logras y darte permiso de disfrutar también es parte del éxito.']);
+  if(p.E>=65&&p.V<45)out.push(['Te entregas, pero te gastas','Te metes de lleno en lo que haces, pero tu cuerpo está pagando la cuenta. El descanso no es un premio por terminar: es lo que te permite seguir.']);
+  if(p.S>=65&&p.L<45)out.push(['Sabes para qué, falta el cómo','Tienes claro lo que te importa, pero no siempre logras convertirlo en pasos concretos. Un primer paso pequeño puede desbloquear mucho.']);
+  if(p.R>=65&&p.S<45)out.push(['Buena compañía, rumbo poco claro','Tienes gente que te quiere, y eso es oro. Lo que falta es un para qué propio. Conversar con ellos sobre lo que te importa puede ayudarte a encontrarlo.']);
+  if(p.R<45&&p.L>=60)out.push(['Mucho hacer, poca compañía','Tu energía está puesta en avanzar, y los vínculos se han quedado atrás. Ningún logro sabe igual sin alguien con quien compartirlo.']);
+  if(p.P>=65&&p.S<45)out.push(['Alegría sin raíz profunda','Disfrutas la vida, y eso es valioso. Sumarle un sentido más hondo hará que esa alegría resista mejor los días difíciles.']);
+  if(p.V<45&&p.P<45)out.push(['Cuerpo y ánimo, conectados','Tu energía y tu ánimo están bajos al mismo tiempo, y casi siempre se arrastran entre sí. Empieza por el cuerpo: dormir y moverte suele ser la puerta más rápida para que el ánimo mejore.']);
+  if(p.S>=70&&p.R>=70)out.push(['Raíces profundas','Tienes un propósito y personas que te sostienen. Son dos de los factores más protectores del bienestar. Cuídalos como lo más valioso que tienes.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   LA FLOR: seis pétalos, el largo de cada uno según su puntaje
+   ===================================================================== */
+function petalo(L,w){return 'M0,0 C'+w+','+(-L*.3)+' '+(w*.9)+','+(-L*.85)+' 0,'+(-L)+' C'+(-w*.9)+','+(-L*.85)+' '+(-w)+','+(-L*.3)+' 0,0Z'}
+function flor(c){
+  var cx=180,cy=180,rmin=34,rmax=128,h='<svg viewBox="-40 0 440 360" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="Tu flor de bienestar con seis pétalos">';
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rmax+4)+'" fill="none" stroke="#e8e8ed" stroke-dasharray="3 5"/>';
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rmin+.5*(rmax-rmin))+'" fill="none" stroke="#eef0f2"/>';
+  ORDEN_P.forEach(function(p,i){var a=i*60,L=rmin+(rmax-rmin)*Math.max(0,c.pct[p])/100;
+    h+='<path d="'+petalo(L,Math.max(20,L*.42))+'" transform="translate('+cx+' '+cy+') rotate('+a+')" fill="'+PIL[p].c+'" fill-opacity=".82" stroke="#fff" stroke-width="2"/>'});
+  ORDEN_P.forEach(function(p,i){var a=(i*60-90)*Math.PI/180,rl=rmax+26,x=cx+Math.cos(a)*rl,y=cy+Math.sin(a)*rl;
+    var anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end');
+    h+='<text x="'+x.toFixed(1)+'" y="'+(y-2).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" font-weight="600" fill="#111">'+esc(PIL[p].corto)+'</text>'+
+       '<text x="'+x.toFixed(1)+'" y="'+(y+13).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" fill="#6e6e73">'+c.pct[p]+'</text>'});
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="#fff" stroke="#E7F5EC" stroke-width="4"/>'+
+     '<text x="'+cx+'" y="'+(cy+8)+'" text-anchor="middle" font-size="22" font-weight="800" fill="#227843">'+c.indice+'</text>';
+  return h+'</svg>';
+}
+
+function guiaPilar(id,n){
+  var d=PIL[id];
+  return '<div class="guia"><div class="ceja">Prioridad '+n+'</div><h3>'+d.ico+' '+d.n+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h4>Qué hacer esta semana</h4><ul class="lista">'+d.semana.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h4>Preguntas para reflexionar</h4>'+d.preguntas.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Qué evitar</h4><p>'+esc(d.evita)+'</p></div>';
+}
+
+var AYUDA='Si sientes una tristeza profunda que no se va, o tienes pensamientos de hacerte daño, busca ayuda profesional de inmediato. En Colombia puedes llamar gratis a la Línea 106 de orientación en salud mental, que atiende las 24 horas; en una emergencia, marca el 123. Si estás en otro país, comunícate con la línea de emergencias o de salud mental de tu localidad. No tienes que pasar por esto en soledad.';
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function terminar(){
+  var c=calcular(),nv=c.nivel,nombre=persona.nombre?esc(persona.nombre):'';
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' nivel de florecimiento</div><h2>'+nv.ico+' '+nv.n+'</h2>'+
+     '<p class="lema">'+esc(nv.lema)+'</p><div class="indice"><b>'+c.indice+'</b><span>de 100 · índice de florecimiento</span></div></div>';
+
+  if(nv.id==='invierno'||c.pct.P<30){
+    h+='<div class="cuidado"><b>Antes de seguir leyendo</b>'+esc(AYUDA)+'</div>';
+  }
+
+  h+='<div class="card"><div class="ceja">Tu flor</div><h2>Así se ve tu bienestar hoy</h2><p class="suave">Cada pétalo es un pilar. Entre más largo, más fuerte está hoy. En el centro, tu índice general.</p>'+flor(c)+'</div>';
+
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+nv.ico+' '+nv.n+'</h2>'+nv.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<h3>Tus próximos pasos</h3><ol class="lista">'+nv.pasos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(p){return c.pct[p]>=60}).slice(0,3);
+  if(fuertes.length){
+    h+='<div class="card"><div class="ceja">Tus raíces más firmes</div><h2>'+(fuertes.length===1?'Tu pilar más fuerte':'Tus pilares más fuertes')+'</h2><p class="suave">Esto es lo que hoy te sostiene. Apóyate aquí para cuidar lo demás.</p><div class="fortalezas">'+
+       fuertes.map(function(p){var x=PIL[p];return '<div style="background:'+x.f+'"><i>'+x.ico+'</i><b>'+x.n+' · '+c.pct[p]+'</b><small>'+esc(x.alta)+'</small></div>'}).join('')+'</div></div>';
+  }else{
+    var tp=PIL[c.top];
+    h+='<div class="card"><div class="ceja">Tu raíz más firme</div><h2>'+tp.ico+' '+tp.n+'</h2><p>Hoy ningún pilar está en su mejor momento, y está bien reconocerlo. Aun así, <b>'+tp.n.toLowerCase()+'</b> es el que más te sostiene ('+c.pct[c.top]+' de 100). Ahí hay vida, y desde ahí puedes empezar.</p></div>';
+  }
+
+  // perfil completo
+  h+='<div class="card"><div class="ceja">Tu perfil completo</div><h2>Los 6 pilares de tu florecimiento</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Por encima de 70, el pilar está en flor; por debajo de 45, pide que lo riegues.</p>';
+  ORDEN_P.forEach(function(p){var v=c.pct[p],b=banda(v);
+    h+='<div class="dim"><div class="cab"><b>'+PIL[p].ico+' '+PIL[p].n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+v+'</span></div><div class="riel"><span style="width:'+Math.max(3,v)+'%;background:'+PIL[p].c+'"></span></div></div>'});
+  h+='</div>';
+
+  // contraste
+  var dif=c.iObs-c.iSit,bp=PIL[c.brecha],db=c.pObs[c.brecha]-c.pSit[c.brecha];
+  var titulo=Math.abs(dif)<=10?'Lo que sientes y lo que vives van de la mano':(dif>0?'Te sientes mejor de lo que vives':'Vives mejor de lo que te sientes');
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+titulo+'</h2>'+
+     '<div class="contraste"><div><small>Cómo te sientes</small><strong>'+c.iObs+' de 100</strong></div><div><small>Cómo vives</small><strong>'+c.iSit+' de 100</strong></div></div>';
+  if(Math.abs(dif)<=10){h+='<p>Lo que dices sentir sobre tu vida y lo que eliges hacer en situaciones concretas apuntan en la misma dirección. Tu lectura es coherente: este resultado es una foto confiable de tu momento.</p>'}
+  else if(dif>0){h+='<p>En las afirmaciones te ves con más bienestar que el que muestran tus decisiones en las situaciones reales. Es muy común: sabemos lo que nos hace bien, pero en el día a día ganan la prisa, el cansancio o la costumbre.</p><p>La buena noticia es que el camino es claro: no necesitas sentir distinto, necesitas hacer distinto en momentos pequeños. Ahí está tu crecimiento.</p>'}
+  else{h+='<p>Tus decisiones en las situaciones reales son más sanas de lo que reflejan tus propias afirmaciones. Es decir: haces más cosas buenas por tu vida de las que reconoces.</p><p>Puede que te estés midiendo con dureza, o que estés en una época de cansancio que pinta todo más gris. Date crédito por lo que sí haces.</p>'}
+  if(Math.abs(db)>=20){h+='<p class="suave">Donde más se nota la diferencia es en <b>'+bp.n.toLowerCase()+'</b>: '+(db>0?'te sientes mejor en este pilar de lo que muestran tus decisiones.':'tus decisiones en este pilar son mejores de lo que sientes.')+'</p>'}
+  h+='</div>';
+
+  var pat=patrones(c.pct);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos pilares para regar</h2><p>Escogimos los dos pilares más bajos de tu flor. Cuidarlos es lo que más va a cambiar cómo se siente tu vida en las próximas semanas.</p>'+guiaPilar(c.bajas[0],1)+guiaPilar(c.bajas[1],2)+'</div>';
+
+  // plan 21 días
+  var s1=PIL[c.bajas[0]],s2=PIL[c.bajas[1]];
+  var dias=['Día 1','Día 2','Día 3','Día 4','Día 5','Día 6','Día 7'];
+  function semana(ti,sub,r,ini){return '<div class="semana"><h3>'+ti+'</h3><p class="suave">'+esc(sub)+'</p>'+r.map(function(x,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(x)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Escribe tres cosas por las que hoy sientes gratitud.','Escríbele a alguien que quieres solo para decirle que te importa.','Haz 20 minutos de algo que te absorba, sin celular.','Camina al aire libre y deja que la mente descanse.','Haz algo por alguien sin esperar nada a cambio.','Anota un avance de estas tres semanas, por pequeño que sea.','Vuelve a mirar tu flor: ¿qué pétalo creció? Decide qué hábito te quedas.'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña por día</h2><p>El bienestar no cambia con grandes decisiones, sino con gestos pequeños repetidos. Cada acción toma menos de 20 minutos. Imprime esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+s1.n,s1.mide,s1.retos,1)+semana('Semana 2 · '+s2.n,s2.mide,s2.retos,8)+semana('Semana 3 · Florecer completo','Un gesto por cada pilar, para que toda la flor reciba agua.',integra,15)+'</div>';
+
+  // libros: primero los de tus pilares más bajos
+  var libros=LIBROS.slice().sort(function(a,b){function m(l){return Math.min.apply(null,l.p.map(function(p){return c.pct[p]}))}return m(a)-m(b)});
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir floreciendo</h2><p class="suave">Ordenados según tu perfil: primero los que más hablan de tus pilares por regar.</p>'+
+     libros.map(function(l){return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Toda vida tiene estaciones</h2>'+
+     '<p>Este resultado es una foto de tu momento, no una sentencia. El bienestar cambia: con las épocas, con las decisiones y con el cuidado que le das. Haberte detenido a mirar tu vida con honestidad ya es un acto de cuidado.</p>'+
+     '<p class="suave">Este test no es un diagnóstico. '+esc(AYUDA)+'</p></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu nivel de florecimiento, tu flor y tus pilares más fuertes. Solo muestra lo bueno; lo que estás regando se queda aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  return 'Mi nivel de florecimiento (Hostify Tests): '+c.nivel.n+' · '+c.indice+' de 100.\n'+
+    ORDEN_P.map(function(p){return PIL[p].n+': '+c.pct[p]}).join(' · ');
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo el contenido entre y=218 y y=H-400. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,nv=c.nivel,LIM=H-400;
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b120e');g.addColorStop(.55,'#112418');g.addColorStop(1,'#1d4a30');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,620);r.addColorStop(0,'rgba(240,139,165,.45)');r.addColorStop(1,'rgba(240,139,165,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(80,H-500,0,80,H-500,600);r2.addColorStop(0,'rgba(47,158,91,.40)');r2.addColorStop(1,'rgba(47,158,91,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#2F9E5B';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c9c9ce';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=340;fuente(36,800);espacio(6);x.fillStyle='#F08BA5';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase().slice(0,14)+' · ':'')+'MI FLORECIMIENTO'),M,y);
+
+  espacio(-3);var t=130;fuente(t,800);while(x.measureText(nv.n).width>ancho&&t>80){t-=6;fuente(t,800)}
+  x.fillStyle='#fff';y+=t+10;x.fillText(nv.n,M,y);
+
+  espacio(0);fuente(42,400);x.fillStyle='#d2d2d7';y+=10;
+  lineas(nv.tarjeta,ancho).slice(0,2).forEach(function(l){y+=58;x.fillText(l,M,y)});
+
+  // la flor: pétalos con un mínimo amable para que siempre se vea bonita
+  var fuertes=c.orden.filter(function(p){return c.pct[p]>=60}).slice(0,3),bh=150;
+  var abajo=20+60+(fuertes.length?fuertes.length*66:124)+50+bh;
+  var rmax=Math.max(150,Math.min(230,Math.floor((LIM-abajo-(y+40))/2))),rmin=Math.round(rmax*.43),fy=y+40+rmax,fx=W/2;
+  ORDEN_P.forEach(function(p,i){var L=rmin+(rmax-rmin)*Math.max(0,c.pct[p])/100,w=Math.max(46,L*.42);
+    x.save();x.translate(fx,fy);x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);
+    x.bezierCurveTo(w,-L*.3,w*.9,-L*.85,0,-L);x.bezierCurveTo(-w*.9,-L*.85,-w,-L*.3,0,0);x.closePath();
+    x.globalAlpha=.9;x.fillStyle=PIL[p].c;x.fill();x.globalAlpha=1;x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.35)';x.stroke();x.restore()});
+  x.beginPath();x.arc(fx,fy,66,0,Math.PI*2);x.fillStyle='#fff';x.fill();
+  fuente(54,800);x.textAlign='center';x.fillStyle='#227843';x.fillText(String(c.indice),fx,fy+19);x.textAlign='left';
+  y=fy+rmax+20;
+
+  // fortalezas: solo pilares de 60 o más
+  y+=60;fuente(34,800);espacio(6);x.fillStyle='#7fdca4';
+  x.fillText(fuertes.length?'MIS PILARES MÁS FUERTES':'LO QUE ESTOY CULTIVANDO',M,y);espacio(0);
+  if(fuertes.length){
+    fuertes.forEach(function(p){y+=66;
+      x.fillStyle=PIL[p].c;x.beginPath();x.arc(M+14,y-14,14,0,Math.PI*2);x.fill();
+      fuente(44,700);x.fillStyle='#fff';x.fillText(PIL[p].fuerte,M+48,y)});
+  }else{
+    fuente(42,500);x.fillStyle='#fff';
+    lineas('Cuidar mis raíces, un paso a la vez.',ancho).slice(0,2).forEach(function(l){y+=62;x.fillText(l,M,y)});
+  }
+
+  var by=Math.min(LIM-bh,y+50);x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,bh,36);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y tu vida, qué tanto florece?',M+48,by+64);
+  fuente(34,600);x.fillStyle='#F08BA5';x.fillText('Descúbrelo en '+SITIO,M+48,by+114);
+  return cv;
+}
+function nombreArchivo(){return 'mi-florecimiento.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es mi nivel de florecimiento. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';window.scrollTo(0,0);
+}
+(function(){
+  var g=cargar();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

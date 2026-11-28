@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu cronotipo: ¿alondra o búho? · Hostify Tests</title>
+<style>
+:root{--tinta:#26307A;--texto:#1d2147;--suave:#5f6480;--tenue:#868aa3;--marca:#3B4BA8;--marca2:#26307A;--marcasuave:#ECEEFB;
+ --sol:#F2A541;--solsuave:#fdf1e1;--sol2:#b8711a;
+ --fondo:#f5f6fb;--linea:#e3e5f0;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#b8711a;--ambarsuave:#fcf1e2;
+ --rojo:#c8553d;--rojosuave:#fbece8;--azul:#3B4BA8;--azulsuave:#ECEEFB;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{color:var(--tinta)}
+.hero{background:radial-gradient(circle at 88% 115%,rgba(242,165,65,.6),rgba(242,165,65,0) 48%),linear-gradient(160deg,#0b1034 0%,#1a2262 52%,#3B4BA8 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c6cae6;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--sol);border-radius:2px;display:inline-block}
+.hero h1{color:#fff;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--sol)}
+.hero p{color:#cdd1ec;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#aab0d6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sol2);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem;color:var(--tinta)}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfbfe;color:var(--texto)}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fbfbfe;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--sol));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem;color:var(--tinta)}
+.nota{font-size:.88rem;color:var(--suave);margin:-.6rem 0 1rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfbfe;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.horas button{border:1px solid var(--linea);background:#fbfbfe;border-radius:14px;padding:.7rem .3rem;font-size:.9rem;line-height:1.25}
+.horas button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfbfe;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.88}
+/* resultado */
+.res-hero{background:linear-gradient(160deg,#0b1034 0%,#1a2262 60%,#2c3a92 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:var(--sol);opacity:.45;filter:blur(55px)}
+.res-hero .ceja{color:var(--sol)}
+.res-hero h2{color:#fff;font-size:clamp(1.9rem,7vw,2.6rem);margin-bottom:.2rem;position:relative;z-index:1}
+.res-hero .clasico{color:#aab0d6;font-size:.9rem;position:relative;z-index:1}
+.res-hero .lema{color:#e1e4f6;font-size:1.05rem;max-width:560px;position:relative;z-index:1;margin-top:.6rem}
+.eje{position:relative;z-index:1;margin-top:1.3rem;max-width:520px}
+.eje .linea{height:12px;border-radius:99px;background:linear-gradient(90deg,#F2A541 0%,#f6c983 25%,#8f98d6 55%,#3B4BA8 78%,#0b1034 100%);border:1px solid rgba(255,255,255,.25);position:relative}
+.eje .punto{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+.eje .ext{display:flex;justify-content:space-between;font-size:.78rem;color:#cdd1ec;margin-top:.45rem}
+.cita{border-left:3px solid var(--sol);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;color:var(--tinta)}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--solsuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.8rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.edad{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.edad b{color:var(--tinta)}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste.tres{grid-template-columns:repeat(3,1fr)}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;line-height:1.3;margin-bottom:.25rem}
+.contraste strong{font-size:1.15rem;color:var(--tinta)}
+.agenda{margin-top:.6rem}
+.franja{display:grid;grid-template-columns:12.5rem 1fr;gap:.9rem;padding:.75rem 0;border-bottom:1px dashed var(--linea)}
+.franja:last-child{border-bottom:0}
+.franja .hora{font-weight:700;color:var(--tinta);font-size:.95rem;line-height:1.35}
+.franja .hora span{white-space:nowrap}
+.franja .hora small{display:block;font-weight:600;color:var(--sol2);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.franja p{font-size:.94rem}
+.ayuda li::marker{color:var(--verde)}
+.dana li::marker{color:var(--rojo)}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(20,24,70,.25);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:inherit}
+@media(max-width:600px){.grid2,.contraste,.contraste.tres{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}.horas{grid-template-columns:repeat(3,1fr)}.franja{grid-template-columns:1fr;gap:.2rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Bienestar y energía</div>
+    <h1>Tu cronotipo: ¿<em>alondra</em> o búho?</h1>
+    <p>Descubre a qué hora está programado tu cuerpo para pensar, moverse, conversar y dormir, y qué tanto choca tu reloj interno con el horario que te toca vivir.</p>
+    <div class="stats">
+      <div><b>38</b><span>preguntas</span></div>
+      <div><b>9–11 min</b><span>de respuesta</span></div>
+      <div><b>5</b><span>cronotipos</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Tu energía no es cuestión de carácter. Es cuestión de reloj.</h2>
+    <p>Todas las personas traemos un reloj biológico que decide cuándo nos da sueño, cuándo pensamos mejor y cuándo se nos acaba la energía. Unas vienen programadas para el amanecer, otras para la noche, y la mayoría queda en algún punto intermedio.</p>
+    <p>El test tiene cuatro partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>Tu horario real:</b> a qué horas duermes y te levantas en días de trabajo y en días libres.</li>
+      <li><b>Tu reloj interno:</b> 12 preguntas sobre tus horas preferidas y tus picos de energía.</li>
+      <li><b>Tu sueño y tus hábitos:</b> 13 afirmaciones sobre luz, pantallas, cafeína y rutinas.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías.</li>
+    </ul>
+    <p>Responde pensando en las <b>últimas cuatro semanas</b>, en un periodo normal (sin vacaciones, viajes ni un bebé recién nacido).</p>
+    <p class="suave">Se basa en la investigación sobre matutinidad y vespertinidad de Jim Horne y Olov Östberg (1976) y en el trabajo del cronobiólogo Till Roenneberg sobre el desfase social, ese «jet lag» que vivimos cuando nuestro horario de trabajo no coincide con nuestro reloj. Todas las preguntas son propias de Hostify Tests.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name" maxlength="30">
+    </div>
+    <div class="campo">
+      <span class="lab">Tu horario principal</span>
+      <div class="chips" id="horarios"></div>
+    </div>
+    <div class="campo">
+      <span class="lab">En tu casa vives con <span class="suave" style="font-weight:400">(marca todas las que apliquen)</span></span>
+      <div class="chips" id="casa"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Este test es una herramienta de autoconocimiento, no un diagnóstico médico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU CRONOTIPO: ¿ALONDRA O BÚHO? · Hostify Tests
+   Modelo: matutinidad–vespertinidad (Horne y Östberg, 1976) y desfase
+   social (Roenneberg). Todas las preguntas son de redacción propia.
+   Fuentes que se contrastan:
+   1) Horario real: horas de dormir y despertar en días de trabajo y libres.
+      Da el punto medio del sueño, la duración y el desfase social.
+   2) Preferencias: 6 preguntas de horas preferidas + 6 afirmaciones (1–5).
+   3) 8 escenarios de la vida real (4 opciones).
+   Además: 5 afirmaciones de calidad de sueño y 8 de hábitos.
+   Índice de matutinidad (0 = búho extremo, 100 = alondra extrema):
+   55 % preferencias + 25 % reloj de días libres + 20 % escenarios.
+   ===================================================================== */
+
+var ESCALA = [null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var SITIO = 'hostifycol.netlify.app';
+
+var HORARIOS = [{id:'temprano',n:'Fijo y temprano (empiezo antes de las 8 a. m.)'},{id:'estandar',n:'Fijo, de oficina o de estudio'},
+ {id:'turnos',n:'Por turnos o rotativo'},{id:'flexible',n:'Flexible o independiente'},{id:'cuidado',n:'En casa, cuidando a otras personas'}];
+var CASA = [{id:'pareja',n:'Pareja'},{id:'ninos',n:'Niños menores de 12'},{id:'adoles',n:'Adolescentes'},{id:'otros',n:'Otras personas adultas'},{id:'nadie',n:'Vivo sin compañía'}];
+
+/* ---------- formato de horas (h en horas; 24+ = madrugada del día siguiente) ---------- */
+function fmt(h){
+  var r=Math.round(h*2)/2;r=((r%24)+24)%24;
+  var hh=Math.floor(r),mm=r-hh>0?'30':'00';
+  if(hh===12&&mm==='00')return '12:00 m.';
+  var suf=hh<12?'a. m.':'p. m.';
+  return (hh%12||12)+':'+mm+' '+suf;
+}
+function franja(a,b){return fmt(a)+' – '+fmt(b)}
+function durTxt(h){var t=Math.round(h*4)/4,hh=Math.floor(t),mm=Math.round((t-hh)*60);return hh+' h'+(mm?' '+mm+' min':'')}
+
+/* opciones de hora */
+var OP_DORMIR=[];for(var _v=21;_v<=28;_v+=.5)OP_DORMIR.push({v:_v,n:_v===21?'9:00 p. m. o antes':(_v===28?'4:00 a. m. o después':fmt(_v))});
+var OP_DESP=[];for(var _w=4.5;_w<=12.5;_w+=.5)OP_DESP.push({v:_w,n:_w===4.5?'4:30 a. m. o antes':(_w===12.5?'12:30 p. m. o después':fmt(_w))});
+var OP_DIAS=[{v:0,n:'Ninguno: no tengo horario fijo'},{v:2,n:'1 o 2 días'},{v:4,n:'3 o 4 días'},{v:5,n:'5 días'},{v:6,n:'6 o 7 días'}];
+
+/* ---------- Parte 1: horario real ---------- */
+var TIEMPOS = [
+ {k:'t0',tipo:'opc',ops:OP_DIAS,t:'¿Cuántos días a la semana tienes que levantarte a una hora fija por trabajo, estudio u obligaciones?'},
+ {k:'t1',tipo:'hora',ops:OP_DORMIR,t:'En esos días de obligación, ¿a qué hora te duermes normalmente?',nota:'No la hora en que te metes a la cama, sino cuando de verdad te duermes. Si no tienes horario fijo, piensa en tu día más típico.'},
+ {k:'t2',tipo:'hora',ops:OP_DESP,t:'Y en esos mismos días, ¿a qué hora te despiertas?'},
+ {k:'t3',tipo:'hora',ops:OP_DORMIR,t:'En tus días libres, cuando al otro día no tienes que madrugar, ¿a qué hora te duermes?',nota:'Piensa en un fin de semana normal, sin fiestas ni planes especiales.'},
+ {k:'t4',tipo:'hora',ops:OP_DESP,t:'Y en esos días libres, si nadie te despierta, ¿a qué hora te levantas?'}
+];
+
+/* ---------- Parte 2: tu reloj interno ----------
+   Preferencias: cada opción trae m (1 = muy matutino, 0 = muy nocturno). */
+var PREF = [
+ {k:'p0',t:'Imagina un día totalmente libre, sin alarma ni compromisos, después de haber dormido bien. ¿A qué hora te provocaría levantarte?',o:[
+  {m:1,t:'Antes de las 6:00 a. m.'},{m:.75,t:'Entre las 6:00 y las 7:30 a. m.'},{m:.5,t:'Entre las 7:30 y las 9:00 a. m.'},{m:.25,t:'Entre las 9:00 y las 10:30 a. m.'},{m:0,t:'Después de las 10:30 a. m.'}]},
+ {k:'p1',t:'Si nadie te esperara al otro día, ¿a qué hora te irías a la cama con gusto?',o:[
+  {m:1,t:'Antes de las 9:30 p. m.'},{m:.75,t:'Entre las 9:30 y las 11:00 p. m.'},{m:.5,t:'Entre las 11:00 p. m. y las 12:30 a. m.'},{m:.25,t:'Entre las 12:30 y las 2:00 a. m.'},{m:0,t:'Después de las 2:00 a. m.'}]},
+ {k:'p2',t:'¿En qué momento del día sientes la cabeza más clara y rápida?',o:[
+  {m:1,t:'Apenas me levanto y hasta media mañana.'},{m:.7,t:'Al final de la mañana.'},{m:.4,t:'A media tarde, después de almuerzo.'},{m:.2,t:'Al anochecer.'},{m:0,t:'Tarde en la noche, cuando todo el mundo duerme.'}]},
+ {k:'p3',t:'Tienes un examen o una presentación exigente de dos horas y puedes escoger el turno. ¿Cuál eliges?',o:[
+  {m:1,t:'De 7:00 a 9:00 a. m.'},{m:.67,t:'De 10:00 a. m. a 12:00 m.'},{m:.33,t:'De 2:00 a 4:00 p. m.'},{m:0,t:'De 7:00 a 9:00 p. m.'}]},
+ {k:'p4',t:'Alguien te propone hacer deporte juntos dos veces por semana y te deja escoger la hora. ¿Cuál te sale mejor?',o:[
+  {m:1,t:'6:00 a. m.: me encanta empezar el día así.'},{m:.6,t:'12:00 m., a la hora del almuerzo.'},{m:.3,t:'6:00 p. m., al salir del trabajo o del estudio.'},{m:0,t:'9:00 p. m. o más tarde.'}]},
+ {k:'p5',t:'Si durante un mes te tocara despertarte todos los días a las 5:00 a. m., ¿cómo crees que te iría?',o:[
+  {m:1,t:'Sin problema: casi es mi hora.'},{m:.67,t:'Me costaría la primera semana y después me acomodaría.'},{m:.33,t:'Lo lograría, pero pasaría el mes con sueño.'},{m:0,t:'Sería una tortura; mi cuerpo no funcionaría.'}]}
+];
+/* Afirmaciones de reloj (r = indica vespertinidad, se invierte) */
+var RELOJ = [
+ {k:'l0',t:'Me despierto antes de que suene la alarma y me levanto sin pelear con ella.'},
+ {k:'l1',r:1,t:'En la noche me llega una segunda energía y se me ocurren mis mejores ideas.'},
+ {k:'l2',t:'En las primeras horas de la mañana rindo más que en el resto del día.'},
+ {k:'l3',r:1,t:'Aplazo la alarma varias veces antes de lograr levantarme.'},
+ {k:'l4',t:'Hacia las 9 o 10 de la noche siento que mi cuerpo ya pide cama.'},
+ {k:'l5',r:1,t:'Desayunar temprano me cuesta: a esa hora no me entra la comida.'}
+];
+
+/* ---------- Parte 3: sueño y hábitos (r = se puntúa al revés) ---------- */
+var SUENO = [
+ {k:'q0',a:'sueno',r:1,t:'Me demoro más de media hora en conciliar el sueño.',bien:'Te duermes rápido al acostarte.',mal:'Te cuesta conciliar el sueño.'},
+ {k:'q1',a:'sueno',r:1,t:'Me despierto en la madrugada y me cuesta volver a dormir.',bien:'Tu sueño es continuo durante la noche.',mal:'Te despiertas de madrugada y te cuesta volver a dormir.'},
+ {k:'q2',a:'sueno',t:'Me levanto con la sensación de que el sueño sí me recargó.',bien:'Te levantas con la batería cargada.',mal:'Te levantas sin sentir que el sueño te recargó.'},
+ {k:'q3',a:'sueno',r:1,t:'Me gana el sueño en momentos en que necesito estar alerta (reuniones, clases, manejando).',bien:'Te mantienes alerta durante el día.',mal:'El sueño te gana cuando necesitas estar alerta.'},
+ {k:'q4',a:'sueno',r:1,t:'Siento que vivo con deuda de sueño: entre semana duermo menos de lo que necesito.',bien:'Duermes lo que necesitas entre semana.',mal:'Vives con deuda de sueño entre semana.'}
+];
+var HABITOS = [
+ {k:'h0',a:'luz',t:'En la primera hora después de levantarme recibo luz natural (salgo, abro cortinas, camino afuera).',bien:'Recibes luz natural apenas te levantas.',mal:'Casi no recibes luz natural en la primera hora del día.'},
+ {k:'h1',a:'luz',t:'Paso un buen rato del día al aire libre o cerca de una ventana con luz del sol.',bien:'Pasas tiempo con luz del sol durante el día.',mal:'Pasas el día casi sin luz natural.'},
+ {k:'h2',a:'pantallas',r:1,t:'En la última hora antes de dormir estoy con el celular, el computador o la televisión.',bien:'Sueltas las pantallas antes de dormir.',mal:'Usas pantallas en la última hora antes de dormir.'},
+ {k:'h3',a:'pantallas',r:1,t:'Me duermo con el celular en la mano o lo reviso si me despierto en la noche.',bien:'El celular no duerme contigo.',mal:'El celular está en la cama o lo revisas de madrugada.'},
+ {k:'h4',a:'estimulantes',r:1,t:'Tomo café, té negro, gaseosa con cafeína o bebidas energizantes después de las 2:00 p. m.',bien:'Cortas la cafeína temprano.',mal:'Tomas cafeína después de las 2:00 p. m.'},
+ {k:'h5',a:'estimulantes',r:1,t:'Como pesado o tomo alcohol en las dos o tres horas antes de dormir.',bien:'Cenas liviano y sin alcohol antes de dormir.',mal:'Cenas pesado o tomas alcohol cerca de la hora de dormir.'},
+ {k:'h6',a:'regularidad',t:'Me acuesto y me levanto más o menos a la misma hora casi todos los días.',bien:'Tienes horarios de sueño regulares.',mal:'Tus horarios de sueño cambian mucho de un día a otro.'},
+ {k:'h7',a:'regularidad',t:'Tengo una rutina para cerrar el día (bajar luces, ducharme, leer) que le avisa a mi cuerpo que viene el sueño.',bien:'Tienes una rutina de cierre que prepara tu cuerpo.',mal:'No tienes una rutina que le avise a tu cuerpo que viene el sueño.'}
+];
+
+/* ---------- Parte 4: 8 escenarios (m: 1 alondra … 0 búho) ---------- */
+var ESCENARIOS = [
+ {k:'e0',t:'Es sábado, no tienes nada planeado y son las 7:00 a. m.',o:[
+  {m:.67,t:'Me despierto, remoloneo un rato y me levanto hacia las 8.'},
+  {m:0,t:'¿Las 7? Me acosté hace poco; nadie me ve antes del mediodía.'},
+  {m:1,t:'Llevo un rato con los ojos abiertos; me levanto, hago café y aprovecho la mañana.'},
+  {m:.33,t:'Sigo en el quinto sueño; me levanto pasadas las 9 o las 10.'}]},
+ {k:'e1',t:'Te invitan a una fiesta que empieza a las 10:00 p. m. y va hasta las 3:00 a. m.',o:[
+  {m:.33,t:'Llego y aguanto hasta el final sin problema.'},
+  {m:1,t:'Voy un rato corto o no voy: a esa hora ya no doy más.'},
+  {m:0,t:'Es mi hora: llego con toda y estoy entre las últimas personas en irse.'},
+  {m:.67,t:'Voy y me quedo hasta la 1:00; después el cuerpo me pide cama.'}]},
+ {k:'e2',t:'Tienes que entregar mañana un trabajo importante y todavía te falta bastante.',o:[
+  {m:1,t:'Me acuesto temprano y madrugo a las 4 o 5 para terminarlo con la cabeza fresca.'},
+  {m:0,t:'Trasnocho: entre las 11 de la noche y las 3 de la mañana es cuando más rindo.'},
+  {m:.67,t:'Lo adelanto en la tarde y lo termino temprano en la noche.'},
+  {m:.33,t:'Lo hago después de comida, hasta la medianoche.'}]},
+ {k:'e3',t:'En tu trabajo o en tu grupo de estudio proponen que la reunión semanal sea a las 7:00 a. m.',o:[
+  {m:.33,t:'Voy, pero a esa hora no me van a sacar una buena idea.'},
+  {m:.67,t:'Me sirve, aunque preferiría a las 9.'},
+  {m:0,t:'Propongo moverla para la tarde; a las 7 no soy persona.'},
+  {m:1,t:'¡Excelente! Es cuando mejor pienso.'}]},
+ {k:'e4',t:'Tu vuelo sale a las 6:00 a. m. y tienes que estar en el aeropuerto a las 4:00.',o:[
+  {m:0,t:'Prefiero no dormir: trasnocho de una vez y duermo en el avión.'},
+  {m:.67,t:'Me cuesta levantarme, pero me activo rápido.'},
+  {m:1,t:'Me levanto a las 3:00 sin drama; hasta me gusta la madrugada.'},
+  {m:.33,t:'Me levanto, pero ando en modo zombi hasta el mediodía.'}]},
+ {k:'e5',t:'Son las 10:30 p. m. de un martes y la serie que estás viendo está buenísima.',o:[
+  {m:.67,t:'Veo un capítulo más y apago.'},
+  {m:1,t:'No me entero: a esa hora ya me ganó el sueño.'},
+  {m:.33,t:'Veo dos o tres más; tengo energía de sobra.'},
+  {m:0,t:'Me la termino. La noche es mía.'}]},
+ {k:'e6',t:'Por un mes puedes escoger tu horario de trabajo o de estudio. ¿Cuál eliges?',o:[
+  {m:.33,t:'De 11:00 a. m. a 7:00 p. m.'},
+  {m:1,t:'De 6:00 a. m. a 2:00 p. m.'},
+  {m:0,t:'De 2:00 a 10:00 p. m.'},
+  {m:.67,t:'De 8:00 a. m. a 5:00 p. m.'}]},
+ {k:'e7',t:'Un domingo te despiertas sin alarma. ¿Qué es lo primero que te provoca?',o:[
+  {m:.33,t:'Quedarme un buen rato en la cama, sin prisa por arrancar.'},
+  {m:.67,t:'Un desayuno tranquilo y empezar el día con calma.'},
+  {m:0,t:'Seguir durmiendo: lo primero es recuperar la semana.'},
+  {m:1,t:'Salir a caminar, entrenar u organizar la casa de una vez.'}]}
+];
+
+/* ---------- orden de presentación ---------- */
+var PASOS = [];
+TIEMPOS.forEach(function(q){PASOS.push({parte:'Parte 1 · Tu horario real',q:q,tipo:q.tipo})});
+for(var _i=0;_i<6;_i++){PASOS.push({parte:'Parte 2 · Tu reloj interno',q:PREF[_i],tipo:'pref'});PASOS.push({parte:'Parte 2 · Tu reloj interno',q:RELOJ[_i],tipo:'likert'})}
+[SUENO[0],HABITOS[0],SUENO[1],HABITOS[2],SUENO[2],HABITOS[4],SUENO[3],HABITOS[6],SUENO[4],HABITOS[1],HABITOS[3],HABITOS[5],HABITOS[7]].forEach(function(q){PASOS.push({parte:'Parte 3 · Tu sueño y tus hábitos',q:q,tipo:'likert'})});
+ESCENARIOS.forEach(function(q){PASOS.push({parte:'Parte 4 · Situaciones reales',q:q,tipo:'esc'})});
+var TOTAL = PASOS.length; // 38
+
+/* ---------- los cinco cronotipos ---------- */
+var ORDEN_TIPOS = ['AL','MI','CO','LE','BU'];
+var TIPOS = {
+ AL:{n:'Alondra',art:'una alondra',clasico:'Cronotipo matutino definido',dir:'manana',
+  lema:'Tu cerebro amanece antes que el sol: las mañanas son tu superpoder.',
+  tarjeta:'Mis mañanas son mi superpoder: amanezco con la cabeza clara y lista para crear.',
+  desc:['Tu reloj interno corre adelantado frente al de la mayoría. Te despiertas con facilidad, muchas veces antes de la alarma, y tus primeras horas son las más lúcidas del día. Solo una parte pequeña de la población tiene un reloj tan temprano como el tuyo.',
+   'El mundo suele premiar este patrón: colegios, oficinas y bancos abren temprano y tú llegas con la batería llena. Tu reto aparece al final del día. Cuando el resto se anima, a ti se te acaba la energía, y los planes nocturnos, las reuniones tarde o los trasnochos te cobran caro durante varios días.',
+   'Ser alondra no es una virtud moral ni un hábito que te inventaste: tiene una base genética fuerte y cambia con la edad. Lo que sí depende de ti es organizar el día para poner lo difícil temprano y proteger tus noches.'],
+  fortalezas:['Rindes al máximo cuando la mayoría apenas arranca.','Encajas con naturalidad en los horarios típicos de estudio y trabajo.','Te cuesta menos sostener hábitos matutinos como el ejercicio o la lectura.','Sueles vivir con poco desfase entre semana y fin de semana.'],
+  riesgos:['Forzarte a trasnochar por compromisos sociales y pagarlo días después.','Un bajón fuerte al final de la tarde: malas decisiones si dejas lo importante para esa hora.','Despertarte demasiado temprano, antes de haber completado tu sueño.','Juzgar como flojas a las personas nocturnas que te rodean.'],
+  ayuda:['Luz natural apenas te levantas y una tarde con algo de sol para no despertarte demasiado temprano.','Poner las tareas de concentración antes del mediodía.','Defender tu hora de dormir como defiendes tu hora de despertar.','Una siesta corta, de 20 minutos, después de almuerzo si dormiste poco.'],
+  dana:['Planes que empiezan a las 9 de la noche varias veces por semana.','Dejar para la tarde las decisiones o conversaciones importantes.','Pantallas brillantes de noche que retrasan un sueño que ya es corto.','Querer recuperar sueño durmiendo hasta tarde el fin de semana.']},
+ MI:{n:'Mirla',art:'una mirla',clasico:'Cronotipo matutino moderado',dir:'manana',
+  lema:'Te inclinas hacia la mañana sin irte al extremo: un reloj flexible con ventaja temprana.',
+  tarjeta:'Me inclino hacia la mañana: mi mejor versión aparece temprano y me adapto con facilidad.',
+  desc:['Como la mirla que empieza a cantar antes de que aclare, te activas temprano, pero sin la rigidez de una alondra pura. Tus mejores horas suelen ir de media mañana al mediodía, y puedes estirar la noche de vez en cuando sin desarmarte.',
+   'Este perfil tiene una gran ventaja: el horario típico de estudio y trabajo te queda casi a la medida. Tu riesgo es confiarte. Como te adaptas bien, es fácil ir recortando sueño poco a poco hasta acumular una deuda que no se nota… hasta que se nota.',
+   'Tu tarea es aprovechar la mañana para lo exigente, dejar la tarde para lo mecánico y lo social, y no dejar que el celular te robe la hora de dormir.'],
+  fortalezas:['Flexibilidad: te acomodas a planes tempranos y a algunos nocturnos.','Buen rendimiento en horarios estándar de estudio y trabajo.','Facilidad para crear rutinas de mañana.','Te recuperas rápido después de una noche corta.'],
+  riesgos:['Acumular deuda de sueño porque «aguantas».','Usar café para tapar el cansancio en vez de dormir más.','Desperdiciar tu ventaja matutina llenando la mañana de correos y chats.','Que la noche se alargue con pantallas sin darte cuenta.'],
+  ayuda:['Bloquear tus dos mejores horas de la mañana para lo más importante.','Una hora fija de despertar, también el fin de semana.','Ejercicio temprano o a media mañana.','Bajar luces y pantallas una hora antes de dormir.'],
+  dana:['Reuniones y chats que se comen tus mejores horas de la mañana.','Cafeína después de almuerzo para pasar el bajón de la tarde.','Fines de semana con dos o tres horas más de sueño que descuadran el lunes.','Llevar el trabajo a la cama.']},
+ CO:{n:'Colibrí',art:'un colibrí',clasico:'Cronotipo intermedio',dir:'centro',
+  lema:'Ni madrugada extrema ni trasnocho: tu reloj se mueve con el día y se adapta como pocos.',
+  tarjeta:'Mi reloj se adapta como pocos: rindo de día y me acomodo a lo que la vida pida.',
+  desc:['La mayoría de las personas está en este punto medio, y tú también. Como el colibrí, que se mueve de flor en flor durante todo el día, tu energía es bastante pareja: no te mata madrugar de vez en cuando ni te derrumba una noche larga.',
+   'Tu curva típica sube hacia media mañana, baja después de almuerzo y repunta al final de la tarde. Conocerla te permite poner cada tarea donde mejor sale: lo analítico arriba, lo mecánico en el bajón y lo social al final del día.',
+   'El riesgo del colibrí es que, como se adapta a todo, termina sin horario propio. Se deja llevar por el trabajo, la familia o las pantallas, y su reloj se va corriendo hacia la noche sin que lo note. La regularidad es tu mejor aliada.'],
+  fortalezas:['Gran capacidad de adaptación a horarios distintos.','Energía bastante estable durante el día.','Puedes coordinarte fácil con personas madrugadoras y nocturnas.','Te cuesta poco ajustar el reloj después de un viaje o un trasnocho.'],
+  riesgos:['No tener horarios fijos y vivir «al vaivén».','Que las pantallas de la noche corran tu reloj hacia el lado búho.','Subestimar el bajón de después de almuerzo y poner ahí lo más difícil.','Dormir menos de lo que necesitas porque «igual funcionas».'],
+  ayuda:['Una hora fija de despertar casi todos los días.','Luz natural en la mañana y algo de sol a mediodía.','Poner lo analítico a media mañana y lo creativo al final de la tarde.','Un ritual sencillo de cierre del día.'],
+  dana:['Trasnochos de fin de semana que te dejan con jet lag el lunes.','Pantallas en la cama.','Café de la tarde para sostener el ritmo.','Horarios de comida muy cambiantes.']},
+ LE:{n:'Lechuza',art:'una lechuza',clasico:'Cronotipo nocturno moderado',dir:'noche',
+  lema:'Tu energía despierta con la tarde y brilla al anochecer, aunque todavía puedes negociar con la mañana.',
+  tarjeta:'Mi energía despierta con la tarde y brilla al anochecer.',
+  desc:['Tu reloj está corrido hacia la noche, pero sin llegar al extremo. Las mañanas te cuestan, sobre todo la primera hora, y tu mente se enciende de verdad después del mediodía. Al final de la tarde y en la noche temprana estás en tu mejor momento.',
+   'Vivir con un horario temprano te obliga a funcionar unas horas antes de que tu cuerpo esté listo. Por eso es común que entre semana duermas menos de lo que necesitas y que el fin de semana el cuerpo te cobre esa deuda durmiendo hasta tarde.',
+   'La buena noticia es que tu reloj todavía es negociable. Con luz fuerte en la mañana, noches más oscuras y horarios regulares puedes adelantarlo un poco y vivir con mucho menos cansancio, sin dejar de aprovechar tu energía de la tarde.'],
+  fortalezas:['Mucha energía y foco en la tarde, cuando otros se apagan.','Buena capacidad para trabajos creativos y para planes nocturnos.','Te adaptas mejor que un búho a los horarios estándar.','Aguantas bien jornadas largas que terminan tarde.'],
+  riesgos:['Funcionar entre semana con sueño atrasado.','Tomar decisiones importantes en la primera hora del día, tu peor momento.','Que el celular de la noche siga corriendo tu reloj.','Usar café de tarde para compensar y dormir peor.'],
+  ayuda:['Salir a la luz del día en la primera hora, aunque sea 15 minutos.','Programar lo más exigente desde el final de la mañana.','Luces bajas y cálidas desde una hora antes de dormir.','Hacer ejercicio al final de la tarde.'],
+  dana:['La primera hora del día llena de pantallas y sin luz natural.','Dormir hasta el mediodía los fines de semana.','Cafeína después de las 2:00 p. m.','Reuniones difíciles a primera hora.']},
+ BU:{n:'Búho',art:'un búho',clasico:'Cronotipo nocturno definido',dir:'noche',
+  lema:'Tu cerebro se enciende cuando el mundo se apaga: la noche es tu territorio.',
+  tarjeta:'Mi cerebro se enciende cuando el mundo se apaga: de noche soy pura claridad.',
+  desc:['Tu reloj interno va retrasado frente al horario social. No es pereza ni falta de disciplina: la investigación en cronobiología muestra que el cronotipo tiene una base genética fuerte y que en los relojes nocturnos la hormona del sueño, la melatonina, sube más tarde. Tu cuerpo, literalmente, pide la noche.',
+   'El problema no es ser búho; es vivir con horario de alondra. Cuando la alarma suena a las 5 o a las 6, tu cuerpo todavía está en plena noche biológica. Es lo que Till Roenneberg llamó desfase social: un jet lag sin viajar que se asocia con más cansancio, más café, peor ánimo y más antojos.',
+   'La luz es el volante de tu reloj. Luz fuerte en la mañana y oscuridad de verdad en la noche pueden adelantarlo en pocas semanas, sin que dejes de ser quien eres. Y cuando puedes escoger horario, tu creatividad y tu foco nocturno son una ventaja real.'],
+  fortalezas:['Foco profundo y creatividad cuando el resto ya se apagó.','Gran energía al final del día y en las noches.','Facilidad para trabajos o proyectos que piden horas tranquilas.','Resistencia en planes y jornadas que terminan tarde.'],
+  riesgos:['Desfase social alto: semana con sueño atrasado y fines de semana de recuperación.','Que te juzguen (o te juzgues) como una persona perezosa.','Alargar la noche con pantallas y correr todavía más tu reloj.','Depender del café y del azúcar para sobrevivir a las mañanas.'],
+  ayuda:['Luz del día en los primeros 30 minutos después de levantarte.','Oscuridad de verdad en la noche: luces bajas y celular lejos de la cama.','Proteger tus horas de la tarde y la noche temprana para lo creativo.','Buscar, cuando sea posible, horarios de trabajo o estudio más tardíos.'],
+  dana:['Mañanas en penumbra y tardes encerradas sin luz natural.','Dormir hasta el mediodía el fin de semana: el lunes vuelve el jet lag.','Pantallas brillantes hasta la madrugada.','Cafeína y bebidas energizantes por la tarde.']}
+};
+/* Franjas del día ideal: horas desde el despertar natural */
+var FRANJAS = {
+ AL:{pensar:[1.5,4.5],mec:[6.5,8.5],ideas:[10,12],ejer:[.5,2],hablar:[2,5]},
+ MI:{pensar:[2,5],mec:[7,9],ideas:[10,12],ejer:[1,2.5],hablar:[2.5,5.5]},
+ CO:{pensar:[3,6],mec:[7,9],ideas:[10.5,12.5],ejer:[9,10.5],hablar:[3,6]},
+ LE:{pensar:[4,7],mec:[2,3.5],ideas:[.5,2],ejer:[9,10.5],hablar:[5,8]},
+ BU:{pensar:[5,8],mec:[2,3.5],ideas:[.5,2],ejer:[9.5,11],hablar:[6,9]}
+};
+
+/* ---------- las seis áreas ---------- */
+var LIBROS = {
+ walker:{t:'Por qué dormimos: la nueva ciencia del sueño',a:'Matthew Walker',d:'Un neurocientífico explica qué hace el sueño por tu memoria, tu ánimo y tu salud, y por qué la cafeína, el alcohol y las pantallas lo sabotean.'},
+ pink:{t:'¿Cuándo? La ciencia de encontrar el momento preciso',a:'Daniel H. Pink',d:'Cómo la hora del día cambia tu rendimiento y tu ánimo: picos, bajones y repuntes, y cómo organizar tu día según tu cronotipo.'},
+ roenneberg:{t:'Internal Time: Chronotypes, Social Jet Lag, and Why You’re So Tired',a:'Till Roenneberg',d:'El cronobiólogo que acuñó el término «desfase social» explica, con casos reales, por qué los relojes internos son distintos. Está en inglés; hasta donde sabemos no tiene edición en español.'}
+};
+var ORDEN_AREAS = ['sueno','sincronia','luz','pantallas','estimulantes','regularidad'];
+var AREA = {
+ sueno:{n:'Calidad de sueño',c:'#3B4BA8',libro:'walker',
+  mide:'Qué tan fácil te duermes, si tu sueño es continuo, si duermes las horas que necesitas y si te levantas con la batería cargada.',
+  importa:'Mientras duermes, el cerebro guarda lo que aprendiste, regula las emociones y hace mantenimiento. Dormir poco de forma crónica se asocia con peor memoria, más irritabilidad, más antojos y más riesgo de enfermedades. La mayoría de las personas adultas necesita entre 7 y 9 horas.',
+  practicas:['Calcula tu hora de dormir hacia atrás: tu hora de levantarte menos 8 horas, más 15 minutos para conciliar.','Si llevas 20 minutos en la cama sin dormir, levántate, haz algo tranquilo con luz baja y vuelve cuando te dé sueño.','Habitación oscura, fresca y silenciosa. La cama es para dormir, no para trabajar ni para ver series.'],
+  evita:'Compensar las malas noches con siestas largas al final de la tarde o con más café después de almuerzo.',
+  retos:['Anota a qué hora te acostaste, cuánto te demoraste en dormirte y cómo te levantaste. Hazlo toda la semana.','Calcula tu hora de dormir (hora de levantarte menos 8 horas) y pon una alarma 30 minutos antes.','Oscurece tu cuarto: tapa las lucecitas de los aparatos y usa antifaz si entra luz de la calle.','Si a los 20 minutos no te has dormido, levántate y lee con luz baja hasta que te dé sueño.','Cuarto fresco, cobija liviana y una ducha tibia antes de acostarte.','Nada de siestas después de las 3:00 p. m.','Revisa tu registro: ¿qué noches dormiste mejor y qué hiciste distinto ese día?']},
+ sincronia:{n:'Sincronía horaria',c:'#7a5cc2',libro:'roenneberg',
+  mide:'Qué tanto se parece tu horario de sueño en días de trabajo y en días libres. Es lo contrario del desfase social.',
+  importa:'Cuando entre semana duermes con un horario y el fin de semana con otro, tu cuerpo vive como si viajara de zona horaria cada viernes y volviera cada lunes. Roenneberg encontró que este desfase social es muy común y que se asocia con más cansancio, más consumo de cafeína y alcohol y peor salud metabólica.',
+  practicas:['Escoge una hora de levantarte que puedas sostener los siete días, con máximo una hora de diferencia en los días libres.','En vez de dormir hasta tarde el fin de semana, acuéstate un poco más temprano entre semana.','Si tu horario de trabajo choca mucho con tu reloj, mira si puedes negociar una entrada más tarde o trabajo remoto algunos días.'],
+  evita:'Las «maratones de recuperación» del sábado y el domingo: se sienten bien, pero el lunes vuelve el jet lag.',
+  retos:['Anota a qué hora te duermes y te despiertas cada día, también los días libres.','Escoge una hora de levantarte que puedas sostener los siete días, con máximo una hora de diferencia.','La noche antes de un día libre, no te acuestes más de una hora después de lo habitual.','En tu próximo día libre, levántate a tu hora escogida. Si hace falta, siesta de 20 minutos al mediodía.','En tu día libre, desayuna con luz natural, afuera o junto a una ventana.','La noche antes de volver a la rutina, come temprano y apaga luces a tu hora de semana.','Calcula de nuevo tu desfase: compara el punto medio de tu sueño en días libres y en días de trabajo.']},
+ luz:{n:'Luz de día',c:'#e0952f',libro:'roenneberg',
+  mide:'Cuánta luz natural recibe tu cuerpo, sobre todo en la mañana.',
+  importa:'La luz es la señal más poderosa para tu reloj interno. La luz de la mañana lo adelanta y te da energía; la luz brillante de la noche lo atrasa. Afuera, incluso en un día nublado, hay muchísima más luz que dentro de una oficina o de la casa.',
+  practicas:['Sal a la luz del día en los primeros 30 minutos después de levantarte: 15 minutos bastan para empezar.','Trabaja o estudia cerca de una ventana siempre que puedas.','Haz al menos una pausa al aire libre a mediodía.'],
+  evita:'Pasar la mañana en penumbra y luego llenar la noche de luz blanca y pantallas.',
+  retos:['Apenas te levantes, abre cortinas y asómate a la ventana 10 minutos.','Toma el desayuno o el café junto a la ventana o al aire libre.','Camina 15 minutos afuera en la primera hora del día, aunque esté nublado.','Mueve tu escritorio o tu puesto de estudio cerca de una ventana.','Haz una pausa de 10 minutos al aire libre a mediodía.','En la noche, cambia las luces blancas por luces cálidas o lámparas bajas.','Repite la caminata de la mañana y nota cómo cambia tu energía de la tarde.']},
+ pantallas:{n:'Noches sin pantallas',c:'#1f9aa8',libro:'walker',
+  mide:'Qué tanto ocupan el celular, el computador y la televisión tu última hora antes de dormir y tu cama.',
+  importa:'La luz de las pantallas le dice a tu cerebro que todavía es de día, y el contenido (chats, noticias, series) lo mantiene en alerta. El resultado: te duermes más tarde, duermes peor y tu reloj se corre hacia la noche.',
+  practicas:['Define una hora de «último scroll»: una hora antes de dormir.','Celular a cargar fuera del cuarto y un despertador sencillo para levantarte.','Cambia la pantalla de la noche por un libro en papel, música o un pódcast con la pantalla apagada.'],
+  evita:'Revisar el celular si te despiertas de madrugada, aunque sea para ver la hora.',
+  retos:['Activa el modo nocturno y baja el brillo de todos tus aparatos desde las 8:00 p. m.','Define tu hora de «último scroll»: una hora antes de dormir.','Consigue un despertador para que el celular no tenga que dormir contigo.','Celular cargando fuera del cuarto.','Cambia la serie de la noche por un libro en papel o un pódcast con la pantalla apagada.','Si te despiertas de madrugada, no mires el celular, ni siquiera la hora.','Compara tu tiempo de pantalla de la última hora del día con el del primer día.']},
+ estimulantes:{n:'Cafeína, alcohol y comidas',c:'#c8553d',libro:'walker',
+  mide:'A qué hora tomas cafeína, si comes pesado o tomas alcohol cerca de la hora de dormir.',
+  importa:'La cafeína sigue activa en tu cuerpo muchas horas después de tomarla: un café a las 4 de la tarde todavía está trabajando a medianoche. El alcohol ayuda a quedarse dormido, pero fragmenta el sueño y te quita el sueño profundo y reparador.',
+  practicas:['Último café, té negro, gaseosa con cafeína o bebida energizante antes de las 2:00 p. m.','Come al menos dos o tres horas antes de acostarte.','Para el bajón de la tarde, camina 10 minutos al aire libre en vez de buscar azúcar o cafeína.'],
+  evita:'Usar alcohol para «relajarte y dormir»: duermes, pero no descansas.',
+  retos:['Anota cada café, té, gaseosa o bebida energizante que tomes hoy y a qué hora.','Último café o bebida con cafeína antes de las 2:00 p. m.','Cambia el café de la tarde por agua, aromática o un snack con proteína.','Come al menos dos o tres horas antes de acostarte.','Noche sin alcohol: observa cómo duermes.','Si te da el bajón de la tarde, sal a caminar 10 minutos.','Compara tu sueño de esta semana con tu registro de bebidas.']},
+ regularidad:{n:'Regularidad',c:'#2f9e6b',libro:'pink',
+  mide:'Si tus horas de dormir, despertar y comer son parecidas todos los días y si tienes una rutina que prepara tu cuerpo para el sueño.',
+  importa:'Tu reloj interno aprende de la repetición. Horarios parecidos todos los días hacen que el sueño llegue solo, que te despiertes con más facilidad y que la energía sea más estable. Una rutina de cierre funciona como un aviso para tu cuerpo.',
+  practicas:['Escoge una hora fija para levantarte, también en días libres.','Diseña un ritual de cierre de 20 minutos que hagas siempre en el mismo orden.','Come y haz ejercicio a horas parecidas: también le marcan la hora a tu reloj.'],
+  evita:'Vivir al vaivén: un día te acuestas a las 10, otro a la 1, y esperar que el cuerpo entienda.',
+  retos:['Escoge tu hora fija para despertarte, también en días libres.','Pon una alarma para acostarte, no solo para levantarte.','Diseña tu ritual de cierre: tres pasos que hagas siempre en el mismo orden antes de dormir.','Come a horas parecidas todos los días.','Haz ejercicio a una hora constante, aunque sean 20 minutos.','Haz tu ritual de cierre completo, sin saltarte pasos.','Revisa: ¿cuántos días de la semana te levantaste a la hora que escogiste?']}
+};
+/* Cómo se dice cada área cuando es una fortaleza (primera persona, para la tarjeta) */
+var FUERTE = {sueno:'Duermo y descanso de verdad',sincronia:'Mi semana y mi fin de semana van al mismo ritmo',luz:'Le doy luz de día a mi reloj',
+ pantallas:'Mis noches son sin pantallas',estimulantes:'Cuido la cafeína y las cenas',regularidad:'Tengo horarios que me sostienen'};
+
+/* ---------- semana 1: reiniciar el reloj ---------- */
+var REINICIO = {
+ adelantar:{t:'Adelantar tu reloj',sub:'Luz en la mañana, oscuridad en la noche y horarios fijos: las tres palancas que mueven un reloj nocturno.',retos:[
+  'Escoge tu hora fija de levantarte para los próximos 21 días, también los días libres (máximo una hora de diferencia).',
+  'Apenas te levantes, sal o asómate a la luz del día entre 15 y 30 minutos, sin gafas de sol.',
+  'Pon una alarma para «apagar»: una hora antes de dormir, luces bajas y cálidas en la casa.',
+  'Último café antes de las 2:00 p. m. Desde hoy y hasta el final del plan.',
+  'Celular fuera del cuarto o en modo avión, lejos de la cama.',
+  'Adelanta 15 minutos tu hora de dormir respecto a la de esta semana.',
+  'En tu día libre, levántate a tu hora fija y desayuna con luz natural. Si hace falta, siesta de 20 minutos al mediodía.']},
+ proteger:{t:'Proteger tu mañana y tu noche',sub:'Tu reloj ya es temprano: se trata de aprovecharlo y de no dejar que la vida social te lo desarme.',retos:[
+  'Bloquea en tu agenda tus dos mejores horas de la mañana para tu tarea más importante.',
+  'Sal a caminar al aire libre entre las 4:00 y las 6:00 p. m.: la luz de la tarde evita que te despiertes demasiado temprano.',
+  'Define tu hora de dormir y cuéntasela a tu gente: es tu límite, no falta de ganas.',
+  'Si tienes un plan nocturno, decide antes a qué hora te vas y cúmplelo.',
+  'Mueve una reunión o una conversación difícil de la tarde a la mañana.',
+  'Si dormiste poco, siesta corta de 20 minutos después de almuerzo (no más).',
+  'En tu día libre, levántate máximo una hora más tarde que entre semana.']},
+ estabilizar:{t:'Estabilizar tu reloj',sub:'Tu reloj es flexible: el objetivo es darle un ancla para que no se corra con las pantallas y los fines de semana.',retos:[
+  'Escoge una hora fija para levantarte todos los días, con máximo una hora de diferencia en los días libres.',
+  'Luz natural en la primera hora del día: 15 minutos afuera o junto a una ventana abierta.',
+  'Identifica tu franja de mayor foco (media mañana) y protégela de reuniones y chats.',
+  'Último café antes de las 2:00 p. m.',
+  'Crea un ritual de cierre de 20 minutos: luces bajas, ducha, lectura.',
+  'Pon el celular a cargar fuera del cuarto.',
+  'Revisa tus horas reales de sueño de la semana y ajusta 15 minutos si te faltó sueño.']}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona = {nombre:'',horario:'',casa:[]};
+var R = {};
+var paso = 0;
+var CLAVE = 'hostify_cronotipo_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function pintarChips(){
+  $('horarios').innerHTML = HORARIOS.map(function(r){return '<button type="button" class="chip'+(persona.horario===r.id?' on':'')+'" onclick="elegirHorario(\''+r.id+'\')">'+r.n+'</button>'}).join('');
+  $('casa').innerHTML = CASA.map(function(e){return '<button type="button" class="chip'+(persona.casa.indexOf(e.id)>=0?' on':'')+'" onclick="elegirCasa(\''+e.id+'\')">'+e.n+'</button>'}).join('');
+}
+function elegirHorario(id){persona.horario=id;pintarChips()}
+function elegirCasa(id){
+  var i=persona.casa.indexOf(id);
+  if(i>=0){persona.casa.splice(i,1)}
+  else if(id==='nadie'){persona.casa=['nadie']}
+  else{persona.casa=persona.casa.filter(function(x){return x!=='nadie'});persona.casa.push(id)}
+  pintarChips();
+}
+
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;persona.casa=persona.casa||[];R=g.R||{};paso=Math.min(g.paso||0,TOTAL-1);return g}}catch(e){}
+  return null;
+}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim();
+  if(!persona.horario){$('avisoIntro').textContent='Cuéntanos cuál es tu horario principal.';return}
+  if(!persona.casa.length){$('avisoIntro').textContent='Marca con quién vives (o «Vivo sin compañía»).';return}
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+
+function pintar(){
+  var P=PASOS[paso],q=P.q,k=q.k,h='';
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('parte').textContent=P.parte;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso===0)h+='<p class="suave" style="margin-bottom:.8rem">Empecemos por tus horas reales, las de un mes normal. Con ellas calculamos tu desfase social.</p>';
+  if(P.tipo==='esc'&&k==='e0')h+='<p class="suave" style="margin-bottom:.8rem">Última parte. Elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer.</p>';
+  if(P.tipo==='likert'&&k==='q0')h+='<p class="suave" style="margin-bottom:.8rem">Ahora, tu sueño y tus hábitos. Responde con qué frecuencia te pasa cada cosa.</p>';
+  h+='<div class="preg">'+esc(q.t)+'</div>';
+  if(q.nota)h+='<p class="nota">'+esc(q.nota)+'</p>';
+  if(P.tipo==='likert'){
+    h+='<div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else if(P.tipo==='hora'){
+    h+='<div class="horas">';
+    q.ops.forEach(function(o,i){h+='<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.n)+'</button>'});
+    h+='</div>';
+  }else{
+    var ops=P.tipo==='opc'?q.ops.map(function(o){return o.n}):q.o.map(function(o){return o.t});
+    h+='<div class="opciones">';
+    ops.forEach(function(t,i){h+='<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(t)+'</button>'});
+    h+='</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if(PASOS[paso].q.k===k&&paso<TOTAL-1){mover(1)}},260);
+}
+function mover(d){
+  if(d>0&&R[PASOS[paso].q.k]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();window.scrollTo(0,0);
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function lik(it){var v=R[it.k];if(v==null)v=3;var s=(v-1)/4;return it.r?1-s:s}
+function opc(list,k,def){var o=list[R[k]];return o?o:list[def]}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function media(a){return a.reduce(function(s,x){return s+x},0)/a.length}
+function tipoDe(ix){return ix>=75?'AL':(ix>=58?'MI':(ix>=42?'CO':(ix>=25?'LE':'BU')))}
+
+function tramo(s,w){var d=clamp(w+24-s,1,15);return {s:s,w:w,d:d,mid:s+d/2-24}}
+
+function calcular(){
+  var dias=opc(OP_DIAS,'t0',3).v;
+  var W=tramo(opc(OP_DORMIR,'t1',4).v,opc(OP_DESP,'t2',4).v);
+  var F=tramo(opc(OP_DORMIR,'t3',5).v,opc(OP_DESP,'t4',6).v);
+  var sdSemana=(W.d*dias+F.d*(7-dias))/7;
+  var msfsc=F.d>W.d&&dias>0?F.mid-(F.d-sdSemana)/2:F.mid;
+  var sjl=dias>0?Math.abs(F.mid-W.mid):0;
+  var deuda=dias>0?Math.max(0,(F.d-W.d)*dias):0;
+
+  var pref=media(PREF.map(function(q){return opc(q.o,q.k,2).m}).concat(RELOJ.map(lik)))*100;
+  var scen=media(ESCENARIOS.map(function(q){var o=q.o[R[q.k]];return o?o.m:.5}))*100;
+  var msfIx=clamp((7-msfsc)/5,0,1)*100;
+  var indice=Math.round(.55*pref+.25*msfIx+.2*scen);
+  var tipo=tipoDe(indice);
+
+  // reloj natural: mezcla del punto medio libre y del índice
+  var midIx=7-indice/100*5;
+  var midNat=clamp(.5*msfsc+.5*midIx,1.5,7.5);
+  var despN=Math.round((midNat+4)*2)/2, dormirN=Math.round((midNat-4)*2)/2;
+
+  // áreas
+  var pct={},grupos={};
+  SUENO.concat(HABITOS).forEach(function(it){(grupos[it.a]=grupos[it.a]||[]).push(lik(it))});
+  var durScore=sdSemana<5?0:(sdSemana<7?(sdSemana-5)/2:(sdSemana<=9?1:(sdSemana<=10.5?1-(sdSemana-9)/1.5*.4:.6)));
+  pct.sueno=Math.round((media(grupos.sueno)*.8+durScore*.2)*100);
+  pct.sincronia=Math.round(clamp((3.5-sjl)/3,0,1)*100);
+  pct.luz=Math.round(media(grupos.luz)*100);
+  pct.pantallas=Math.round(media(grupos.pantallas)*100);
+  pct.estimulantes=Math.round(media(grupos.estimulantes)*100);
+  pct.regularidad=Math.round((media(grupos.regularidad)*.75+pct.sincronia/100*.25)*100);
+
+  return {dias:dias,W:W,F:F,sdSemana:sdSemana,msfsc:msfsc,sjl:sjl,deuda:deuda,
+   pref:Math.round(pref),scen:Math.round(scen),msfIx:Math.round(msfIx),indice:indice,tipo:tipo,
+   tipoPref:tipoDe(Math.round(pref)),tipoScen:tipoDe(Math.round(scen)),
+   midNat:midNat,despN:despN,dormirN:dormirN,pct:pct};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En desarrollo'}:{k:'p',n:'Por fortalecer'})}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function eje(indice){
+  var x=clamp(100-indice,2,98);
+  return '<div class="eje"><div class="linea"><span class="punto" style="left:'+x+'%"></span></div><div class="ext"><span>☀ Alondra</span><span>Colibrí</span><span>Búho ☾</span></div></div>';
+}
+
+/* línea de tiempo: de 8:00 p. m. (20) a 2:00 p. m. (38) */
+function lineaTiempo(c){
+  var X0=4,X1=596,Wd=X1-X0,ini=20,fin=38;
+  function px(t){return X0+(clamp(t,ini,fin)-ini)/(fin-ini)*Wd}
+  function fila(y,et,s,w,col,sub){
+    var a=px(s),b=px(w+24);
+    return '<text x="'+X0+'" y="'+y+'" font-size="22" font-weight="700" fill="#26307A">'+et+' <tspan font-weight="400" fill="#868aa3" font-size="19">· '+sub+'</tspan></text>'+
+     '<rect x="'+X0+'" y="'+(y+12)+'" width="'+Wd+'" height="32" rx="16" fill="#f0f1f8"/>'+
+     '<rect x="'+a.toFixed(1)+'" y="'+(y+12)+'" width="'+Math.max(12,b-a).toFixed(1)+'" height="32" rx="16" fill="'+col+'"/>';
+  }
+  var natS=c.dormirN<12?c.dormirN+24:c.dormirN;
+  var h='<svg viewBox="0 0 600 280" width="100%" style="margin-top:.6rem;max-width:600px;display:block" role="img" aria-label="Tus horas de sueño en días de trabajo, días libres y según tu reloj natural">';
+  [21,24,27,30,33,36].forEach(function(t){var x=px(t);h+='<line x1="'+x+'" y1="30" x2="'+x+'" y2="248" stroke="#dfe1ee" stroke-dasharray="3 5"/><text x="'+x+'" y="274" font-size="18" text-anchor="middle" fill="#868aa3">'+fmt(t).replace(':00','')+'</text>'});
+  h+=fila(24,'Reloj natural',natS,c.despN,'#F2A541','lo que pide tu cuerpo');
+  h+=fila(102,'Días de trabajo',c.W.s,c.W.w,'#3B4BA8',durTxt(c.W.d));
+  h+=fila(180,'Días libres',c.F.s,c.F.w,'#8f98d6',durTxt(c.F.d));
+  return h+'</svg>';
+}
+
+function guiaArea(id,n){
+  var d=AREA[id],l=LIBROS[d.libro];
+  return '<div class="guia"><div class="ceja">Prioridad '+n+'</div><h3>'+d.n+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h3>Qué hacer esta semana</h3><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h3>Evita</h3><p>'+esc(d.evita)+'</p>'+
+   '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div></div>';
+}
+
+function agenda(c){
+  var f=FRANJAS[c.tipo],w=c.despN,dir=TIPOS[c.tipo].dir;
+  var filas=[
+   ['Despertar natural',fmt(w),'Es la hora a la que tu cuerpo se levantaría solo después de unas 8 horas de sueño. Lo ideal es recibir luz del día en la primera media hora.'],
+   ['Mejor hora para pensar',franja(w+f.pensar[0],w+f.pensar[1]),'Tu pico de alerta. Aquí van el trabajo analítico, estudiar, escribir, decidir y todo lo que pide foco. Protégela de chats y reuniones.'],
+   ['Tareas mecánicas',franja(w+f.mec[0],w+f.mec[1]),dir==='noche'?'Tu cuerpo todavía está arrancando. Úsala para correos, orden, trámites y tareas que no exigen mucho.':'Llega el bajón natural de la tarde. Úsala para correos, trámites, orden y tareas repetitivas.'],
+   ['Ideas creativas',franja(w+f.ideas[0],w+f.ideas[1]),'Daniel Pink cuenta que las ideas nuevas suelen aparecer fuera de tu hora pico, cuando la mente está menos rígida. Lluvia de ideas, escribir libre, diseñar.'],
+   ['Ejercicio',franja(w+f.ejer[0],w+f.ejer[1]),dir==='manana'?'Moverte temprano te activa y refuerza tu reloj. Si prefieres la tarde, termina al menos dos horas antes de dormir.':'Al final de la tarde tu cuerpo está más caliente, fuerte y coordinado. Evita entrenar duro en las dos horas antes de dormir.'],
+   ['Conversaciones difíciles',franja(w+f.hablar[0],w+f.hablar[1]),'Cuando tu ánimo está arriba y tienes paciencia. Nunca en tu primera hora, con hambre ni en las dos horas antes de dormir.'],
+   ['Pantallas fuera',fmt(c.dormirN-1.5),'Desde aquí, luces bajas y cálidas y nada de pantallas brillantes. Le avisas a tu cuerpo que viene la noche.'],
+   ['Dormir',fmt(c.dormirN),'La hora a la que tu reloj quiere apagarse para despertar con la batería llena a tu hora natural.']
+  ];
+  return '<div class="agenda">'+filas.map(function(r){return '<div class="franja"><div class="hora"><small>'+esc(r[0])+'</small><span>'+esc(r[1])+'</span></div><p>'+esc(r[2])+'</p></div>'}).join('')+'</div>';
+}
+
+function terminar(){
+  var c=calcular(),e=TIPOS[c.tipo];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var ordenados=ORDEN_AREAS.slice().sort(function(a,b){return c.pct[a]-c.pct[b]});
+  var bajas=ordenados.slice(0,2),alta=ordenados[ordenados.length-1];
+  var h='';
+
+  // 1. héroe
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' cronotipo</div><h2>Eres '+esc(e.art)+'</h2>'+
+     '<div class="clasico">'+esc(e.clasico)+' · índice de matutinidad '+c.indice+' de 100</div>'+
+     '<p class="lema">'+esc(e.lema)+'</p>'+eje(c.indice)+'</div>';
+
+  // 2. lectura amplia
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>Cómo funciona tu reloj</h2>'+e.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="grid2"><div><h3>Tus fortalezas</h3><ul class="lista">'+e.fortalezas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+     '<div><h3>Cuidado con</h3><ul class="lista">'+e.riesgos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></div>';
+
+  // 3. reloj interno vs horario que vives
+  var sjlTxt=durTxt(c.sjl),nivel;
+  if(c.dias===0)nivel='<p>No tienes días con horario fijo, así que tu horario puede seguir bastante a tu reloj. Aprovéchalo: lo que más te conviene es mantener horas parecidas todos los días para que tu energía sea estable.</p>';
+  else if(c.sjl<1)nivel='<p><b>Vives en sincronía.</b> Entre tus días de trabajo y tus días libres hay menos de una hora de diferencia en el punto medio de tu sueño. Tu cuerpo no tiene que «viajar» cada fin de semana. Es una de las mejores noticias de este test.</p>';
+  else if(c.sjl<2)nivel='<p><b>Tienes un desfase social moderado.</b> Cada semana tu cuerpo hace un viaje de unas '+sjlTxt+' de diferencia horaria: como si el viernes volaras a otro país y el lunes regresaras. Es muy común, y se nota en el cansancio de los lunes y en la necesidad de café.</p>';
+  else nivel='<p><b>Tienes un desfase social alto.</b> Entre tus días de trabajo y tus días libres hay '+sjlTxt+' de diferencia: tu cuerpo vive un jet lag permanente sin salir de tu ciudad. La investigación de Roenneberg asocia este patrón con más cansancio, más cafeína, peor ánimo y peor salud metabólica. La parte buena: es de lo que más rápido mejora con el plan de abajo.</p>';
+  var adelanto=c.W.w<c.despN-.75&&c.dias>0;
+  h+='<div class="card"><div class="ceja">Contraste</div><h2>Tu reloj interno vs. el horario que vives</h2>'+
+     '<p class="suave">Cada barra es tu sueño de la noche a la mañana. La dorada es lo que tu cuerpo pediría; las azules, lo que de verdad pasa.</p>'+lineaTiempo(c)+
+     '<div class="contraste tres"><div><small>Desfase social</small><strong>'+(c.dias===0?'Sin horario fijo':sjlTxt)+'</strong></div>'+
+     '<div><small>Sueño promedio por noche</small><strong>'+durTxt(c.sdSemana)+'</strong></div>'+
+     '<div><small>Deuda de sueño semanal</small><strong>'+(c.deuda>=.25?durTxt(c.deuda):'Casi nada')+'</strong></div></div>'+nivel;
+  if(adelanto)h+='<p>En tus días de trabajo te levantas a las <b>'+fmt(c.W.w)+'</b>, cerca de <b>'+durTxt(c.despN-c.W.w)+'</b> antes de lo que pide tu reloj. Durante ese rato tu cuerpo todavía está en su noche biológica: no le pidas decisiones importantes en la primera hora.</p>';
+  if(c.sdSemana<7)h+='<p>En promedio duermes <b>'+durTxt(c.sdSemana)+'</b> por noche, menos de las 7 a 9 horas que necesita la mayoría de las personas adultas. Antes de cambiar cualquier otra cosa, gana sueño.</p>';
+  if(c.deuda>=3)h+='<p>Cada semana acumulas cerca de <b>'+durTxt(c.deuda)+'</b> de sueño que intentas pagar en tus días libres. Ese «pago» es justamente lo que crea el desfase.</p>';
+  if(persona.horario==='turnos')h+='<div class="patron"><b>Si trabajas por turnos</b>Tu reloj recibe señales cambiantes y este cálculo es aproximado. Lo que más ayuda: oscuridad total para dormir después de un turno de noche (cortinas gruesas, antifaz), luz fuerte al empezar el turno y una rutina de sueño lo más estable posible dentro de cada bloque de turnos.</div>';
+  h+='</div>';
+
+  // 4. dos fuentes
+  var tp=TIPOS[c.tipoPref],ts=TIPOS[c.tipoScen],mismo=c.tipoPref===c.tipoScen;
+  var masNoche=ORDEN_TIPOS.indexOf(c.tipoScen)>ORDEN_TIPOS.indexOf(c.tipoPref);
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(mismo?'Lo que prefieres y lo que haces coinciden':'Lo que prefieres y lo que haces no son lo mismo')+'</h2>'+
+     '<div class="contraste"><div><small>Según tus preferencias</small><strong>'+tp.n+'</strong></div><div><small>En las situaciones reales</small><strong>'+ts.n+'</strong></div></div>';
+  if(mismo)h+='<p>Tus preferencias de horario y tus respuestas en las 8 situaciones apuntan al mismo cronotipo. Tu lectura es consistente: conoces bien tu reloj y lo sigues cuando puedes.</p>';
+  else if(masNoche)h+='<p>Tus preferencias dicen <b>'+tp.n+'</b>, pero en la vida real tomas decisiones más nocturnas, como <b>'+ts.n+'</b>. Suele pasar cuando la noche es el único rato libre del día, o cuando las pantallas y los planes sociales estiran la noche aunque tu cuerpo pida cama. Ojo: así es como se va corriendo el reloj.</p>';
+  else h+='<p>Tus preferencias dicen <b>'+tp.n+'</b>, pero en la vida real actúas de forma más madrugadora, como <b>'+ts.n+'</b>. Suele pasar cuando las obligaciones (trabajo, hijos, transporte) te han entrenado a madrugar. Funciona, pero revisa que no te esté costando horas de sueño.</p>';
+  h+='<p class="suave" style="font-size:.88rem">Tu índice combina tus preferencias ('+c.pref+'), tu reloj en días libres ('+c.msfIx+') y tus elecciones en las situaciones ('+c.scen+'). De 0 (búho extremo) a 100 (alondra extrema).</p></div>';
+
+  // 5. día ideal
+  h+='<div class="card"><div class="ceja">Tu día ideal</div><h2>Cada cosa a su hora</h2><p>Calculado desde tu despertar natural. Si tu horario real empieza antes, corre todo hacia tu hora de levantarte, pero conserva el orden: primero lo que pide foco, después lo mecánico, al final lo creativo y lo social.</p>'+agenda(c)+'</div>';
+
+  // 6. perfil de áreas
+  h+='<div class="card"><div class="ceja">Tu perfil completo</div><h2>Lo que rodea a tu reloj</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Por encima de 70 es una fortaleza; por debajo de 45, un área para trabajar ya.</p>';
+  ORDEN_AREAS.forEach(function(id){var p=c.pct[id],b=banda(p);
+    h+='<div class="dim"><div class="cab"><b>'+AREA[id].n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+AREA[id].c+'"></span></div></div>'});
+  h+='<p style="margin-top:1rem">'+(c.pct[alta]>=60?'Tu área más fuerte es <b>'+AREA[alta].n+'</b>. Apóyate en ella para trabajar las demás.':'Ninguna área llega todavía a ser una fortaleza; la más avanzada es <b>'+AREA[alta].n+'</b>. Es normal: casi nadie cuida su reloj hasta que conoce cómo funciona. El plan de abajo va paso a paso.')+'</p></div>';
+
+  // 7. lo que ayuda y lo que daña
+  var bien=[],mal=[];
+  SUENO.concat(HABITOS).forEach(function(it){var s=lik(it);if(s>=.75)bien.push(it.bien);else if(s<=.25)mal.push(it.mal)});
+  if(c.dias>0&&c.sjl<1)bien.unshift('Tu semana y tus días libres van casi al mismo ritmo.');
+  if(c.dias>0&&c.sjl>=2)mal.unshift('Tus días de trabajo y tus días libres viven en husos horarios distintos.');
+  if(c.sdSemana>=7&&c.sdSemana<=9.5)bien.unshift('Duermes en promedio las horas que necesitas.');
+  if(c.sdSemana<6.5)mal.unshift('Duermes en promedio menos de 6 horas y media por noche.');
+  h+='<div class="card"><div class="ceja">Tus hábitos</div><h2>Lo que ayuda y lo que daña a tu reloj</h2>'+
+     '<div class="grid2"><div><h3>Te está ayudando</h3>'+(bien.length?'<ul class="lista ayuda">'+bien.slice(0,6).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p class="suave">Todavía no aparece un hábito claramente a tu favor. El plan de 21 días es para construirlos.</p>')+'</div>'+
+     '<div><h3>Te está restando</h3>'+(mal.length?'<ul class="lista dana">'+mal.slice(0,6).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p class="suave">No aparece nada que esté dañando claramente tu sueño. ¡Muy bien!</p>')+'</div></div>'+
+     '<h3>Para '+esc(e.art)+' como tú</h3><div class="grid2"><div><b style="color:var(--verde)">Suele ayudar</b><ul class="lista ayuda" style="margin-top:.4rem">'+e.ayuda.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+     '<div><b style="color:var(--rojo)">Suele dañar</b><ul class="lista dana" style="margin-top:.4rem">'+e.dana.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></div>';
+
+  // 8. guía de las dos áreas más bajas
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos áreas para fortalecer</h2><p>Escogimos las dos áreas más bajas de tu perfil. Mejorarlas es lo que más va a cambiar tu energía en las próximas semanas.</p>'+guiaArea(bajas[0],1)+guiaArea(bajas[1],2)+'</div>';
+
+  // 9. plan de 21 días
+  var dirPlan=e.dir==='noche'||(c.tipo==='CO'&&c.sjl>=2)?'adelantar':(e.dir==='manana'?'proteger':'estabilizar');
+  var r1=REINICIO[dirPlan],a1=AREA[bajas[0]],a2=AREA[bajas[1]];
+  function semana(n,t,sub,retos){return '<div class="semana"><h3>Semana '+n+' · '+esc(t)+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+((n-1)*7+i+1)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción por día para reiniciar tu reloj</h2><p>Tu reloj interno se ajusta con señales pequeñas y repetidas. Guarda esta página o tómale foto y marca cada día. Lo que sumas en una semana se queda para las siguientes.</p>'+
+     semana(1,r1.t,r1.sub,r1.retos)+semana(2,a1.n,a1.mide,a1.retos)+semana(3,a2.n,a2.mide,a2.retos)+'</div>';
+
+  // 10. convivir con otros cronotipos
+  var temprano=e.dir==='manana';
+  h+='<div class="card"><div class="ceja">En casa</div><h2>Convivir con otros relojes</h2><p>En una misma casa casi nunca hay un solo cronotipo. Nadie tiene la culpa: son relojes distintos, y se pueden coordinar.</p>';
+  h+='<div class="edad"><b>Con tu pareja o con quien compartes la casa</b><ul class="lista" style="margin-top:.5rem">'+
+     '<li>Hablen del cronotipo sin juicios. Pueden hacer este test juntos y comparar resultados.</li>'+
+     '<li>Busquen la franja que comparten (casi siempre la tarde y la noche temprana) para lo importante: conversar, planear, la intimidad.</li>'+
+     '<li>Quien se acuesta después: luz baja, audífonos y nada de pantallas brillantes en la cama.</li>'+
+     '<li>Quien madruga: alarma con vibración y la ropa lista desde la noche para no despertar a nadie.</li>'+
+     '<li>Dos o tres noches por semana, acuéstense a la misma hora, aunque uno se levante después a leer.</li>'+
+     '<li>'+(temprano?'Como tu reloj es temprano, evita las conversaciones serias después de las 9 de la noche: estás en tu peor momento, aunque la otra persona esté en el mejor.':(c.tipo==='CO'?'Tu reloj intermedio te hace buen puente: ayuda a encontrar horarios que le sirvan a la persona más madrugadora y a la más nocturna.':'Como tu reloj es tardío, no tomes decisiones de pareja en la primera hora del día: estás en tu peor momento, aunque la otra persona esté en el mejor.'))+'</li></ul></div>';
+  if(persona.casa.indexOf('ninos')>=0)h+='<div class="edad"><b>Con niños menores de 12</b><p style="margin-top:.4rem">Los niños pequeños suelen ser madrugadores naturales: se despiertan temprano sin importar a qué hora se acuesten. Su reloj se ordena con rutinas muy predecibles.</p><ul class="lista" style="margin-top:.5rem">'+
+     '<li>Acuéstalos temprano y con la misma rutina todas las noches (baño, cuento, luces bajas).</li>'+
+     '<li>'+(temprano?'Aprovecha tu mañana para el tiempo de calidad con ellos: desayunos sin afán, caminar al colegio.':'Si tu reloj es tardío, repartan las mañanas con el otro adulto cuando se pueda y deja lista la noche anterior todo lo del colegio.')+'</li>'+
+     '<li>Luz de día y juego al aire libre en la mañana; pantallas fuera al menos una hora antes de dormir.</li>'+
+     '<li>No uses el celular para calmarlos antes de dormir: la luz y el estímulo retrasan su sueño.</li></ul></div>';
+  if(persona.casa.indexOf('adoles')>=0)h+='<div class="edad"><b>Con adolescentes</b><p style="margin-top:.4rem">En la adolescencia el reloj biológico se corre hacia la noche: es biología, no rebeldía. Los estudios de Roenneberg muestran que el punto más nocturno de la vida llega hacia los 20 años.</p><ul class="lista" style="margin-top:.5rem">'+
+     '<li>No confundas su reloj con pereza: ayúdalos con luz en la mañana y pantallas fuera del cuarto en la noche.</li>'+
+     '<li>Acuerden una hora de entregar el celular, no solo una hora de acostarse.</li>'+
+     '<li>En los días libres, que puedan dormir un poco más, pero no más de dos horas sobre su hora habitual.</li>'+
+     '<li>Estudiar trasnochando para un examen es mala estrategia: el sueño es lo que fija lo aprendido.</li></ul></div>';
+  h+='</div>';
+
+  // 11. biblioteca
+  var librosOrden=[AREA[bajas[0]].libro];['walker','pink','roenneberg'].forEach(function(k){if(librosOrden.indexOf(k)<0)librosOrden.push(k)});
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir aprendiendo</h2><p class="suave">El primero es el que más se relaciona con tu área más baja.</p>'+
+     librosOrden.map(function(k){var l=LIBROS[k];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  // 12. mensaje final y nota de salud
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Tu reloj no se juzga, se conoce</h2>'+
+     '<p>Ningún cronotipo es mejor que otro. Las alondras y los búhos tienen las mismas capacidades; solo las tienen a horas distintas. Lo que sí hace diferencia es vivir lo más cerca posible de tu reloj y cuidar las señales que lo ordenan: luz, oscuridad, horarios y descanso.</p>'+
+     '<p><b>Este test no es un diagnóstico.</b> Si tienes insomnio que dura semanas, te despiertas sin descansar aunque duermas suficientes horas, sientes somnolencia extrema durante el día, roncas fuerte con pausas en la respiración o el sueño te vence sin querer (por ejemplo, manejando), consulta a un profesional de la salud. Pueden ser señales de un trastorno del sueño que tiene tratamiento.</p></div>';
+
+  // 13. tarjeta para Instagram
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu cronotipo para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu cronotipo y tu día ideal. Solo muestra lo bueno; tus áreas por trabajar se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" id="btnCompartir" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En el computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(err){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  var e=TIPOS[c.tipo],f=FRANJAS[c.tipo],w=c.despN;
+  var t='Mi cronotipo (Hostify Tests): '+e.n+', '+e.clasico.toLowerCase()+'. Índice de matutinidad: '+c.indice+'/100.\n';
+  t+='Mejor hora para pensar: '+franja(w+f.pensar[0],w+f.pensar[1])+'. Dormir: '+fmt(c.dormirN)+'.\n';
+  t+='Desfase social: '+(c.dias===0?'sin horario fijo':durTxt(c.sjl))+'.\n';
+  t+=ORDEN_AREAS.map(function(id){return AREA[id].n+': '+c.pct[id]}).join(' · ');
+  return t;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: contenido entre y≈218 y H−400. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(t,max){var pal=t.split(' '),out=[],l='';pal.forEach(function(w){var p=l?l+' '+w:w;if(x.measureText(p).width>max&&l){out.push(l);l=w}else l=p});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,e=TIPOS[c.tipo],f=FRANJAS[c.tipo],w=c.despN;
+
+  // fondo: noche arriba, amanecer abajo
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1034');g.addColorStop(.5,'#1a2262');g.addColorStop(.85,'#3B4BA8');g.addColorStop(1,'#5b4f97');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W/2,H+120,0,W/2,H+120,900);r.addColorStop(0,'rgba(242,165,65,.75)');r.addColorStop(1,'rgba(242,165,65,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  // estrellas suaves arriba
+  x.fillStyle='rgba(255,255,255,.5)';
+  [[160,140,3],[420,90,2],[700,160,2.5],[880,70,2],[980,420,2],[60,520,2],[540,300,1.8],[300,330,1.6]].forEach(function(s){x.beginPath();x.arc(s[0],s[1],s[2],0,Math.PI*2);x.fill()});
+
+  // astro: sol, sol en el horizonte o luna
+  var cx=W-M-95,cy=330,ra=78;
+  var halo=x.createRadialGradient(cx,cy,0,cx,cy,ra*2.4);halo.addColorStop(0,e.dir==='noche'?'rgba(236,238,251,.35)':'rgba(242,165,65,.55)');halo.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=halo;x.fillRect(cx-ra*2.5,cy-ra*2.5,ra*5,ra*5);
+  if(e.dir==='noche'){
+    x.save();x.beginPath();x.arc(cx,cy,ra,0,Math.PI*2);x.clip();
+    x.beginPath();x.arc(cx,cy,ra,0,Math.PI*2);x.arc(cx+ra*.5,cy-ra*.3,ra*.86,0,Math.PI*2);x.fillStyle='#ECEEFB';x.fill('evenodd');x.restore();
+  }else if(e.dir==='centro'){
+    x.save();x.beginPath();x.rect(cx-ra-10,cy-ra-10,ra*2+20,ra+10);x.clip();
+    x.beginPath();x.arc(cx,cy,ra,0,Math.PI*2);x.fillStyle='#F2A541';x.fill();x.restore();
+    x.fillStyle='rgba(255,255,255,.55)';x.fillRect(cx-ra-30,cy,ra*2+60,4);
+  }else{
+    x.beginPath();x.arc(cx,cy,ra,0,Math.PI*2);x.fillStyle='#F2A541';x.fill();
+  }
+
+  // marca
+  x.fillStyle='#F2A541';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c6cae6';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=380;fuente(36,800);espacio(6);x.fillStyle='#F2A541';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI CRONOTIPO').slice(0,34),M,y);
+
+  espacio(-2);fuente(92,300);x.fillStyle='#fff';y+=100;x.fillText('Soy',M,y);
+  var nom=e.n.toUpperCase(),t=210;espacio(-4);fuente(t,800);while(x.measureText(nom).width>ancho&&t>90){t-=6;fuente(t,800)}
+  y+=t-14;x.fillText(nom,M,y);
+
+  espacio(1);fuente(40,600);x.fillStyle='#F2A541';y+=64;x.fillText(e.clasico,M,y);
+  espacio(0);fuente(42,400);x.fillStyle='#dfe2f5';y+=10;
+  lineas(e.tarjeta,ancho).slice(0,3).forEach(function(l){y+=56;x.fillText(l,M,y)});
+
+  // eje alondra–búho
+  y+=48;var gb=x.createLinearGradient(M,0,M+ancho,0);gb.addColorStop(0,'#F2A541');gb.addColorStop(.3,'#f6c983');gb.addColorStop(.6,'#8f98d6');gb.addColorStop(1,'#0b1034');
+  x.fillStyle=gb;redondo(M,y,ancho,18,9);x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.stroke();
+  var px=M+ancho*clamp(100-c.indice,2,98)/100;
+  x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.arc(px,y+9,26,0,Math.PI*2);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(px,y+9,16,0,Math.PI*2);x.fill();
+  y+=64;fuente(30,600);x.fillStyle='#c6cae6';x.fillText('ALONDRA',M,y);x.textAlign='right';x.fillText('BÚHO',W-M,y);x.textAlign='left';
+
+  // mi día ideal
+  y+=78;fuente(34,800);espacio(6);x.fillStyle='#F2A541';x.fillText('MI DÍA IDEAL',M,y);espacio(0);
+  var filas=[['Pensar',franja(w+f.pensar[0],w+f.pensar[1])],['Moverme',franja(w+f.ejer[0],w+f.ejer[1])],['Conversar',franja(w+f.hablar[0],w+f.hablar[1])],['Dormir',fmt(c.dormirN)]];
+  filas.forEach(function(fi){
+    y+=62;fuente(42,700);x.fillStyle='#fff';x.fillText(fi[0],M,y);
+    var lw=x.measureText(fi[0]).width,tf=40;fuente(tf,300);while(x.measureText(fi[1]).width>ancho-lw-40&&tf>28){tf-=2;fuente(tf,300)}
+    x.textAlign='right';x.fillStyle='#dfe2f5';x.fillText(fi[1],W-M,y);x.textAlign='left';
+  });
+
+  var by=H-400-130;
+  x.fillStyle='rgba(11,16,52,.45)';redondo(M,by,ancho,130,34);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y tú, eres alondra o búho?',M+48,by+58);
+  fuente(34,600);x.fillStyle='#F2A541';x.fillText('Descúbrelo en '+SITIO,M+48,by+106);
+  cv._yContenido=y;
+  return cv;
+}
+function nombreArchivo(){return 'mi-cronotipo.png'}
+function descargar(){
+  if(!window._tarjeta)return;
+  var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],text:'Este es mi cronotipo. ¿Eres alondra o búho? '+SITIO}).catch(function(){});
+    }else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  R={};paso=0;$('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){
+    if(g.fin){terminar()}
+    else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>

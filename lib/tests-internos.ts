@@ -4,6 +4,12 @@
 import estiloCrianza from '@/tests-internos/estilo-crianza.html'
 import lenguajesAmor from '@/tests-internos/lenguajes-amor.html'
 import inteligenciasHijo from '@/tests-internos/inteligencias-hijo.html'
+import florecimiento from '@/tests-internos/florecimiento.html'
+import intimidadMatrimonio from '@/tests-internos/intimidad-matrimonio.html'
+import listoParaAmar from '@/tests-internos/listo-para-amar.html'
+import cronotipo from '@/tests-internos/cronotipo.html'
+import nivelEnfoque from '@/tests-internos/nivel-enfoque.html'
+import calidezFirmeza from '@/tests-internos/calidez-firmeza.html'
 
 interface TestInterno {
   html: string
@@ -16,6 +22,12 @@ const TESTS: Record<string, TestInterno> = {
   'lenguajes-amor': { html: lenguajesAmor },
   'lenguajes-amor-pareja': { html: lenguajesAmor, pareja: true },
   'inteligencias-hijo': { html: inteligenciasHijo },
+  florecimiento: { html: florecimiento },
+  'intimidad-matrimonio': { html: intimidadMatrimonio },
+  'listo-para-amar': { html: listoParaAmar },
+  cronotipo: { html: cronotipo },
+  'nivel-enfoque': { html: nivelEnfoque },
+  'calidez-firmeza': { html: calidezFirmeza },
 }
 
 export const PREFIJO_INTERNO = 'interno:'

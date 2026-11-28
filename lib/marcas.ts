@@ -19,6 +19,10 @@ export type Motivo =
   | 'casas'
   | 'eneagrama'
   | 'eneagrama-doble'
+  | 'flor'
+  | 'solluna'
+  | 'diana'
+  | 'ejes'
 
 export interface Linea {
   t: string
@@ -48,6 +52,75 @@ export interface Marca {
 const ORO = '#E8B84A'
 
 export const MARCAS: Record<string, Marca> = {
+  florecimiento: {
+    fondo: ['#123D26', '#3FAE6A'],
+    tinta: '#F3FCF6',
+    acento: '#F7B6C8',
+    motivo: 'flor',
+    profundo: '#0A2416',
+    lineas: [
+      { t: 'Tu nivel de', f: 'serif', s: 8, i: true },
+      { t: 'FLORECIMIENTO', f: 'anton', s: 12.5 },
+    ],
+  },
+  'intimidad-matrimonio': {
+    fondo: ['#3A0F1F', '#A32E52'],
+    tinta: '#FFF2EE',
+    acento: '#E8B4A0',
+    motivo: 'anillos',
+    profundo: '#24080F',
+    lineas: [
+      { t: 'La', f: 'serif', s: 8, i: true },
+      { t: 'INTIMIDAD', f: 'anton', s: 17 },
+      { t: 'en tu matrimonio', f: 'serif', s: 8.5, i: true, c: '#E8B4A0' },
+    ],
+  },
+  'listo-para-amar': {
+    fondo: ['#FDE8EE', '#F7C9D6'],
+    tinta: '#8E1238',
+    acento: '#E5466F',
+    motivo: 'corazones',
+    profundo: '#3A0717',
+    lineas: [
+      { t: '¿Listo', f: 'script', s: 13 },
+      { t: 'PARA AMAR?', f: 'anton', s: 15 },
+    ],
+  },
+  cronotipo: {
+    fondo: ['#1B2366', '#F2A541'],
+    tinta: '#FFF8EC',
+    acento: '#FFE2A8',
+    motivo: 'solluna',
+    profundo: '#0E1340',
+    lineas: [
+      { t: 'Tu cronotipo', f: 'serif', s: 8, i: true },
+      { t: '¿ALONDRA', f: 'anton', s: 13 },
+      { t: 'o búho?', f: 'script', s: 11 },
+    ],
+  },
+  'nivel-enfoque': {
+    fondo: ['#06303D', '#0F7C9C'],
+    tinta: '#ECFAFE',
+    acento: '#F2C14E',
+    motivo: 'diana',
+    profundo: '#041E27',
+    lineas: [
+      { t: 'Tu nivel de', f: 'serif', s: 8, i: true },
+      { t: 'ENFOQUE', f: 'archivo', s: 16, c: '#F2C14E' },
+    ],
+  },
+  'calidez-firmeza': {
+    fondo: ['#2F4A6D', '#C8602C'],
+    tinta: '#FFF6EF',
+    acento: '#FFD2B3',
+    motivo: 'ejes',
+    profundo: '#1A2A40',
+    lineas: [
+      { t: 'Cómo te perciben', f: 'serif', s: 7.5, i: true },
+      { t: 'CALIDEZ', f: 'anton', s: 13 },
+      { t: 'y firmeza', f: 'script', s: 10, c: '#FFD2B3' },
+    ],
+  },
   'lenguajes-amor': {
     fondo: ['#7A0F31', '#E5466F'],
     tinta: '#FFF4F6',
@@ -226,7 +299,7 @@ export function marcaDe(id: string, nombre: string): Marca {
 
 /** ¿La portada es clara? Entonces el texto de encima va oscuro. */
 export function esClara(m: Marca) {
-  return m.tinta.startsWith('#0') || m.tinta.startsWith('#1')
+  return luz(m.fondo[0]) > 0.7
 }
 
 function luz(hex: string) {

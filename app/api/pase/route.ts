@@ -2,7 +2,9 @@ import { NextResponse, NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { getCatalogTest } from '@/lib/catalog'
-import { prefijoNotaPase } from '@/lib/pase'
+import { PASE_INCLUYE, prefijoNotaPase } from '@/lib/pase'
+import { crearCodigosPase } from '@/lib/pase-codigos'
+import { estaPublicado, fechaLarga } from '@/lib/catalog'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +18,16 @@ export async function GET(req: NextRequest) {
   const { data } = await supabase.auth.getUser(token)
   const usuario = data?.user?.id
   if (!usuario) return NextResponse.json({ error: 'sin_sesion' }, { status: 401 })
+
+  // Completa los códigos que falten: los de tests que se registraron después de la compra.
+  const { data: compras } = await supabaseAdmin
+    .from('credit_transactions')
+    .select('wompi_reference')
+    .eq('user_id', usuario)
+    .eq('pack_id', 'pase')
+  for (const c of compras ?? []) {
+    if (c.wompi_reference) await crearCodigosPase(usuario, c.wompi_reference).catch(() => 0)
+  }
 
   const { data: filas, error } = await supabaseAdmin
     .from('coupons')
@@ -32,8 +44,11 @@ export async function GET(req: NextRequest) {
       test: test?.name ?? f.test_id,
       paraDos: (test?.people ?? 1) > 1,
       usado: (f.used_count as number) >= (f.max_uses as number),
+      disponibleDesde: test && !estaPublicado(test) ? fechaLarga(test) : null,
       vence: f.expires_at as string | null,
     }
   })
+  // En el orden del pase: primero los que ya están a la venta, luego los nuevos.
+  codigos.sort((a, b) => PASE_INCLUYE.indexOf(a.testId) - PASE_INCLUYE.indexOf(b.testId))
   return NextResponse.json({ codigos })
 }

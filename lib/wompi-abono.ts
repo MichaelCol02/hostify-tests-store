@@ -3,7 +3,7 @@ import { getPack } from './pricing'
 import { findOrCreateUser } from './account'
 import { getProducto } from './productos'
 import { PASE } from './campana'
-import { notaPase, testsDelPase } from './pase'
+import { crearCodigosPase } from './pase-codigos'
 
 export interface TransaccionWompi {
   id: string
@@ -133,69 +133,26 @@ async function abonarPase(
   const correo = pedido.email || trx.customer_email
   if (!pedido.user_id && !correo) return { abonado: false, motivo: 'no hay a quién abonarle' }
   const destinatario = pedido.user_id || (await findOrCreateUser(correo!))
-  const nota = notaPase(destinatario, trx.reference)
 
-  // Primero se anota la compra. Quien logra anotarla es quien crea los códigos:
-  // así, si el aviso de Wompi y el regreso del pago llegan a la vez, no salen dos juegos.
-  const { data: anotada, error: errorRegistro } = await supabaseAdmin
-    .from('credit_transactions')
-    .upsert(
-      {
-        user_id: destinatario,
-        delta: 0,
-        reason: 'purchase',
-        pack_id: PASE.id,
-        amount: pedido.amount_cop,
-        currency: 'COP',
-        provider: 'wompi',
-        wompi_reference: trx.reference,
-      },
-      { onConflict: 'wompi_reference', ignoreDuplicates: true },
-    )
-    .select('id')
+  // Los códigos se crean siempre iguales para esta compra: si el aviso de Wompi y
+  // el regreso del pago llegan a la vez, o Wompi reintenta, no salen repetidos.
+  await crearCodigosPase(destinatario, trx.reference)
+
+  // Queda en el libro de cuentas sin mover el saldo: la página de pago exitoso lo busca aquí.
+  const { error: errorRegistro } = await supabaseAdmin.from('credit_transactions').upsert(
+    {
+      user_id: destinatario,
+      delta: 0,
+      reason: 'purchase',
+      pack_id: PASE.id,
+      amount: pedido.amount_cop,
+      currency: 'COP',
+      provider: 'wompi',
+      wompi_reference: trx.reference,
+    },
+    { onConflict: 'wompi_reference', ignoreDuplicates: true },
+  )
   if (errorRegistro) throw new Error(errorRegistro.message)
-  const mia = (anotada ?? []).length > 0
-
-  const { count } = await supabaseAdmin.from('coupons').select('code', { count: 'exact', head: true }).eq('note', nota)
-  // Si otro intento anotó la compra pero falló antes de crear los códigos, este los crea.
-  let huerfana = false
-  if (!mia && !count) {
-    // Solo se considera huérfana si la anotación tiene más de dos minutos: antes de eso
-    // puede ser otro intento que todavía está creando los códigos.
-    const { data: previa } = await supabaseAdmin
-      .from('credit_transactions')
-      .select('created_at')
-      .eq('wompi_reference', trx.reference)
-      .maybeSingle()
-    huerfana = !!previa && Date.now() - new Date(previa.created_at).getTime() > 120000
-  }
-  if (!count && !mia && !huerfana) {
-    // Otro intento está creando los códigos en este momento. Se responde con error
-    // para que Wompi vuelva a avisar más tarde, cuando ya existan o se puedan rehacer.
-    throw new Error('los códigos del pase se están creando en otro intento')
-  }
-  if (!count) {
-    // Solo los tests que de verdad existen en la base de datos, para que ningún código quede roto.
-    const { data: filas } = await supabaseAdmin.from('store_tests').select('id')
-    const existentes = new Set((filas ?? []).map((f: { id: string }) => f.id))
-    const vence = new Date()
-    vence.setMonth(vence.getMonth() + PASE.meses)
-    const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-    const azar = () => Array.from({ length: 6 }, () => letras[Math.floor(Math.random() * letras.length)]).join('')
-
-    const codigos = testsDelPase()
-      .filter((t) => existentes.has(t.id))
-      .map((t) => ({
-        code: `PASE-${azar()}`,
-        credits: Math.max(1, t.credits),
-        max_uses: 1,
-        expires_at: vence.toISOString(),
-        note: nota,
-        test_id: t.id,
-      }))
-    const { error } = await supabaseAdmin.from('coupons').insert(codigos)
-    if (error) throw new Error(error.message)
-  }
 
   await supabaseAdmin
     .from('wompi_orders')

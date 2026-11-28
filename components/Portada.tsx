@@ -265,6 +265,52 @@ function Dibujo({ m }: { m: Marca }) {
       </g>
     ),
     eneagrama: () => <Eneagrama cx={80} cy={50} r={46} color={a} o={0.4} />,
+    flor: () => (
+      <g transform="translate(132 62)">
+        {Array.from({ length: 6 }, (_, i) => (
+          <ellipse key={i} cx={0} cy={-17} rx={9} ry={18} fill={a} opacity={0.18 + (i % 3) * 0.08} transform={`rotate(${i * 60})`} />
+        ))}
+        <circle r={7} fill={a} opacity={0.55} />
+        {Array.from({ length: 6 }, (_, i) => (
+          <ellipse key={'f' + i} cx={-118} cy={-56} rx={4} ry={8} fill={a} opacity={0.22} transform={`rotate(${i * 60} -118 -48)`} />
+        ))}
+      </g>
+    ),
+    solluna: () => (
+      <g>
+        <circle cx={128} cy={74} r={30} fill={a} opacity={0.28} />
+        <circle cx={128} cy={74} r={20} fill={a} opacity={0.45} />
+        {Array.from({ length: 12 }, (_, i) => {
+          const g = ((i * 30 - 90) * Math.PI) / 180
+          return <line key={i} x1={128 + 36 * Math.cos(g)} y1={74 + 36 * Math.sin(g)} x2={128 + 46 * Math.cos(g)} y2={74 + 46 * Math.sin(g)} stroke={a} strokeWidth={1} opacity={0.4} strokeLinecap="round" />
+        })}
+        <path d="M30,14 a14,14 0 1,0 14,20 a11,11 0 1,1 -14,-20Z" fill="#FFFFFF" opacity={0.55} />
+        {[[52, 10], [62, 26], [14, 34], [70, 12]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={0.9} fill="#FFFFFF" opacity={0.7} />
+        ))}
+      </g>
+    ),
+    diana: () => (
+      <g fill="none" stroke={a}>
+        {[8, 18, 28, 38, 48, 58].map((r, i) => (
+          <circle key={i} cx={124} cy={52} r={r} strokeWidth={i === 0 ? 2 : 0.5} opacity={i === 0 ? 0.8 : 0.45 - i * 0.05} />
+        ))}
+        <circle cx={124} cy={52} r={2.5} fill={a} stroke="none" opacity={0.9} />
+        <line x1={10} y1={90} x2={118} y2={56} strokeWidth={0.6} opacity={0.5} strokeDasharray="2 2" />
+      </g>
+    ),
+    ejes: () => (
+      <g>
+        <line x1={80} y1={4} x2={80} y2={96} stroke={a} strokeWidth={0.5} opacity={0.5} />
+        <line x1={6} y1={50} x2={154} y2={50} stroke={a} strokeWidth={0.5} opacity={0.5} />
+        <circle cx={122} cy={20} r={22} fill={a} opacity={0.18} />
+        <circle cx={122} cy={20} r={10} fill={a} opacity={0.3} />
+        <circle cx={122} cy={20} r={2.5} fill={a} opacity={0.9} />
+        {[[30, 80], [40, 24], [118, 82]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={1.6} fill={a} opacity={0.35} />
+        ))}
+      </g>
+    ),
     'eneagrama-doble': () => (
       <g>
         <Eneagrama cx={52} cy={50} r={40} color={a} o={0.35} />

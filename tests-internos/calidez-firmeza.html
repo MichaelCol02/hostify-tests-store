@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cómo te perciben: tu calidez y tu firmeza · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#C8602C;--marca2:#8E3F17;--marcasuave:#FBEEE6;
+ --fondo:#f5f5f7;--linea:#e8e8ed;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;--azul:#2F4A6D;--azulsuave:#e9eef5;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0d0d0d 0%,#1d1410 50%,#3d2214 80%,#1e2a3b 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9c9ce;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--marca);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:#E8844F}
+.hero h1 span{color:#9db7d8}
+.hero p{color:#c9c9ce;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a1a1a6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fbfbfd;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--azul)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--azul));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#121212 0%,#24160f 60%,#1c2838 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.4;filter:blur(50px)}
+.res-hero .ceja{color:#E8844F}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .sub{color:#9db7d8;font-weight:600;position:relative;z-index:1;margin-bottom:.5rem}
+.res-hero .lema{color:#d2d2d7;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.ejes{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem;position:relative;z-index:1}
+.ejes span{background:rgba(255,255,255,.1);border-radius:99px;padding:.3rem .9rem;font-size:.88rem}
+.ejes b{font-weight:800}
+.cita{border-left:3px solid var(--marca);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.grupo{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin:1.2rem 0 .6rem;display:flex;justify-content:space-between}
+.grupo.c{color:var(--marca2)}.grupo.f{color:var(--azul)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h3+p{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--azulsuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.ctx{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.ctx b{display:block}
+.ctx.tuyo{background:var(--marcasuave)}
+.ctx small{font-size:.72rem;font-weight:700;color:var(--marca2);text-transform:uppercase;letter-spacing:.08em;margin-left:.4rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.1rem;display:block;line-height:1.3}
+.contraste em{font-style:normal;font-size:.86rem;color:var(--suave)}
+.leyenda{display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;font-size:.82rem;color:var(--suave);margin-top:.4rem}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:.35rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:inherit}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Relaciones y presencia</div>
+    <h1>Cómo te perciben: tu <em>calidez</em> y tu <span>firmeza</span></h1>
+    <p>Descubre la primera impresión que dejas y la presencia que proyectas en el trabajo, en tu familia, en tu iglesia o comunidad y con tus amistades. Y qué hacer para que se note quién eres de verdad.</p>
+    <div class="stats">
+      <div><b>44</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>2 ejes · 6 áreas</b><span>medidas</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>En pocos segundos, todos nos hacemos dos preguntas sobre ti.</h2>
+    <p>Cuando alguien te conoce, su mente responde casi sin darse cuenta: <b>¿esta persona tiene buenas intenciones conmigo?</b> y <b>¿es capaz de cumplirlas?</b> La primera es tu <b>calidez</b>; la segunda, tu <b>firmeza</b>. De esas dos respuestas depende gran parte de la confianza, el respeto y el cariño que recibes.</p>
+    <p>Este test tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>36 afirmaciones</b> sobre cómo te relacionas en tu día a día.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías, no lo que deberías hacer.</li>
+    </ul>
+    <p>Responde pensando en las <b>últimas semanas</b> y en cómo eres en general, no en tu mejor día.</p>
+    <p class="suave">Está basado en la investigación sobre calidez y competencia en la percepción social (el Modelo de Contenido de los Estereotipos de Susan Fiske, Amy Cuddy y Peter Glick), que muestra que estas dos dimensiones explican la mayor parte de cómo juzgamos a los demás. Las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">¿Dónde te interesa más cómo te perciben? <span class="suave" style="font-weight:400">(marca todas las que apliquen)</span></span>
+      <div class="chips" id="contextos"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en la investigación sobre calidez y competencia (Fiske, Cuddy y Glick). Preguntas e interpretación propias de Hostify. Es una herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   CÓMO TE PERCIBEN: TU CALIDEZ Y TU FIRMEZA · Hostify Tests
+   Base: Modelo de Contenido de los Estereotipos y la investigación sobre
+   calidez y competencia (Fiske, Cuddy y Glick). Preguntas propias.
+   Dos fuentes que se contrastan:
+   1) 36 afirmaciones 1–5 en 6 áreas (3 de calidez, 3 de firmeza),
+      6 por área, 2 de ellas puntuadas al revés.
+   2) 8 situaciones con 4 opciones; cada opción aporta un valor de calidez
+      y de firmeza (A cercana y firme, W cálida, F firme, D reservada).
+   Ejes finales: 75 % afirmaciones + 25 % situaciones.
+   Todo el contenido está en este archivo; no hay servidor ni dependencias.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var CONTEXTOS=[{id:'trabajo',n:'Trabajo'},{id:'familia',n:'Familia'},{id:'iglesia',n:'Iglesia o comunidad'},{id:'social',n:'Vida social y amistades'}];
+var SITIO='hostifycol.netlify.app';
+var U=55; // umbral alto/bajo de cada eje
+
+/* ---------- las seis áreas ---------- */
+var EJES={calidez:{n:'Calidez',c:'#C8602C',dims:['cercania','escucha','interes']},
+          firmeza:{n:'Firmeza',c:'#2F4A6D',dims:['seguridad','claridad','cumplimiento']}};
+var ORDEN_DIM=['cercania','escucha','interes','seguridad','claridad','cumplimiento'];
+
+var LIBROS={
+ mito:{t:'El mito del carisma',a:'Olivia Fox Cabane',d:'Muestra que el carisma no es un don: es una mezcla entrenable de presencia, fuerza y calidez. Trae ejercicios concretos para que lo que sientes se note en tu mirada, tu voz y tu cuerpo.'},
+ presencia:{t:'El poder de la presencia',a:'Amy Cuddy',d:'Cómo llegar a los momentos que te intimidan (una entrevista, una reunión, una conversación difícil) siendo tú, con calma y confianza. Cuddy es una de las investigadoras de la calidez y la competencia.'},
+ carnegie:{t:'Cómo ganar amigos e influir sobre las personas',a:'Dale Carnegie',d:'El clásico de 1936 que sigue vigente: interésate de verdad por los demás, recuerda su nombre, escucha y habla de lo que a ellos les importa.'},
+ cruciales:{t:'Conversaciones cruciales',a:'Kerry Patterson, Joseph Grenny, Ron McMillan y Al Switzler',d:'Herramientas para decir lo que piensas cuando hay mucho en juego y las emociones están altas, sin atacar y sin guardar silencio.'},
+ habitos:{t:'Hábitos atómicos',a:'James Clear',d:'Cómo pequeños cambios diarios construyen sistemas que se cumplen solos. Ideal para volver la puntualidad, la preparación y el cumplimiento parte de quién eres.'}
+};
+
+var DIM={
+ cercania:{n:'Cercanía',eje:'calidez',c:'#C8602C',ct:'#F08A55',
+  mide:'Si la gente se siente bienvenida contigo: tu saludo, tu sonrisa, tu tono y la amabilidad con todos por igual.',
+  importa:'Es lo primero que la gente lee de ti, a veces antes de que digas una palabra. Cuando alguien no percibe buenas intenciones, todo lo demás que hagas se interpreta con desconfianza.',
+  practicas:['Saluda primero, mirando a los ojos y usando el nombre de la persona, en cada lugar al que llegues esta semana.','Cuida tu cara en reposo: cuando escuches, relaja la frente y deja que se note una media sonrisa.','Trata con el mismo cariño a quien te puede ayudar y a quien no: el vigilante, la persona que atiende, quien acaba de llegar.'],
+  frases:['«¡Qué alegría verte! ¿Cómo te ha ido?»','«Gracias por tu paciencia, de verdad.»','«Siéntate con nosotros, ¿te presento a alguien?»'],
+  evita:'Saludar sin levantar la vista del celular o responder con monosílabos cuando estás con prisa. Esos segundos son los que la gente recuerda.',
+  libro:'mito',
+  retos:['Saluda por su nombre a tres personas hoy.','Sonríe y mira a los ojos al dar las gracias en cada lugar al que vayas.','Escribe un mensaje de cariño a alguien a quien hace tiempo no saludas.','Al llegar a casa o al trabajo, saluda antes de hacer cualquier otra cosa.','Hazle un cumplido sincero y concreto a alguien que no lo espere.','Pregúntale a alguien de confianza: «¿cómo me veías cuando me conociste?».','Repite el reto de esta semana que mejor recibió la gente.']},
+ escucha:{n:'Escucha',eje:'calidez',c:'#E0874F',ct:'#F5A574',
+  mide:'Si la gente se siente escuchada contigo: atención completa, preguntas antes de opinar y lectura de lo que el otro no dice.',
+  importa:'Escuchar es la forma más rápida de que alguien sienta que le importas. Las personas recuerdan menos lo que dijiste que cómo se sintieron mientras hablaban contigo.',
+  practicas:['En cada conversación importante, pon el celular boca abajo o fuera de la vista.','Antes de dar tu opinión, haz dos preguntas: «¿y qué pasó después?» y «¿cómo te sentiste?».','Resume lo que entendiste antes de responder: «entonces lo que te preocupa es…».'],
+  frases:['«Cuéntame más. Te estoy escuchando.»','«A ver si te entendí bien…»','«¿Quieres que te ayude a pensar una solución o prefieres que solo te escuche?»'],
+  evita:'Interrumpir, terminar las frases del otro o saltar a dar consejos cuando la persona solo quería desahogarse.',
+  libro:'mito',
+  retos:['Ten una conversación hoy sin mirar el celular ni una vez.','Haz dos preguntas antes de dar tu opinión en cualquier conversación.','Repite con tus palabras lo que alguien te contó antes de responder.','Escucha a alguien desahogarse sin dar ningún consejo.','Fíjate en la cara de las personas y pregúntale «¿estás bien?» a quien lo necesite.','En una reunión, habla de último, después de escuchar a todos.','Pregúntale a alguien cercano: «¿sientes que te escucho?». Recibe la respuesta sin defenderte.']},
+ interes:{n:'Interés genuino',eje:'calidez',c:'#A8471B',ct:'#D9733F',
+  mide:'Si te interesas por las personas y no solo por lo que pueden hacer por ti: recordar, preguntar después, celebrar e incluir a quien está al margen.',
+  importa:'La gente detecta rápido cuándo el interés es real. Acordarte de lo que te contaron y preguntar después convierte a un conocido en un vínculo.',
+  practicas:['Lleva una nota en el celular con detalles de las personas (nombres de los hijos, proyectos, preocupaciones) y pregunta por ellos la próxima vez.','Cuando alguien te cuente un logro, haz dos preguntas sobre él antes de hablar de ti.','En un grupo, busca a la persona que está en silencio e inclúyela con una pregunta.'],
+  frases:['«¿Cómo te fue con lo que me contaste la otra vez?»','«Me alegra muchísimo por ti. ¿Cómo lo lograste?»','«Me acordé de ti y quise saber cómo estás.»'],
+  evita:'Convertir cada historia del otro en una historia tuya («a mí también me pasó…») o acordarte de las personas solo cuando las necesitas.',
+  libro:'carnegie',
+  retos:['Escríbele a alguien solo para preguntarle cómo está, sin pedirle nada.','Aprende y usa el nombre de una persona que ves seguido pero no conoces.','Pregúntale a alguien por algo que te contó la última vez.','En una conversación, cuenta las veces que hablas de ti y redúcelas a la mitad.','Celebra en público el logro de alguien.','Incluye en la conversación a quien está más en silencio en un grupo.','Anota tres cosas que aprendiste de otras personas esta semana.']},
+ seguridad:{n:'Seguridad',eje:'firmeza',c:'#2F4A6D',ct:'#8FB0D9',
+  mide:'Cómo te paras frente a los demás: postura, mirada, voz, calma en lugares nuevos y capacidad de sostener tu opinión ante la presión.',
+  importa:'Antes de evaluar lo que sabes, la gente lee si te sientes en tu lugar. Pedir perdón de más, encogerte o cambiar de opinión ante la primera presión hace que otros duden de ti, aunque tengas toda la razón.',
+  practicas:['Antes de una reunión o conversación importante, toma dos minutos para pararte derecho, abrir los hombros y respirar lento.','Cambia los «perdón, una preguntica» por «tengo una pregunta».','Cuando recibas un elogio, responde solo «gracias, me alegra que te haya servido».'],
+  frases:['«Lo pensé bien y mi recomendación es esta.»','«Entiendo tu punto. Yo lo veo distinto y te explico por qué.»','«Gracias, me alegra que te haya gustado.»'],
+  evita:'Justificarte de más, hablar cada vez más bajo cuando te ponen atención o bajar la mirada al dar una opinión.',
+  libro:'presencia',
+  retos:['Hoy elimina los «perdón» innecesarios de tus mensajes.','Antes de una conversación importante, dos minutos de postura abierta y respiración lenta.','Responde un elogio solo con «gracias».','Habla en una reunión durante los primeros diez minutos.','Camina más despacio y mira al frente al entrar a un lugar.','Sostén con calma una opinión tuya aunque alguien no esté de acuerdo.','Grábate en audio contando algo y escúchate: ¿suenas a alguien que cree lo que dice?']},
+ claridad:{n:'Claridad y criterio',eje:'firmeza',c:'#4F6F96',ct:'#A9C3E3',
+  mide:'Qué tan claro dices lo que piensas, lo que necesitas y lo que no vas a hacer, y si decides con criterio propio.',
+  importa:'Los rodeos se sienten amables en el momento, pero dejan a la gente adivinando. La claridad es una forma de respeto: evita malentendidos y muestra que tu palabra es confiable.',
+  practicas:['Antes de una conversación importante, escribe en una sola frase qué quieres que la otra persona entienda.','Practica el «no» con cariño: agradece, di que no y, si puedes, ofrece una alternativa.','Cuando te pidan opinión, da primero tu conclusión y después las razones.'],
+  frases:['«Te agradezco que pensaras en mí. Esta vez no puedo.»','«Lo que necesito es esto, para el viernes.»','«Propongo que lo hagamos así, por estas dos razones.»'],
+  evita:'Decir «lo miro» cuando ya sabes que es no, o dar tantas explicaciones que tu mensaje se pierde.',
+  libro:'cruciales',
+  retos:['Di un «no» hoy, con cariño y con una sola explicación.','En un correo o mensaje, pon lo importante en la primera línea.','Da tu opinión primero en una conversación, antes de preguntar la de los demás.','Toma una decisión pequeña que llevas aplazando.','Pide de forma directa algo que necesitas.','Cambia un «de pronto podríamos…» por «propongo que…».','Escribe en una frase qué defiendes en tu trabajo o en tu familia.']},
+ cumplimiento:{n:'Cumplimiento',eje:'firmeza',c:'#6B8AB0',ct:'#C3D5EC',
+  mide:'Si tu palabra vale: puntualidad, preparación, cumplir lo que prometes y responder por tus errores.',
+  importa:'La confianza se construye con promesas pequeñas cumplidas. Cada vez que llegas tarde o algo se te olvida, la gente ajusta en silencio cuánto puede contar contigo.',
+  practicas:['Anota cada compromiso en el momento en que lo haces, por pequeño que sea.','Promete menos y entrega un poco más: si crees que puedes el jueves, di el viernes.','Si no vas a poder cumplir, avisa antes de la fecha, no después.'],
+  frases:['«Cuenta con eso para el viernes.»','«Me equivoqué en esto. Ya lo estoy corrigiendo y así lo vamos a evitar.»','«No te lo puedo prometer para mañana; sí para el lunes.»'],
+  evita:'Prometer para quedar bien, llegar tarde «solo cinco minutos» o esperar a que te pregunten por algo que se te quedó.',
+  libro:'habitos',
+  retos:['Escribe todos tus compromisos pendientes en una sola lista.','Llega cinco minutos antes a tu primer compromiso del día.','Cierra hoy una promesa pequeña que tenías pendiente.','Prepárate diez minutos antes de una reunión o conversación.','Si algo se va a retrasar, avisa antes de que te pregunten.','Reconoce un error ante quien corresponda y di cómo lo vas a resolver.','Revisa la lista: ¿cuántas promesas cumpliste esta semana?']}
+};
+/* Cómo se dice cada área cuando es una fortaleza (imagen para Instagram):
+   primera persona, en positivo y sin género. */
+var FUERTE={cercania:'La gente se siente bienvenida conmigo',escucha:'Escucho de verdad',interes:'Me intereso de verdad por las personas',
+ seguridad:'Hablo y me muevo con seguridad',claridad:'Digo las cosas con claridad',cumplimiento:'Cumplo lo que prometo'};
+
+/* ---------- las 36 afirmaciones (r = se puntúa al revés) ---------- */
+var ITEMS=[
+ {d:'cercania',t:'Sonrío y saludo con calidez cuando llego a un lugar, aunque no conozca a nadie.'},
+ {d:'cercania',t:'La gente se me acerca con facilidad para conversar o pedirme ayuda.'},
+ {d:'cercania',r:1,t:'Me han dicho que al principio parezco una persona seria, distante o difícil de abordar.'},
+ {d:'cercania',t:'Muestro con gestos y palabras que me alegra ver a las personas.'},
+ {d:'cercania',r:1,t:'Cuando estoy con prisa o con estrés, trato a la gente de forma cortante.'},
+ {d:'cercania',t:'Trato con la misma amabilidad a quien me puede ayudar y a quien no (el vigilante, quien atiende, la persona nueva).'},
+ {d:'escucha',t:'Cuando alguien me habla, dejo el celular y le pongo atención completa.'},
+ {d:'escucha',t:'Hago preguntas para entender antes de dar mi opinión.'},
+ {d:'escucha',r:1,t:'Mientras la otra persona habla, ya estoy pensando en lo que voy a responder.'},
+ {d:'escucha',t:'Puedo resumir lo que alguien me dijo y la persona siente que de verdad la entendí.'},
+ {d:'escucha',r:1,t:'Interrumpo o termino las frases de los demás.'},
+ {d:'escucha',t:'Noto cuando alguien está incómodo o triste, aunque no lo diga.'},
+ {d:'interes',t:'Recuerdo detalles de la vida de los demás (nombres, fechas, lo que les preocupaba) y después les pregunto por ellos.'},
+ {d:'interes',t:'Celebro de verdad los logros de otros, sin compararlos con los míos.'},
+ {d:'interes',r:1,t:'En las conversaciones termino hablando sobre todo de mí.'},
+ {d:'interes',t:'Escribo o llamo a alguien solo para saber cómo está, sin necesitar nada.'},
+ {d:'interes',r:1,t:'Olvido el nombre de alguien que me acaban de presentar porque no estaba prestando atención.'},
+ {d:'interes',t:'En un grupo, busco que quien está en silencio también participe.'},
+ {d:'seguridad',t:'Puedo sostener la mirada y hablar con voz tranquila cuando doy una opinión.'},
+ {d:'seguridad',t:'Cuando llego a un lugar nuevo, me muevo con calma y no busco esconderme.'},
+ {d:'seguridad',r:1,t:'Pido perdón o me justifico de más, incluso cuando no hice nada malo.'},
+ {d:'seguridad',t:'Puedo hablar frente a un grupo sin que los nervios me dominen.'},
+ {d:'seguridad',r:1,t:'Cambio rápido de opinión cuando alguien con más autoridad no está de acuerdo, aunque yo tenga buenas razones.'},
+ {d:'seguridad',t:'Recibo un elogio con un «gracias», sin restarle importancia.'},
+ {d:'claridad',t:'Cuando explico algo, voy al punto y la gente entiende qué quiero.'},
+ {d:'claridad',t:'Sé decir «no» con respeto, sin dar mil explicaciones.'},
+ {d:'claridad',r:1,t:'Hablo con rodeos para no incomodar y al final no queda claro lo que pienso.'},
+ {d:'claridad',t:'Cuando me piden opinión, la doy con argumentos, aunque no sea la más popular.'},
+ {d:'claridad',r:1,t:'Me cuesta tomar decisiones y prefiero que otros decidan por mí.'},
+ {d:'claridad',t:'Pido de forma directa lo que necesito (ayuda, un cambio, un reconocimiento).'},
+ {d:'cumplimiento',t:'Llego a tiempo a mis compromisos.'},
+ {d:'cumplimiento',t:'Si digo que voy a hacer algo, lo hago.'},
+ {d:'cumplimiento',r:1,t:'Prometo más de lo que puedo cumplir para quedar bien.'},
+ {d:'cumplimiento',t:'Cuando me equivoco en algo que me encargaron, lo reconozco y lo resuelvo.'},
+ {d:'cumplimiento',r:1,t:'Me tienen que recordar varias veces lo que quedé en hacer.'},
+ {d:'cumplimiento',t:'Me preparo antes de una reunión, una presentación o una conversación difícil.'}
+];
+/* Orden de presentación intercalado: nunca dos seguidas de la misma área. */
+var ORDEN_ITEMS=[];(function(){for(var k=0;k<6;k++)for(var d=0;d<6;d++)ORDEN_ITEMS.push(d*6+k)})();
+
+/* ---------- las 8 situaciones ----------
+   s: A cercana y firme · W cálida · F firme · D reservada */
+var VAL={A:{c:1,f:1},W:{c:.85,f:.2},F:{c:.2,f:.85},D:{c:.15,f:.15}};
+var ESCENARIOS=[
+ {t:'En una reunión tensa, dos compañeros discuten y de pronto todos te miran a ti.',o:[
+  {s:'W',t:'Intento calmar los ánimos con un chiste y les digo a los dos que tienen algo de razón.'},
+  {s:'A',t:'Reconozco lo que le preocupa a cada uno, propongo un orden para hablar y llevo la conversación hacia una decisión.'},
+  {s:'D',t:'Me quedo en silencio, esperando que alguien más intervenga.'},
+  {s:'F',t:'Corto la discusión, digo qué se va a hacer y seguimos con la agenda.'}]},
+ {t:'Alguien te pide un favor que no puedes hacer: que le ayudes un sábado que ya tienes ocupado.',o:[
+  {s:'F',t:'Le digo que no puedo, sin más explicación.'},
+  {s:'D',t:'Le respondo «lo miro» y lo dejo en el aire, esperando que se le olvide.'},
+  {s:'A',t:'Le digo que me gustaría ayudarle, que esta vez no puedo, y le propongo otra opción concreta.'},
+  {s:'W',t:'Le digo que sí aunque tenga que cancelar lo mío; no quiero quedar mal.'}]},
+ {t:'Tienes la primera cita con un cliente o con un contacto importante.',o:[
+  {s:'A',t:'Llego puntual y con el tema preparado, pero dedico los primeros minutos a conocer a la persona y a preguntarle por lo que le importa.'},
+  {s:'F',t:'Voy directo a mi propuesta, con datos y cifras, para demostrar que sé lo que hago.'},
+  {s:'W',t:'Me concentro en caerle bien: conversación amena, muchas risas; el tema de fondo queda para después.'},
+  {s:'D',t:'Dejo que la otra persona lleve la conversación y hablo poco para no equivocarme.'}]},
+ {t:'Alguien de tu equipo entregó un trabajo con errores y te toca corregirle.',o:[
+  {s:'D',t:'Lo dejo pasar y espero que la próxima vez salga mejor.'},
+  {s:'W',t:'Lo corrijo yo, sin decirle nada, para no hacerle sentir mal.'},
+  {s:'F',t:'Le devuelvo el trabajo con todos los errores señalados y le pido que no se repita.'},
+  {s:'A',t:'Le reconozco lo que sí está bien, le señalo con claridad lo que hay que corregir y acordamos para cuándo.'}]},
+ {t:'En una reunión familiar, alguien hace un comentario que te incomoda sobre una decisión tuya.',o:[
+  {s:'W',t:'Me río, cambio de tema y después me quedo con la espina.'},
+  {s:'A',t:'Respondo con calma que entiendo su preocupación, pero que ya tomé la decisión y estoy en paz con ella.'},
+  {s:'F',t:'Le contesto con firmeza que eso no es asunto suyo.'},
+  {s:'D',t:'No digo nada y me retiro de la conversación.'}]},
+ {t:'Llegas a un grupo nuevo (iglesia, curso, comunidad) donde no conoces a nadie.',o:[
+  {s:'D',t:'Me quedo en un rincón con el celular hasta que alguien se me acerque.'},
+  {s:'A',t:'Me presento, pregunto el nombre a dos o tres personas y comparto algo de mí con naturalidad.'},
+  {s:'W',t:'Me ofrezco para ayudar en todo lo que pueda, para que me acepten rápido.'},
+  {s:'F',t:'Me siento con tranquilidad, observo y participo solo cuando tengo algo útil que aportar, sin esforzarme por socializar.'}]},
+ {t:'Una amistad te cuenta un problema y te pide consejo, pero crees que tiene parte de la culpa.',o:[
+  {s:'F',t:'Le digo de una vez lo que hizo mal y lo que debería hacer.'},
+  {s:'W',t:'Le doy la razón en todo para que se sienta acompañada.'},
+  {s:'D',t:'Le digo «qué pena, ya pasará» y cambio de tema.'},
+  {s:'A',t:'Le escucho hasta el final, le digo que entiendo cómo se siente y después le comparto con honestidad lo que veo.'}]},
+ {t:'Te asignan un proyecto con un plazo que sabes que no es realista.',o:[
+  {s:'A',t:'Agradezco la confianza, explico con datos por qué el plazo no alcanza y propongo una fecha o un alcance que sí puedo cumplir.'},
+  {s:'D',t:'Acepto sin decir nada y voy viendo qué pasa.'},
+  {s:'W',t:'Acepto con una sonrisa y me trasnocho para no decepcionar a nadie.'},
+  {s:'F',t:'Digo que así no se puede y pido que se lo asignen a alguien más.'}]}
+];
+
+/* ---------- los cuatro perfiles ---------- */
+var PERFILES={
+ A:{n:'Presencia cercana y confiable',corto:'Cercana y confiable',sub:'Alta calidez · alta firmeza',
+  lema:'La gente siente que le importas y que puede contar contigo. Es la combinación que más confianza genera.',
+  tarjeta:'Cercanía y firmeza a la vez: la gente siente que le importo y que puede contar conmigo.',
+  desc:['La investigación sobre la percepción social encontró que, en los primeros segundos, todos respondemos dos preguntas sobre quien tenemos enfrente: ¿tiene buenas intenciones conmigo? y ¿es capaz de cumplirlas? Tus respuestas dicen que, para la mayoría de la gente, las dos respuestas sobre ti son sí.','Eso produce algo muy valioso: admiración sin distancia. La gente se te acerca porque se siente bienvenida y se queda porque ve que cumples. En el trabajo te buscan para lo difícil; en tu familia y en tu comunidad tu palabra tiene peso sin que tengas que levantar la voz.','Tu reto no es cambiar, es sostenerlo. En los días de estrés, con prisa o cuando alguien te desafía, es fácil perder una de las dos mitades. Y ojo con cargar con todo: a quien combina cercanía y confiabilidad, le piden mucho.'],
+  perciben:'«Me cae muy bien y además sabe lo que hace. Si tengo un problema, sé a quién buscar.»',
+  fortalezas:['Generas confianza rápido: la gente te abre la puerta y te da responsabilidades.','Puedes decir verdades difíciles sin romper la relación.','Tu presencia calma los ambientes tensos.','Lideras sin necesidad de imponerte.'],
+  riesgos:['Volverte la persona a la que todos acuden y terminar con más carga de la que puedes llevar.','Bajo estrés, perder una de las dos mitades: sonar cortante o ceder de más.','Esperar de los demás el mismo equilibrio y frustrarte cuando no lo tienen.','Descuidar tus propios límites por cuidar los de todos.'],
+  pasos:['Cuida tu energía: la calidez y la firmeza son lo primero que se apaga cuando hay agotamiento.','Trabaja las dos áreas más bajas de tu mapa: ahí está tu siguiente nivel.','Usa tu influencia para abrirles espacio a otros: presenta, recomienda, enseña.'],
+  ctx:{trabajo:'Eres la persona a la que buscan para liderar proyectos, mediar entre áreas o recibir a alguien nuevo. Te confían información delicada porque saben que la cuidas y que harás algo con ella. Cuida no volverte indispensable: delega y enseña.',
+   familia:'Eres un punto de equilibrio: te buscan para pedir consejo y también para poner orden cuando hace falta. Tu reto es no cargar con los problemas de todos y dejar que otros también asuman su parte.',
+   iglesia:'En tu iglesia o comunidad probablemente te piden servir, coordinar o acompañar a otros. Tu presencia le da confianza a quien llega por primera vez. Procura no decir que sí a todo: tu servicio vale más cuando está bien cuidado.',
+   social:'Con tus amistades eres a la vez la compañía divertida y la persona a la que llaman en una crisis. Guarda espacios en los que tú también puedas recibir, no solo dar.',
+   primera:'En los primeros minutos transmites dos mensajes a la vez: «me alegra conocerte» y «sé lo que hago». Por lo general dejas una impresión positiva y estable. El riesgo es el estrés: un día de prisa puede mostrar solo una de las dos caras.'}},
+ W:{n:'Presencia cálida',corto:'Cálida',sub:'Tu calidez abre puertas; tu firmeza a veces se diluye',
+  lema:'La gente se siente a gusto contigo. Lo que falta es que también te tomen en serio cuando hablas.',
+  tarjeta:'Hago que la gente se sienta a gusto, escuchada y bienvenida.',
+  desc:['Tu calidez es real y se nota. La gente se siente cómoda a tu lado, te cuenta sus cosas y te busca cuando necesita un abrazo, un consejo o simplemente alguien que escuche. Eso, que parece sencillo, es lo más difícil de construir en una relación.','Tus respuestas muestran que la otra mitad, la firmeza, a veces se queda corta: te cuesta decir que no, hablas con rodeos para no incomodar, o la gente siente que tu opinión cambia según quién esté presente. El riesgo es que te quieran mucho, pero no siempre te tengan en cuenta para las decisiones.','La investigación muestra que a quien se percibe como muy amable pero poco firme, la gente le tiene cariño pero no siempre le confía lo importante. La buena noticia: no tienes que volverte una persona dura. Sumar claridad y seguridad hace que tu calidez valga más, porque viene de alguien que también sabe poner límites.'],
+  perciben:'«Es una persona encantadora. Aunque a veces no sé qué piensa de verdad, o si va a poder con esto.»',
+  fortalezas:['La gente se siente bienvenida y escuchada contigo.','Creas ambientes de confianza donde otros se abren.','Te resulta fácil hacer amistades y conectar con desconocidos.','Desactivas conflictos con tu tono y tu buen trato.'],
+  riesgos:['Decir que sí a todo y terminar con agotamiento o resentimiento.','Que tus ideas no se tengan en cuenta porque no las defiendes.','Que algunas personas abusen de tu buena voluntad.','Perder oportunidades (ascensos, liderazgo) por no mostrar lo que sabes.'],
+  pasos:['Practica decir que no con cariño: «me encantaría, pero esta vez no puedo».','Da tu opinión antes de preguntar la de los demás, al menos una vez al día.','Cumple al pie de la letra lo pequeño: la firmeza se construye con detalles.'],
+  ctx:{trabajo:'Tus compañeros te quieren y te buscan para desahogarse, pero quizá no te tienen en cuenta para liderar o decidir. Lleva siempre una propuesta concreta a las reuniones y defiéndela con datos. Tu calidez sumada a tu claridad es una combinación muy poderosa.',
+   familia:'Eres el corazón de la casa: escuchas, consuelas y unes. Pero puede que te toque ceder más de la cuenta o que tus límites no se respeten. Decir que no también es cuidar a tu familia.',
+   iglesia:'Probablemente eres de las personas que reciben, abrazan y acompañan a quien llega. Cuidado con asumir más servicios de los que puedes sostener por no saber decir que no: el servicio sano también tiene límites.',
+   social:'Haces amistades con facilidad y eres quien se acuerda de los cumpleaños. A veces terminas adaptándote a lo que quieren los demás. Proponer tú el plan, de vez en cuando, también fortalece la amistad.',
+   primera:'La gente se siente a gusto contigo en minutos: sonríes, preguntas y escuchas. Lo que puede faltar es que, al despedirse, sepan qué piensas y qué sabes hacer. Antes de terminar una primera conversación, deja clara una idea tuya.'}},
+ F:{n:'Presencia firme',corto:'Firme',sub:'Tu firmeza da seguridad; tu calidez a veces no se alcanza a ver',
+  lema:'Te respetan y confían en lo que haces. Lo que falta es que también se sientan cerca de ti.',
+  tarjeta:'Doy seguridad: digo las cosas con claridad y cumplo lo que prometo.',
+  desc:['Proyectas seguridad, criterio y capacidad. La gente sabe que si te encarga algo, se hace; que si das una opinión, la pensaste; y que no te dejas mover fácilmente. En muchos ambientes, sobre todo en el trabajo, eso te gana respeto rápido.','Tus respuestas muestran que la calidez a veces no se alcanza a ver. No significa que no te importen las personas: muchas veces sí te importan, pero lo demuestras haciendo cosas, no con gestos, preguntas o tiempo. Quien no te conoce puede leer tu seriedad como distancia, y a algunas personas les puede intimidar acercarse.','La investigación sobre la primera impresión encontró algo clave: la calidez se juzga primero y pesa más. Si alguien no percibe buenas intenciones, tu capacidad puede sentirse como amenaza en lugar de apoyo. La buena noticia: no necesitas perder tu firmeza, solo dejar que se vea el interés que ya sientes.'],
+  perciben:'«Es muy capaz y se puede confiar en su trabajo. Pero no sé si le caigo bien, y a veces me da cosa acercarme.»',
+  fortalezas:['Generas respeto y la gente confía en tu trabajo.','Dices las cosas claras y tomas decisiones.','Mantienes la calma y el criterio bajo presión.','Cumples: tu palabra tiene valor.'],
+  riesgos:['Que la gente te respete pero no te cuente lo que de verdad pasa.','Que tus correcciones se sientan como ataques, aunque no lo sean.','Quedar por fuera de los círculos de confianza (y de la información) por parecer distante.','Que en tu familia te vean más como autoridad que como refugio.'],
+  pasos:['Empieza cada conversación con la persona, no con la tarea: un saludo con su nombre y una pregunta.','Antes de corregir o decidir, haz una pregunta y escucha la respuesta completa.','Di en voz alta lo que valoras de los demás: lo bueno que piensas, dilo.'],
+  ctx:{trabajo:'Te ven como alguien competente y confiable, y te asignan lo difícil. Pero puede que el equipo no te cuente los problemas a tiempo por miedo a tu reacción. Pregunta más, reconoce en público y corrige en privado.',
+   familia:'Eres quien resuelve, organiza y pone orden. Tu familia sabe que puede contar contigo en lo práctico. Lo que quizá extrañan son los momentos sin agenda: un «¿cómo estás de verdad?» o un abrazo sin motivo.',
+   iglesia:'Te encargan responsabilidades porque sabes organizar y cumplir. Quien llega por primera vez puede percibirte con seriedad. Un saludo cálido y una pregunta por su vida harán que tu servicio se sienta también como acogida.',
+   social:'Tus amistades confían en ti y valoran tu honestidad. Con gente nueva puede costarte más: te toma tiempo abrirte y puedes parecer distante. Compartir algo personal acelera la confianza.',
+   primera:'En los primeros minutos transmites seguridad y criterio, pero quizá no tanto «me alegra conocerte». Como la calidez se evalúa primero, una sonrisa y una pregunta sincera al inicio cambian toda la impresión.'}},
+ D:{n:'Presencia en construcción',corto:'En construcción',sub:'Tu calidez y tu firmeza están ahí, pero todavía no se notan',
+  lema:'Tienes mucho más para mostrar de lo que hoy proyectas. Este es un muy buen punto de partida.',
+  tarjeta:'Estoy construyendo una presencia auténtica, a mi ritmo y con intención.',
+  desc:['Si este es tu resultado, tranquilidad: no dice que seas una persona fría ni que te falte capacidad. Dice que hoy ni tu calidez ni tu firmeza se están notando tanto como podrían. Muchas personas llegan aquí por timidez, por cansancio, por una etapa difícil, por haber crecido en ambientes donde era mejor no llamar la atención o simplemente por ser muy reservadas.','Lo que suele pasar es que la gente no sabe muy bien qué esperar de ti. No porque haya algo malo, sino porque muestras poco: hablas poco de ti, evitas los conflictos y te cuesta tanto acercarte como poner límites. En una primera impresión eso se puede leer como indiferencia o inseguridad, aunque por dentro estés sintiendo mucho.','La buena noticia es que este es el perfil que más rápido cambia con pequeños hábitos. La presencia se entrena como un músculo: un saludo con el nombre de la persona, una pregunta sincera, una opinión dicha a tiempo. En 21 días se nota.'],
+  perciben:'«Parece muy buena persona, pero todavía no sé mucho de ella. Casi no habla.»',
+  fortalezas:['Observas antes de hablar, y eso te da una buena lectura de las personas.','No impones ni invades: la gente no se siente presionada contigo.','Tienes un margen enorme para crecer rápido con pequeños cambios.','Responder con honestidad ya es el primer paso para proyectar quién eres de verdad.'],
+  riesgos:['Que la gente no descubra lo valioso que tienes para aportar.','Que otros decidan por ti porque no das tu opinión.','Que tu silencio se lea como desinterés o desacuerdo.','Que la inseguridad crezca: entre menos te muestras, más cuesta mostrarse.'],
+  pasos:['Escoge una sola área para empezar: la más baja de tu mapa.','Practica un microhábito diario: saludar con el nombre de la persona y mirándola a los ojos.','Di una opinión propia al día, aunque sea pequeña.'],
+  ctx:{trabajo:'Puede que hagas bien tu trabajo pero que pocos lo noten, y que tus ideas se queden sin decir. Empieza por algo pequeño: una pregunta en cada reunión y un saludo con nombre a cada persona al llegar.',
+   familia:'En casa quizá prefieres no meterte en los conflictos y dejar que otros decidan. Tu familia te quiere, pero puede que no sepa qué necesitas. Decir lo que sientes y lo que quieres les ayuda a acercarse.',
+   iglesia:'Es posible que asistas sin sentirte parte. Ofrécete para una tarea pequeña y concreta: servir en algo junto a otros es una forma fácil de crear vínculos sin tener que hablar mucho.',
+   social:'Puede que te cueste iniciar conversaciones o que esperes a que otros te busquen. Toma la iniciativa una vez por semana: escríbele a alguien, propón un café.',
+   primera:'En los primeros minutos la gente puede no leer bien quién eres: ni tu interés ni tu capacidad se alcanzan a ver. Tres gestos lo cambian casi todo: mirar a los ojos al saludar, decir el nombre de la persona y hacer una pregunta sincera.'}}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',contextos:[]};
+var R={};      // 'i0'..'i35' → 1..5 ; 's0'..'s7' → índice de opción
+var paso=0;
+var N1=ITEMS.length,TOTAL=N1+ESCENARIOS.length;
+var CLAVE='hostify_calidez_firmeza_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function pintarChips(){
+  $('contextos').innerHTML=CONTEXTOS.map(function(c){return '<button type="button" class="chip'+(persona.contextos.indexOf(c.id)>=0?' on':'')+'" onclick="ctx(\''+c.id+'\')">'+c.n+'</button>'}).join('');
+}
+function ctx(id){var i=persona.contextos.indexOf(id);if(i>=0)persona.contextos.splice(i,1);else persona.contextos.push(id);pintarChips()}
+
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;if(!persona.contextos)persona.contextos=[];R=g.R||{};paso=g.paso||0;return g}}catch(e){}
+  return null;
+}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim();
+  if(!persona.contextos.length){$('avisoIntro').textContent='Marca al menos un espacio donde te interese cómo te perciben.';return}
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+
+function pintar(){
+  var k=claveDe(paso);
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo te ves';
+    var it=ITEMS[ORDEN_ITEMS[paso]];
+    var h='<div class="preg">'+esc(it.t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    $('pregunta').innerHTML=h+'</div>';
+  }else{
+    var si=paso-N1,sc=ESCENARIOS[si];
+    $('parte').textContent='Parte 2 · Cómo actúas';
+    var h2=(si===0?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer. Nadie te está evaluando.</p>':'')+'<div class="preg">'+esc(sc.t)+'</div><div class="opciones">';
+    sc.o.forEach(function(o,i){h2+='<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'});
+    $('pregunta').innerHTML=h2+'</div>';
+  }
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1){mover(1)}},260);
+}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function perfilDe(c,f){return c>=U&&f>=U?'A':(c>=U?'W':(f>=U?'F':'D'))}
+function media(a){return a.reduce(function(s,x){return s+x},0)/a.length}
+function calcular(){
+  var suma={};ORDEN_DIM.forEach(function(d){suma[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v});
+  var pct={};ORDEN_DIM.forEach(function(d){pct[d]=Math.round((suma[d]-6)/24*100)});
+  var votos={A:0,W:0,F:0,D:0},sc=[],sf=[];
+  ESCENARIOS.forEach(function(s,i){var o=s.o[R['s'+i]];if(o){votos[o.s]++;sc.push(VAL[o.s].c);sf.push(VAL[o.s].f)}});
+  var ve={calidez:Math.round(media(EJES.calidez.dims.map(function(d){return pct[d]}))),
+          firmeza:Math.round(media(EJES.firmeza.dims.map(function(d){return pct[d]})))};
+  var actua={calidez:sc.length?Math.round(media(sc)*100):ve.calidez,firmeza:sf.length?Math.round(media(sf)*100):ve.firmeza};
+  var eje={calidez:Math.round(ve.calidez*.75+actua.calidez*.25),firmeza:Math.round(ve.firmeza*.75+actua.firmeza*.25)};
+  var perfil=perfilDe(eje.calidez,eje.firmeza);
+  var perfilVe=perfilDe(ve.calidez,ve.firmeza);
+  var perfilActua=perfilDe(actua.calidez,actua.firmeza);
+  var orden=['A','W','F','D'].sort(function(a,b){return votos[b]-votos[a]});
+  return {pct:pct,ve:ve,actua:actua,eje:eje,perfil:perfil,perfilVe:perfilVe,perfilActua:perfilActua,votos:votos,masVotada:orden[0],
+    frontera:Math.abs(eje.calidez-U)<=5||Math.abs(eje.firmeza-U)<=5};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En desarrollo'}:{k:'p',n:'Por fortalecer'})}
+
+function patrones(p,c){
+  var out=[];
+  if(ORDEN_DIM.every(function(d){return p[d]>=70}))out.push(['Presencia completa','Tus seis áreas están en zona de fortaleza. Eres un referente para otros: tu siguiente paso es enseñar lo que a ti te sale de forma natural.']);
+  if(p.escucha>=70&&p.claridad<45)out.push(['Escuchas mucho, dices poco','La gente se siente comprendida contigo, pero se queda sin saber qué piensas. Tu opinión también es parte de la conversación.']);
+  if(p.seguridad>=70&&p.escucha<45)out.push(['Llenas el salón','Tu seguridad se nota apenas llegas. El riesgo es que no quede espacio para los demás: haz más preguntas y permite los silencios.']);
+  if(p.cumplimiento>=70&&p.cercania<45)out.push(['Confiable, pero a distancia','La gente sabe que puede contar con tu trabajo, pero no siempre se siente cerca. Un saludo cálido convierte tu confiabilidad en lealtad.']);
+  if(p.cercania>=70&&p.cumplimiento<45)out.push(['Mucho encanto, poco seguimiento','Caes bien en minutos, pero si las promesas no se cumplen, la simpatía se desgasta. Promete menos y cumple siempre.']);
+  if(p.interes>=70&&p.seguridad<45)out.push(['Te das a los demás y te olvidas de ti','Te importan mucho las personas, pero te cuesta ocupar tu lugar. Lo que tú piensas y necesitas también cuenta.']);
+  if(p.claridad>=70&&p.cercania<45)out.push(['Verdades sin anestesia','Dices las cosas claras, y eso es valioso. Pero sin calidez la verdad puede sonar a ataque. Empieza por lo que valoras de la persona.']);
+  if(Math.abs(c.ve.calidez-c.actua.calidez)>=25)out.push(['Tu calidez cambia con la presión',c.actua.calidez<c.ve.calidez?'En el día a día te ves con mucha calidez, pero en las situaciones tensas tiendes a dejarla de lado. Es justo ahí donde más se recuerda.':'En las situaciones concretas muestras más calidez de la que te reconoces. Quizá muestras más cercanía en la acción que en tu propia percepción: date ese crédito.']);
+  if(Math.abs(c.ve.firmeza-c.actua.firmeza)>=25)out.push(['Tu firmeza cambia con la presión',c.actua.firmeza<c.ve.firmeza?'Te ves con firmeza, pero cuando la situación aprieta tiendes a ceder o evitar. Practica tus límites en situaciones pequeñas para tenerlos listos en las grandes.':'En las situaciones concretas muestras más firmeza de la que te reconoces. Sabes poner límites cuando hace falta: confía más en eso.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function px(v){return 40+Math.max(0,Math.min(100,v))/100*240}
+function py(v){return 280-Math.max(0,Math.min(100,v))/100*240}
+function mapa(c){
+  var u=px(U),uy=py(U),x=px(c.eje.firmeza),y=py(c.eje.calidez);
+  var cuad=[[40,40,u-40,uy-40,'#FBEEE6'],[u,40,280-u,uy-40,'#F4E9EC'],[40,uy,u-40,280-uy,'#f3f3f6'],[u,uy,280-u,280-uy,'#e9eef5']];
+  var s='<svg viewBox="0 0 320 336" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="Tu posición en el mapa de calidez y firmeza">';
+  cuad.forEach(function(q){s+='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+q[4]+'"/>'});
+  s+='<rect x="40" y="40" width="240" height="240" rx="4" fill="none" stroke="#e8e8ed"/>'+
+   '<line x1="'+u+'" y1="40" x2="'+u+'" y2="280" stroke="#c9c9ce" stroke-dasharray="4 4"/>'+
+   '<line x1="40" y1="'+uy+'" x2="280" y2="'+uy+'" stroke="#c9c9ce" stroke-dasharray="4 4"/>'+
+   '<text x="'+((40+u)/2)+'" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8E3F17">Cálida</text>'+
+   '<text x="'+((u+280)/2)+'" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b3a4a">Cercana y confiable</text>'+
+   '<text x="'+((40+u)/2)+'" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#86868b">En construcción</text>'+
+   '<text x="'+((u+280)/2)+'" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2F4A6D">Firme</text>'+
+   '<text x="160" y="324" text-anchor="middle" font-size="12" fill="#2F4A6D" font-weight="600">Firmeza →</text>'+
+   '<text x="18" y="160" text-anchor="middle" font-size="12" fill="#8E3F17" font-weight="600" transform="rotate(-90 18 160)">Calidez →</text>';
+  s+='<circle cx="'+px(c.ve.firmeza)+'" cy="'+py(c.ve.calidez)+'" r="6" fill="none" stroke="#C8602C" stroke-width="2.5"/>';
+  s+='<circle cx="'+px(c.actua.firmeza)+'" cy="'+py(c.actua.calidez)+'" r="6" fill="none" stroke="#2F4A6D" stroke-width="2.5"/>';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="#C8602C" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#C8602C" stroke="#fff" stroke-width="2"/>';
+  return s+'</svg><div class="leyenda"><span><i style="background:#C8602C"></i>Tu resultado</span><span><i style="border:2.5px solid #C8602C"></i>Cómo te ves</span><span><i style="border:2.5px solid #2F4A6D"></i>Cómo actúas</span></div>';
+}
+
+function guiaDim(id,n){
+  var d=DIM[id],l=LIBROS[d.libro],eje=d.eje==='calidez'?'calidez':'firmeza';
+  return '<div class="guia"><div class="ceja">Prioridad '+n+' · '+EJES[d.eje].n+'</div><h3>'+d.n+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h4>Qué hacer esta semana</h4><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h4>Frases que proyectan '+eje+'</h4>'+d.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Qué evitar</h4><p>'+esc(d.evita)+'</p>'+
+   '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div></div>';
+}
+
+function terminar(){
+  var c=calcular(),e=PERFILES[c.perfil];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var ordenados=ORDEN_DIM.slice().sort(function(a,b){return c.pct[a]-c.pct[b]});
+  var bajas=ordenados.slice(0,2),alta=ordenados[ordenados.length-1];
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', así':'Así')+' te perciben</div><h2>'+esc(e.n)+'</h2><p class="sub">'+esc(e.sub)+'</p>'+
+     '<p class="lema">'+esc(e.lema)+'</p><div class="ejes"><span>Calidez <b>'+c.eje.calidez+'</b></span><span>Firmeza <b>'+c.eje.firmeza+'</b></span></div>'+
+     (c.frontera?'<p style="color:#a1a1a6;font-size:.85rem;margin-top:.8rem;position:relative;z-index:1">Estás cerca de la frontera con otro perfil: pequeños cambios pueden moverte de cuadrante.</p>':'')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Tu mapa</div><h2>Dónde estás entre calidez y firmeza</h2>'+
+     '<p>Tu calidez está en <b>'+c.eje.calidez+'</b> de 100 y tu firmeza en <b>'+c.eje.firmeza+'</b> de 100. La línea punteada marca el '+U+': por encima, ese eje ya se nota con fuerza en cómo te perciben.</p>'+mapa(c)+'</div>';
+
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+esc(e.n)+'</h2>'+e.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="cita">Lo que probablemente piensa la gente al conocerte: '+esc(e.perciben)+'</div>'+
+     '<div class="grid2"><div><h3>Tus fortalezas</h3><ul class="lista">'+e.fortalezas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+     '<div><h3>Tus riesgos</h3><ul class="lista">'+e.riesgos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+     '<h3>Tus próximos pasos</h3><ol class="lista">'+e.pasos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
+
+  // contraste: cómo te ves vs. cómo actúas
+  var pv=PERFILES[c.perfilVe],pa=PERFILES[c.perfilActua],mismo=c.perfilVe===c.perfilActua;
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(mismo?'Cómo te ves y cómo actúas coinciden':'Cómo te ves y cómo actúas no son lo mismo')+'</h2>'+
+     '<div class="contraste"><div><small>Cómo te ves (afirmaciones)</small><strong>'+esc(pv.corto)+'</strong><em>Calidez '+c.ve.calidez+' · Firmeza '+c.ve.firmeza+'</em></div>'+
+     '<div><small>Cómo actúas (situaciones)</small><strong>'+esc(pa.corto)+'</strong><em>Calidez '+c.actua.calidez+' · Firmeza '+c.actua.firmeza+'</em></div></div>';
+  if(mismo){h+='<p>Lo que dices de ti y lo que eliges hacer cuando la situación aprieta apuntan al mismo lugar. Eso es coherencia: la gente recibe de ti lo que esperas transmitir.</p>'}
+  else{h+='<p>En las afirmaciones apareces con una presencia <b>'+esc(pv.corto.toLowerCase())+'</b>, pero en las situaciones concretas respondiste más como una presencia <b>'+esc(pa.corto.toLowerCase())+'</b>. Es muy común: todos tenemos una imagen de cómo somos y otra forma de actuar que aparece con la prisa, la tensión o el miedo a quedar mal.</p><p>Esa segunda cara es la que más recuerda la gente, porque se ve en los momentos que importan. Por eso vale la pena trabajarla.</p>'}
+  h+='<p class="suave" style="font-size:.88rem">Tus respuestas en las situaciones: cercana y firme '+c.votos.A+' · cálida '+c.votos.W+' · firme '+c.votos.F+' · reservada '+c.votos.D+' (de 8).</p></div>';
+
+  // seis áreas
+  h+='<div class="card"><div class="ceja">Tu perfil completo</div><h2>Las 6 áreas de tu presencia</h2><p class="suave">De 0 a 100, según tus afirmaciones. Por encima de 70 es una fortaleza; por debajo de 45, un área para trabajar ya.</p>';
+  ['calidez','firmeza'].forEach(function(ej){
+    h+='<div class="grupo '+(ej==='calidez'?'c':'f')+'"><span>'+EJES[ej].n+'</span><span>'+c.ve[ej]+'</span></div>';
+    EJES[ej].dims.forEach(function(id){var p=c.pct[id],b=banda(p);
+      h+='<div class="dim"><div class="cab"><b>'+DIM[id].n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+DIM[id].c+'"></span></div></div>'});
+  });
+  h+='<p style="margin-top:1rem">Tu área más fuerte es <b>'+DIM[alta].n+'</b>: '+esc(DIM[alta].mide.charAt(0).toLowerCase()+DIM[alta].mide.slice(1))+' Apóyate en ella para trabajar las demás.</p></div>';
+
+  var pat=patrones(c.pct,c);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos áreas para fortalecer</h2><p>Escogimos las dos áreas más bajas de tu perfil. Trabajar en ellas es lo que más va a cambiar cómo te perciben en las próximas semanas.</p>'+guiaDim(bajas[0],1)+guiaDim(bajas[1],2)+'</div>';
+
+  // cómo se nota en cada espacio
+  var elegidos=CONTEXTOS.filter(function(x){return persona.contextos.indexOf(x.id)>=0});
+  var otros=CONTEXTOS.filter(function(x){return persona.contextos.indexOf(x.id)<0});
+  h+='<div class="card"><div class="ceja">En tu vida real</div><h2>Cómo se nota tu presencia</h2>'+
+     '<div class="ctx tuyo"><b>En las primeras impresiones</b><p style="margin-top:.3rem">'+esc(e.ctx.primera)+'</p></div>';
+  elegidos.concat(otros).forEach(function(x){var tuyo=persona.contextos.indexOf(x.id)>=0;
+    h+='<div class="ctx'+(tuyo?' tuyo':'')+'"><b>'+(x.id==='iglesia'?'En tu iglesia o comunidad':(x.id==='social'?'En tu vida social':'En '+(x.id==='trabajo'?'el trabajo':'tu familia')))+(tuyo?'<small>Lo elegiste</small>':'')+'</b><p style="margin-top:.3rem">'+esc(e.ctx[x.id])+'</p></div>'});
+  h+='</div>';
+
+  // plan 21 días
+  var s1=DIM[bajas[0]],s2=DIM[bajas[1]];
+  function semana(t,sub,retos,ini){return '<div class="semana"><h3>'+t+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Escribe en una frase cómo quieres que te recuerden las personas después de conocerte.','En cada conversación de hoy, primero una pregunta por la persona y después tu propuesta.','Repite el reto de la semana 1 que mejor funcionó.','Repite el reto de la semana 2 que mejor funcionó.','Ten una conversación pendiente usando calidez y claridad a la vez: «me importas, y esto necesito decírtelo».','Pídele a dos personas de confianza que te digan qué notaron distinto en ti estas semanas.','Vuelve a hacer este test o revisa tu mapa: ¿qué cambió?'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Un reto pequeño por día</h2><p>La presencia se construye con gestos pequeños y repetidos, no con grandes discursos. Guarda esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+s1.n,s1.mide,s1.retos,1)+semana('Semana 2 · '+s2.n,s2.mide,s2.retos,8)+semana('Semana 3 · Calidez y firmeza juntas','Unir lo aprendido para que la gente sienta a la vez que le importas y que puede contar contigo.',integra,15)+'</div>';
+
+  // biblioteca
+  var libros=[];
+  ordenados.forEach(function(id){if(libros.indexOf(DIM[id].libro)<0)libros.push(DIM[id].libro)});
+  libros=libros.slice(0,2);
+  ['mito','presencia','carnegie'].forEach(function(k){if(libros.indexOf(k)<0)libros.push(k)});
+  libros=libros.slice(0,4);
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir aprendiendo</h2><p class="suave">Primero los que más te sirven para tus áreas más bajas.</p>'+
+     libros.map(function(k){var l=LIBROS[k];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>La presencia se entrena</h2>'+
+     '<p>Ningún resultado de este test te define. Es una foto de cómo te estás mostrando hoy, no de quién eres. La calidez y la firmeza no son rasgos fijos: son hábitos que se practican, y cualquier persona puede crecer en las dos.</p>'+
+     '<p>Recuerda que este test es una herramienta de autoconocimiento, no un diagnóstico. Si la timidez, la ansiedad social o la tristeza te están impidiendo relacionarte como quisieras, buscar acompañamiento profesional es una gran decisión.</p></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu perfil y tus mayores fortalezas. Solo muestra lo bueno; tus áreas por trabajar se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" id="btnCompartir" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(err){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  var t='Cómo me perciben (Hostify Tests): '+PERFILES[c.perfil].n+'.\n';
+  t+='Calidez '+c.eje.calidez+' · Firmeza '+c.eje.firmeza+'.\n';
+  t+=ORDEN_DIM.map(function(id){return DIM[id].n+': '+c.pct[id]}).join(' · ');
+  return t;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Todo el contenido va entre y=218 y y=H-400 (zonas seguras de IG). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,TOPE=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(t,max){var pal=t.split(' '),out=[],l='';pal.forEach(function(w){var p=l?l+' '+w:w;if(x.measureText(p).width>max&&l){out.push(l);l=w}else l=p});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,e=PERFILES[c.perfil];
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f0d0c');g.addColorStop(.5,'#24150d');g.addColorStop(1,'#16212f');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,300,0,W-60,300,640);r.addColorStop(0,'rgba(200,96,44,.6)');r.addColorStop(1,'rgba(200,96,44,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(60,H-300,0,60,H-300,700);r2.addColorStop(0,'rgba(47,74,109,.65)');r2.addColorStop(1,'rgba(47,74,109,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#C8602C';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c9c9ce';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=360;fuente(36,800);espacio(6);x.fillStyle='#E8844F';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'ASÍ ME PERCIBEN').slice(0,42),M,y);
+
+  espacio(-2);var tm=112;fuente(tm,800);var ls=lineas(e.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,800);ls=lineas(e.n,ancho)}
+  x.fillStyle='#fff';y+=10;ls.slice(0,2).forEach(function(l){y+=tm+4;x.fillText(l,M,y)});
+
+  espacio(0);fuente(44,400);x.fillStyle='#d2d2d7';y+=24;
+  lineas(e.tarjeta,ancho).slice(0,3).forEach(function(l){y+=60;x.fillText(l,M,y)});
+
+  y+=60;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=86;fuente(34,800);espacio(6);x.fillStyle='#E8844F';
+  // Solo áreas que de verdad son fuertes (60+). Si ninguna llega, una frase positiva sin números.
+  var top=ORDEN_DIM.slice().sort(function(a,b){return c.pct[b]-c.pct[a]});
+  var fuertes=top.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  if(fuertes.length){
+    x.fillText('MIS FORTALEZAS',M,y);espacio(0);
+    fuertes.forEach(function(id){
+      var p=c.pct[id];y+=84;
+      fuente(46,700);x.fillStyle='#fff';x.fillText(FUERTE[id],M,y);
+      y+=26;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+      x.fillStyle=DIM[id].ct;redondo(M,y,Math.max(24,ancho*p/100),16,8);x.fill();
+      y+=16;
+    });
+  }else{
+    x.fillText('LO QUE ESTOY CONSTRUYENDO',M,y);espacio(0);
+    fuente(46,600);x.fillStyle='#fff';
+    lineas('Cada día practico mostrar mi calidez y mi firmeza un poco más.',ancho).slice(0,3).forEach(function(l){y+=66;x.fillText(l,M,y)});
+  }
+
+  var alto=160,by=Math.min(TOPE-alto,y+70);by=Math.max(by,y+30);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,36);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y a ti, cómo te perciben?',M+48,by+70);
+  fuente(34,600);x.fillStyle='#E8844F';x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.ultimoY=by+alto;
+  return cv;
+}
+function nombreArchivo(){return 'como-me-perciben.png'}
+function descargar(){
+  if(!window._tarjeta)return;
+  var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],text:'Así me perciben: mi calidez y mi firmeza. ¿Y a ti? '+SITIO}).catch(function(){});
+    }else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  R={};paso=0;$('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){
+    if(g.fin){terminar()}
+    else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>
