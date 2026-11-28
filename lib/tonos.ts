@@ -39,6 +39,11 @@ const POR_TEST: Record<string, keyof typeof TONOS> = {
   hii: 'hospitalidad',
 }
 
+/** La familia de un test, para agruparlos (por ejemplo en el pie de página). */
+export function familiaDe(testId: string): keyof typeof TONOS {
+  return POR_TEST[testId] ?? 'hospitalidad'
+}
+
 export function tonoDe(testId: string): Tono {
   return TONOS[POR_TEST[testId] ?? 'hospitalidad']
 }

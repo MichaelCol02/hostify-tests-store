@@ -8,6 +8,7 @@ import QueQuieresEntender from '@/components/QueQuieresEntender'
 import TeamContactButton from '@/components/TeamContactButton'
 import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
+import Portada from '@/components/Portada'
 import { esNuevo, fechaLarga, proximos, publicados } from '@/lib/catalog'
 import { PASARELA, textosPrecio } from '@/lib/pricing'
 import { TONOS } from '@/lib/tonos'
@@ -284,16 +285,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Final CTA */}
+        {/* Cierre */}
         <section className="px-5 py-24 sm:px-8">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink-900 px-8 py-20 text-center text-white sm:py-24">
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[80%] -translate-x-1/2 rounded-full bg-brand/45 blur-[110px]" />
-            <h2 className="relative mx-auto max-w-3xl text-4xl font-semibold leading-[1.05] text-white sm:text-6xl">
-              Conócete. Ama mejor. Deja huella en los tuyos.
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink-900 pb-20 pt-16 text-center text-white sm:pb-24">
+            {/* Resplandor con los colores de las familias de tests. */}
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-[10%] h-80 w-[40%] rounded-full opacity-40 blur-[110px]" style={{ background: TONOS.amor.c }} />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-[10%] h-80 w-[40%] rounded-full opacity-40 blur-[110px]" style={{ background: TONOS.autoconocimiento.c }} />
+
+            {/* Cinta de portadas que pasa despacio. */}
+            <div aria-hidden="true" className="relative mb-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+              <div className="flex w-max gap-4 motion-safe:animate-marquee">
+                {[...CATALOGO, ...CATALOGO].map((t, i) => (
+                  <Portada key={t.id + i} id={t.id} nombre={t.name} className="aspect-[16/10] w-48 shrink-0 rounded-2xl opacity-80 sm:w-56" />
+                ))}
+              </div>
+            </div>
+
+            <h2 className="relative mx-auto max-w-4xl px-6 text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">
+              <span style={{ color: '#B7A6FF' }}>Conócete.</span> <span style={{ color: '#FF8FAB' }}>Ama mejor.</span>{' '}
+              <span className="block sm:inline" style={{ color: '#5FD4C4' }}>Deja huella en los tuyos.</span>
             </h2>
-            <p className="relative mx-auto mt-5 max-w-xl text-lg text-white/60">Empieza hoy con el test que más te hable. Resultado al terminar y un plan para vivirlo.</p>
-            <Link href="/tests" className="btn-primary relative mt-10 px-8 py-4 text-base">
-              Hacer un test
+            <p className="relative mx-auto mt-6 max-w-xl px-6 text-lg text-white/60">
+              Empieza hoy con el test que más te hable. Resultado al terminar y un plan para vivirlo.
+            </p>
+            <Link href="/tests" className="relative mt-10 inline-flex rounded-full bg-white px-8 py-4 text-base font-semibold text-ink transition hover:bg-white/90">
+              Elegir mi test
             </Link>
           </div>
         </section>
