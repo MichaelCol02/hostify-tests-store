@@ -104,8 +104,8 @@ export const CATALOG: CatalogTest[] = [
     kicker: 'Bienestar',
     description:
       'Descubre tu reloj interno, qué tanto choca con el horario que vives y cuál es tu mejor hora para pensar, entrenar y descansar.',
-    duration: '8–12 min',
-    questions: 36,
+    duration: '9–11 min',
+    questions: 38,
     modules: ['Cronotipo', 'Calidad de sueño', 'Desfase social', 'Hábitos'],
     icon: 'spark',
     measures: 'Tu cronotipo y qué tanto se ajusta tu vida a él (investigación de Horne y Östberg, y de Roenneberg).',
