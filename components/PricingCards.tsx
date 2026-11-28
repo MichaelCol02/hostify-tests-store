@@ -114,7 +114,7 @@ export default function PricingCards({
                 {!compact && (
                   <li className="flex items-center gap-2.5">
                     <Check highlight={highlight} />
-                    <span>Úsalos en cualquier test, sin vencimiento</span>
+                    <span>En cualquier test y para quien quieras. No vencen.</span>
                   </li>
                 )}
               </ul>

@@ -25,9 +25,9 @@ export interface CreditPack {
 }
 
 export const CREDIT_PACKS: CreditPack[] = [
-  { id: 'single', credits: 1, priceUsd: 5, priceCop: 20000, name: 'Individual', tagline: 'Para descubrir tu perfil hoy.' },
-  { id: 'trio', credits: 3, priceUsd: 9, priceCop: 36000, name: 'Trío', tagline: 'Combina tests y compáralos.', badge: 'Más elegido' },
-  { id: 'team', credits: 10, priceUsd: 15, priceCop: 60000, name: 'Equipo', tagline: 'Evalúa a todo tu equipo.', badge: 'Mejor valor' },
+  { id: 'single', credits: 1, priceUsd: 5, priceCop: 20000, name: 'Individual', tagline: 'Para empezar por ti.' },
+  { id: 'trio', credits: 3, priceUsd: 9, priceCop: 36000, name: 'Trío', tagline: 'Para ti, tu pareja y alguien más.', badge: 'Ideal en familia' },
+  { id: 'team', credits: 10, priceUsd: 15, priceCop: 60000, name: 'Equipo', tagline: 'Para toda la familia o tu equipo.', badge: 'Mejor valor' },
 ]
 
 export const CONTEXTUAL_PACKS: CreditPack[] = [

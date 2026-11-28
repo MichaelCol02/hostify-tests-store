@@ -3,6 +3,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import PricingCards from '@/components/PricingCards'
 import { CREDIT_PACKS, PASARELA, textosPrecio } from '@/lib/pricing'
+import { publicados } from '@/lib/catalog'
 
 
 /** La oferta entra y sale por fecha, asi que la pagina se rehace sola cada 10
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
   description: `${textosPrecio(CREDIT_PACKS).lista}. Pago único, créditos sin vencimiento.`,
 }
 
-const INCLUDED = [
-  'Acceso a los diez tests',
+const INCLUDED = (cuantos: number) => [
+  `Acceso a los ${cuantos} tests`,
   'Cada test abierto 24 horas',
   'Resultados al terminar',
-  'Repite tests o evalúa a tu equipo',
+  'Úsalos en ti, tu pareja, tus hijos o tu equipo',
   `Pago seguro con ${PASARELA}`,
   'Créditos sin vencimiento',
 ]
@@ -35,7 +36,7 @@ export default function PreciosPage() {
               Paga por tests. <span className="text-gradient">No por meses.</span>
             </h1>
             <p className="delay-2 mx-auto mt-6 max-w-xl animate-fade-up text-lg text-ink-500">
-              Un test = un crédito. Compras los créditos una vez y los usas en cualquier test, cuando lo necesites.
+              Un crédito es un test completo. Los compras una vez y los usas en el test que quieras, para ti o para los que amas.
             </p>
           </div>
         </section>
@@ -51,7 +52,7 @@ export default function PreciosPage() {
             <div className="rounded-4xl bg-white p-8 shadow-soft ring-1 ring-black/[0.05] sm:p-12">
               <h2 className="text-2xl font-semibold sm:text-3xl">Todo incluido en cada test.</h2>
               <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                {INCLUDED.map((item) => (
+                {INCLUDED(publicados().length).map((item) => (
                   <li key={item} className="flex items-center gap-3 text-[15px] text-ink-700">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-deep">
                       <svg width="11" height="11" viewBox="0 0 10 10" fill="none" aria-hidden="true">

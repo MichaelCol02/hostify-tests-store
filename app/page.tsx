@@ -44,9 +44,11 @@ const STEPS = [
 ]
 
 const FAQ = [
-  { q: '¿Qué es un crédito?', a: 'Un crédito equivale a un test completo. Lo gastas al comenzar y el test queda abierto 24 horas para que lo termines, incluso si cierras la ventana.' },
-  { q: '¿Puedo usar los créditos en tests distintos?', a: 'Sí. Tus créditos sirven para cualquiera de los tests, y también para repetir el mismo test más adelante o evaluar a otra persona de tu equipo.' },
-  { q: '¿Los créditos vencen?', a: 'No. Quedan en tu cuenta hasta que los uses.' },
+  { q: '¿Es un diagnóstico psicológico?', a: 'No. Son herramientas de autoconocimiento basadas en modelos reconocidos, como los de Gary Chapman o Howard Gardner, explicadas en palabras sencillas. Si estás pasando por un momento difícil, te recomendamos buscar acompañamiento profesional.' },
+  { q: '¿Cómo funciona el test en pareja?', a: 'Responden los dos y reciben tres lecturas: la de cada uno y una de pareja. En «Los 5 lenguajes del amor en pareja» cada uno puede responder en su propio celular, con un enlace que le compartes, o los dos en el mismo.' },
+  { q: '¿Cuánto tiempo tengo para responder?', a: 'Al empezar, el test queda abierto 24 horas. Puedes cerrar la ventana y volver a terminarlo sin pagar otra vez.' },
+  { q: '¿Qué es un crédito?', a: 'Un crédito es un test completo. Si compras un paquete de tres, tienes tres tests para usar en el que quieras: para ti, tu pareja, tus hijos o alguien de tu equipo. No vencen.' },
+  { q: '¿Es una suscripción?', a: 'No. Pagas una sola vez y no se renueva ni se cobra nada más.' },
   { q: '¿Cómo pago?', a: `A través de ${PASARELA}. Nunca vemos ni guardamos los datos de tu tarjeta.` },
 ]
 
@@ -251,7 +253,7 @@ export default function Home() {
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
                 Más tests. <span className="text-gradient">Menos por cada uno.</span>
               </h2>
-              <p className="mt-5 text-lg text-ink-500">Un pago único. Sin suscripciones. Tus créditos no vencen.</p>
+              <p className="mt-5 text-lg text-ink-500">Pagas una sola vez, sin suscripción. Si compras varios, para ti, tu pareja o tus hijos, cada test sale más barato.</p>
             </div>
             <div className="mt-16">
               <PricingCards />
