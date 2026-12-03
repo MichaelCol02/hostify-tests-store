@@ -9,7 +9,8 @@ import type { CatalogTest } from '@/lib/catalog'
 export default function LandingBuy({ test }: { test: CatalogTest }) {
   const { checkout, pending, error } = useCheckout()
   const precio = getTestPrice(test.credits)
-  const paquete: PackId = test.credits > 1 ? 'pareja' : 'single'
+  // El paquete que alcanza justo: 3 créditos para los especializados, 2 para los de pareja.
+  const paquete: PackId = test.credits >= 3 ? 'trio' : test.credits > 1 ? 'pareja' : 'single'
 
   return (
     <div className="flex flex-col items-center">

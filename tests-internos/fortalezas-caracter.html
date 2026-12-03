@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tus fortalezas de carácter · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#4B3FB0;--marca2:#352B86;--marcasuave:#EEECFA;--acento:#E6B23C;--acentosuave:#FCF5E3;
+ --fondo:#f5f5f7;--linea:#e8e8ed;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#b07a0c;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0d0b1f 0%,#1b1640 55%,#33266b 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:var(--acento);opacity:.22;filter:blur(60px);pointer-events:none}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem;position:relative;z-index:1}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9c9ce;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:#F2C760}
+.hero p{color:#c9c9ce;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a1a1a6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--acento));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#0f0d22 0%,#1d1745 60%,#2e2366 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:before{content:"";position:absolute;left:-80px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:var(--marca);opacity:.45;filter:blur(50px)}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--acento);opacity:.3;filter:blur(50px)}
+.res-hero .ceja{color:#F2C760;position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .lema{color:#d2d2d7;font-size:1.05rem;max-width:580px;position:relative;z-index:1}
+.chipsr{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;position:relative;z-index:1}
+.chipsr span{background:rgba(255,255,255,.1);border-radius:99px;padding:.3rem .85rem;font-size:.88rem}
+.chipsr b{color:#F2C760;margin-right:.3rem}
+.nota{color:#a1a1a6;font-size:.85rem;margin-top:.8rem;position:relative;z-index:1}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:.8rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.93rem;margin-bottom:.25rem}
+.dim .cab b{font-weight:600}
+.riel{height:9px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.grupo{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin:1.3rem 0 .6rem;display:flex;justify-content:space-between}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:.12rem .5rem;border-radius:99px;margin-left:.35rem;vertical-align:middle}
+.t-f{background:var(--acentosuave);color:var(--ambar)}
+.t-b{background:#f1f1f4;color:var(--suave)}
+.firma{border-radius:18px;padding:1.1rem 1.15rem;margin-top:.9rem;border:1px solid var(--linea)}
+.firma .top{display:flex;align-items:center;gap:.8rem}
+.firma .num{flex:0 0 2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.firma h3{margin:0;font-size:1.12rem}
+.firma .vir{font-size:.8rem;color:var(--suave)}
+.firma .def{font-weight:600;margin-top:.7rem}
+.firma .ojo{font-size:.9rem;color:var(--suave);margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--linea)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.ctx{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.ctx>b{display:block;margin-bottom:.3rem}
+.ctx ul{padding-left:1.1rem}
+.ctx li{margin-bottom:.35rem}
+.cuidado{background:var(--acentosuave);border:1px solid #f1dca6;border-radius:18px;padding:1rem 1.1rem;margin-top:1rem}
+.cuidado b{display:block;margin-bottom:.2rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:inherit}
+@media(max-width:600px){.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia,.firma{break-inside:avoid}.res-hero,.firma .num{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Autoconocimiento</div>
+    <h1>Tus <em>fortalezas</em> de carácter</h1>
+    <p>Lo mejor de ti tiene nombre. Descubre tus cinco fortalezas firma, la virtud que más te define y cómo usarlas a propósito en tu pareja, tu familia y tu trabajo.</p>
+    <div class="stats">
+      <div><b>54</b><span>preguntas</span></div>
+      <div><b>10–12 min</b><span>de respuesta</span></div>
+      <div><b>24 · 6</b><span>fortalezas · virtudes</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Todas las personas tienen las 24 fortalezas. Lo que cambia es el orden.</h2>
+    <p>Hay fortalezas que usas sin esfuerzo, que te llenan de energía y que la gente reconoce en ti apenas te conoce: son tus <b>fortalezas firma</b>. Otras están ahí, pero las usas menos. Este test te muestra ese orden y te ayuda a ponerlo a trabajar.</p>
+    <p>Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>48 afirmaciones</b> sobre cómo eres en tu día a día.</li>
+      <li><b>6 situaciones reales</b> en las que eliges lo que de verdad harías. Todas las opciones son buenas: muestran desde qué fortaleza actúas.</li>
+    </ul>
+    <p>Responde pensando en cómo eres <b>la mayor parte del tiempo</b>, no en cómo te gustaría ser.</p>
+    <p class="suave">Está basado en la clasificación de fortalezas y virtudes del carácter de los psicólogos Christopher Peterson y Martin Seligman, que agrupa 24 fortalezas en seis virtudes presentes en culturas de todo el mundo: sabiduría, coraje, humanidad, justicia, templanza y trascendencia. Las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos (opcional)" autocomplete="given-name">
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Si sales, tu progreso se guarda y puedes seguir después.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en la clasificación de fortalezas y virtudes del carácter de Christopher Peterson y Martin Seligman. Preguntas e interpretación propias de Hostify. Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TUS FORTALEZAS DE CARÁCTER · Hostify Tests
+   Base: clasificación de 24 fortalezas en 6 virtudes (Peterson y Seligman).
+   Preguntas propias; no usa ningún cuestionario existente.
+   Dos fuentes:
+   1) 48 afirmaciones 1–5, dos por fortaleza.
+   2) 6 situaciones con 4 opciones. Las 24 opciones cubren las 24
+      fortalezas: cada una es fortaleza principal de exactamente una
+      opción (+2) y secundaria de exactamente otra (+1). Nadie queda en
+      desventaja por aparecer menos.
+   Puntaje por fortaleza: 85 % afirmaciones + 15 % situaciones (0–100).
+   Desempate: afirmaciones, luego situaciones, luego orden fijo.
+   Virtud dominante: promedio de sus fortalezas; desempata cuántas tiene
+   en el top 5, luego su fortaleza más alta, luego orden fijo.
+   ===================================================================== */
+
+var ESCALA=[null,'Nada que ver','Poco','En parte','Bastante','Totalmente'];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_V=['W','C','H','J','T','X'];
+
+/* ---------- las seis virtudes ---------- */
+var VIR={
+ W:{n:'Sabiduría',ico:'🦉',c:'#3D7BD9',f:'#EAF1FC',libro:'mindset',
+  lema:'Ves, piensas y entiendes. Tu manera de aportar al mundo es con la mente: ideas, preguntas y criterio.',
+  lectura:['La sabiduría agrupa las fortalezas que tienen que ver con conseguir y usar el conocimiento: creatividad, curiosidad, criterio, amor por aprender y perspectiva. Que sea tu virtud dominante dice que tu forma natural de enfrentar la vida es entenderla. Preguntas, analizas, conectas ideas y buscas el sentido de las cosas antes de actuar.','La gente acude a ti cuando necesita claridad: una idea fresca, una segunda opinión o un consejo sensato. Tu reto es que tanto pensar no te aleje de sentir y de actuar. La sabiduría completa se nota cuando lo que entiendes se vuelve una decisión y un gesto concreto.'],
+  frases:['«Déjame pensarlo bien antes de responder.»','«¿Y si lo miramos desde otro lado?»','«Cuéntame más, quiero entender.»'],
+  tarjeta:'Mi manera de aportar es con la mente: ideas, preguntas y criterio.'},
+ C:{n:'Coraje',ico:'🦁',c:'#D9543D',f:'#FCEDEA',libro:'grit',
+  lema:'Avanzas aunque cueste. Tu manera de aportar es con la voluntad: verdad, constancia y energía.',
+  lectura:['El coraje agrupa las fortalezas que te permiten lograr metas frente a la dificultad: valentía, perseverancia, honestidad y entusiasmo. Que sea tu virtud dominante dice que tu forma natural de enfrentar la vida es avanzando. No esperas a que el miedo se vaya: actúas, sostienes y dices la verdad.','La gente confía en tu palabra y en tu constancia, y tu energía se contagia. Tu reto es medir la fuerza: saber cuándo empujar y cuándo descansar, cuándo hablar claro y cuándo escuchar primero.'],
+  frases:['«Me da miedo, y lo voy a hacer igual.»','«Lo que empecé, lo termino.»','«Te lo digo porque me importas: esto es lo que pienso.»'],
+  tarjeta:'Avanzo aunque cueste: con verdad, constancia y energía.'},
+ H:{n:'Humanidad',ico:'❤️',c:'#E0638F',f:'#FCEDF3',libro:'goleman',
+  lema:'Las personas son tu centro. Tu manera de aportar es con el corazón: cariño, generosidad y comprensión.',
+  lectura:['La humanidad agrupa las fortalezas que cuidan los vínculos: amor, bondad e inteligencia social. Que sea tu virtud dominante dice que tu forma natural de enfrentar la vida es a través de las personas. Te importa cómo están los demás, lo notas rápido y haces algo al respecto.','A tu lado la gente se siente vista y acompañada. Tu reto es incluirte en tu propio cuidado: dar sin vaciarte, poner límites con cariño y permitir que otras personas también te sostengan.'],
+  frases:['«¿Cómo estás de verdad?»','«Aquí estoy para lo que necesites.»','«Me importas, y quiero que lo sepas.»'],
+  tarjeta:'Las personas son mi centro: cuido, comprendo y acompaño.'},
+ J:{n:'Justicia',ico:'⚖️',c:'#2E9E8F',f:'#E6F5F3',libro:'dar',
+  lema:'Piensas en el bien de todos. Tu manera de aportar es con la comunidad: equipo, justicia y liderazgo.',
+  lectura:['La justicia agrupa las fortalezas que construyen una vida en comunidad sana: trabajo en equipo, equidad y liderazgo. Que sea tu virtud dominante dice que tu forma natural de enfrentar la vida es pensando en el grupo. Te importa que las cosas sean justas, que todos aporten y que el conjunto avance.','Los grupos funcionan mejor cuando estás: hay orden, lealtad y reglas claras. Tu reto es no cargar con todo el peso del grupo y recordar que la justicia también se aplica a ti: tu descanso y tus necesidades cuentan.'],
+  frases:['«¿Qué es lo justo para todos aquí?»','«Esto lo logramos juntos.»','«Escuchemos a todas las partes antes de decidir.»'],
+  tarjeta:'Pienso en el bien de todos: sumo, uno y busco lo justo.'},
+ T:{n:'Templanza',ico:'⚓',c:'#6C8F3A',f:'#EFF4E6',libro:'golosina',
+  lema:'Tienes dominio y medida. Tu manera de aportar es con el equilibrio: perdón, humildad, prudencia y autocontrol.',
+  lectura:['La templanza agrupa las fortalezas que te protegen de los excesos: perdón, humildad, prudencia y autocontrol. Que sea tu virtud dominante dice que tu forma natural de enfrentar la vida es con medida. Sabes esperar, soltar, pensar antes de actuar y sostener lo que te propones.','Tu calma es un refugio para los demás, sobre todo en medio de los conflictos. Tu reto es que la medida no se vuelva freno: permitirte también la espontaneidad, el riesgo sano y el disfrute sin culpa.'],
+  frases:['«Déjame respirar antes de responder.»','«Te perdono; sigamos adelante.»','«No lo sé. ¿Me enseñas?»'],
+  tarjeta:'Vivo con equilibrio: sé esperar, soltar y medir mis pasos.'},
+ X:{n:'Trascendencia',ico:'✨',c:'#8A5CD1',f:'#F2ECFB',libro:'gracias',
+  lema:'Te conectas con algo más grande. Tu manera de aportar es con sentido: gratitud, esperanza, belleza, humor y propósito.',
+  lectura:['La trascendencia agrupa las fortalezas que te conectan con algo más grande que tú: apreciación de la belleza, gratitud, esperanza, humor y espiritualidad. Que sea tu virtud dominante dice que tu forma natural de enfrentar la vida es buscándole sentido. Agradeces, esperas, te asombras y encuentras motivos para seguir.','Les das a los demás lo que más falta en los días difíciles: perspectiva, alegría y esperanza. Tu reto es aterrizar ese sentido en acciones concretas y no usar el optimismo para esquivar problemas que hay que enfrentar.'],
+  frases:['«Gracias, de verdad.»','«Esto también va a pasar, y algo bueno va a salir de aquí.»','«Mira qué bonito es esto.»'],
+  tarjeta:'Me conecto con algo más grande: agradezco, espero y me asombro.'}
+};
+
+/* ---------- las 24 fortalezas ----------
+   i: sus dos afirmaciones · yo: cómo se dice en la imagen (primera persona,
+   sin género) · retos: acciones de un día para el plan. */
+var F={
+ cre:{v:'W',n:'Creatividad',ico:'🎨',d:'Pensar formas nuevas y útiles de hacer las cosas.',
+  i:['Se me ocurren formas nuevas de hacer las cosas, incluso en tareas de rutina.','Cuando algo no funciona, prefiero inventar una solución distinta antes que repetir la de siempre.'],
+  lectura:'Tu mente busca caminos que otras personas no ven. No se trata solo de arte: es resolver problemas con ingenio, mejorar una receta, una reunión o un proceso. Cuando la usas, el tiempo vuela y sientes que eres más tú.',
+  sombra:'En exceso, puedes aburrirte con la rutina, dejar ideas a medias o cambiar lo que ya funcionaba solo por cambiar.',
+  pareja:'Sorprende con planes distintos y busca soluciones nuevas a las peleas de siempre.',
+  familia:'Convierte lo cotidiano en algo especial: juegos, tradiciones propias, soluciones ingeniosas para la casa.',
+  trabajo:'Pide los problemas que nadie ha resuelto y propón mejoras concretas, con un primer paso claro.',
+  crecer:['Cada día anota tres ideas para mejorar algo pequeño de tu rutina, aunque parezcan absurdas.','Cambia un camino, una receta o una forma de hacer algo que siempre haces igual.','Antes de descartar una idea, pregúntate «¿y si funcionara?» y dale dos minutos.'],
+  retos:['Resuelve un problema de hoy de una forma que nunca hayas probado.','Hazle a alguien un detalle hecho a mano o una sorpresa original.','Escribe diez ideas para mejorar algo de tu trabajo o tu casa y escoge una.'],
+  yo:'Encuentro caminos nuevos'},
+ cur:{v:'W',n:'Curiosidad',ico:'🔍',d:'Interesarte por lo que pasa a tu alrededor y querer explorarlo.',
+  i:['Me hago preguntas sobre cómo funcionan las cosas y busco las respuestas.','Me entusiasma explorar lugares, temas o personas que no conozco.'],
+  lectura:'Vives haciendo preguntas. Te atraen las personas, los lugares y las ideas que no conoces, y por eso la vida rara vez te parece aburrida. La curiosidad mantiene viva la mente y abre conversaciones que otras personas no se atreven a empezar.',
+  sombra:'En exceso, puedes saltar de tema en tema sin profundizar o hacer preguntas que invaden la intimidad de los demás.',
+  pareja:'Sigue descubriendo a tu pareja: pregúntale cosas que nunca le has preguntado y exploren lugares nuevos juntos.',
+  familia:'Contagia el gusto por preguntar: responde las preguntas de los niños con otra pregunta y descubran juntos la respuesta.',
+  trabajo:'Pregunta el porqué de los procesos, conoce otras áreas y trae al equipo lo que descubres.',
+  crecer:['Hazle a alguien una pregunta sobre su vida que nunca le hayas hecho, y escucha la respuesta completa.','Lee o escucha 15 minutos sobre un tema del que no sabes nada.','Visita un lugar de tu ciudad al que nunca hayas ido.'],
+  retos:['Prueba hoy algo que nunca has probado: una comida, una ruta, una actividad.','Pregúntale a alguien mayor por una historia de su vida.','Investiga a fondo una pregunta que te ronda la cabeza hace tiempo.'],
+  yo:'Me intereso por todo'},
+ cri:{v:'W',n:'Criterio',ico:'🧠',d:'Pensar las cosas a fondo, mirar todos los lados y decidir con buenas razones.',
+  i:['Antes de decidir algo importante, miro los argumentos de todos los lados.','Cambio de opinión cuando me muestran buenas razones, aunque me cueste admitirlo.'],
+  lectura:'No te dejas llevar por la primera impresión: examinas, comparas y cambias de opinión cuando aparecen mejores razones. Esa mente abierta te vuelve confiable a la hora de decidir y te protege de errores que otras personas cometen por prisa.',
+  sombra:'En exceso, puedes analizar tanto que te cuesta decidir, o ponerle peros a todo y desanimar a quienes quieren arrancar.',
+  pareja:'Ayuda a tomar las decisiones importantes con calma, pero escucha primero lo que siente tu pareja, no solo lo que piensa.',
+  familia:'Enseña a pensar antes de opinar: en la mesa, conversen sobre un tema mirando los dos lados.',
+  trabajo:'Sé quien revisa supuestos y riesgos antes de una decisión grande; entrega tu análisis con una propuesta, no solo con objeciones.',
+  crecer:['Antes de opinar sobre un tema, escribe el mejor argumento de quien piensa distinto.','Busca una fuente seria que contradiga algo que crees y léela con calma.','Ante una decisión, haz una lista de pros y contras y duerme una noche antes de decidir.'],
+  retos:['Toma una decisión pendiente después de mirar al menos tres opciones.','Escucha sin interrumpir a alguien que piensa muy distinto y resume su postura.','Revisa una creencia tuya: ¿en qué datos se apoya?'],
+  yo:'Pienso antes de decidir'},
+ apr:{v:'W',n:'Amor por aprender',ico:'📚',d:'Disfrutar dominar conocimientos y habilidades nuevas.',
+  i:['Disfruto aprender algo a fondo, aunque nadie me lo exija.','Casi siempre tengo algún libro, curso o tema que estoy estudiando por gusto.'],
+  lectura:'Para ti, aprender no es una obligación sino un gusto. Te emociona profundizar, entender bien y volverte cada vez mejor en algo. Esa fortaleza te mantiene en crecimiento toda la vida y te da recursos para adaptarte a cualquier cambio.',
+  sombra:'En exceso, puedes acumular cursos sin aplicar lo aprendido, o impacientarte con quien aprende más despacio.',
+  pareja:'Aprendan algo juntos: un idioma, un baile, una receta. Compartir el aprendizaje acerca.',
+  familia:'Da ejemplo: que en tu casa te vean leer y aprender. Celebra el esfuerzo de aprender más que las notas.',
+  trabajo:'Ofrécete para dominar herramientas nuevas y enseñar a otras personas; vuelve tu aprendizaje un aporte para el equipo.',
+  crecer:['Escoge un tema que te interese y dale 20 minutos diarios durante una semana.','Enséñale a alguien algo que sabes: enseñar es la mejor forma de aprender.','Al final del día, anota una cosa nueva que aprendiste.'],
+  retos:['Dedica 30 minutos a aprender algo que te apasione, sin interrupciones.','Cuéntale a alguien lo más interesante que aprendiste esta semana.','Empieza un libro, un curso o un pódcast sobre un tema nuevo.'],
+  yo:'Disfruto aprender'},
+ per:{v:'W',n:'Perspectiva',ico:'🔭',d:'Ver el panorama completo y dar consejos sabios.',
+  i:['La gente me busca para pedirme consejo cuando tiene que tomar una decisión difícil.','Puedo ver el panorama completo cuando otras personas se pierden en los detalles.'],
+  lectura:'Tienes la capacidad de mirar la vida desde arriba. Donde otros ven un problema, tú ves el contexto, lo que de verdad importa y lo que no. Por eso te buscan para pedir consejo: tu mirada calma y orienta.',
+  sombra:'En exceso, puedes dar consejos que nadie pidió o quedarte en la idea sin conectar con lo que la otra persona siente en ese momento.',
+  pareja:'En las crisis, ayuda a ver lo que de verdad importa a largo plazo; pero primero acompaña, después aconseja.',
+  familia:'Sé quien recuerda la historia familiar y ayuda a poner los problemas en su justa medida.',
+  trabajo:'Ayuda al equipo a conectar las tareas del día con la meta grande; brillas en mentorías y decisiones estratégicas.',
+  crecer:['Ante un problema, pregúntate: ¿esto importará dentro de cinco años?','Busca a una persona sabia que admires y pregúntale qué ha aprendido de la vida.','Escribe tres lecciones que te dejó un momento difícil.'],
+  retos:['Ofrece tu escucha y tu consejo a alguien que esté tomando una decisión.','Escribe las cinco lecciones de vida más importantes que has aprendido.','Ante un problema de hoy, imagina qué diría la persona más sabia que conoces.'],
+  yo:'Veo el panorama completo'},
+ val:{v:'C',n:'Valentía',ico:'🛡️',d:'No retroceder ante el miedo, el reto, la dificultad o el dolor.',
+  i:['Digo lo que pienso aunque sepa que no va a ser popular.','Hago lo correcto aunque me dé miedo o me traiga problemas.'],
+  lectura:'Te atreves. Dices lo que hay que decir, defiendes lo correcto y enfrentas lo que te da miedo. La valentía no es ausencia de miedo: es actuar a pesar de él, y tú lo haces más seguido que la mayoría.',
+  sombra:'En exceso, puedes exponerte a riesgos innecesarios o confrontar cuando bastaba con una conversación tranquila.',
+  pareja:'Atrévete a hablar de lo difícil a tiempo, sin esperar a que explote. Mostrarte vulnerable también es valentía.',
+  familia:'Defiende a quien lo necesita y enseña con el ejemplo que equivocarse no es fracasar.',
+  trabajo:'Sé la voz que dice lo que otros callan, con respeto y con una propuesta.',
+  crecer:['Haz cada día una cosa pequeña que te dé un poco de miedo.','Di tu opinión en una conversación donde normalmente callarías.','Escribe qué harías si no tuvieras miedo y da el primer paso.'],
+  retos:['Ten hoy la conversación incómoda que has aplazado.','Defiende a alguien o una idea justa, aunque no sea popular.','Inscríbete en algo nuevo que te intimide un poco.'],
+  yo:'Me atrevo a lo difícil'},
+ pes:{v:'C',n:'Perseverancia',ico:'🏔️',d:'Terminar lo que empiezas y seguir a pesar de los obstáculos.',
+  i:['Termino lo que empiezo, aunque se ponga aburrido o difícil.','Cuando algo me sale mal, lo vuelvo a intentar en vez de rendirme.'],
+  lectura:'Cuando te comprometes, llegas hasta el final. Los obstáculos no te detienen: te hacen buscar otra vía. Esa constancia es la que convierte los sueños en realidades y la que hace que la gente sepa que puede contar contigo.',
+  sombra:'En exceso, puedes empeñarte en algo que ya no tiene sentido o no saber cuándo parar y descansar.',
+  pareja:'Sostén los acuerdos y los proyectos de los dos; la constancia en lo pequeño construye confianza.',
+  familia:'Enseña que el esfuerzo vale la pena: acompaña a los tuyos a terminar lo que empezaron.',
+  trabajo:'Encárgate de los proyectos largos que necesitan constancia y celebra cada avance del camino.',
+  crecer:['Escoge una meta pequeña y alcanzable para esta semana y llévala hasta el final.','Divide un proyecto grande en pasos de 15 minutos.','Cuando quieras dejar algo, comprométete con cinco minutos más.'],
+  retos:['Termina hoy algo que llevas tiempo dejando a medias.','Ponle fecha y un primer paso a una meta que te importe.','Ayuda a alguien a no rendirse con algo que está intentando.'],
+  yo:'Termino lo que empiezo'},
+ hon:{v:'C',n:'Honestidad',ico:'💎',d:'Decir la verdad y vivir de forma auténtica, coherente con lo que eres.',
+  i:['Prefiero decir una verdad incómoda que quedar bien con una mentira.','Mis actos se parecen a lo que digo; no tengo una cara para cada ocasión.'],
+  lectura:'Eres de una sola pieza. Lo que dices, lo que piensas y lo que haces van en la misma dirección. Eso genera algo muy escaso: confianza. La gente sabe que contigo no hay agendas ocultas.',
+  sombra:'En exceso, puedes decir verdades sin tacto o juzgar con dureza a quien no es tan transparente.',
+  pareja:'Habla claro de lo que sientes y necesitas; la honestidad con cariño es la base de la intimidad.',
+  familia:'Cumple lo que prometes y reconoce tus errores frente a los tuyos: así se aprende la coherencia.',
+  trabajo:'Sé quien da información confiable y reconoce los problemas a tiempo.',
+  crecer:['Durante un día, evita las mentiras pequeñas, también las «piadosas».','Reconoce un error ante alguien, sin excusas.','Revisa si lo que haces en la semana se parece a lo que dices que te importa.'],
+  retos:['Dile a alguien algo verdadero que has callado, con tacto y cariño.','Cumple hoy una promesa pequeña que tenías pendiente.','Escribe tus tres valores y revisa si tu agenda los refleja.'],
+  yo:'Soy de una sola pieza'},
+ ent:{v:'C',n:'Entusiasmo',ico:'⚡',d:'Vivir con energía y ganas; tomar la vida como una aventura.',
+  i:['Me levanto con ganas de hacer cosas la mayoría de los días.','Me meto de lleno, con energía, en lo que hago.'],
+  lectura:'Tu energía se contagia. Te metes de lleno en lo que haces y les transmites ganas a los demás. Vives la vida como algo para disfrutar, no para pasar, y eso hace que la gente quiera estar cerca de ti.',
+  sombra:'En exceso, puedes agotarte por no medir tu energía, o abrumar a quienes van a otro ritmo.',
+  pareja:'Ponle chispa a la rutina: propón planes y celebra los logros de tu pareja con entusiasmo de verdad.',
+  familia:'Sé quien anima: tu energía puede levantar el ánimo de la casa en los días pesados.',
+  trabajo:'Impulsa los arranques de proyecto y contagia ganas; cuida tu descanso para no apagarte.',
+  crecer:['Duerme bien y muévete 20 minutos al día: la energía también es física.','Haz una actividad que te apasione al menos una vez esta semana.','Empieza el día con algo que te guste, antes de mirar el celular.'],
+  retos:['Haz con ganas, al cien por ciento, una tarea que normalmente haces en automático.','Sal a moverte al aire libre 20 minutos.','Organiza un plan divertido para alguien que lo necesite.'],
+  yo:'Vivo con energía'},
+ amo:{v:'H',n:'Amor',ico:'💞',d:'Valorar las relaciones cercanas; dar y recibir cariño.',
+  i:['Tengo personas con las que comparto un cariño profundo, y se lo demuestro.','Me resulta natural dejar que otras personas me quieran y me cuiden.'],
+  lectura:'Para ti, las personas son lo más importante. Sabes construir vínculos profundos, donde hay cariño, cuidado y confianza. Y algo menos común: también sabes recibir amor, no solo darlo.',
+  sombra:'En exceso, puedes depender demasiado de una relación o descuidarte por cuidar a los demás.',
+  pareja:'Expresa el amor en el lenguaje que tu pareja entiende: tiempo, palabras, detalles, servicio o contacto.',
+  familia:'Crea espacios de cercanía: comidas sin pantallas, abrazos y «te quiero» dichos en voz alta.',
+  trabajo:'Construye relaciones de confianza con tu equipo; la gente rinde más donde se siente apreciada.',
+  crecer:['Dile «te quiero» o «me importas» a alguien que no se lo espera.','Pasa una hora sin celular con una persona importante para ti.','Cuando alguien te cuide, recíbelo y agradécelo en vez de rechazarlo.'],
+  retos:['Escríbele a alguien que quieres qué significa para ti.','Comparte una comida sin pantallas con una persona importante.','Dale a alguien de tu casa 20 minutos de atención completa.'],
+  yo:'Amo y me dejo amar'},
+ bon:{v:'H',n:'Bondad',ico:'🤲',d:'Hacer favores y buenas acciones por los demás, sin esperar nada a cambio.',
+  i:['Ayudo a otras personas aunque no me lo pidan y sin esperar nada a cambio.','Me tomo el tiempo de hacer favores, incluso a gente que conozco poco.'],
+  lectura:'Te nace ayudar. Notas cuando alguien necesita una mano y se la das, sin hacer cuentas. Esa generosidad le hace la vida más fácil a mucha gente y a ti te da una alegría profunda.',
+  sombra:'En exceso, puedes olvidarte de ti, decir que sí a todo o ayudar donde no te lo piden.',
+  pareja:'Haz pequeños actos de servicio sin que te los pidan: un café, una tarea que le pesa, un mensaje en un día difícil.',
+  familia:'Enseña con el ejemplo: involucra a tu familia en una acción por otras personas.',
+  trabajo:'Ofrece tu ayuda a quien llega o está con mucha carga; la bondad crea equipos donde la gente se cuida.',
+  crecer:['Haz un favor anónimo esta semana.','Pregúntale a alguien cercano: «¿en qué te puedo ayudar hoy?».','Dedica una hora a servir en tu comunidad.'],
+  retos:['Haz tres actos amables hoy, al menos uno por alguien que no conoces.','Ayuda a alguien con algo que le pese, sin que te lo pida.','Regala tu tiempo: acompaña a alguien que está pasando un momento difícil.'],
+  yo:'Ayudo sin esperar nada'},
+ soc:{v:'H',n:'Inteligencia social',ico:'🫶',d:'Entender lo que sienten los demás y saber moverte en cada situación.',
+  i:['Me doy cuenta de lo que sienten los demás, aunque no lo digan.','Sé qué decir y cómo comportarme según la persona y el lugar.'],
+  lectura:'Lees a las personas. Te das cuenta de lo que sienten, de lo que necesitan y de lo que no dicen. Sabes cómo hablarle a cada quien y en qué momento. Por eso la gente se siente comprendida contigo.',
+  sombra:'En exceso, puedes adaptarte tanto a los demás que pierdes tu propia voz, o cansarte por estar pendiente de todo el mundo.',
+  pareja:'Usa tu lectura para anticiparte: nota el cansancio o la preocupación de tu pareja y pregúntale antes de que lo diga.',
+  familia:'Ayuda a mediar: entender a cada quien puede desactivar muchos conflictos en casa.',
+  trabajo:'Sé puente entre personas y áreas; ayuda a leer el ánimo del equipo y a dar retroalimentación con tacto.',
+  crecer:['En cada conversación, intenta ponerle nombre a la emoción que siente la otra persona.','Pregunta «¿cómo te sientes con eso?» y no solo «¿qué pasó?».','Observa el lenguaje corporal en una reunión y anota lo que notaste.'],
+  retos:['Busca a quien se sienta fuera de lugar en un grupo e inclúyele en la conversación.','Pregúntale a alguien cómo está de verdad y escucha sin interrumpir.','Ayuda a dos personas que no se entienden a escucharse.'],
+  yo:'Entiendo a las personas'},
+ equ:{v:'J',n:'Trabajo en equipo',ico:'🤝',d:'Trabajar bien en grupo, con lealtad, y cumplir tu parte.',
+  i:['Doy lo mejor de mí cuando trabajo en grupo, aunque el mérito sea compartido.','Cumplo mi parte en el equipo, aunque no me guste la tarea que me tocó.'],
+  lectura:'Funcionas mejor con otras personas. Cumples tu parte, eres leal y piensas en el bien del grupo antes que en lucirte. Los equipos donde estás suelen ser más unidos y confiables.',
+  sombra:'En exceso, puedes seguir al grupo aunque no vaya por buen camino, o callar tu desacuerdo por mantener la armonía.',
+  pareja:'Vivan la relación como un equipo: repartan cargas, decidan juntos y celebren los logros de los dos.',
+  familia:'Convierte la casa en un equipo: tareas compartidas, metas familiares y reuniones para decidir.',
+  trabajo:'Busca roles donde haga falta colaborar; ayuda a que cada quien sepa qué le toca.',
+  crecer:['Ofrece tu ayuda en un proyecto de grupo, aunque no sea el tuyo.','Reconoce en público el aporte de alguien de tu equipo.','Cumple tu parte antes del plazo y avísale al grupo.'],
+  retos:['Agradécele a alguien de tu equipo algo concreto que hizo.','Propón una meta compartida en tu casa o en tu trabajo.','Haz la tarea del grupo que nadie quiere hacer.'],
+  yo:'Sumo en equipo'},
+ eqd:{v:'J',n:'Equidad',ico:'🟰',d:'Tratar a todas las personas con justicia, sin favoritismos.',
+  i:['Trato a todas las personas con la misma consideración, me caigan bien o no.','Me incomoda mucho que alguien reciba un trato injusto, y procuro corregirlo.'],
+  lectura:'Tienes un sentido profundo de lo justo. Das a todas las personas la misma oportunidad y no dejas que tus simpatías decidan por ti. Te duele la injusticia y tiendes a defender a quien no tiene voz.',
+  sombra:'En exceso, puedes aplicar las reglas con rigidez, sin mirar cada caso, o cargar con indignación por todo lo injusto que ves.',
+  pareja:'Cuida que las cargas sean parejas y que las decisiones tengan en cuenta a los dos.',
+  familia:'Trata a cada persona de tu casa según lo que necesita y con la misma dignidad; explica las reglas y aplícalas a todos.',
+  trabajo:'Ayuda a que las decisiones sean transparentes y que el reconocimiento llegue a quien de verdad lo merece.',
+  crecer:['Antes de juzgar a alguien, pregúntate si juzgarías igual a una persona que te cae bien.','Escucha las dos versiones de un conflicto antes de opinar.','Dale una oportunidad a alguien que normalmente pasas por alto.'],
+  retos:['Revisa si en tu casa o tu trabajo las cargas están repartidas con justicia.','Dale crédito público a alguien cuyo aporte pasó desapercibido.','Escucha con calma a alguien con quien sueles estar en desacuerdo.'],
+  yo:'Trato a todos con justicia'},
+ lid:{v:'J',n:'Liderazgo',ico:'🚩',d:'Organizar al grupo, animarlo y ayudarlo a lograr sus metas.',
+  i:['Cuando un grupo está desorganizado, tomo la iniciativa para ponerlo en marcha.','Logro que la gente trabaje unida y se sienta parte de lo que hacemos.'],
+  lectura:'Sabes poner a la gente en movimiento. Organizas, animas y logras que el grupo avance unido, cuidando que cada persona se sienta parte. No necesitas un cargo para liderar: lo haces en tu familia, tu comunidad y tu trabajo.',
+  sombra:'En exceso, puedes querer controlarlo todo o tomar decisiones sin escuchar lo suficiente.',
+  pareja:'Lidera con el ejemplo, no con órdenes: pregunta y decide junto a tu pareja.',
+  familia:'Organiza planes, encuentros y metas familiares; ayuda a cada quien a encontrar su papel.',
+  trabajo:'Ofrécete para coordinar proyectos y forma a otras personas para que también lideren.',
+  crecer:['Ofrécete para organizar un plan pequeño: una salida, una reunión, una comida.','En una reunión, ayuda a que todos hablen antes de decidir.','Pregúntale a alguien que lidera bien cómo lo hace.'],
+  retos:['Organiza un encuentro con tu familia o tus amistades.','Ayuda a un grupo a ponerse de acuerdo en una decisión pendiente.','Enséñale a alguien a hacer algo que dominas.'],
+  yo:'Uno y organizo a la gente'},
+ prd:{v:'T',n:'Perdón',ico:'🕊️',d:'Perdonar a quien te hizo daño y dar segundas oportunidades.',
+  i:['Cuando alguien me hace daño, con el tiempo logro soltar el rencor.','Le doy una segunda oportunidad a quien se equivoca conmigo.'],
+  lectura:'Sabes soltar. Cuando alguien te hiere, no te quedas a vivir en el rencor: con el tiempo perdonas y sigues. Perdonar no es olvidar ni justificar; es liberarte de un peso. Y eso te da paz.',
+  sombra:'En exceso, puedes perdonar sin poner límites y permitir que te sigan haciendo daño.',
+  pareja:'Perdona rápido lo pequeño y habla lo grande; no lleves la cuenta de los errores pasados.',
+  familia:'Enseña a pedir perdón y a perdonar; ayuda a reparar los vínculos familiares que se han roto.',
+  trabajo:'Da segundas oportunidades a quien se equivoca y aprende; un equipo sin rencores avanza más.',
+  crecer:['Escribe una carta que no tienes que enviar a alguien que te hirió, diciéndole que eliges soltar.','Recuerda un error tuyo que alguien te perdonó y cómo te sentiste.','Distingue perdonar de reconciliarte: puedes perdonar y aun así poner límites.'],
+  retos:['Suelta hoy un resentimiento pequeño.','Pide perdón por algo que tienes pendiente.','Escríbele a alguien con quien hay distancia y da el primer paso.'],
+  yo:'Sé soltar y perdonar'},
+ hum:{v:'T',n:'Humildad',ico:'🌾',d:'Dejar que tus logros hablen por sí solos y reconocer tus límites.',
+  i:['Dejo que mis logros hablen por sí solos, sin necesidad de presumirlos.','Reconozco sin problema cuando otra persona sabe más que yo.'],
+  lectura:'No necesitas ser el centro. Reconoces lo que sabes y lo que no, pides ayuda sin problema y celebras los logros de los demás. La humildad te acerca a la gente, te permite aprender de cualquiera y genera mucho respeto.',
+  sombra:'En exceso, puedes restarte valor, no pedir lo que mereces o dejar que otros se queden con tu crédito.',
+  pareja:'Reconoce cuando te equivocas y deja espacio para que tu pareja brille.',
+  familia:'Muestra que pedir ayuda y decir «no sé» está bien; así enseñas a aprender.',
+  trabajo:'Pon el foco en el equipo, escucha a quien sabe más y pide retroalimentación con frecuencia.',
+  crecer:['Pídele a alguien su opinión sincera sobre algo que hiciste.','En una conversación, habla menos de ti y pregunta más.','Reconoce en voz alta lo que otra persona hace mejor que tú.'],
+  retos:['Pide ayuda en algo que normalmente harías sin apoyo.','Celebra el logro de alguien sin compararlo con los tuyos.','Pide retroalimentación y recíbela sin justificarte.'],
+  yo:'Aprendo de todos'},
+ pru:{v:'T',n:'Prudencia',ico:'🧭',d:'Pensar antes de actuar y decidir con cuidado.',
+  i:['Pienso en las consecuencias antes de hablar o de actuar.','Evito riesgos innecesarios y tomo las decisiones con calma.'],
+  lectura:'Miras antes de saltar. Piensas en las consecuencias, planeas y evitas riesgos innecesarios. Esa capacidad te protege a ti y a quienes dependen de ti, y hace que tus decisiones sean sólidas.',
+  sombra:'En exceso, puedes perder oportunidades por calcular demasiado o frenar a quienes necesitan arriesgarse.',
+  pareja:'Aporta calma en las decisiones grandes (dinero, mudanzas, hijos), sin apagar los sueños de tu pareja.',
+  familia:'Ayuda a planear: presupuesto, salud, seguridad. Tu cuidado protege a toda la casa.',
+  trabajo:'Sé quien piensa en los riesgos y en el plan B; preséntalo como apoyo, no como freno.',
+  crecer:['Antes de responder un mensaje que te molestó, espera una hora.','Antes de una compra o una decisión, pregúntate si de verdad la necesitas y espera un día.','Planea tu semana el domingo, con prioridades claras.'],
+  retos:['Haz un plan sencillo para una meta o una decisión pendiente.','Antes de reaccionar hoy a algo que te moleste, respira y espera.','Revisa tus gastos de la semana y ajusta uno.'],
+  yo:'Decido con cuidado'},
+ aut:{v:'T',n:'Autocontrol',ico:'⚓',d:'Regular lo que sientes y lo que haces; manejar tus impulsos.',
+  i:['Controlo mis impulsos cuando sé que me van a hacer daño (comer de más, gastar, reaccionar con rabia).','Mantengo mis hábitos y rutinas aunque no tenga ganas.'],
+  lectura:'Tienes dominio de ti. Manejas tus impulsos, sostienes tus hábitos y no te dejas llevar por la emoción del momento. Esa disciplina te permite cumplir metas a largo plazo y te da libertad, porque no vives a merced de cada antojo.',
+  sombra:'En exceso, puedes exigirte demasiado, guardarte emociones que necesitas expresar o no permitirte disfrutar.',
+  pareja:'En las discusiones, haz una pausa antes de responder; tu calma ayuda a que el conflicto no crezca.',
+  familia:'Modela hábitos sanos: horarios, pantallas, comida y manejo de la rabia.',
+  trabajo:'Sostén rutinas de trabajo concentrado y ayuda al equipo a crear hábitos que se cumplen.',
+  crecer:['Escoge un hábito pequeño y hazlo a la misma hora durante siete días.','Cuando sientas un impulso (celular, comida, rabia), espera diez minutos antes de actuar.','Deja el celular fuera de tu cuarto esta semana.'],
+  retos:['Escoge un impulso que quieras manejar y espera diez minutos cada vez que aparezca.','Haz primero lo que más te cuesta.','Cumple tu hora de dormir esta noche.'],
+  yo:'Manejo mis impulsos'},
+ bel:{v:'X',n:'Apreciación de la belleza',ico:'🌅',d:'Notar y valorar la belleza y la excelencia en todo.',
+  i:['Me detengo a admirar la belleza de un paisaje, una obra o un trabajo bien hecho.','Me conmueve ver a alguien hacer algo con excelencia o con bondad.'],
+  lectura:'Te detienes donde otros pasan de largo. Un atardecer, una canción, un trabajo bien hecho o un acto de bondad te conmueven. Esa sensibilidad llena tu vida de asombro y te conecta con algo más grande.',
+  sombra:'En exceso, puedes caer en el perfeccionismo o frustrarte cuando las cosas no tienen el nivel que esperas.',
+  pareja:'Crea momentos bonitos: una cena cuidada, un paseo al atardecer. Dile a tu pareja lo que admiras de su forma de ser.',
+  familia:'Enseña a mirar: salgan a la naturaleza, escuchen música juntos, admiren lo bien hecho.',
+  trabajo:'Cuida la calidad de lo que entregas y reconoce la excelencia en el trabajo de los demás.',
+  crecer:['Sal a caminar sin celular y nota cinco cosas bellas.','Escucha una pieza musical completa con atención total.','Felicita a alguien por un trabajo bien hecho, con detalle.'],
+  retos:['Tómale una foto a algo bello que encuentres hoy.','Visita un lugar natural o un museo.','Dile a alguien que admiras algo que hizo con excelencia.'],
+  yo:'Me asombro con lo bello'},
+ gra:{v:'X',n:'Gratitud',ico:'🙏',d:'Darte cuenta de lo bueno y dar las gracias.',
+  i:['Doy las gracias con frecuencia y de corazón, también por cosas pequeñas.','Me doy cuenta de lo bueno que tengo y no lo doy por sentado.'],
+  lectura:'Ves lo bueno y lo agradeces. No das por sentado lo que tienes ni a las personas que te rodean. La gratitud es una de las fortalezas más ligadas al bienestar: te da alegría, fortalece tus relaciones y te ayuda a sobrellevar los días difíciles.',
+  sombra:'En exceso, puedes conformarte con situaciones que deberías cambiar, o sentir que les debes favores a todos.',
+  pareja:'Agradece lo cotidiano: el café, la tarea hecha, la paciencia. Lo que se agradece se repite.',
+  familia:'Hagan un ritual de gratitud: en la comida, cada quien dice algo bueno del día.',
+  trabajo:'Da las gracias de forma concreta y en público: es una de las formas más sencillas y poderosas de motivar.',
+  crecer:['Cada noche escribe tres cosas buenas del día y por qué pasaron.','Escribe una carta de gratitud a alguien que cambió tu vida y léesela.','Agradece hoy a tres personas, con detalle.'],
+  retos:['Escribe una carta de gratitud a alguien importante y entrégala.','Agradécele a alguien a quien casi nadie le agradece.','Antes de dormir, anota tres cosas buenas del día.'],
+  yo:'Agradezco lo que tengo'},
+ esp:{v:'X',n:'Esperanza',ico:'🌱',d:'Esperar lo mejor del futuro y trabajar para lograrlo.',
+  i:['Espero que me vaya bien en el futuro y trabajo para que así sea.','Incluso en tiempos difíciles, creo que las cosas pueden mejorar.'],
+  lectura:'Miras hacia adelante con confianza. Crees que el futuro puede ser mejor y haces lo que te toca para que lo sea. Esa esperanza activa te levanta cuando caes y anima a quienes te rodean.',
+  sombra:'En exceso, puedes minimizar problemas reales o prometer más de lo que la realidad permite.',
+  pareja:'Sueñen juntos: hablen de lo que quieren construir en cinco años y den un paso hacia eso.',
+  familia:'Sé quien da ánimo en las crisis y ayuda a ver una salida.',
+  trabajo:'Ayuda al equipo a ver el camino cuando hay incertidumbre, con metas concretas y alcanzables.',
+  crecer:['Escribe cómo sería tu vida dentro de un año si todo saliera bien, y un primer paso hacia eso.','Cuando pienses «esto no va a funcionar», busca una prueba de lo contrario.','Pasa tiempo con una persona que te contagie esperanza.'],
+  retos:['Escribe tu mejor versión posible dentro de un año.','Anima a alguien que está pasando por un momento difícil.','Define una meta y tres caminos distintos para lograrla.'],
+  yo:'Creo en lo que viene'},
+ hmr:{v:'X',n:'Humor',ico:'😄',d:'Reír, hacer reír y ver el lado alegre de la vida.',
+  i:['Me gusta hacer reír a los demás y encontrar el lado divertido de las cosas.','Uso el humor para aliviar momentos tensos, sin burlarme de nadie.'],
+  lectura:'Traes alegría. Encuentras el lado divertido de las cosas, alivias la tensión y sacas sonrisas. El buen humor es una forma de cuidar a los demás y de ponerles aire a los días pesados.',
+  sombra:'En exceso, puedes usar el chiste para evitar temas serios o hacer bromas que hieren sin querer.',
+  pareja:'Rían juntos seguido: el humor compartido protege a la pareja en los momentos difíciles.',
+  familia:'Llena la casa de juego y de risas; reírse juntos une más que cualquier sermón.',
+  trabajo:'Usa el humor para bajar la tensión y crear buen ambiente, nunca a costa de alguien.',
+  crecer:['Ve o escucha algo que te haga reír de verdad.','Anota tres cosas graciosas que te pasaron hoy.','Pasa tiempo con la persona más divertida que conoces.'],
+  retos:['Sácale una sonrisa a alguien que está teniendo un mal día.','Cuéntale a alguien una anécdota divertida tuya.','Ríete de un error tuyo en vez de castigarte.'],
+  yo:'Llevo alegría a donde voy'},
+ spi:{v:'X',n:'Espiritualidad',ico:'✨',d:'Tener un propósito y sentirte parte de algo más grande que tú.',
+  i:['Siento que mi vida tiene un sentido que va más allá de mí.','Mi fe o mis convicciones más profundas guían mis decisiones del día a día.'],
+  lectura:'Tu vida tiene un para qué. Sientes que perteneces a algo más grande, sea tu fe, tus convicciones o tu sentido de trascendencia, y eso guía tus decisiones y te sostiene en las dificultades. Esa raíz te da paz y dirección.',
+  sombra:'En exceso, puedes juzgar a quien no comparte tus creencias o desconectarte de lo práctico.',
+  pareja:'Compartan lo que les da sentido: hablen de sus valores, de su fe o de lo que quieren dejar.',
+  familia:'Cultiven espacios con sentido: oración o reflexión, servicio juntos, tradiciones con significado.',
+  trabajo:'Conecta tu trabajo con un propósito mayor y ayuda a otras personas a encontrar el suyo.',
+  crecer:['Dedica diez minutos diarios a la oración, la meditación o el silencio.','Escribe para qué haces lo que haces cada día.','Haz algo por otras personas que conecte con tus convicciones.'],
+  retos:['Dedica 15 minutos al silencio, la oración o la reflexión.','Escribe en una frase el propósito de tu vida hoy.','Conversa con alguien sobre lo que le da sentido a su vida.'],
+  yo:'Vivo con propósito'}
+};
+var IDS=Object.keys(F); // 24, agrupadas por virtud
+
+/* ---------- las 48 afirmaciones, intercaladas ----------
+   Ronda 1: primera afirmación de cada fortaleza, alternando virtudes.
+   Ronda 2: la segunda, en el mismo orden corrido 12 puestos. */
+var ITEMS=[];IDS.forEach(function(id){F[id].i.forEach(function(t){ITEMS.push({f:id,t:t})})});
+var SORD=(function(){var o=[],k=0,porV={};ORDEN_V.forEach(function(v){porV[v]=IDS.filter(function(id){return F[id].v===v})});
+  while(o.length<IDS.length){ORDEN_V.forEach(function(v){if(porV[v][k])o.push(porV[v][k])});k++}return o})();
+var ORDEN_ITEMS=(function(){var o=[];SORD.forEach(function(id){o.push(IDS.indexOf(id)*2)});
+  SORD.slice(12).concat(SORD.slice(0,12)).forEach(function(id){o.push(IDS.indexOf(id)*2+1)});return o})();
+
+/* ---------- las 6 situaciones ----------
+   p: fortaleza principal (+2) · s: secundaria (+1). Cada fortaleza es
+   principal una vez y secundaria una vez en todo el test. */
+var ESCENARIOS=[
+ {t:'En tu trabajo o en tu familia hay un problema que nadie ha logrado resolver. Lo más natural en ti es…',o:[
+  {p:'cre',s:'ent',t:'Proponer una idea distinta que a nadie se le había ocurrido, y contagiar las ganas de probarla.'},
+  {p:'cri',s:'pru',t:'Escuchar cada versión, separar los hechos de los supuestos y recomendar algo con buenas razones.'},
+  {p:'lid',s:'equ',t:'Reunir a la gente, repartir las tareas y asegurarme de que avancemos juntos.'},
+  {p:'hmr',s:'soc',t:'Bajarle la tensión al ambiente con un buen chiste para que podamos pensar con más calma.'}]},
+ {t:'Una persona cercana te hirió con un comentario y hoy viene a pedirte disculpas. Lo más probable es que…',o:[
+  {p:'prd',s:'amo',t:'La perdone de corazón y pasemos la página; la relación me importa más que el orgullo.'},
+  {p:'hon',s:'val',t:'Le diga con calma y con franqueza cómo me sentí, antes de seguir como si nada.'},
+  {p:'soc',s:'per',t:'Trate de entender qué le estaba pasando para que dijera eso.'},
+  {p:'gra',s:'hum',t:'Le agradezca que haya dado el paso; sé que pedir perdón no es fácil.'}]},
+ {t:'Tienes un sábado libre, sin compromisos. Lo que más te llama es…',o:[
+  {p:'apr',s:'cur',t:'Aprender algo que me intriga: un curso, un libro, un tutorial.'},
+  {p:'bel',s:'gra',t:'Ir a un lugar bonito (naturaleza, un museo, música en vivo) y disfrutarlo con calma.'},
+  {p:'bon',s:'spi',t:'Dedicarle el día a alguien que me necesita; servir me llena por dentro.'},
+  {p:'pes',s:'esp',t:'Avanzar en un proyecto personal que llevo meses construyendo.'}]},
+ {t:'En un grupo del que haces parte, ves que alguien está recibiendo un trato injusto. Tú…',o:[
+  {p:'val',s:'eqd',t:'Lo digo en voz alta en ese momento, aunque me cueste.'},
+  {p:'eqd',s:'cri',t:'Pido que se escuchen todas las partes y que la decisión sea pareja para todos.'},
+  {p:'equ',s:'bon',t:'Hablo con el grupo para que entre todos cuidemos y apoyemos a esa persona.'},
+  {p:'pru',s:'aut',t:'No reacciono en caliente: averiguo bien qué pasó y actúo en el momento adecuado.'}]},
+ {t:'Un plan importante para ti se cae y te toca empezar de nuevo. Lo primero que te sale es…',o:[
+  {p:'esp',s:'pes',t:'Confiar en que algo mejor viene y armar un nuevo plan.'},
+  {p:'spi',s:'bel',t:'Buscar un momento de silencio, oración o naturaleza para recuperar la paz.'},
+  {p:'per',s:'apr',t:'Preguntarme qué me está enseñando esto y qué haría distinto.'},
+  {p:'ent',s:'hmr',t:'Sacudirme, reírme un poco de la situación y volver a arrancar con energía.'}]},
+ {t:'Es diciembre y estás en una reunión familiar grande. Lo más tuyo es…',o:[
+  {p:'cur',s:'cre',t:'Sentarme con el pariente que menos conozco y preguntarle por su historia.'},
+  {p:'amo',s:'prd',t:'Buscar a las personas que más quiero, y si hay alguien con quien tuve distancia, acercarme a hacer las paces.'},
+  {p:'hum',s:'lid',t:'Ayudar en la cocina y organizar lo que haga falta, sin buscar protagonismo.'},
+  {p:'aut',s:'hon',t:'Disfrutar, pero medirme con la comida, el trago y los temas que sé que terminan en pelea.'}]}
+];
+
+/* ---------- libros (todos reales) ---------- */
+var LIBROS={
+ autentica:{t:'La auténtica felicidad',a:'Martin E. P. Seligman',d:'El libro que dio a conocer la psicología positiva. Explica por qué usar tus fortalezas firma todos los días es uno de los caminos más sólidos hacia una vida plena.'},
+ camino:{t:'El camino del carácter',a:'David Brooks',d:'Una mirada profunda a cómo se forma el carácter: no con logros para el currículo, sino con virtudes que se cultivan toda la vida.'},
+ mindset:{t:'Mindset: la actitud del éxito',a:'Carol S. Dweck',d:'Por qué las habilidades se pueden desarrollar y cómo pensar así cambia la forma de aprender, enseñar y enfrentar los errores.'},
+ grit:{t:'Grit: el poder de la pasión y la perseverancia',a:'Angela Duckworth',d:'La investigación que muestra que la constancia y la pasión sostenida pesan más que el talento para lograr metas grandes.'},
+ goleman:{t:'Inteligencia emocional',a:'Daniel Goleman',d:'El clásico sobre cómo entender y manejar las emociones propias y las de los demás, la base de las relaciones sanas.'},
+ dar:{t:'Dar y recibir',a:'Adam Grant',d:'Por qué las personas generosas, que piensan en el equipo, pueden llegar más lejos, y cómo dar sin quemarse.'},
+ golosina:{t:'El test de la golosina',a:'Walter Mischel',d:'El autor del famoso experimento de las golosinas explica cómo funciona el autocontrol y cómo se puede fortalecer a cualquier edad.'},
+ gracias:{t:'¡Gracias! De cómo la gratitud puede hacerte feliz',a:'Robert A. Emmons',d:'El investigador más reconocido de la gratitud muestra con estudios y prácticas sencillas cómo agradecer transforma el ánimo y las relaciones.'},
+ frankl:{t:'El hombre en busca de sentido',a:'Viktor E. Frankl',d:'El clásico de un psiquiatra que sobrevivió a los campos de concentración: quien tiene un para qué puede sostenerse casi en cualquier circunstancia.'}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:''};
+var R={},paso=0,N1=ITEMS.length,N2=ESCENARIOS.length,TOTAL=N1+N2;
+var CLAVE='hostify_fortalezas_caracter_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=Math.min(g.paso||0,TOTAL-1);return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo eres';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">¿Qué tanto se parece cada frase a ti, la mayor parte del tiempo? No hay respuestas buenas ni malas.</p>':'')+'<div class="preg">'+esc(ITEMS[ORDEN_ITEMS[paso]].t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=ESCENARIOS[paso-N1];
+    $('parte').textContent='Parte 2 · Cómo actúas';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías. Todas las opciones son buenas: cada una sale de una fortaleza distinta. Escoge la que más se parece a ti.</p>':'')+'<div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var base={},bono={},it={},pct={},enAccion=[];
+  IDS.forEach(function(id){base[id]=0;bono[id]=0});
+  ITEMS.forEach(function(x,i){var v=R['i'+i];base[x.f]+=(v>=1&&v<=5)?v:3});
+  ESCENARIOS.forEach(function(s,j){var o=s.o[R['s'+j]];if(o){bono[o.p]+=2;bono[o.s]+=1;enAccion.push(o.p)}});
+  IDS.forEach(function(id){it[id]=Math.round((base[id]-2)/8*100);pct[id]=Math.round(it[id]*.85+bono[id]/3*15)});
+  var orden=IDS.slice().sort(function(a,b){return pct[b]-pct[a]||it[b]-it[a]||bono[b]-bono[a]||IDS.indexOf(a)-IDS.indexOf(b)});
+  var top=orden.slice(0,5);
+  var bajas=[orden[orden.length-1],orden[orden.length-2]];
+  // empates en las fronteras: quién quedó con el mismo puntaje del otro lado
+  var empTop=orden.slice(5).filter(function(id){return pct[id]===pct[top[4]]});
+  var empBaja=orden.slice(5,orden.length-2).filter(function(id){return pct[id]===pct[bajas[1]]});
+  // virtudes
+  var vp={},enTop={},vmax={};
+  ORDEN_V.forEach(function(v){var ids=IDS.filter(function(id){return F[id].v===v});
+    vp[v]=Math.round(ids.reduce(function(s,id){return s+pct[id]},0)/ids.length);
+    enTop[v]=top.filter(function(id){return F[id].v===v}).length;
+    vmax[v]=Math.max.apply(null,ids.map(function(id){return pct[id]}))});
+  var vorden=ORDEN_V.slice().sort(function(a,b){return vp[b]-vp[a]||enTop[b]-enTop[a]||vmax[b]-vmax[a]||ORDEN_V.indexOf(a)-ORDEN_V.indexOf(b)});
+  var dom=vorden[0];
+  var vEmpate=vorden.slice(1).filter(function(v){return vp[v]===vp[dom]});
+  var vals=IDS.map(function(id){return pct[id]});
+  var rango=Math.max.apply(null,vals)-Math.min.apply(null,vals);
+  return {pct:pct,it:it,bono:bono,orden:orden,top:top,bajas:bajas,empTop:empTop,empBaja:empBaja,
+    vp:vp,enTop:enTop,vorden:vorden,dom:dom,vEmpate:vEmpate,plano:rango<20,enAccion:enAccion};
+}
+function lista(arr){return arr.length<2?arr.join(''):arr.slice(0,-1).join(', ')+' y '+arr[arr.length-1]}
+function nombres(ids){return ids.map(function(id){return F[id].n.toLowerCase()})}
+
+/* =====================================================================
+   GRÁFICO: hexágono de las seis virtudes
+   ===================================================================== */
+function hexagono(c){
+  var cx=180,cy=170,R0=118,s='<svg viewBox="0 0 360 340" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="Tus seis virtudes">';
+  function pt(i,r){var a=(i*60-90)*Math.PI/180;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+  [.25,.5,.75,1].forEach(function(f){s+='<polygon points="'+ORDEN_V.map(function(v,i){return pt(i,R0*f).map(function(n){return n.toFixed(1)}).join(',')}).join(' ')+'" fill="none" stroke="#e8e8ed"/>'});
+  ORDEN_V.forEach(function(v,i){var p=pt(i,R0);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#eef0f2"/>'});
+  s+='<polygon points="'+ORDEN_V.map(function(v,i){return pt(i,R0*Math.max(.04,c.vp[v]/100)).map(function(n){return n.toFixed(1)}).join(',')}).join(' ')+'" fill="#4B3FB0" fill-opacity=".18" stroke="#4B3FB0" stroke-width="2.5"/>';
+  ORDEN_V.forEach(function(v,i){var p=pt(i,R0*Math.max(.04,c.vp[v]/100));s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="6" fill="'+VIR[v].c+'" stroke="#fff" stroke-width="2"/>'});
+  ORDEN_V.forEach(function(v,i){var p=pt(i,R0+26),ca=Math.cos((i*60-90)*Math.PI/180);
+    var anc=Math.abs(ca)<.2?'middle':(ca>0?'start':'end');
+    s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]-2).toFixed(1)+'" text-anchor="'+anc+'" font-size="12.5" font-weight="'+(v===c.dom?800:600)+'" fill="'+(v===c.dom?VIR[v].c:'#111')+'">'+esc(VIR[v].n)+'</text>'+
+       '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+13).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" fill="#6e6e73">'+c.vp[v]+'</text>'});
+  return s+'</svg>';
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function terminar(){
+  var c=calcular(),V=VIR[c.dom],nombre=persona.nombre?esc(persona.nombre):'',h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' virtud dominante</div><h2>'+V.ico+' '+esc(V.n)+'</h2>'+
+     '<p class="lema">'+esc(V.lema)+'</p><div class="chipsr">'+c.top.map(function(id,i){return '<span><b>'+(i+1)+'</b>'+esc(F[id].n)+'</span>'}).join('')+'</div>'+
+     (c.vEmpate.length?'<p class="nota">Tu '+esc(V.n.toLowerCase())+' quedó empatada con '+esc(lista(c.vEmpate.map(function(v){return VIR[v].n.toLowerCase()})))+'. El desempate se hizo por cuántas fortalezas de cada virtud están entre tus cinco principales y, después, por su fortaleza más alta.</p>':'')+'</div>';
+
+  if(c.plano){
+    h+='<div class="cuidado"><b>Tus respuestas fueron muy parejas</b>Casi todas las fortalezas quedaron con puntajes parecidos. Puede que de verdad tengas un perfil equilibrado, o que te haya costado diferenciarte en las afirmaciones. Lee tus cinco principales como una pista, no como una certeza, y fíjate cuáles te hacen pensar «sí, esta soy yo».</div>';
+  }
+
+  // cinco fortalezas firma
+  h+='<div class="card"><div class="ceja">Tus fortalezas firma</div><h2>Lo mejor de ti, en cinco palabras</h2><p>Estas son las fortalezas que más usas y que más te definen. Cuando las pones en juego, las cosas te salen con menos esfuerzo y terminas con más energía de la que tenías al empezar. Tres preguntas para confirmar cada una: ¿se siente como «la verdadera yo»?, ¿la usas con gusto?, ¿la gente la reconoce en ti?</p>';
+  c.top.forEach(function(id,i){var x=F[id],vv=VIR[x.v];
+    h+='<div class="firma" style="background:'+vv.f+'40"><div class="top"><div class="num" style="background:'+vv.c+'">'+(i+1)+'</div><div><h3>'+x.ico+' '+esc(x.n)+'</h3><div class="vir">'+esc(vv.n)+' · '+c.pct[id]+' de 100</div></div></div>'+
+       '<p class="def">'+esc(x.d)+'</p><p>'+esc(x.lectura)+'</p><p class="ojo"><b>Cuidado con el exceso.</b> '+esc(x.sombra)+'</p></div>'});
+  if(c.empTop.length&&!c.plano){h+='<p class="suave" style="margin-top:1rem;font-size:.9rem">'+esc(lista(c.empTop.map(function(id){return '«'+F[id].n+'»'})))+(c.empTop.length===1?' quedó empatada':' quedaron empatadas')+' con tu quinta fortaleza ('+c.pct[c.top[4]]+'). El desempate se hizo primero por tus afirmaciones y después por tus elecciones en las situaciones. '+(c.empTop.length===1?'Considérala':'Considéralas')+' también parte de tu firma.</p>'}
+  h+='</div>';
+
+  // virtud dominante
+  h+='<div class="card"><div class="ceja">Tu virtud dominante</div><h2>'+V.ico+' '+esc(V.n)+'</h2>'+V.lectura.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<p class="suave" style="margin-top:.8rem">Así se ven tus seis virtudes. Cada número es el promedio de sus fortalezas.</p>'+hexagono(c)+'</div>';
+
+  // perfil completo
+  h+='<div class="card"><div class="ceja">Tu perfil completo</div><h2>Tus 24 fortalezas</h2><p class="suave">De 0 a 100, agrupadas por virtud. Todas están en ti; el número muestra cuánto las usas hoy, no cuánto vales.</p>';
+  c.vorden.forEach(function(v){var vv=VIR[v];
+    h+='<div class="grupo" style="color:'+vv.c+'"><span>'+vv.ico+' '+esc(vv.n)+'</span><span>'+c.vp[v]+'</span></div>';
+    IDS.filter(function(id){return F[id].v===v}).sort(function(a,b){return c.orden.indexOf(a)-c.orden.indexOf(b)}).forEach(function(id){
+      var p=c.pct[id],enT=c.top.indexOf(id)>=0,baja=c.bajas.indexOf(id)>=0;
+      h+='<div class="dim"><div class="cab"><b>'+esc(F[id].n)+(enT?'<span class="tag t-f">Firma</span>':'')+(baja?'<span class="tag t-b">Menos usada</span>':'')+'</b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+vv.c+'"></span></div></div>'});
+  });
+  h+='</div>';
+
+  // en acción
+  var accTop=c.enAccion.filter(function(id){return c.top.indexOf(id)>=0});
+  h+='<div class="card"><div class="ceja">En acción</div><h2>'+(accTop.length>=3?'Lo que dices y lo que haces coinciden':(accTop.length>=1?'Tus fortalezas también aparecen en lo que haces':'En las situaciones aparecieron otras fortalezas'))+'</h2>'+
+     '<p>En las seis situaciones elegiste desde '+esc(lista(nombres(c.enAccion.filter(function(x,i,a){return a.indexOf(x)===i}))))+'.</p>';
+  if(accTop.length>=3){h+='<p>'+accTop.length+' de esas elecciones salen de tus fortalezas firma. Es una buena señal: lo que reconoces en ti es también lo que pones en juego cuando toca decidir.</p>'}
+  else if(accTop.length>=1){h+='<p>Algunas de tus elecciones salen de tus fortalezas firma y otras de fortalezas que reconoces menos en ti. Vale la pena mirarlas: a veces usamos fortalezas que no nos atribuimos.</p>'}
+  else{h+='<p>Ninguna de tus elecciones salió de tus cinco fortalezas firma. Puede ser que en momentos concretos actúes desde fortalezas que no reconoces del todo en ti. Obsérvalas esta semana: quizá hay más en tu firma de lo que crees.</p>'}
+  h+='</div>';
+
+  // pareja, familia, trabajo
+  var t3=c.top.slice(0,3);
+  function bloque(tit,campo){return '<div class="ctx"><b>'+tit+'</b><ul>'+t3.map(function(id){return '<li><b>'+esc(F[id].n)+':</b> '+esc(F[id][campo])+'</li>'}).join('')+'</ul></div>'}
+  h+='<div class="card"><div class="ceja">En tu vida real</div><h2>Cómo usar tus fortalezas</h2><p>Las fortalezas rinden más cuando las usas a propósito. Aquí van ideas concretas con tus tres principales.</p>'+
+     bloque('💑 En pareja','pareja')+bloque('🏡 En familia','familia')+bloque('💼 En el trabajo','trabajo')+'</div>';
+
+  // las dos menos usadas
+  var t1=F[c.top[0]];
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos fortalezas menos usadas</h2><p>No son defectos: son las que menos has entrenado. No hace falta convertirlas en fortalezas firma; basta con despertarlas para que no te falten cuando la vida las pida.</p>';
+  c.bajas.forEach(function(id,i){var x=F[id];
+    h+='<div class="guia"><div class="ceja">'+(i===0?'La menos usada':'La segunda menos usada')+' · '+esc(VIR[x.v].n)+'</div><h3>'+x.ico+' '+esc(x.n)+'</h3><p>'+esc(x.d)+'</p>'+
+       '<h4>Para qué te serviría</h4><ul class="lista"><li><b>En pareja:</b> '+esc(x.pareja)+'</li><li><b>En familia:</b> '+esc(x.familia)+'</li><li><b>En el trabajo:</b> '+esc(x.trabajo)+'</li></ul>'+
+       '<h4>Cómo despertarla</h4><ul class="lista">'+x.crecer.map(function(y){return '<li>'+esc(y)+'</li>'}).join('')+'</ul>'+
+       '<h4>Apóyate en lo que ya tienes</h4><p>Tu fortaleza número uno, <b>'+esc(t1.n.toLowerCase())+'</b>, puede ser la puerta. Pregúntate: ¿cómo usaría mi '+esc(t1.n.toLowerCase())+' para crecer en '+esc(x.n.toLowerCase())+'? Crecer desde lo que te sale bien es más fácil que empezar de cero.</p></div>'});
+  if(c.empBaja.length&&!c.plano){h+='<p class="suave" style="margin-top:1rem;font-size:.9rem">'+esc(lista(nombres(c.empBaja)).replace(/^./,function(m){return m.toUpperCase()}))+(c.empBaja.length===1?' quedó':' quedaron')+' con el mismo puntaje que tu segunda fortaleza menos usada. Si te identificas más con '+(c.empBaja.length===1?'ella':'alguna de ellas')+', puedes trabajarla con la misma lógica.</p>'}
+  h+='</div>';
+
+  // frases
+  h+='<div class="card"><div class="ceja">Frases para tu día a día</div><h2>Palabras que salen de tu carácter</h2><p class="suave">Frases de tu virtud dominante, para decir en voz alta cuando la necesites:</p>'+
+     V.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+     '<h3>Tus cinco afirmaciones</h3><p class="suave">Léelas en la mañana. Son tuyas: salen de tus fortalezas firma.</p>'+
+     c.top.map(function(id){return '<div class="frase">'+F[id].ico+' '+esc(F[id].yo)+'.</div>'}).join('')+'</div>';
+
+  // plan 21 días
+  function semana(ti,sub,r,ini){return '<div class="semana"><h3>'+ti+'</h3><p class="suave">'+esc(sub)+'</p>'+r.map(function(x,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(x)+'</span></div>'}).join('')+'</div>'}
+  var b1=F[c.bajas[0]],b2=F[c.bajas[1]];
+  var s1=c.top.map(function(id){return F[id].n+': '+F[id].retos[0]}).concat(['Usa tu '+t1.n.toLowerCase()+' para ayudar hoy a alguien que lo necesite.','Escribe en qué momento de la semana te sentiste más tú y qué fortaleza estabas usando.']);
+  var s2=b1.retos.map(function(x){return b1.n+': '+x}).concat(b2.retos.map(function(x){return b2.n+': '+x}),['Revisa la semana: ¿cuál de estos retos te costó menos? Repítelo hoy.']);
+  var s3=c.top.slice(0,3).map(function(id){return F[id].n+': '+F[id].retos[1]}).concat([
+    'En pareja: cuéntale a tu pareja o a alguien cercano cuáles son tus cinco fortalezas y pregúntale en cuál te ve más.',
+    'En familia: escoge una fortaleza de cada persona de tu casa y díselo con un ejemplo concreto.',
+    'En el trabajo: haz una tarea que te pese usando a propósito tu '+t1.n.toLowerCase()+'.',
+    'Escribe una carta corta a quien serás dentro de un año: qué fortalezas quieres seguir cultivando y cómo.']);
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña por día</h2><p>Las investigaciones sobre fortalezas muestran que usar las tuyas de formas nuevas, a diario, aumenta el bienestar durante meses. Cada acción toma menos de 20 minutos. Imprime esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · Tus fortalezas firma, de formas nuevas','Una fortaleza por día, usada a propósito y no en piloto automático.',s1,1)+
+     semana('Semana 2 · Despertar '+b1.n.toLowerCase()+' y '+b2.n.toLowerCase(),'Tus dos fortalezas menos usadas, con retos pequeños y concretos.',s2,8)+
+     semana('Semana 3 · Tus fortalezas en tu vida','Llevar lo mejor de ti a tu pareja, tu familia y tu trabajo.',s3,15)+'</div>';
+
+  // libros
+  var claves=[V.libro,VIR[b1.v].libro,VIR[b2.v].libro,'autentica','camino',c.dom==='X'?'frankl':null];
+  var libros=[];claves.forEach(function(k){if(k&&libros.indexOf(k)<0)libros.push(k)});libros=libros.slice(0,5);
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir creciendo</h2><p class="suave">Primero el de tu virtud dominante, después los que te ayudan con tus fortalezas menos usadas.</p>'+
+     libros.map(function(k){var l=LIBROS[k];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>El carácter se cultiva</h2>'+
+     '<p>Tus fortalezas no son una etiqueta: son capacidades vivas que crecen cuando las usas. Tus cinco fortalezas firma son tu mejor punto de partida, y tus fortalezas menos usadas son un espacio para crecer, no una falla.</p>'+
+     '<p class="suave">Este test es una herramienta de autoconocimiento, no un diagnóstico. Si algo de lo que viviste al responderlo te removió, conversarlo con alguien de confianza o con un profesional siempre es una buena decisión.</p></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu virtud dominante y tus cinco fortalezas firma. Tus fortalezas menos usadas se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  return 'Mis fortalezas de carácter (Hostify Tests).\nVirtud dominante: '+VIR[c.dom].n+'.\nMis 5 fortalezas firma: '+
+    c.top.map(function(id,i){return (i+1)+'. '+F[id].n}).join(' · ')+'.\n¿Y tú? Descúbrelo en '+SITIO;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo el contenido entre y=218 y y=H-400. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),Fu='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+Fu}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,V=VIR[c.dom],LIM=H-400;
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0d0b1f');g.addColorStop(.55,'#1b1640');g.addColorStop(1,'#33266b');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,280,0,W-60,280,640);r.addColorStop(0,'rgba(230,178,60,.42)');r.addColorStop(1,'rgba(230,178,60,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(80,H-480,0,80,H-480,620);r2.addColorStop(0,'rgba(75,63,176,.55)');r2.addColorStop(1,'rgba(75,63,176,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#E6B23C';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c9c9ce';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=350;fuente(36,800);espacio(6);x.fillStyle='#F2C760';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase().slice(0,14)+' · ':'')+'MI VIRTUD DOMINANTE'),M,y);
+
+  espacio(-3);var t=140;fuente(t,800);while(x.measureText(V.n).width>ancho&&t>80){t-=6;fuente(t,800)}
+  x.fillStyle='#fff';y+=t+10;x.fillText(V.n,M,y);
+
+  espacio(0);fuente(42,400);x.fillStyle='#d2d2d7';y+=10;
+  lineas(V.tarjeta,ancho).slice(0,3).forEach(function(l){y+=58;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=84;fuente(34,800);espacio(6);x.fillStyle='#F2C760';x.fillText('MIS 5 FORTALEZAS FIRMA',M,y);espacio(0);
+  c.top.forEach(function(id,i){var f=F[id];y+=82;
+    x.fillStyle=VIR[f.v].c;x.beginPath();x.arc(M+26,y-16,26,0,Math.PI*2);x.fill();
+    fuente(30,800);x.fillStyle='#fff';x.textAlign='center';x.fillText(String(i+1),M+26,y-5);x.textAlign='left';
+    var tt=48;fuente(tt,700);while(x.measureText(f.n).width>ancho-80&&tt>32){tt-=2;fuente(tt,700)}
+    x.fillText(f.n,M+76,y);
+    fuente(30,400);x.fillStyle='#b9b6d6';x.fillText(f.yo,M+76,y+38);y+=22});
+
+  var bh=160,by=Math.min(LIM-bh,y+70);by=Math.max(by,y+30);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,bh,36);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y tú, cuáles son tus fortalezas?',M+48,by+70);
+  fuente(34,600);x.fillStyle='#F2C760';x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.ultimoY=by+bh;
+  return cv;
+}
+function nombreArchivo(){return 'mis-fortalezas.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Estas son mis fortalezas de carácter. ¿Y las tuyas? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';window.scrollTo(0,0);
+}
+(function(){
+  var g=cargar();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

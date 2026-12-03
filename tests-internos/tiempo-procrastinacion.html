@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Organización del tiempo y procrastinación (COTP) · Hostify Tests</title>
+<style>
+:root{--tinta:#1b2422;--texto:#2a302e;--suave:#5b6461;--tenue:#89908d;--marca:#1f4d47;--marca2:#143430;--marcasuave:#e8efed;
+ --oro:#a8844a;--oro2:#8a6a35;--orosuave:#f5efe3;--fondo:#f5f3ee;--blanco:#fff;--linea:#e4ded3;
+ --verde:#2f7d5b;--verdesuave:#e9f3ee;--ambar:#a86f12;--ambarsuave:#f8f0e0;--rojo:#a8442f;--rojosuave:#f7e9e4;
+ --serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,Cambria,'Times New Roman',serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3,h4{color:var(--tinta);font-family:var(--serif);font-weight:600}
+.hero{background:radial-gradient(circle at 92% 120%,rgba(168,132,74,.45),rgba(168,132,74,0) 50%),linear-gradient(150deg,#0e1a18 0%,#16302c 55%,#1f4d47 100%);color:#fff}
+.hero .in{max-width:840px;margin:0 auto;padding:2.4rem 1.2rem 2.1rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9d4d0;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.marca i{width:9px;height:9px;background:var(--oro);border-radius:50%;display:inline-block}
+.sello{display:inline-block;border:1px solid rgba(214,186,134,.6);color:#e3c98f;border-radius:999px;padding:.12rem .7rem;font-size:.66rem;letter-spacing:.14em}
+.hero h1{color:#fff;font-size:clamp(1.6rem,6vw,2.7rem);overflow-wrap:break-word;line-height:1.12;letter-spacing:-.01em;margin-bottom:.8rem}
+.hero h1 em{font-style:italic;color:#e3c98f}
+.hero p{color:#c9d4d0;max-width:600px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.5rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1;font-family:var(--serif)}
+.stats span{font-size:.8rem;color:#9fb0ab}
+.wrap{max-width:840px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:1.6rem 1.5rem;margin-bottom:1rem}
+.ceja{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.45rem}
+h2{font-size:1.45rem;line-height:1.25;margin-bottom:.7rem}
+h3{font-size:1.12rem;margin:1.2rem 0 .45rem}
+h4{font-size:1rem;margin-bottom:.35rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text],textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:12px;font:inherit;background:#fdfcfa;color:var(--texto)}
+textarea{min-height:5.2rem;resize:vertical;line-height:1.5}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:600}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.btn.oro{background:var(--oro);color:#fff}
+.enlace{background:none;border:0;color:var(--marca);text-decoration:underline;font-size:.9rem;padding:.4rem 0}
+.barra{height:5px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--oro);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.sec-intro{border-bottom:1px solid var(--linea);padding-bottom:1rem;margin-bottom:1.1rem;display:flex;gap:1rem;align-items:flex-start}
+.romano{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--oro);min-width:2.6rem}
+.sec-intro h3{margin:0 0 .2rem}
+.sec-intro p{font-size:.93rem;color:var(--suave)}
+.num{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+.preg{font-family:var(--serif);font-size:1.28rem;line-height:1.4;margin:.3rem 0 1.2rem;color:var(--tinta)}
+.escala{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.escala button{border:1px solid var(--linea);background:#fdfcfa;border-radius:12px;padding:.8rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.2rem;color:var(--tinta);font-family:var(--serif)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.recuerda{font-size:.8rem;color:var(--tenue);margin-top:.9rem;text-align:center;font-style:italic}
+.pq{margin-bottom:1rem}
+.pq label{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--tinta);margin-bottom:.35rem;line-height:1.4}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--marca2);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+.fuente-orig{background:var(--fondo);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0;font-size:.95rem}
+.fuente-orig b{font-family:var(--serif)}
+.leyenda-esc{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.6rem;text-align:center;font-size:.8rem}
+.leyenda-esc div{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:.4rem .2rem}
+.leyenda-esc b{display:block;font-family:var(--serif);font-size:1.1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+/* informe */
+.portada{background:radial-gradient(circle at 90% 110%,rgba(168,132,74,.5),rgba(168,132,74,0) 55%),linear-gradient(155deg,#0e1a18 0%,#16302c 50%,#1f4d47 100%);color:#fff;border-radius:22px;padding:2.2rem 1.8rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.portada .p-marca{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#c9d4d0;font-weight:600;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.portada .p-tit{margin-top:2.2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#e3c98f;font-weight:700}
+.portada h1{color:#fff;font-size:clamp(1.55rem,6.4vw,2.8rem);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;line-height:1.1;margin:.4rem 0 .6rem}
+.portada .p-sub{color:#c9d4d0;max-width:560px;font-family:var(--serif);font-style:italic}
+.portada .linea-oro{width:70px;height:2px;background:var(--oro);margin:1.6rem 0}
+.p-datos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.p-datos small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9fb0ab}
+.p-datos b{font-family:var(--serif);font-size:1.08rem;font-weight:600}
+.p-perfil{margin-top:1.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1rem 1.1rem}
+.p-perfil small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#e3c98f}
+.p-perfil b{font-family:var(--serif);font-size:1.45rem;font-weight:600}
+.p-perfil span{display:block;color:#c9d4d0;font-size:.92rem}
+.p-nota{margin-top:1.6rem;font-size:.78rem;color:#9fb0ab}
+.toc{counter-reset:toc;list-style:none;columns:2;column-gap:2rem}
+.toc li{counter-increment:toc;padding:.35rem 0;border-bottom:1px dotted var(--linea);font-size:.95rem;break-inside:avoid}
+.toc li:before{content:counter(toc);font-family:var(--serif);color:var(--oro);display:inline-block;width:1.6rem;font-weight:600}
+.parte{display:flex;align-items:baseline;gap:.8rem;margin:2rem 0 .8rem;padding-bottom:.5rem;border-bottom:2px solid var(--oro)}
+.parte span{font-family:var(--serif);font-size:1.9rem;color:var(--oro);line-height:1}
+.parte h2{margin:0;font-size:1.6rem}
+.indices{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ind{border:1px solid var(--linea);border-radius:16px;padding:1.2rem}
+.ind small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+.ind .val{font-family:var(--serif);font-size:2.6rem;line-height:1.05;color:var(--tinta)}
+.ind .val span{font-size:1rem;color:var(--tenue)}
+.ind .niv{font-weight:600;color:var(--marca);margin-bottom:.5rem}
+.ind p{font-size:.9rem;color:var(--suave)}
+.tramos{display:grid;gap:3px;margin:.5rem 0 .7rem}
+.tramos div{height:8px;border-radius:3px;background:var(--linea)}
+.tramos div.on{background:var(--oro)}
+.tramos-et{display:grid;gap:3px;font-size:.62rem;color:var(--tenue);line-height:1.2}
+.hallazgos{list-style:none;margin-top:1rem}
+.hallazgos li{padding:.55rem 0 .55rem 1.4rem;border-bottom:1px solid var(--linea);position:relative;font-size:.96rem}
+.hallazgos li:before{content:"";position:absolute;left:0;top:1.05rem;width:8px;height:8px;border-radius:50%;background:var(--oro)}
+.hallazgos li:last-child{border-bottom:0}
+.matriz{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:1.4rem;align-items:center;margin:.6rem 0 1rem}
+.matriz svg{width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.dim{margin-bottom:.9rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:9px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px;background:var(--marca)}
+.riel span.oro{background:var(--oro)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;margin-left:.35rem;vertical-align:middle;font-family:system-ui,sans-serif}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.seccion{border-top:1px solid var(--linea);padding-top:1.3rem;margin-top:1.3rem}
+.seccion:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sec-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.sec-cab h3{margin:0}
+.sec-cab .pt{font-family:var(--serif);font-size:1.6rem;color:var(--marca)}
+.citas{list-style:none;margin:.3rem 0 .2rem}
+.citas li{border-left:3px solid var(--linea);padding:.3rem 0 .3rem .8rem;margin-bottom:.45rem;font-size:.94rem}
+.citas li.f{border-color:var(--verde)}
+.citas li.b{border-color:var(--rojo)}
+.citas li i{font-family:var(--serif);color:var(--tinta)}
+.citas li small{display:block;color:var(--tenue);font-size:.78rem}
+.citas li .tip{display:block;color:var(--suave);font-size:.88rem;margin-top:.15rem}
+.caja{background:var(--fondo);border-radius:14px;padding:1rem 1.1rem;margin-top:.9rem}
+.caja.oro{background:var(--orosuave)}
+.caja.verde{background:var(--verdesuave)}
+.caja h4{margin-bottom:.3rem}
+.cita{border-left:3px solid var(--oro);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-family:var(--serif);font-style:italic;color:var(--suave);font-size:1.05rem}
+.grupo{border:1px solid var(--linea);border-radius:16px;padding:1.1rem 1.1rem;margin-top:1rem}
+.grupo h3{margin-top:0}
+.resp{margin:.6rem 0}
+.resp small{display:block;font-family:var(--serif);color:var(--tinta);font-size:.98rem;line-height:1.4}
+.resp div{white-space:pre-wrap;background:var(--fondo);border-radius:10px;padding:.55rem .8rem;margin-top:.25rem;font-size:.94rem}
+.prio{border:1px solid var(--linea);border-radius:16px;padding:1.2rem 1.15rem;margin-top:1rem}
+.prio .num-p{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--oro);float:left;margin:0 .9rem .2rem 0}
+.prio h3{margin-top:0}
+.tecnica{border:1px solid var(--linea);border-radius:14px;padding:1rem 1.05rem;margin-top:.8rem}
+.tecnica.rec{border-color:var(--oro);background:var(--orosuave)}
+.tecnica h4 small{font-family:system-ui,sans-serif;font-weight:400;color:var(--tenue);font-size:.8rem}
+.tecnica .rec-et{display:inline-block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--oro);color:#fff;border-radius:99px;padding:.1rem .55rem;margin-bottom:.4rem;font-weight:700}
+.eis{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:.7rem;font-size:.84rem}
+.eis div{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:.5rem .6rem}
+.eis b{display:block;color:var(--marca)}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.4rem;color:var(--oro2);font-size:.82rem;padding-top:.1rem}
+.dia i{flex:0 0 1rem;width:1rem;height:1rem;border:1.5px solid var(--linea);border-radius:4px;margin-top:.2rem}
+.primer{background:linear-gradient(150deg,#16302c,#1f4d47);color:#fff;border-radius:18px;padding:1.4rem 1.3rem;margin-top:1rem}
+.primer h3{color:#fff;margin-top:0}
+.primer p{color:#dbe4e1}
+.primer .suyo{background:rgba(255,255,255,.1);border-radius:12px;padding:.7rem .9rem;margin-top:.7rem;white-space:pre-wrap;font-family:var(--serif);font-style:italic}
+.libro{display:flex;gap:.9rem;align-items:flex-start;border-bottom:1px solid var(--linea);padding:.9rem 0}
+.libro:last-child{border-bottom:0}
+.libro .lomo{flex:0 0 8px;align-self:stretch;border-radius:3px;background:var(--marca)}
+.libro.rec .lomo{background:var(--oro)}
+.libro b{font-family:var(--serif);font-size:1.05rem}
+.libro .por{font-size:.8rem;color:var(--oro2);font-weight:600;display:block;margin-top:.15rem}
+.tabla{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.6rem}
+.tabla td,.tabla th{border-bottom:1px solid var(--linea);padding:.35rem .3rem;text-align:left;vertical-align:top}
+.tabla th{font-family:var(--serif);font-size:.95rem;color:var(--marca);padding-top:.9rem}
+.tabla td.n{width:2rem;color:var(--tenue)}
+.tabla td.v{width:7.5rem;font-weight:600;white-space:nowrap}
+.nota{background:var(--orosuave);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;font-size:.93rem}
+.compartir{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:640px){.grid2,.indices,.matriz,.compartir,.p-datos{grid-template-columns:1fr}.toc{columns:1}.compartir img{max-width:260px;margin:0 auto}.escala button{font-size:.7rem;padding:.65rem .1rem}.card{padding:1.3rem 1.05rem}.portada{padding:1.8rem 1.3rem}.leyenda-esc{font-size:.7rem}.matriz svg{max-width:340px;margin:0 auto}.grupo,.prio{padding:.95rem .85rem}.caja{padding:.85rem .85rem}.wrap{padding-left:.75rem;padding-right:.75rem}.parte h2{font-size:1.35rem}.tabla td.v{width:auto;white-space:normal}}
+@media print{
+ @page{size:A4;margin:14mm 14mm 16mm}
+ .hero,.no-imprimir,.guardado,.pie{display:none!important}
+ body,html{background:#fff;font-size:11pt}
+ .wrap{max-width:none;padding:0}
+ .card{border:0;border-radius:0;padding:.3rem 0;margin-bottom:.6rem}
+ .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:265mm;border-radius:0;display:flex;flex-direction:column;justify-content:center;break-after:page;margin:0}
+ .primer,.tramos,.riel,.tag,.caja,.tecnica.rec,.nota,.matriz svg,.libro .lomo,.dia i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .salto{break-before:page}
+ .seccion,.grupo,.prio,.tecnica,.ind,.matriz,.semana,.libro,.resp,.caja,.primer,.citas li{break-inside:avoid}
+ h2,h3,.parte{break-after:avoid}
+ .toc{columns:2}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests <span class="sello">TEST ESPECIALIZADO</span></div>
+    <h1>Organización del tiempo <em>y procrastinación</em></h1>
+    <p>Cuestionario profesional de organización del tiempo y procrastinación (COTP). Mira con detalle cómo planificas, priorizas y ejecutas, qué te lleva a postergar y qué hacer al respecto, con un informe amplio y personal que puedes guardar en PDF.</p>
+    <div class="stats">
+      <div><b>45</b><span>ítems</span></div>
+      <div><b>30</b><span>preguntas de reflexión</span></div>
+      <div><b>15–25 min</b><span>de respuesta</span></div>
+      <div><b>21 días</b><span>de plan de acción</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Test especializado</div>
+    <h2>Un informe profesional sobre tu tiempo y tu forma de postergar</h2>
+    <p>Este es un test especializado: además del puntaje, recibes un informe amplio, como los que se entregan en un proceso de acompañamiento profesional. Incluye tu índice de organización del tiempo, tu índice de procrastinación, tu perfil en una matriz de cuatro perfiles, la lectura detallada de cada área, los motores que hay detrás de tu postergación, tus propias reflexiones y un plan de acción de 21 días.</p>
+    <div class="fuente-orig">
+      <p><b>Objetivo.</b> Este cuestionario tiene como finalidad evaluar los hábitos de planificación, organización del tiempo, manejo de prioridades y la tendencia a procrastinar. No existen respuestas correctas o incorrectas; responda de acuerdo con la forma en que ha actuado durante las últimas cuatro semanas.</p>
+      <p><b>Instrucciones.</b> Lea cada afirmación y marque la opción que mejor describa la frecuencia con la que ocurre en su vida cotidiana.</p>
+      <div class="leyenda-esc"><div><b>0</b>Nunca</div><div><b>1</b>Algunas veces</div><div><b>2</b>Frecuentemente</div><div><b>3</b>Casi siempre</div></div>
+    </div>
+    <h3>Cómo está organizado</h3>
+    <ul class="lista">
+      <li><b>Partes I a V · Organización del tiempo</b> (ítems 1 a 30): autoconocimiento y planificación, priorización, equilibrio personal, ejecución y organización.</li>
+      <li><b>Parte VI · Escala de procrastinación</b> (ítems 31 a 45).</li>
+      <li><b>Parte VII · Reflexión</b>: 30 preguntas abiertas en 8 grupos. Es opcional, pero muy recomendada: tus respuestas aparecen en tu informe y le dan mucha más profundidad.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Nombre para la portada de tu informe <span class="suave" style="font-weight:400">(opcional)</span></label>
+      <input type="text" id="nombre" placeholder="Por ejemplo, tu nombre y apellido" autocomplete="name" maxlength="60">
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas, incluidas las de reflexión, se guardan solo en este dispositivo. Nadie más las ve. Puedes pausar y continuar después.</p>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Test especializado · Cuestionario profesional de organización del tiempo y procrastinación (COTP). Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   COTP · ORGANIZACIÓN DEL TIEMPO Y PROCRASTINACIÓN · Hostify Tests
+   Test especializado (premium).
+   - 45 ítems del documento original, escala 0–3, últimas cuatro semanas.
+     Ítems 1–30: organización (más es mejor), 5 secciones.
+     Ítems 31–45: procrastinación (más es más postergación).
+   - Sección VII: 30 preguntas abiertas en 8 grupos (opcional). Las
+     respuestas solo se guardan en este dispositivo y van al informe/PDF,
+     nunca a la imagen ni al resumen copiable.
+   Calificación (criterios Hostify, no baremos poblacionales):
+   - Sección: suma / máximo × 100. Índice de organización: suma 1–30 / 90.
+   - Índice de procrastinación: suma 31–45 / 45 × 100. El ítem 45 (culpa)
+     se lee aparte como costo emocional.
+   - Motores: ítems 31–44 agrupados en 7 motores (el 42 está en dos).
+   - Matriz: ambos índices se cortan en 50.
+   ===================================================================== */
+
+var ESC=['Nunca','Algunas veces','Frecuentemente','Casi siempre'];
+var SITIO='hostifycol.netlify.app';
+var CLAVE='hostify_tiempo_procrastinacion_v1';
+var NI=45;
+
+/* ---------- los 45 ítems, tal cual el documento original ---------- */
+var ITEMS=[
+ 'Soy consciente de cómo utilizo mi tiempo durante el día.',
+ 'Escribo mis metas personales, laborales o académicas.',
+ 'Dedico tiempo a pensar y planificar mi futuro.',
+ 'Anticipo situaciones importantes y me preparo para ellas.',
+ 'Elaboro planes escritos para organizar mis actividades.',
+ 'Utilizo una agenda física o digital para organizarme.',
+ 'Reviso diariamente mi planificación.',
+ 'Establezco fechas límite y suelo cumplirlas.',
+ 'Tengo claras mis prioridades.',
+ 'Identifico las actividades que generan mayor impacto en mis resultados.',
+ 'Realizo primero las tareas más importantes.',
+ 'Me concentro fácilmente cuando trabajo.',
+ 'Evito distracciones durante mis actividades.',
+ 'Reservo momentos específicos para trabajar sin interrupciones.',
+ 'Durante mi tiempo libre logro desconectarme del trabajo o estudio.',
+ 'Duermo lo suficiente para sentirme descansado.',
+ 'Respeto el tiempo de las demás personas.',
+ 'Soy puntual en mis compromisos.',
+ 'Aprovecho tiempos muertos para realizar actividades útiles.',
+ 'Tomo decisiones con facilidad.',
+ 'Inicio rápidamente las tareas importantes.',
+ 'Resuelvo los asuntos sin postergarlos innecesariamente.',
+ 'Finalizo las tareas que comienzo.',
+ 'Busco hacer un trabajo de calidad sin caer en el perfeccionismo excesivo.',
+ 'Sé decir "no" cuando una actividad interfiere con mis prioridades.',
+ 'Delego tareas cuando es apropiado.',
+ 'Mantengo ordenados mis espacios de trabajo.',
+ 'Encuentro fácilmente los documentos que necesito.',
+ 'Mi material de trabajo o estudio está organizado.',
+ 'Dispongo de tiempo suficiente para mi familia, ocio y descanso.',
+ 'Dejo tareas importantes para el último momento.',
+ 'Espero sentirme motivado antes de comenzar una tarea.',
+ 'Dedico tiempo a redes sociales o internet cuando debería estar trabajando.',
+ 'Empiezo varias tareas pero termino pocas.',
+ 'Retraso actividades porque pienso que después las haré mejor.',
+ 'Evito tareas que me generan ansiedad o incertidumbre.',
+ 'Me distraigo fácilmente antes de empezar una actividad importante.',
+ 'Suelo justificar mis retrasos con falta de tiempo.',
+ 'Me cuesta iniciar proyectos aunque sean importantes para mí.',
+ 'Pospongo decisiones importantes esperando el momento perfecto.',
+ 'Cuando una tarea parece muy grande, prefiero no comenzar.',
+ 'El miedo a equivocarme hace que retrase mis actividades.',
+ 'Dedico demasiado tiempo a planificar y poco a ejecutar.',
+ 'Abandono tareas cuando dejan de ser interesantes.',
+ 'Después de procrastinar siento culpa o frustración.'
+];
+
+/* ---------- consejo concreto para cada ítem de organización (1–30) ---------- */
+var TIP=[null,
+ 'Durante tres días, anota cada hora qué hiciste (basta una palabra). Ver tu tiempo real es el punto de partida de cualquier cambio.',
+ 'Escribe tres metas: una personal, una laboral o académica y una de salud. Una frase por meta, en un lugar donde la veas.',
+ 'Agenda 30 minutos al mes para pensar en tu próximo año: qué quieres que sea distinto y qué tendría que pasar para lograrlo.',
+ 'Cada domingo mira la semana que viene y pregúntate: ¿qué evento importante necesita preparación desde hoy?',
+ 'Antes de empezar el día, escribe en papel las tres tareas que lo harían un buen día. Un plan corto escrito vale más que uno largo en la cabeza.',
+ 'Escoge una sola agenda, física o digital, y anota ahí todo compromiso. Dos agendas funcionan casi como ninguna.',
+ 'Pon una alarma diaria de cinco minutos para mirar tu plan: al empezar el día o la noche anterior.',
+ 'Ponle fecha a cada tarea importante y, si es posible, una fecha interna dos días antes de la real.',
+ 'Escribe tus tres prioridades de este trimestre. Si algo nuevo llega, pregúntate si sirve a alguna de las tres.',
+ 'Aplica el principio de Pareto: de tu lista, ¿qué dos tareas producen la mayor parte de tus resultados? Márcalas.',
+ 'Haz primero la tarea más importante (el «sapo» de Brian Tracy), antes de revisar mensajes.',
+ 'Trabaja en bloques de 25 minutos con una sola tarea a la vez y anota aparte lo que se te cruce por la cabeza.',
+ 'Celular en silencio y fuera de la vista mientras trabajas; cierra las pestañas y notificaciones que no necesitas.',
+ 'Bloquea en tu calendario uno o dos espacios fijos a la semana sin reuniones ni mensajes, como si fueran citas.',
+ 'Crea un ritual de cierre: anota qué sigue mañana, cierra el computador y date por terminada la jornada.',
+ 'Define una hora fija para acostarte y pon una alarma 30 minutos antes para empezar a desconectarte.',
+ 'Llega cinco minutos antes y avisa con tiempo si vas a cambiar un compromiso; respetar el tiempo ajeno también ordena el tuyo.',
+ 'Calcula cuánto te demoras de verdad en llegar y súmale un 20 %. Pon alarma para salir, no solo para llegar.',
+ 'Ten una lista de tareas de cinco minutos (llamadas, correos cortos, lecturas) para las esperas y los desplazamientos.',
+ 'Para decisiones pequeñas, date un máximo de dos minutos; para las grandes, escribe pros, contras y una fecha límite para decidir.',
+ 'Usa la regla de los cinco minutos: comprométete solo a empezar durante cinco minutos. Casi siempre seguirás.',
+ 'Si algo toma menos de dos minutos, hazlo ya. Si toma más, ponle fecha y hora en tu agenda.',
+ 'Limita a tres las tareas abiertas al mismo tiempo; no empieces una nueva sin cerrar o reprogramar otra.',
+ 'Antes de empezar, define qué significa «suficientemente bien» para esa tarea y cuánto tiempo merece.',
+ 'Antes de aceptar un pedido, responde «déjame revisar mi agenda y te confirmo». Esa pausa te permite decidir con calma.',
+ 'Haz una lista de tareas que otra persona podría hacer al 80 % de como tú las harías y delega una esta semana.',
+ 'Dedica cinco minutos al final del día a dejar tu espacio listo para mañana.',
+ 'Crea un sistema simple de carpetas (por ejemplo: Proyectos, Áreas, Archivo) y nombra los documentos con fecha y tema.',
+ 'Una vez por semana, 15 minutos para ordenar tu material: lo que no sirve, fuera; lo que sirve, a su lugar.',
+ 'Agenda primero tu tiempo personal (familia, ocio, descanso) y después lo demás. Lo que no está en la agenda suele perderse.'
+];
+
+/* ---------- secciones (títulos del documento original) ---------- */
+var SECCIONES=[
+ {id:'plan',r:'I',n:'Autoconocimiento y planificación',corto:'Planificación',de:1,a:7,
+  mide:'Qué tan consciente eres de cómo usas tu tiempo y si conviertes tus metas en planes escritos que revisas.',
+  importa:'La planificación es el puente entre lo que quieres y lo que haces. Sin ella, el día lo deciden las urgencias y los pedidos ajenos. No se trata de llenar una agenda, sino de saber hacia dónde vas y revisar con frecuencia si vas bien.',
+  alto:'Tienes una relación consciente con tu tiempo: sabes en qué se te va el día, tienes metas escritas y revisas tu plan. Esa claridad es la base de todo lo demás, porque te permite decidir en lugar de reaccionar.',
+  medio:'Tienes algunos hábitos de planificación, pero no se sostienen de forma constante. Quizá planeas en épocas de calma y lo abandonas cuando llega la presión, que es justo cuando más falta hace.',
+  bajo:'Hoy la planificación tiene poco espacio en tu vida: las metas viven en tu cabeza, el día se arma sobre la marcha y es difícil saber en qué se te va el tiempo. La buena noticia es que esta es el área donde un hábito pequeño, como escribir tres tareas cada mañana, cambia más rápido la sensación de control.',
+  objetivo:'Saber en qué se te va el tiempo y tener un plan escrito que revisas.',
+  acciones:['Escribe tus tres metas principales (personal, laboral o académica, salud) en una sola hoja.','Cada noche o cada mañana, anota las tres tareas que harían de mañana un buen día.','Haz una revisión semanal de 30 minutos el domingo o el lunes.'],
+  tec:['revision','bloques'],
+  retos:['Registra durante el día qué hiciste cada hora; basta una palabra.','Revisa tu registro: ¿en qué se fue el tiempo que no planeaste?','Escribe tus tres metas principales en una hoja visible.','Escoge una sola agenda y pasa ahí todos tus compromisos.','Anota antes de dormir las tres tareas de mañana.','Mira tu plan a primera hora y ajústalo en cinco minutos.','Haz tu primera revisión semanal de 30 minutos.'],
+  primer:'Toma una hoja y escribe las tres tareas que harían de mañana un buen día. Nada más.'},
+ {id:'prior',r:'II',n:'Priorización y gestión de tareas',corto:'Priorización',de:8,a:14,
+  mide:'Si sabes qué es lo más importante, si lo haces primero y si proteges tu concentración frente a las distracciones.',
+  importa:'Tener tiempo no sirve de mucho si se va en lo que no importa. Priorizar es decidir qué no vas a hacer ahora, y concentrarse es sostener esa decisión mientras trabajas.',
+  alto:'Sabes distinguir lo importante de lo urgente y le das a lo importante tu mejor atención. Cumples fechas y proteges tus momentos de concentración.',
+  medio:'Reconoces tus prioridades, pero no siempre las respetas en la práctica: las interrupciones, las distracciones o los pedidos de otras personas te desvían con cierta frecuencia.',
+  bajo:'Hoy te cuesta saber qué va primero y sostener la concentración. Es probable que pases el día con mucha actividad y al final sientas que no avanzaste en lo importante.',
+  objetivo:'Hacer primero lo que más impacto tiene y protegerlo de las distracciones.',
+  acciones:['Pasa tu lista de pendientes por la matriz de Eisenhower una vez al día.','Haz tu tarea más importante antes de abrir correos y mensajes.','Bloquea dos espacios a la semana sin interrupciones.'],
+  tec:['eisenhower','pomodoro'],
+  retos:['Pon todos tus pendientes en una lista única.','Clasifica la lista en los cuatro cuadrantes de Eisenhower.','Marca las dos tareas que más impacto tienen en tus resultados.','Haz la tarea más importante antes de abrir mensajes.','Trabaja dos pomodoros seguidos con el celular fuera de la vista.','Bloquea en tu calendario un espacio de 90 minutos sin interrupciones.','Revisa: ¿cuántos días hiciste primero lo importante?'],
+  primer:'Escribe en una nota adhesiva la tarea más importante de hoy y pégala frente a ti.'},
+ {id:'equil',r:'III',n:'Equilibrio personal',corto:'Equilibrio',de:15,a:19,
+  mide:'Si tu manejo del tiempo deja espacio para descansar, dormir bien y desconectarte, y si respetas los tiempos propios y ajenos.',
+  importa:'Una agenda eficiente que no deja espacio para dormir ni para desconectarse termina pasando la cuenta en energía, ánimo y concentración. El equilibrio no es lo que sobra cuando terminas de trabajar: es parte del sistema.',
+  alto:'Logras un buen equilibrio: duermes lo suficiente, te desconectas en tu tiempo libre y cumples con puntualidad. Tu organización está al servicio de tu vida, no al revés.',
+  medio:'Hay un equilibrio parcial: algunas áreas están bien cuidadas y otras se sacrifican cuando hay presión, como el sueño o la desconexión.',
+  bajo:'Tu tiempo personal está siendo absorbido: poco descanso, dificultad para desconectarte o compromisos que se atropellan. Ese desgaste hace más difícil todo lo demás, incluida la capacidad de no postergar.',
+  objetivo:'Que tu organización incluya descanso, sueño y tiempo personal.',
+  acciones:['Define una hora de cierre de tu jornada y un ritual para marcarla.','Fija una hora para acostarte y respétala también el fin de semana.','Agenda primero tu tiempo personal y después lo demás.'],
+  tec:['bloques','revision'],
+  retos:['Define tu hora de cierre de la jornada.','Crea tu ritual de cierre: anota qué sigue mañana y apaga.','Acuéstate 30 minutos antes de lo habitual.','Agenda un bloque de tiempo personal como si fuera una cita.','Prepara una lista de tareas de cinco minutos para los tiempos muertos.','Una tarde o noche sin trabajo ni estudio: solo descanso o personas que quieres.','Revisa: ¿qué noches dormiste mejor y qué hiciste distinto?'],
+  primer:'Pon ahora una alarma con el texto «Cerrar jornada» a la hora en que quieres terminar hoy.'},
+ {id:'ejec',r:'IV',n:'Ejecución',corto:'Ejecución',de:20,a:24,
+  mide:'Si decides con agilidad, empiezas rápido lo importante, terminas lo que empiezas y buscas calidad sin caer en el perfeccionismo.',
+  importa:'La ejecución es donde la planificación se vuelve resultado. Es también la sección más cercana a la procrastinación: aquí se ve si el plan se convierte en acción o se queda esperando.',
+  alto:'Tienes una ejecución ágil: decides, empiezas y terminas. Buscas calidad sin quedarte en el detalle infinito.',
+  medio:'Ejecutas bien cuando arrancas, pero el arranque o el cierre te cuestan en algunas tareas. Hay decisiones que se demoran o proyectos que se quedan a medio camino.',
+  bajo:'Empezar y terminar te cuesta: las decisiones se aplazan, las tareas importantes esperan y algunos proyectos quedan a medias. Este resultado suele ir de la mano con la escala de procrastinación; revisa allí qué motor está detrás.',
+  objetivo:'Empezar rápido lo importante y terminar lo que empiezas.',
+  acciones:['Aplica la regla de los dos minutos a todo lo pequeño.','Empieza lo grande con un compromiso de solo cinco minutos.','Mantén como máximo tres tareas abiertas a la vez.'],
+  tec:['dos','sientonces'],
+  retos:['Resuelve hoy todo lo que tome menos de dos minutos.','Escoge una tarea aplazada y trabájala solo cinco minutos.','Toma una decisión pendiente poniéndote un límite de tiempo.','Cierra o reprograma una tarea que tienes abierta hace días.','Define qué es «suficientemente bien» para tu tarea principal.','Termina una tarea antes de empezar otra, todo el día.','Escribe tres cosas que terminaste esta semana.'],
+  primer:'Escoge la tarea que más estás aplazando y escribe cuál sería su primer paso físico: abrir el archivo, escribir el título, hacer la llamada.'},
+ {id:'orga',r:'V',n:'Organización',corto:'Organización',de:25,a:30,
+  mide:'Si sabes poner límites, delegar, mantener en orden tus espacios y materiales, y si tu agenda deja tiempo para tu familia, el ocio y el descanso.',
+  importa:'El desorden físico y digital cobra minutos todos los días: buscar documentos, retomar tareas, decir que sí a todo. Organizar el entorno y los compromisos es tomar decisiones una vez para no tomarlas cien veces.',
+  alto:'Tus espacios, materiales y compromisos están en orden. Sabes decir que no y delegar, y eso protege tu tiempo para lo que importa.',
+  medio:'Tienes cierto orden, pero hay frentes sueltos: quizá tu espacio está en orden pero te cuesta decir que no, o delegas poco y terminas con más carga de la necesaria.',
+  bajo:'El desorden y la dificultad para poner límites te están quitando tiempo y energía. Cada minuto buscando un documento o cumpliendo un compromiso que no debiste aceptar es un minuto que no va a tus prioridades.',
+  objetivo:'Ordenar tu entorno y tus compromisos para que no te roben tiempo.',
+  acciones:['Antes de aceptar un pedido, responde «te confirmo» y revisa tu agenda.','Delega una tarea a la semana.','Dedica cinco minutos al final del día a dejar tu espacio listo.'],
+  tec:['revision','dos'],
+  retos:['Despeja tu escritorio: deja solo lo de esta semana.','Crea tres carpetas: Proyectos, Áreas y Archivo.','Responde «te confirmo» antes de aceptar un pedido nuevo.','Haz la lista de tareas que podrías delegar y delega una.','Dedica 15 minutos a ordenar tu material de trabajo o estudio.','Deja tu espacio listo para mañana antes de terminar el día.','Revisa: ¿qué compromiso aceptaste que no debiste? ¿Qué dirás la próxima vez?'],
+  primer:'Despeja durante tres minutos la superficie donde trabajas: deja solo lo que vas a usar hoy.'}
+];
+var SEC_PROC={id:'proc',r:'VI',n:'Escala de Procrastinación',de:31,a:45,intro:'A continuación encontrará afirmaciones relacionadas con la tendencia a postergar tareas importantes.'};
+var BLOQUES=SECCIONES.concat([SEC_PROC]);
+function secDe(n){for(var i=0;i<BLOQUES.length;i++){if(n>=BLOQUES[i].de&&n<=BLOQUES[i].a)return BLOQUES[i]}return SEC_PROC}
+
+/* ---------- motores de la procrastinación (ítems 31–44) ---------- */
+var MOT_ORDEN=['evitacion','perfeccion','inicio','distraccion','dispersion','urgencia','justificacion'];
+var MOTORES={
+ evitacion:{n:'Evitación emocional',items:[36,42],
+  desc:'Las tareas que generan ansiedad, incertidumbre o miedo a equivocarte se quedan esperando. Postergar da un alivio inmediato, pero el malestar vuelve más fuerte después.',
+  fondo:'Es el motor que más ha estudiado la investigación reciente: Timothy Pychyl y Fuschia Sirois describen la procrastinación como una estrategia para reparar el ánimo en el corto plazo. Evitar la tarea baja la incomodidad de inmediato, y por eso el cerebro aprende a repetirlo. El problema es que la tarea sigue ahí, ahora con menos tiempo y más presión.',
+  objetivo:'Aprender a empezar aunque la emoción incómoda siga presente.',
+  estrategias:['Nombra la emoción antes de empezar: «siento ansiedad ante esta tarea». Ponerle nombre baja su intensidad.','Empieza por la parte menos amenazante de la tarea.','Practica la autocompasión: hablarte como le hablarías a una persona que quieres reduce la evitación.','Busca acompañamiento: trabaja junto a alguien o cuéntale tu plan.'],
+  sientonces:['Si siento ansiedad ante una tarea, entonces respiro profundo tres veces y hago solo el primer paso.','Si noto que estoy evitando algo, entonces escribo qué es lo peor que puede pasar y qué haría si pasara.'],
+  tec:['sientonces','dos'],
+  retos:['Escribe las tres tareas que más evitas y qué emoción te genera cada una.','Respira, nombra la emoción y trabaja cinco minutos en una de ellas.','Divide la tarea más incómoda en pasos pequeños.','Haz el paso menos amenazante.','Cuéntale a alguien de confianza qué estás evitando.','Escribe qué es lo peor que puede pasar y cómo lo enfrentarías.','Revisa: ¿la tarea fue tan difícil como la imaginabas?'],
+  primer:'Escribe en una frase qué tarea estás evitando y qué emoción te produce. Solo eso.'},
+ perfeccion:{n:'Perfeccionismo',items:[35,40,42,43],
+  desc:'Retrasas porque quieres hacerlo mejor después, esperas el momento perfecto, temes equivocarte o planificas de más. El estándar alto termina impidiendo que empieces o que entregues.',
+  fondo:'El perfeccionismo que paraliza no es exceso de calidad: es miedo a que el resultado no esté a la altura. Planificar sin fin, investigar un poco más o esperar el momento ideal se sienten productivos, pero cumplen la misma función que postergar: evitar exponerse al juicio, incluido el propio.',
+  objetivo:'Cambiar «perfecto» por «suficientemente bien y a tiempo».',
+  estrategias:['Define antes de empezar qué es «suficientemente bien» y cuánto tiempo merece la tarea.','Haz un primer borrador deliberadamente imperfecto: el objetivo es tener algo que mejorar.','Ponle fecha a tus decisiones y decide con la información que tienes ese día.','Limita el tiempo de planificación: por cada hora de plan, al menos tres de ejecución.'],
+  sientonces:['Si noto que quiero esperar para hacerlo mejor después, entonces hago ahora una versión imperfecta de diez minutos.','Si llevo más de 20 minutos planificando, entonces paso a ejecutar el primer paso del plan.'],
+  tec:['bloques','sientonces'],
+  retos:['Escoge una tarea pendiente y escribe qué sería «suficientemente bien».','Haz un borrador imperfecto en 20 minutos.','Entrega algo con un detalle sin pulir y observa qué pasa.','Toma una decisión aplazada con la información que tienes hoy.','Limita a 15 minutos la planificación del día.','Pide retroalimentación sobre un avance, no sobre algo terminado.','Escribe qué aprendiste de algo que no salió perfecto.'],
+  primer:'Pon un temporizador de cinco minutos y escribe la versión más imperfecta posible del primer párrafo, correo o paso de tu tarea.'},
+ inicio:{n:'Baja energía de inicio',items:[32,39,41],
+  desc:'Te cuesta arrancar: esperas sentir ganas, las tareas grandes te abruman y el primer paso parece una montaña.',
+  fondo:'La idea de que hay que sentir motivación para empezar es una de las trampas más comunes. En la práctica funciona al revés: la motivación suele aparecer después de empezar, cuando el avance se vuelve visible. Las tareas grandes y difusas son las que más se postergan, porque el cerebro no sabe por dónde agarrarlas.',
+  objetivo:'Hacer que empezar sea tan fácil que no dependa de las ganas.',
+  estrategias:['Reduce cada tarea a un primer paso muy pequeño: abrir el documento, escribir el título.','Usa la regla de los cinco minutos: comprométete a trabajar solo cinco minutos; si quieres parar, paras.','Empieza en tu hora de más energía y prepara todo la noche anterior.','Aplica la idea de James Clear: un hábito nuevo debe poder empezarse en menos de dos minutos.'],
+  sientonces:['Si noto que estoy esperando tener ganas, entonces trabajo cinco minutos y después decido.','Si una tarea me parece muy grande, entonces escribo su primer paso físico y lo hago de inmediato.'],
+  tec:['dos','pomodoro'],
+  retos:['Escoge una tarea aplazada y escribe su primer paso físico.','Haz ese primer paso, aunque sea de dos minutos.','Trabaja cinco minutos en una tarea grande sin esperar ganas.','Prepara esta noche todo lo que necesitas para empezar mañana.','Divide un proyecto grande en pasos de menos de 30 minutos.','Empieza el día con la tarea que más pereza te da, durante cinco minutos.','Revisa: ¿cuántas veces las ganas llegaron después de empezar?'],
+  primer:'Abre ahora el archivo, el correo o el material de la tarea que más aplazas. Solo ábrelo.'},
+ distraccion:{n:'Impulsividad y distracción',items:[33,37],
+  desc:'El impulso de revisar el celular, las redes o internet gana antes de que la tarea arranque o mientras trabajas.',
+  fondo:'Piers Steel encontró que la impulsividad es uno de los rasgos más ligados a la procrastinación: preferimos la recompensa inmediata a la que llega después. El entorno digital multiplica ese efecto, porque pone una recompensa rápida a un toque de distancia. No es falta de voluntad: es un diseño muy eficaz, y se gana con fricción, no con fuerza.',
+  objetivo:'Poner distancia entre el impulso y la distracción.',
+  estrategias:['Celular en otro cuarto o en un cajón mientras trabajas, no solo bocabajo.','Trabaja en pomodoros de 25 minutos y revisa el celular solo en las pausas.','Usa bloqueadores de sitios o los límites de tiempo del propio celular.','Ten una hoja para anotar los impulsos («buscar…», «revisar…») y atenderlos después.'],
+  sientonces:['Si siento el impulso de abrir redes mientras trabajo, entonces lo anoto en mi hoja y sigo hasta terminar el pomodoro.','Si me siento a trabajar, entonces primero dejo el celular en otro cuarto.'],
+  tec:['pomodoro','sientonces'],
+  retos:['Revisa tu tiempo de pantalla de ayer, sin juzgarte.','Apaga todas las notificaciones que no sean de personas.','Trabaja dos pomodoros con el celular en otro cuarto.','Saca de la pantalla de inicio las tres apps que más te atrapan.','Usa la hoja de impulsos durante toda la jornada.','Define tres momentos fijos para revisar redes.','Compara tu tiempo de pantalla con el del primer día.'],
+  primer:'Silencia ahora el celular y déjalo en otro cuarto durante los próximos 25 minutos.'},
+ dispersion:{n:'Dispersión',items:[34,44],
+  desc:'Empiezas con entusiasmo, pero muchas tareas quedan a medias, sobre todo cuando pierden la novedad.',
+  fondo:'La novedad da energía y la rutina la quita. Cuando una tarea deja de ser interesante, empezar otra nueva produce un pequeño impulso de entusiasmo que se siente como avance. El costo es una colección de proyectos abiertos que ocupan espacio mental y producen pocos resultados.',
+  objetivo:'Terminar más y empezar menos.',
+  estrategias:['Limita a tres los proyectos o tareas abiertas al mismo tiempo.','Antes de empezar algo nuevo, termina, reprograma o descarta algo abierto.','Define desde el inicio cómo se ve «terminado» para cada tarea.','Celebra los cierres: lleva una lista de tareas terminadas, no solo de pendientes.'],
+  sientonces:['Si se me ocurre empezar algo nuevo, entonces lo anoto en una lista de «después» y sigo con lo que tengo abierto.','Si una tarea se vuelve aburrida, entonces trabajo 15 minutos más y la dejo en un punto claro para retomarla.'],
+  tec:['pomodoro','revision'],
+  retos:['Haz una lista de todo lo que tienes empezado.','Escoge tres para terminar; las demás, reprográmalas o descártalas.','Define cómo se ve «terminado» para cada una de las tres.','Trabaja en una de ellas hasta cerrarla, aunque se vuelva aburrida.','Crea tu lista de ideas para después y anota ahí lo nuevo.','Termina la segunda tarea de tu lista.','Lee tu lista de tareas terminadas de la semana.'],
+  primer:'Escribe la lista de todo lo que tienes empezado y encierra en un círculo la tarea que vas a terminar primero.'},
+ urgencia:{n:'Dependencia de la urgencia',items:[31],
+  desc:'Necesitas la presión de la fecha límite para activarte. La urgencia da energía y foco, pero deja poco margen para imprevistos, baja la calidad y desgasta.',
+  fondo:'Muchas personas sienten que trabajan mejor bajo presión. Lo que suele pasar es que la presión elimina las dudas y las distracciones, no que mejore el trabajo. Los estudios con estudiantes muestran que quienes dejan todo para el final suelen tener más estrés y peores resultados hacia el cierre del periodo.',
+  objetivo:'Crear presión útil antes de la fecha real.',
+  estrategias:['Crea fechas límite internas dos o tres días antes de la real y anótalas como si fueran las verdaderas.','Divide cada proyecto en entregas parciales con su propia fecha.','Haz compromisos públicos: dile a alguien cuándo le mostrarás un avance.','Trabaja en bloques de tiempo cortos desde el primer día, aunque falte mucho para la entrega.'],
+  sientonces:['Si recibo una tarea con fecha, entonces ese mismo día defino la primera entrega parcial y la pongo en mi agenda.','Si faltan más de tres días para una entrega, entonces trabajo en ella 25 minutos hoy.'],
+  tec:['bloques','eisenhower'],
+  retos:['Lista tus entregas del próximo mes con su fecha real.','Ponle a cada una una fecha interna dos días antes.','Divide la entrega más cercana en tres partes con fecha.','Trabaja 25 minutos en algo que vence en más de una semana.','Cuéntale a alguien cuándo le mostrarás un avance.','Entrega una parte antes de tiempo.','Revisa: ¿cómo te sentiste trabajando sin carrera final?'],
+  primer:'Abre tu agenda y ponle una fecha interna, dos días antes de la real, a tu próxima entrega.'},
+ justificacion:{n:'Autojustificación',items:[38],
+  desc:'La falta de tiempo aparece como explicación de los retrasos. A veces es real, pero a menudo es una forma de no mirar lo que de verdad frena la tarea.',
+  fondo:'«No tuve tiempo» es la explicación más aceptada socialmente, y por eso la más cómoda. Cuando se registra el tiempo con honestidad, muchas veces aparecen espacios que se fueron en otras cosas. Mirar eso sin juicio es el primer paso para recuperar el control.',
+  objetivo:'Ver tu tiempo real y nombrar el motivo verdadero de cada retraso.',
+  estrategias:['Registra tu tiempo durante tres días para ver cuánto tiempo tienes realmente disponible.','Cambia «no tengo tiempo» por «no es mi prioridad ahora» y observa si sigue siendo cierto.','Asigna a cada tarea importante un bloque concreto en el calendario.','Revisa cada semana qué se retrasó y cuál fue el motivo real.'],
+  sientonces:['Si me escucho decir «no tengo tiempo», entonces busco en mi agenda 15 minutos para esa tarea.','Si una tarea se retrasa, entonces escribo el motivo real en una frase.'],
+  tec:['bloques','revision'],
+  retos:['Registra tu tiempo durante todo el día.','Revisa el registro: ¿cuánto tiempo libre real hubo?','Cambia «no tengo tiempo» por «no es mi prioridad» cada vez que lo digas.','Asigna un bloque en el calendario a la tarea más retrasada.','Cumple ese bloque.','Escribe el motivo real de tus tres últimos retrasos.','Revisa: ¿qué cambió al mirar tu tiempo de frente?'],
+  primer:'Busca en tu agenda de hoy un espacio de 15 minutos y escribe ahí el nombre de la tarea que más se ha retrasado.'}
+};
+
+/* ---------- sección VII: preguntas abiertas, tal cual el documento ---------- */
+var VII={r:'VII',n:'Preguntas Clínicas para Explorar la Procrastinación',intro:'Estas preguntas permiten comprender el origen de la procrastinación más allá de la organización del tiempo.'};
+var GRUPOS=[
+ {n:'Regulación emocional',q:['¿Qué emoción aparece justo antes de posponer una tarea?','¿Qué emoción desaparece temporalmente cuando decides no hacerla?','¿Qué intentas evitar al procrastinar?','¿Qué actividad utilizas para sentir alivio inmediato?']},
+ {n:'Pensamientos automáticos',q:['¿Qué te dices antes de empezar una tarea difícil?','¿Qué significa para ti cometer errores?','¿Qué crees que pasará si no haces una tarea perfectamente?','¿Qué pensamientos aparecen cuando debes tomar una decisión importante?']},
+ {n:'Perfeccionismo',q:['¿Esperas sentirte completamente preparado antes de comenzar?','¿Con qué frecuencia retrasas tareas porque todavía "no están listas"?','¿Qué nivel de calidad consideras aceptable?','¿Qué ocurre cuando entregas algo imperfecto?']},
+ {n:'Autoeficacia',q:['¿Confías en que podrás terminar lo que empiezas?','¿Sueles dudar de tus capacidades?','¿Qué experiencias han fortalecido tu confianza?','¿Qué experiencias han aumentado tu inseguridad?']},
+ {n:'Motivación',q:['¿Qué hace que una tarea sea fácil de iniciar para ti?','¿Qué tipo de tareas postergas más?','¿Qué recompensa esperas al terminar una actividad?','¿Qué pierdes cuando procrastinas?']},
+ {n:'Hábitos',q:['¿En qué momento del día procrastinas más?','¿Cuáles son tus principales distractores?','¿Qué actividades reemplazan la tarea importante?','¿Qué condiciones facilitan que sí puedas concentrarte?']},
+ {n:'Valores',q:['¿La tarea que postergas está alineada con tus metas personales?','¿Qué objetivo importante estás retrasando actualmente?','¿Cómo sería tu vida si dejaras de procrastinar durante seis meses?','¿Qué precio has pagado por procrastinar?']},
+ {n:'Reflexión final',q:['Si dejaras de procrastinar mañana, ¿qué cambiaría primero en tu vida?','¿Qué pequeño paso podrías dar hoy mismo que requiera menos de cinco minutos?']}
+];
+var NG=GRUPOS.length;
+
+/* ---------- niveles ---------- */
+var NIV_ORG=[
+ {min:0,n:'Organización inicial',d:'Hoy tu tiempo funciona casi sin estructura: pocas metas escritas, poca planificación y prioridades difusas. Hay mucho espacio para ganar con hábitos sencillos.'},
+ {min:30,n:'Organización en desarrollo',d:'Tienes algunos hábitos de organización, pero no son constantes: funcionan en ciertas áreas y fallan en otras, sobre todo cuando sube la presión.'},
+ {min:50,n:'Organización sólida',d:'Tu manejo del tiempo tiene una base firme: planificas, priorizas y cumples la mayor parte de las veces.'},
+ {min:75,n:'Organización avanzada',d:'Tienes un sistema completo y lo sostienes: el tiempo trabaja a tu favor en casi todas las áreas.'}
+];
+var NIV_PROC=[
+ {min:0,n:'Procrastinación baja',corto:'baja',d:'Postergas poco y de forma ocasional. Las tareas importantes suelen recibir atención a tiempo.'},
+ {min:25,n:'Procrastinación moderada',corto:'moderada',d:'Postergas algunas tareas con cierta frecuencia. Es el rango más común: no te paraliza, pero te cuesta tiempo, calidad o tranquilidad.'},
+ {min:50,n:'Procrastinación alta',corto:'alta',d:'Postergar es un patrón frecuente en tu vida: afecta tus resultados y probablemente tu bienestar.'},
+ {min:75,n:'Procrastinación muy alta',corto:'muy alta',d:'Postergar se ha vuelto la forma habitual de relacionarte con lo importante. Merece atención prioritaria, con paciencia y sin castigo.'}
+];
+function nivel(arr,p){var n=arr[0];arr.forEach(function(x){if(p>=x.min)n=x});return n}
+
+/* ---------- los cuatro perfiles de la matriz ---------- */
+var PERFILES={
+ ejecuta:{n:'Planifica y ejecuta',
+  lema:'Tienes un sistema y lo usas: sabes qué hacer, cuándo hacerlo, y lo haces.',
+  tarjeta:'Planifico mi tiempo y cumplo lo que me propongo.',
+  desc:['Tu organización del tiempo está por encima de la mitad de la escala y tu tendencia a postergar, por debajo. Es la combinación más favorable de la matriz: tienes claridad sobre tus metas y prioridades, y esa claridad se traduce en acción. Es probable que otras personas te vean como alguien confiable, que cumple fechas y que no deja todo para última hora.','Lo que te diferencia no es tener más tiempo que los demás, sino haber construido hábitos que te ahorran decisiones: una agenda que revisas, prioridades claras y la costumbre de empezar sin esperar el momento ideal. Ese sistema es tu mayor activo.','El reto de este perfil no es aprender a organizarse, sino sostener lo construido en épocas de más carga y cuidar que la eficiencia no se coma el descanso. Quien tiene mucha disciplina a veces llena cada espacio libre de tareas útiles y olvida que descansar también es parte del trabajo.'],
+  fortalezas:['Conviertes tus intenciones en planes y tus planes en acciones.','Tu palabra tiene valor: cumples fechas y compromisos.','Tienes margen para asumir proyectos más ambiciosos sin perder el control.'],
+  riesgos:['Llenar todo el tiempo libre de productividad y no descansar de verdad.','Rigidez cuando los planes cambian.','Asumir más compromisos de los que puedes sostener porque «tú sí cumples».'],
+  foco:'Proteger tu sistema y tu descanso: revisa cada semana si tu agenda incluye tiempo para ti, no solo para tus pendientes.'},
+ posterga:{n:'Planifica pero posterga',
+  lema:'Sabes muy bien qué tienes que hacer. Lo difícil no es planear: es empezar.',
+  tarjeta:'Tengo claro el plan; ahora estoy entrenando el arranque.',
+  desc:['Tu organización del tiempo está por encima de la mitad de la escala, pero tu tendencia a postergar también. Es un perfil muy común y suele generar frustración: tienes agendas, listas y metas claras, y aun así las tareas importantes se quedan esperando. La brecha no está en el conocimiento: está entre la intención y la acción.','Investigadores como Piers Steel y Timothy Pychyl coinciden en que la procrastinación no es, en el fondo, un problema de gestión del tiempo sino de gestión de las emociones: postergamos para escapar de algo incómodo que la tarea despierta, como aburrimiento, ansiedad, inseguridad o miedo a hacerlo mal. Por eso planificar más no resuelve el problema; incluso puede volverse otra forma de postergar.','Tu gran ventaja es que ya tienes la estructura. No necesitas aprender a organizarte: necesitas reducir la fricción de empezar. Pasos más pequeños, compromisos concretos del tipo «si… entonces…» y atención al motor que más te frena suelen producir cambios rápidos en perfiles como el tuyo.'],
+  fortalezas:['Tienes claridad sobre tus metas y prioridades.','Cuentas con herramientas de organización que ya funcionan.','Sabes reconocer lo importante, aunque a veces lo postergues.'],
+  riesgos:['Usar la planificación como refugio para no ejecutar.','Acumular culpa al ver el plan sin cumplir.','Pensar que necesitas un sistema mejor cuando lo que necesitas es empezar.'],
+  foco:'Pasar del plan a la acción: tareas partidas en pasos de menos de 10 minutos y un compromiso concreto para empezar cada día lo más importante.'},
+ improvisa:{n:'Improvisa pero cumple',
+  lema:'No te organizas mucho, pero sacas las cosas adelante. Tu reto es que cumplir no te cueste tanto.',
+  tarjeta:'Cumplo con lo que me importa; ahora quiero hacerlo con menos esfuerzo.',
+  desc:['Tu organización del tiempo está por debajo de la mitad de la escala, pero tu tendencia a postergar también es baja. Es decir: no tienes un sistema muy estructurado, pero cuando algo hay que hacerlo, lo haces. Funcionas con flexibilidad, intuición y capacidad de respuesta.','Este estilo funciona bien mientras la carga es manejable. El riesgo aparece cuando crecen las responsabilidades: sin un sistema externo (agenda, listas, revisión) todo depende de tu memoria y de tu energía del momento, y algo termina por caerse. También es posible que cumplir te cueste más de lo necesario: carreras de último minuto, cosas que se olvidan, desorden que hace perder tiempo.','Tu siguiente paso no es volverte una persona rígida, sino adoptar dos o tres hábitos mínimos de organización que te liberen la cabeza: una sola agenda, una revisión semanal corta y un lugar fijo para tus cosas. Con poco puedes ganar mucho.'],
+  fortalezas:['Capacidad de acción: no te quedas en la intención.','Flexibilidad para adaptarte a los cambios.','Buena respuesta bajo presión.'],
+  riesgos:['Que el crecimiento de responsabilidades desborde tu memoria.','Perder tiempo buscando cosas o resolviendo olvidos.','Que lo urgente desplace lo importante sin que te des cuenta.'],
+  foco:'Construir un sistema mínimo: una agenda única, tres prioridades al día y una revisión semanal de 30 minutos.'},
+ supervivencia:{n:'Modo supervivencia',
+  lema:'Hoy el tiempo te maneja a ti. No es falta de capacidad: es falta de sistema y de margen.',
+  tarjeta:'Estoy recuperando el control de mi tiempo, un paso a la vez.',
+  desc:['Tu organización del tiempo está por debajo de la mitad de la escala y tu tendencia a postergar, por encima. En la práctica, eso suele sentirse como vivir apagando incendios: los pendientes se acumulan, las fechas llegan de sorpresa y el cansancio se vuelve permanente. Si este es tu resultado, respira: es una foto de las últimas cuatro semanas, no una descripción de quién eres.','Muchas veces este perfil aparece en épocas de sobrecarga, cambios grandes, cansancio acumulado o estrés emocional. Cuando la mente está saturada, planificar se siente imposible y postergar da un alivio momentáneo. Ese alivio se paga después con más presión, y el ciclo se repite.','La salida no es un sistema perfecto ni un cambio total de un día para otro. Es lo contrario: empezar muy pequeño. Un solo pendiente claro al día, una lista única fuera de tu cabeza y la regla de los dos minutos pueden devolverte la sensación de control en pocas semanas. Y si sientes que el agobio va más allá del tiempo, habla con un profesional: pedir ayuda también es organizarse.'],
+  fortalezas:['Hiciste un diagnóstico honesto de tu situación, que es el primer paso real.','Tienes mucho margen de mejora: los primeros cambios se notan rápido.','Cualquier hábito pequeño que adoptes tendrá un efecto visible.'],
+  riesgos:['El agotamiento y la sensación de no poder con todo.','La culpa que alimenta más postergación.','Intentar cambiar todo a la vez y abandonar al tercer día.'],
+  foco:'Recuperar el control con lo mínimo: sacar los pendientes de tu cabeza a una sola lista y cumplir cada día una sola tarea importante.'}
+};
+
+/* ---------- técnicas ---------- */
+var TEC_ORDEN=['dos','pomodoro','eisenhower','bloques','sientonces','revision'];
+var TECNICAS={
+ dos:{n:'La regla de los dos minutos',a:'David Allen',como:'Si una tarea toma menos de dos minutos, hazla de inmediato en lugar de anotarla. James Clear propone una variante para empezar hábitos: reduce cualquier tarea a su versión de dos minutos («leer» se vuelve «abrir el libro»; «hacer el informe», «escribir el título»).',cuando:'Ideal cuando te cuesta arrancar o se acumulan pendientes pequeños.'},
+ pomodoro:{n:'Técnica Pomodoro',a:'Francesco Cirillo',como:'Trabaja 25 minutos en una sola tarea, descansa 5 y repite. Cada cuatro ciclos, toma una pausa larga de 15 a 30 minutos. Durante el pomodoro no se revisa nada más; si algo se te cruza, lo anotas y sigues.',cuando:'Ideal cuando te distraes o cuando una tarea larga te intimida.'},
+ eisenhower:{n:'Matriz de Eisenhower',a:'popularizada por Stephen Covey',como:'Clasifica tus pendientes con dos preguntas: ¿es importante? ¿es urgente? Así cada tarea cae en uno de cuatro cuadrantes, y cada cuadrante tiene su propia respuesta.',cuando:'Ideal cuando todo parece prioritario o cuando lo urgente se come lo importante.'},
+ bloques:{n:'Bloques de tiempo',a:'time blocking',como:'Asigna a cada tarea importante un espacio concreto en tu calendario, con hora de inicio y de fin, como si fuera una cita con otra persona. Lo que no tiene bloque compite con todo lo demás y casi siempre pierde.',cuando:'Ideal cuando dejas todo para el final, cuando dices que no tienes tiempo o cuando tu tiempo personal se pierde.'},
+ sientonces:{n:'Intenciones «si… entonces…»',a:'Peter Gollwitzer',como:'Decide de antemano qué harás en una situación concreta: «Si son las 8:00 a. m. y abro el computador, entonces trabajo 25 minutos en el informe antes de leer correos». Los estudios de Gollwitzer y su equipo muestran que este formato aumenta de forma clara la probabilidad de cumplir lo que te propones, porque la decisión ya está tomada cuando llega el momento.',cuando:'Ideal cuando sabes qué hacer, pero en el momento gana el impulso o la emoción.'},
+ revision:{n:'Revisión semanal',a:'David Allen',como:'Una vez por semana, de 30 a 45 minutos para vaciar la cabeza en una lista, revisar pendientes y agenda, mirar tus metas y decidir las tres prioridades de la semana siguiente.',cuando:'Ideal para sostener cualquier sistema y no perder el rumbo.'}
+};
+
+/* ---------- libros ---------- */
+var LIBROS=[
+ {id:'steel',t:'Procrastinación',a:'Piers Steel',d:'Uno de los investigadores más reconocidos del tema explica la «ecuación de la procrastinación» (expectativa, valor, impulsividad y demora) y qué hacer con cada una de sus partes.',rel:['urgencia','distraccion','evitacion','justificacion']},
+ {id:'tracy',t:'¡Tráguese ese sapo!',a:'Brian Tracy',d:'Formas prácticas de dejar de postergar y hacer primero la tarea más importante del día, la que más cuesta y más impacto tiene.',rel:['prior','inicio','urgencia']},
+ {id:'allen',t:'Organízate con eficacia',a:'David Allen',d:'El método GTD: sacar todos los pendientes de la cabeza, decidir el siguiente paso concreto de cada uno y sostener el sistema con una revisión semanal.',rel:['plan','orga','dispersion']},
+ {id:'newport',t:'Deep Work (en español, «Céntrate»)',a:'Cal Newport',d:'Por qué la capacidad de concentrarse sin distracciones es cada vez más rara y valiosa, y cómo entrenarla con bloques de trabajo profundo.',rel:['prior','distraccion']},
+ {id:'clear',t:'Hábitos atómicos',a:'James Clear',d:'Cómo construir hábitos con cambios pequeños, diseñar el entorno a tu favor y empezar con la versión de dos minutos de cada hábito.',rel:['ejec','inicio','dispersion','justificacion']},
+ {id:'burkeman',t:'Cuatro mil semanas',a:'Oliver Burkeman',d:'Una mirada honesta al tiempo limitado de una vida: aceptar que no se puede hacer todo, soltar la exigencia de perfección y elegir lo que de verdad importa.',rel:['equil','perfeccion','evitacion']}
+];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:''};
+var R={};   // 1..45 → 0..3
+var A={};   // 'g0q0'.. → texto libre
+var paso=0,fechaFin='',TOTAL=NI+NG;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function guardar(silencio){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,A:A,paso:paso,fecha:fechaFin}))}catch(e){}
+  if(silencio)return;
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};A=g.A||{};paso=g.paso||0;fechaFin=g.fecha||'';return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().slice(0,60);
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar(true);window.scrollTo(0,0);
+}
+function claveG(gi,qi){return 'g'+gi+'q'+qi}
+function pintar(){
+  var h='';
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  if(paso<NI){
+    var n=paso+1,s=secDe(n);
+    $('parte').textContent='Parte '+s.r+' · '+s.n;
+    $('paso').textContent='Ítem '+n+' de '+NI;
+    $('sig').disabled=R[n]==null;
+    $('sig').textContent='Siguiente →';
+    if(n===s.de){
+      h+='<div class="sec-intro"><div class="romano">'+s.r+'</div><div><h3>'+esc(s.n)+'</h3>'+
+        (s.intro?'<p>'+esc(s.intro)+'</p><p>Utilice la misma escala: 0 = Nunca | 1 = Algunas veces | 2 = Frecuentemente | 3 = Casi siempre</p>':'<p>Ítems '+s.de+' a '+s.a+'. Responda de acuerdo con la forma en que ha actuado durante las últimas cuatro semanas.</p>')+'</div></div>';
+    }
+    h+='<div class="num">Ítem '+n+'</div><div class="preg">'+n+'. '+esc(ITEMS[n-1])+'</div><div class="escala">';
+    for(var v=0;v<=3;v++){h+='<button type="button" class="'+(R[n]===v?'on':'')+'" onclick="elegir('+n+','+v+')"><b>'+v+'</b>'+ESC[v]+'</button>'}
+    h+='</div><p class="recuerda">Durante las últimas cuatro semanas</p>';
+  }else{
+    var gi=paso-NI,g=GRUPOS[gi];
+    $('parte').textContent='Parte VII · Reflexión (opcional)';
+    $('paso').textContent='Grupo '+(gi+1)+' de '+NG;
+    $('sig').disabled=false;
+    $('sig').textContent=gi===NG-1?'Ver mi informe →':'Siguiente →';
+    if(gi===0){
+      h+='<div class="sec-intro"><div class="romano">'+VII.r+'</div><div><h3>'+esc(VII.n)+'</h3><p>'+esc(VII.intro)+'</p></div></div>'+
+         '<p class="suave" style="margin-bottom:1rem">Esta parte es opcional, pero es la que más profundidad le da a tu informe: tus respuestas aparecerán ahí, ordenadas por grupo y con una guía que las conecta con tus puntajes. Escribe con libertad; puedes dejar en blanco las que no quieras responder. Todo se guarda solo en este dispositivo.</p>';
+    }
+    h+='<div class="num">Grupo '+(gi+1)+'</div><h2 style="margin-top:.2rem">'+esc(g.n)+'</h2>';
+    g.q.forEach(function(q,qi){var k=claveG(gi,qi);
+      h+='<div class="pq"><label for="'+k+'">'+esc(q)+'</label><textarea id="'+k+'" maxlength="1500" oninput="escribir(\''+k+'\',this.value)" placeholder="Tu respuesta (opcional)">'+esc(A[k]||'')+'</textarea></div>'});
+    h+='<button type="button" class="enlace" onclick="terminar()">Saltar la reflexión e ir a mi informe</button>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function escribir(k,v){A[k]=v;clearTimeout(escribir.t);escribir.t=setTimeout(function(){guardar()},600)}
+function elegir(n,v){R[n]=v;guardar();pintar();setTimeout(function(){if(paso===n-1&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&paso<NI&&R[paso+1]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar(true);pintar();window.scrollTo(0,0);
+}
+function irReflexion(){
+  paso=NI;$('resultado').style.display='none';$('intro').style.display='none';$('test').style.display='block';
+  guardar(true);pintar();window.scrollTo(0,0);
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function val(n){var x=R[n];return (x===0||x===1||x===2||x===3)?x:0}
+function calcular(){
+  var sec={},orgSum=0,procSum=0,conSum=0;
+  SECCIONES.forEach(function(s){var t=0;for(var n=s.de;n<=s.a;n++)t+=val(n);sec[s.id]=Math.round(t/(3*(s.a-s.de+1))*100);orgSum+=t});
+  for(var n=31;n<=45;n++){procSum+=val(n);if(n<=44)conSum+=val(n)}
+  var org=Math.round(orgSum/90*100),proc=Math.round(procSum/45*100),conducta=Math.round(conSum/42*100);
+  var mot={};MOT_ORDEN.forEach(function(id){var it=MOTORES[id].items,t=0;it.forEach(function(k){t+=val(k)});mot[id]=Math.round(t/(3*it.length)*100)});
+  var motOrden=MOT_ORDEN.slice().sort(function(a,b){return mot[b]-mot[a]||MOT_ORDEN.indexOf(a)-MOT_ORDEN.indexOf(b)});
+  var secOrden=SECCIONES.map(function(s){return s.id}).sort(function(a,b){return sec[b]-sec[a]});
+  var perfil=org>=50?(proc>=50?'posterga':'ejecuta'):(proc>=50?'supervivencia':'improvisa');
+  // prioridades: las 3 áreas con menor «salud» entre las 5 secciones y los 2 motores más altos
+  var ORD_PRI=['ejec','prior','plan','orga','equil'];
+  var cand=SECCIONES.map(function(s){return {t:'sec',id:s.id,salud:sec[s.id],pt:sec[s.id],ord:ORD_PRI.indexOf(s.id)}});
+  cand.push({t:'mot',id:motOrden[0],salud:100-mot[motOrden[0]],pt:mot[motOrden[0]],ord:-1});
+  if(mot[motOrden[1]]>=50)cand.push({t:'mot',id:motOrden[1],salud:100-mot[motOrden[1]],pt:mot[motOrden[1]],ord:5});
+  cand.sort(function(a,b){return a.salud-b.salud||a.ord-b.ord});
+  return {sec:sec,org:org,proc:proc,conducta:conducta,culpa:val(45),mot:mot,motOrden:motOrden,dom:motOrden[0],secOrden:secOrden,
+    nOrg:nivel(NIV_ORG,org),nProc:nivel(NIV_PROC,proc),perfil:perfil,prioridades:cand.slice(0,3)};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En desarrollo'}:{k:'p',n:'Por fortalecer'})}
+function bandaMot(p){return p>=67?{k:'p',n:'Muy presente'}:(p>=34?{k:'d',n:'Presente'}:{k:'f',n:'Poco presente'})}
+function lecturaSec(s,p){return p>=70?s.alto:(p>=45?s.medio:s.bajo)}
+function respondidas(){var t=0;for(var k in A){if(A.hasOwnProperty(k)&&String(A[k]).trim())t++}return t}
+function resp(gi,qi){var v=A[claveG(gi,qi)];return v&&String(v).trim()?String(v).trim():''}
+
+/* =====================================================================
+   PIEZAS DEL INFORME
+   ===================================================================== */
+function tramos(arr,valor){
+  var cols='repeat('+arr.length+',1fr)',act=nivel(arr,valor);
+  return '<div class="tramos" style="grid-template-columns:'+cols+'">'+arr.map(function(x){return '<div class="'+(x===act?'on':'')+'"></div>'}).join('')+'</div>'+
+    '<div class="tramos-et" style="grid-template-columns:'+cols+'">'+arr.map(function(x,i){var hasta=i<arr.length-1?arr[i+1].min-1:100;return '<span>'+x.min+'–'+hasta+'</span>'}).join('')+'</div>';
+}
+function matrizSVG(c){
+  var S=300,L=44,T=12,W=L+S+12,H=T+S+40;
+  function X(v){return L+v/100*S}function Y(v){return T+(100-v)/100*S}
+  var q=[['supervivencia',0,50,'Modo','supervivencia'],['posterga',50,50,'Planifica pero','posterga'],['improvisa',0,0,'Improvisa pero','cumple'],['ejecuta',50,0,'Planifica y','ejecuta']];
+  var h='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matriz de perfiles: organización frente a procrastinación">';
+  q.forEach(function(z){var on=z[0]===c.perfil;
+    h+='<rect x="'+X(z[1])+'" y="'+Y(z[2]+50)+'" width="'+(S/2)+'" height="'+(S/2)+'" fill="'+(on?'#f5efe3':'#faf8f4')+'" stroke="#e4ded3"/>';
+    h+='<text x="'+(X(z[1])+S/4)+'" y="'+(Y(z[2]+50)+S/4-4)+'" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="'+(on?'#8a6a35':'#89908d')+'" font-weight="'+(on?'700':'400')+'">'+z[3]+'</text>';
+    h+='<text x="'+(X(z[1])+S/4)+'" y="'+(Y(z[2]+50)+S/4+13)+'" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="'+(on?'#8a6a35':'#89908d')+'" font-weight="'+(on?'700':'400')+'">'+z[4]+'</text>';
+  });
+  h+='<line x1="'+L+'" y1="'+(T+S)+'" x2="'+(L+S)+'" y2="'+(T+S)+'" stroke="#5b6461"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+S)+'" stroke="#5b6461"/>';
+  [0,50,100].forEach(function(v){h+='<text x="'+X(v)+'" y="'+(T+S+14)+'" text-anchor="middle" font-size="10" fill="#89908d" font-family="system-ui,sans-serif">'+v+'</text><text x="'+(L-6)+'" y="'+(Y(v)+3)+'" text-anchor="end" font-size="10" fill="#89908d" font-family="system-ui,sans-serif">'+v+'</text>'});
+  h+='<text x="'+(L+S/2)+'" y="'+(T+S+32)+'" text-anchor="middle" font-size="11" fill="#2a302e" font-family="system-ui,sans-serif" font-weight="600">Organización del tiempo →</text>';
+  h+='<text transform="translate(12 '+(T+S/2)+') rotate(-90)" text-anchor="middle" font-size="11" fill="#2a302e" font-family="system-ui,sans-serif" font-weight="600">Procrastinación →</text>';
+  h+='<circle cx="'+X(c.org)+'" cy="'+Y(c.proc)+'" r="11" fill="#1f4d47" stroke="#fff" stroke-width="3"/><circle cx="'+X(c.org)+'" cy="'+Y(c.proc)+'" r="3.5" fill="#e3c98f"/>';
+  return h+'</svg>';
+}
+function citaItem(n,cl,conTip){
+  return '<li class="'+cl+'"><small>Ítem '+n+' · respondiste «'+ESC[val(n)].toLowerCase()+'» ('+val(n)+')</small><i>'+esc(ITEMS[n-1])+'</i>'+(conTip&&TIP[n]?'<span class="tip">→ '+esc(TIP[n])+'</span>':'')+'</li>';
+}
+function itemsSec(s){var a=[];for(var n=s.de;n<=s.a;n++)a.push(n);return a}
+function bloqueSeccion(s,c){
+  var p=c.sec[s.id],b=banda(p),its=itemsSec(s);
+  var altos=its.filter(function(n){return val(n)===3});if(!altos.length)altos=its.filter(function(n){return val(n)===2});
+  altos=altos.slice(0,3);
+  var bajos=its.slice().sort(function(a,b){return val(a)-val(b)||a-b}).filter(function(n){return val(n)<=1});
+  if(!bajos.length){var m=its.slice().sort(function(a,b){return val(a)-val(b)||a-b})[0];if(val(m)<3)bajos=[m]}
+  bajos=bajos.slice(0,3);
+  var h='<div class="seccion"><div class="sec-cab"><h3>'+s.r+'. '+esc(s.n)+'<span class="tag t-'+b.k+'">'+b.n+'</span></h3><span class="pt">'+p+'</span></div>'+
+    '<div class="riel" style="margin:.4rem 0 .8rem"><span style="width:'+Math.max(2,p)+'%"></span></div>'+
+    '<p><b>Qué mide.</b> '+esc(s.mide)+'</p><p class="suave">'+esc(s.importa)+'</p>'+
+    '<p><b>Tu lectura.</b> '+esc(lecturaSec(s,p))+'</p>';
+  h+='<div class="grid2" style="margin-top:.6rem"><div><h4>Tus fortalezas en esta área</h4>'+
+    (altos.length?'<ul class="citas">'+altos.map(function(n){return citaItem(n,'f',false)}).join('')+'</ul>':'<p class="suave" style="font-size:.92rem">Todavía no hay un ítem que marques como frecuente en esta área. Es tu terreno para construir desde cero, y por eso cualquier cambio se notará.</p>')+
+    '</div><div><h4>Tus ítems más bajos</h4>'+
+    (bajos.length?'<ul class="citas">'+bajos.map(function(n){return citaItem(n,'b',true)}).join('')+'</ul>':'<p class="suave" style="font-size:.92rem">Marcaste «casi siempre» en todos los ítems de esta área. Tu reto es sostenerlo cuando cambien tus circunstancias.</p>')+
+    '</div></div></div>';
+  return h;
+}
+function lecturaCulpa(c){
+  var g=c.culpa,k=c.conducta;
+  var t='<p>Respondiste «'+ESC[g].toLowerCase()+'» al ítem 45: <i style="font-family:var(--serif)">'+esc(ITEMS[44])+'</i></p>';
+  if(g>=2&&k>=50)t+='<p>La procrastinación te está saliendo cara por dentro: postergas con frecuencia y después te pesa. Esa culpa parece útil, como si te empujara a cambiar, pero la investigación dice lo contrario. Un estudio con estudiantes universitarios (Wohl, Pychyl y Bennett, 2010) encontró que quienes se perdonaron por haber procrastinado antes de un examen postergaron menos en el siguiente. Castigarte alimenta el malestar que hace que vuelvas a evitar. Tratarte con la misma comprensión que tendrías con una persona que quieres no es conformismo: es una estrategia.</p>';
+  else if(g>=2)t+='<p>Postergas relativamente poco, pero cuando pasa te pesa mucho. Puede haber detrás una exigencia alta contigo: cada aplazamiento se vive como una falta. Vale la pena revisar si el estándar que te aplicas es justo, y recordar que un retraso ocasional es parte normal de la vida, no un fracaso.</p>';
+  else if(k>=50)t+='<p>Postergas con frecuencia, pero la culpa o la frustración aparecen poco. Puede significar que tienes una buena relación contigo frente a los errores, lo cual es valioso. También puede indicar que la postergación se ha normalizado y ya no se nota su costo. Revisa con honestidad qué te está costando en resultados, tranquilidad o relaciones; las preguntas del grupo «Valores» te ayudan con eso.</p>';
+  else t+='<p>El costo emocional de postergar es bajo en tu caso y tu tendencia a postergar también. Tu relación con los pendientes es, en general, tranquila. Cuida esa calma: es una de las mejores protecciones contra la procrastinación.</p>';
+  return t;
+}
+function guiaGrupo(gi,c){
+  var m=c.mot;
+  switch(gi){
+  case 0:return (m.evitacion>=50?'Tu motor de evitación emocional puntuó '+m.evitacion+' de 100: es probable que postergar te sirva para escapar de una emoción incómoda. Relee lo que escribiste: la emoción que aparece antes de posponer es la verdadera tarea por resolver. El alivio que sientes al no hacer la tarea es real, pero dura poco. Pregúntate: ¿qué es lo mínimo que podría hacer sintiendo esa emoción, sin esperar a que se vaya?':'La evitación emocional no es uno de tus motores fuertes ('+m.evitacion+' de 100). Aun así, tus respuestas muestran qué emoción aparece cuando postergas. Ponerle nombre ya es una herramienta: reconocer «esto me genera ansiedad» suele bajar la intensidad de la emoción y te devuelve la posibilidad de elegir.')+(c.culpa>=2?' Además, después de postergar sientes culpa o frustración con frecuencia (ítem 45): trata esa emoción con amabilidad, porque castigarte suele alimentar el siguiente aplazamiento.':'');
+  case 1:return (val(42)>=2?'Respondiste que el miedo a equivocarte retrasa tus actividades «'+ESC[val(42)].toLowerCase()+'» (ítem 42). Mira lo que te dices antes de empezar: ¿es una frase que le dirías a una persona que aprecias? Prueba reformularla en algo más justo, por ejemplo: «puede que no salga perfecto, y puedo mejorarlo después».':'El miedo a equivocarte no aparece como un freno fuerte en tus respuestas (ítem 42). Observa de todas formas tus frases de arranque: las que te dan permiso de empezar, como «hago una primera versión» o «solo diez minutos», son tus aliadas.')+(val(20)<=1?' Tomar decisiones con facilidad (ítem 20) es uno de tus puntos bajos; los pensamientos que escribiste sobre las decisiones importantes pueden estar detrás.':'');
+  case 2:return (m.perfeccion>=50?'Tu motor de perfeccionismo puntuó '+m.perfeccion+' de 100. Compara lo que escribiste sobre el nivel de calidad aceptable con lo que de verdad te pide cada tarea: muchas veces el estándar lo pones tú, no la situación. Entregar algo bueno a tiempo suele valer más que algo perfecto tarde.':'El perfeccionismo no es un motor fuerte en tu caso ('+m.perfeccion+' de 100). Tus respuestas te ayudan a confirmar dónde está tu umbral de calidad y a cuidar que siga siendo realista.')+(val(24)<=1?' En el ítem 24 indicaste que te cuesta buscar calidad sin caer en el perfeccionismo excesivo: ahí tienes una pista concreta para trabajar.':'');
+  case 3:return c.sec.ejec<50?'Tu sección de Ejecución puntuó '+c.sec.ejec+' de 100. Cuando dudamos de nuestra capacidad, empezar se vuelve más difícil. Albert Bandura mostró que la confianza en la propia capacidad se construye sobre todo con logros propios, por pequeños que sean: por eso tu plan empieza con pasos que puedas cumplir. Mira las experiencias que escribiste que te dieron confianza y busca repetir sus condiciones.':'Tu sección de Ejecución puntuó '+c.sec.ejec+' de 100, una buena base. Las experiencias que escribiste que fortalecieron tu confianza son evidencia de lo que puedes lograr: tenlas a mano para los días en que dudes.';
+  case 4:return m.inicio>=50?'Tu motor de baja energía de inicio puntuó '+m.inicio+' de 100: esperar a sentir ganas es una de tus trampas (ítem 32). Mira lo que escribiste sobre las tareas que te resultan fáciles de iniciar y trata de llevar esas mismas condiciones a las que más postergas. La motivación suele llegar después de empezar, no antes.':'Arrancar no es tu mayor dificultad (baja energía de inicio: '+m.inicio+' de 100). Usa lo que escribiste sobre las tareas fáciles de iniciar como receta: si identificas qué las hace fáciles (claridad, interés, una recompensa), puedes copiarlo en las difíciles.';
+  case 5:return m.distraccion>=50?'Tu motor de impulsividad y distracción puntuó '+m.distraccion+' de 100. Con tus respuestas ya tienes un mapa: el momento del día en que más postergas, tus distractores principales y lo que reemplaza la tarea. Pon tu bloque más importante lejos de ese momento y deja tus distractores fuera de alcance justo ahí.':'La distracción no es uno de tus motores fuertes ('+m.distraccion+' de 100). Las condiciones que escribiste que te ayudan a concentrarte son tu fórmula: conviértelas en tu ritual de arranque.'+(c.sec.prior<50?' Tu sección de Priorización ('+c.sec.prior+') sugiere, sin embargo, que proteger esos momentos te ayudaría mucho.':'');
+  case 6:return 'Tu índice de procrastinación es '+c.proc+' de 100 y tu sección de Autoconocimiento y planificación, '+c.sec.plan+'. '+(c.proc>=50?'Cuando postergamos algo alineado con nuestras metas, el costo se siente doble. Relee el objetivo que dijiste que estás retrasando y el precio que has pagado: esa es tu razón para empezar, más fuerte que cualquier técnica.':'Tu tendencia a postergar no es alta, pero vale la pena mirar el objetivo que escribiste: a veces lo que más aplazamos es justo lo que más nos importa.')+(c.sec.plan<50?' Escribir tus metas (ítem 2) te ayudará a tenerlas presentes cuando aparezca la tentación de postergar.':'');
+  default:return resp(7,1)?'El pequeño paso de menos de cinco minutos que escribiste es tu punto de partida, y lo encontrarás también al final de tu plan de acción. Hazlo hoy, antes de que termine el día. Lo que escribiste sobre lo que cambiaría primero en tu vida es tu porqué: vuelve a leerlo cuando te cueste.':'En tu plan de acción encontrarás una propuesta de primer paso según tus resultados. Si quieres, vuelve a esta parte y escribe el tuyo: un paso que tú eliges tiene más fuerza que uno sugerido.';
+  }
+}
+function areaDe(p){return p.t==='sec'?SECCIONES.filter(function(s){return s.id===p.id})[0]:MOTORES[p.id]}
+function bloquePrioridad(p,i,c){
+  var a=areaDe(p),acc=p.t==='sec'?a.acciones:a.estrategias.slice(0,3);
+  var por=p.t==='sec'?(p.pt>=70?'Tu sección '+esc(a.n.toLowerCase())+' puntuó '+p.pt+' de 100. Ya es una fortaleza; aparece aquí porque es de tus áreas relativamente más bajas y conviene sostenerla.':'Tu sección '+esc(a.n.toLowerCase())+' puntuó '+p.pt+' de 100, de las más bajas de tu mapa de organización.'):
+    'Tu motor de '+esc(a.n.toLowerCase())+' puntuó '+p.pt+' de 100 en la escala de procrastinación.';
+  return '<div class="prio"><div class="num-p">'+(i+1)+'</div><div class="ceja">Prioridad '+(i+1)+'</div><h3>'+esc(a.n)+'</h3><p class="suave" style="clear:both;padding-top:.3rem">'+por+'</p>'+
+    '<p><b>Objetivo.</b> '+esc(a.objetivo)+'</p><h4 style="margin-top:.6rem">Tres acciones</h4><ol class="lista">'+acc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+    '<p style="font-size:.9rem" class="suave">Técnicas que más te sirven aquí: '+a.tec.map(function(t){return TECNICAS[t].n}).join(' y ')+'.</p></div>';
+}
+function tecnicaHTML(id,rec){
+  var t=TECNICAS[id];
+  return '<div class="tecnica'+(rec?' rec':'')+'">'+(rec?'<span class="rec-et">Recomendada para ti</span>':'')+'<h4>'+esc(t.n)+' <small>· '+esc(t.a)+'</small></h4><p style="font-size:.94rem">'+esc(t.como)+'</p>'+
+    (id==='eisenhower'?'<div class="eis"><div><b>Importante y urgente</b>Hazlo ahora.</div><div><b>Importante, no urgente</b>Agéndalo: aquí está lo que más te hace avanzar.</div><div><b>Urgente, no importante</b>Delégalo o resuélvelo rápido.</div><div><b>Ni urgente ni importante</b>Elimínalo.</div></div>':'')+
+    '<p class="suave" style="font-size:.88rem;margin-top:.4rem">'+esc(t.cuando)+'</p></div>';
+}
+
+/* =====================================================================
+   INFORME
+   ===================================================================== */
+function fechaTexto(){
+  var d=fechaFin?new Date(fechaFin):new Date();if(isNaN(d.getTime()))d=new Date();
+  try{return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d.toISOString().slice(0,10)}
+}
+function terminar(){
+  if(!fechaFin)fechaFin=new Date().toISOString();
+  var c=calcular(),pf=PERFILES[c.perfil],dom=MOTORES[c.dom];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var fecha=fechaTexto(),nResp=respondidas();
+  var secAlta=SECCIONES.filter(function(s){return s.id===c.secOrden[0]})[0],secBaja=SECCIONES.filter(function(s){return s.id===c.secOrden[c.secOrden.length-1]})[0];
+  var h='';
+
+  // ---------- portada ----------
+  h+='<div class="portada"><div class="p-marca"><span>Hostify Tests</span><span class="sello">TEST ESPECIALIZADO</span></div>'+
+     '<div class="p-tit">Informe profesional</div><h1>Organización del tiempo y procrastinación</h1>'+
+     '<div class="p-sub">Cuestionario profesional de organización del tiempo y procrastinación (COTP)</div><div class="linea-oro"></div>'+
+     '<div class="p-datos"><div><small>Preparado para</small><b>'+(nombre||'Uso personal')+'</b></div><div><small>Fecha</small><b>'+esc(fecha)+'</b></div><div><small>Periodo evaluado</small><b>Últimas cuatro semanas</b></div></div>'+
+     '<div class="p-perfil"><small>Perfil</small><b>'+esc(pf.n)+'</b><span>Organización del tiempo '+c.org+'/100 · Procrastinación '+c.proc+'/100</span></div>'+
+     '<div class="p-nota">Documento personal y confidencial. Herramienta de autoconocimiento, no un diagnóstico.</div></div>';
+
+  // ---------- índice ----------
+  h+='<div class="card"><div class="ceja">Contenido</div><h2>Índice del informe</h2><ol class="toc">'+
+     ['Resumen ejecutivo','Tu perfil en la matriz','Organización del tiempo por secciones','Procrastinación y sus motores','Tu reflexión personal','Plan de acción personalizado','Biblioteca recomendada','Método y respuestas'].map(function(x){return '<li>'+x+'</li>'}).join('')+
+     '</ol><p class="suave" style="margin-top:.8rem;font-size:.92rem">'+(nombre?nombre+', este':'Este')+' informe se construyó con tus 45 respuestas'+(nResp?' y tus '+nResp+' respuestas de reflexión':'')+'. Léelo con calma; no hace falta hacerlo de una sola vez.</p></div>';
+
+  // ---------- 1. resumen ----------
+  h+='<div class="parte"><span>1</span><h2>Resumen ejecutivo</h2></div>';
+  h+='<div class="card"><div class="indices">'+
+     '<div class="ind"><small>Índice de organización del tiempo</small><div class="val">'+c.org+'<span> / 100</span></div><div class="niv">'+esc(c.nOrg.n)+'</div>'+tramos(NIV_ORG,c.org)+'<p>'+esc(c.nOrg.d)+'</p></div>'+
+     '<div class="ind"><small>Índice de procrastinación</small><div class="val">'+c.proc+'<span> / 100</span></div><div class="niv">'+esc(c.nProc.n)+'</div>'+tramos(NIV_PROC,c.proc)+'<p>'+esc(c.nProc.d)+'</p></div></div>'+
+     '<p class="suave" style="font-size:.86rem;margin-top:.7rem">En organización, más alto es mejor. En procrastinación, más alto indica más tendencia a postergar.</p>'+
+     '<h3>Hallazgos principales</h3><ul class="hallazgos">'+
+     '<li>Tu perfil es <b>'+esc(pf.n.toLowerCase())+'</b>: '+esc(pf.lema.charAt(0).toLowerCase()+pf.lema.slice(1))+'</li>'+
+     '<li>Tu sección más fuerte es <b>'+esc(secAlta.n.toLowerCase())+'</b> ('+c.sec[secAlta.id]+') y la que más necesita atención es <b>'+esc(secBaja.n.toLowerCase())+'</b> ('+c.sec[secBaja.id]+').</li>'+
+     '<li>'+(c.mot[c.dom]>=34?'El motor que más empuja tu procrastinación es <b>'+esc(dom.n.toLowerCase())+'</b> ('+c.mot[c.dom]+' de 100).':'Ningún motor de procrastinación aparece con fuerza; el más alto es <b>'+esc(dom.n.toLowerCase())+'</b> ('+c.mot[c.dom]+' de 100).')+'</li>'+
+     '<li>Costo emocional de postergar (ítem 45): <b>'+ESC[c.culpa].toLowerCase()+'</b> sientes culpa o frustración después de procrastinar.</li>'+
+     '<li>Tu primera prioridad de trabajo: <b>'+esc(areaDe(c.prioridades[0]).n.toLowerCase())+'</b>.</li></ul></div>';
+
+  // ---------- 2. perfil ----------
+  h+='<div class="parte salto"><span>2</span><h2>Tu perfil en la matriz</h2></div>';
+  h+='<div class="card"><p>La matriz cruza tus dos índices. El eje horizontal es tu organización del tiempo; el vertical, tu tendencia a procrastinar. Ambos se cortan en 50, la mitad de la escala, y forman cuatro perfiles.</p>'+
+     '<div class="matriz">'+matrizSVG(c)+'<div><div class="ceja">Tu perfil</div><h2 style="margin-bottom:.3rem">'+esc(pf.n)+'</h2><p class="suave">'+esc(pf.lema)+'</p>'+
+     '<p style="font-size:.9rem;margin-top:.6rem">Organización: <b>'+c.org+'</b> · Procrastinación: <b>'+c.proc+'</b></p>'+
+     ((Math.abs(c.org-50)<=8||Math.abs(c.proc-50)<=8)?'<p class="suave" style="font-size:.86rem">Estás cerca de una de las líneas que separan los perfiles, así que también te puede servir leer el perfil vecino.</p>':'')+'</div></div>'+
+     pf.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="grid2" style="margin-top:.6rem"><div class="caja verde"><h4>Lo que juega a tu favor</h4><ul class="lista">'+pf.fortalezas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+     '<div class="caja"><h4>A qué prestar atención</h4><ul class="lista">'+pf.riesgos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+     '<div class="cita">Tu foco para las próximas semanas: '+esc(pf.foco.charAt(0).toLowerCase()+pf.foco.slice(1))+'</div></div>';
+
+  // ---------- 3. organización ----------
+  h+='<div class="parte salto"><span>3</span><h2>Organización del tiempo por secciones</h2></div>';
+  h+='<div class="card"><p class="suave" style="margin-bottom:1rem">Cada sección va de 0 a 100. Por encima de 70 es una fortaleza; entre 45 y 69, un área en desarrollo; por debajo de 45, un área por fortalecer.</p>';
+  SECCIONES.forEach(function(s){var p=c.sec[s.id],b=banda(p);
+    h+='<div class="dim"><div class="cab"><b>'+s.r+'. '+esc(s.n)+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(2,p)+'%"></span></div></div>'});
+  h+='</div><div class="card">';
+  SECCIONES.forEach(function(s){h+=bloqueSeccion(s,c)});
+  h+='</div>';
+
+  // ---------- 4. procrastinación ----------
+  var m2=c.motOrden[1],segundo=c.mot[m2]>=50?MOTORES[m2]:null;
+  var citDom=dom.items.slice().sort(function(a,b){return val(b)-val(a)||a-b});
+  h+='<div class="parte salto"><span>4</span><h2>Procrastinación y sus motores</h2></div>';
+  h+='<div class="card"><div class="ceja">'+esc(c.nProc.n)+' · '+c.proc+' de 100</div><h2>Cómo postergas</h2><p>'+esc(c.nProc.d)+'</p>'+
+     '<p>Procrastinar no es lo mismo que descansar ni que organizarse mal. Es aplazar algo importante de forma voluntaria aun sabiendo que eso nos va a perjudicar. Detrás casi siempre hay un motor: una razón concreta por la que la tarea se vuelve difícil de empezar o de terminar. Agrupamos los ítems 31 a 44 en siete motores para que veas cuál pesa más en tu caso.</p>'+
+     '<h3>Tus motores</h3>';
+  c.motOrden.forEach(function(id){var p=c.mot[id],b=bandaMot(p),M=MOTORES[id];
+    h+='<div class="dim"><div class="cab"><b>'+esc(M.n)+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span class="'+(id===c.dom?'oro':'')+'" style="width:'+Math.max(2,p)+'%"></span></div><p class="suave" style="font-size:.8rem;margin-top:.15rem">Ítems '+M.items.join(', ')+'</p></div>'});
+  h+='</div>';
+  h+='<div class="card"><div class="ceja">'+(c.mot[c.dom]>=34?'Tu motor dominante':'El motor a vigilar')+'</div><h2>'+esc(dom.n)+' · '+c.mot[c.dom]+'</h2>'+
+     (c.mot[c.dom]<34?'<p class="suave">Ninguno de tus motores aparece con fuerza: en promedio, los marcaste como «nunca» o casi nunca. Aun así, este es el que más asoma, y vale la pena conocerlo para que no crezca en épocas de presión.</p>':'')+
+     '<p>'+esc(dom.desc)+'</p><p class="suave">'+esc(dom.fondo)+'</p>'+
+     '<h3>Lo que dicen tus respuestas</h3><ul class="citas">'+citDom.map(function(n){return citaItem(n,val(n)>=2?'b':'',false)}).join('')+'</ul>'+
+     '<h3>Estrategias para este motor</h3><ol class="lista">'+dom.estrategias.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+     '<div class="caja oro"><h4>Tus frases «si… entonces…»</h4><p style="font-size:.93rem">Cópialas en un lugar visible o ajústalas a tu vida. Decidir de antemano qué harás en el momento difícil es una de las herramientas con más respaldo en la investigación.</p><ul class="lista" style="margin-top:.4rem">'+dom.sientonces.map(function(x){return '<li><i style="font-family:var(--serif)">'+esc(x)+'</i></li>'}).join('')+'</ul></div>'+
+     (segundo?'<h3>Segundo motor: '+esc(segundo.n.toLowerCase())+' ('+c.mot[m2]+')</h3><p>'+esc(segundo.desc)+'</p><p><b>Una estrategia clave:</b> '+esc(segundo.estrategias[0])+'</p>':'')+
+     '</div>';
+  h+='<div class="card"><div class="ceja">Ítem 45 · se lee aparte</div><h2>El costo emocional de postergar</h2>'+lecturaCulpa(c)+'</div>';
+
+  // ---------- 5. reflexión ----------
+  h+='<div class="parte salto"><span>5</span><h2>Tu reflexión personal</h2></div>';
+  if(nResp){
+    h+='<div class="card"><p>Estas son tus respuestas a las preguntas abiertas de la sección VII, «'+esc(VII.n)+'», ordenadas por grupo. Junto a cada grupo encontrarás una guía que las conecta con tus puntajes. Solo están en este dispositivo y en el PDF que guardes; no aparecen en la imagen para compartir.</p>';
+    GRUPOS.forEach(function(g,gi){
+      var rs=g.q.map(function(q,qi){return [q,resp(gi,qi)]}).filter(function(x){return x[1]});
+      h+='<div class="grupo"><div class="ceja">Grupo '+(gi+1)+'</div><h3>'+esc(g.n)+'</h3>'+
+        (rs.length?rs.map(function(x){return '<div class="resp"><small>'+esc(x[0])+'</small><div>'+esc(x[1])+'</div></div>'}).join(''):'<p class="suave" style="font-size:.92rem">No respondiste este grupo.</p>')+
+        '<div class="caja oro"><h4>Guía de reflexión</h4><p style="font-size:.93rem">'+esc(guiaGrupo(gi,c))+'</p></div></div>';
+    });
+    h+='<div class="btns no-imprimir"><button class="btn sec" onclick="irReflexion()">Editar mis respuestas de reflexión</button></div></div>';
+  }else{
+    h+='<div class="card"><h3 style="margin-top:0">Aún no respondiste la reflexión</h3><p>La sección VII tiene 30 preguntas abiertas sobre tus emociones, pensamientos, perfeccionismo, confianza, motivación, hábitos y valores. Es opcional, pero es la parte que más ayuda a entender de dónde viene tu forma de postergar. Si la respondes, tus respuestas aparecerán aquí, ordenadas por grupo y con una guía que las conecta con tus puntajes.</p>'+
+       '<div class="btns no-imprimir"><button class="btn oro" onclick="irReflexion()">Responder la reflexión ahora</button></div></div>';
+  }
+
+  // ---------- 6. plan ----------
+  var recs={};c.prioridades.forEach(function(p){areaDe(p).tec.forEach(function(t){recs[t]=1})});
+  h+='<div class="parte salto"><span>6</span><h2>Plan de acción personalizado</h2></div>';
+  h+='<div class="card"><div class="ceja">Tus tres prioridades</div><h2>Dónde poner tu energía primero</h2><p>Elegimos tus tres áreas con más margen de mejora, combinando tus secciones de organización y tus motores de procrastinación. No intentes trabajar todo a la vez: una prioridad por semana es suficiente.</p>'+
+     c.prioridades.map(function(p,i){return bloquePrioridad(p,i,c)}).join('')+'</div>';
+  h+='<div class="card"><div class="ceja">Caja de herramientas</div><h2>Seis técnicas con respaldo</h2><p>Están marcadas las que más se ajustan a tus prioridades. Empieza por una sola y úsala durante una semana completa antes de sumar otra.</p>'+
+     TEC_ORDEN.filter(function(t){return recs[t]}).concat(TEC_ORDEN.filter(function(t){return !recs[t]})).map(function(t){return tecnicaHTML(t,!!recs[t])}).join('')+'</div>';
+  function semana(k,p){var a=areaDe(p),r=a.retos.slice();if(k===2)r[6]='Haz tu revisión semanal: ¿qué funcionó en estas tres semanas? Programa repetir este test en cuatro semanas.';
+    return '<div class="semana"><h3>Semana '+(k+1)+' · '+esc(a.n)+'</h3><p class="suave">'+esc(a.objetivo)+'</p>'+r.map(function(x,i){return '<div class="dia"><i></i><b>Día '+(k*7+i+1)+'</b><span>'+esc(x)+'</span></div>'}).join('')+'</div>'}
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña por día</h2><p>Cada semana se enfoca en una de tus prioridades. Las acciones son cortas a propósito: lo que cambia tu relación con el tiempo no es un gran propósito, sino pequeñas acciones repetidas. Marca cada día en el PDF impreso o en una foto de esta página.</p>'+
+     c.prioridades.map(function(p,k){return semana(k,p)}).join('')+'</div>';
+  var miPaso=resp(7,1),primerSug=areaDe(c.prioridades[0]).primer;
+  h+='<div class="primer"><div class="ceja" style="color:#e3c98f">Hoy mismo</div><h3>Tu primer paso de menos de cinco minutos</h3>'+
+     (miPaso?'<p>Tú lo escribiste en la reflexión final:</p><div class="suyo">'+esc(miPaso)+'</div><p style="margin-top:.8rem">Si quieres una alternativa según tu primera prioridad:</p><p><b style="color:#fff">'+esc(primerSug)+'</b></p>':
+      '<p><b style="color:#fff">'+esc(primerSug)+'</b></p><p>Es pequeño a propósito. Lo importante no es lo que logres en cinco minutos, sino romper la inercia hoy.</p>')+'</div>';
+
+  // ---------- 7. libros ----------
+  var claves={};c.prioridades.forEach(function(p){claves[p.id]=1});claves[c.dom]=1;
+  var libros=LIBROS.map(function(l){var r=l.rel.filter(function(x){return claves[x]});return {l:l,r:r}});
+  libros.sort(function(a,b){return b.r.length-a.r.length});
+  h+='<div class="parte salto"><span>7</span><h2>Biblioteca recomendada</h2></div>';
+  h+='<div class="card"><p class="suave">Seis libros de referencia sobre tiempo, hábitos y procrastinación, ordenados según tus resultados. Los marcados en dorado conectan con tus prioridades.</p>'+
+     libros.map(function(x){var l=x.l,rec=x.r.length>0;
+       return '<div class="libro'+(rec?' rec':'')+'"><div class="lomo"></div><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave" style="font-size:.93rem">'+esc(l.d)+'</span>'+
+       (rec?'<span class="por">Para ti: '+x.r.map(function(id){return (MOTORES[id]||SECCIONES.filter(function(s){return s.id===id})[0]).n.toLowerCase()}).join(', ')+'</span>':'')+'</div></div>'}).join('')+'</div>';
+
+  // ---------- 8. método y respuestas ----------
+  h+='<div class="parte salto"><span>8</span><h2>Método y respuestas</h2></div>';
+  h+='<div class="card"><div class="ceja">Cómo se calificó</div><h2>Lectura de los puntajes</h2>'+
+     '<p>Cada ítem se responde de 0 (nunca) a 3 (casi siempre), pensando en las últimas cuatro semanas.</p>'+
+     '<p><b>Organización del tiempo (ítems 1 a 30).</b> Más puntaje es mejor. El puntaje de cada sección es la suma de sus ítems dividida por el máximo posible, en una escala de 0 a 100. El índice de organización es la suma de los 30 ítems (de 0 a 90) llevada a 0–100. Niveles: 0–29 inicial, 30–49 en desarrollo, 50–74 sólida, 75–100 avanzada. Por sección: 70 o más es fortaleza, 45 a 69 en desarrollo y menos de 45 por fortalecer.</p>'+
+     '<p><b>Procrastinación (ítems 31 a 45).</b> Más puntaje indica más tendencia a postergar. El índice es la suma de los 15 ítems (de 0 a 45) llevada a 0–100. Niveles: 0–24 baja, 25–49 moderada, 50–74 alta, 75–100 muy alta. El ítem 45 mide el costo emocional (culpa o frustración) y se interpreta aparte.</p>'+
+     '<p><b>Motores.</b> Los ítems 31 a 44 se agrupan en siete motores: evitación emocional (36, 42), perfeccionismo (35, 40, 42, 43), baja energía de inicio (32, 39, 41), impulsividad y distracción (33, 37), dispersión (34, 44), dependencia de la urgencia (31) y autojustificación (38). El ítem 42 pertenece a dos motores. Cada motor va de 0 a 100; el dominante es el más alto.</p>'+
+     '<p><b>Matriz.</b> Ambos índices se cortan en 50. Organización 50 o más y procrastinación por debajo de 50: planifica y ejecuta. Ambos en 50 o más: planifica pero posterga. Ambos por debajo de 50: improvisa pero cumple. Organización por debajo de 50 y procrastinación 50 o más: modo supervivencia.</p>'+
+     '<p class="suave">Estos puntos de corte son criterios de interpretación de Hostify, no baremos poblacionales: sirven para orientarte, no para compararte con otras personas.</p></div>';
+  h+='<div class="card"><div class="ceja">Registro</div><h2>Tus 45 respuestas</h2><table class="tabla">';
+  BLOQUES.forEach(function(s){h+='<tr><th colspan="3">'+s.r+'. '+esc(s.n)+'</th></tr>';for(var n=s.de;n<=s.a;n++)h+='<tr><td class="n">'+n+'</td><td>'+esc(ITEMS[n-1])+'</td><td class="v">'+val(n)+' · '+ESC[val(n)]+'</td></tr>'});
+  h+='</table></div>';
+
+  // ---------- aviso ----------
+  h+='<div class="card"><div class="ceja">Importante</div><h2>Sobre este informe</h2>'+
+     '<p>Este informe es una herramienta de autoconocimiento, no un diagnóstico. Describe cómo te has organizado y cuánto has postergado en las últimas cuatro semanas, y eso cambia con la etapa de la vida, la carga, el sueño y el ánimo.</p>'+
+     '<div class="nota"><b>Cuándo consultar a un profesional.</b> Si la dificultad para organizarte o concentrarte te ha acompañado desde la infancia y afecta varias áreas de tu vida, puede valer la pena descartar un TDAH. Si postergar viene con ansiedad intensa, tristeza persistente, pérdida de interés, problemas de sueño o sensación de no poder con todo, consulta con un profesional de la salud mental. Pedir ayuda también es organizarse.</div></div>';
+
+  // ---------- compartir ----------
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en historias">'+
+     '<div><h2>Tu imagen para historias</h2><p>Lista para subir: tu perfil, tu índice de organización y tus fortalezas. Tus respuestas de reflexión y tus áreas por trabajar se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram o WhatsApp directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar informe en PDF</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>'+
+     '<p class="suave no-imprimir" style="text-align:center;font-size:.82rem;margin-top:.6rem">Para el PDF, elige «Guardar como PDF» en el destino de impresión y activa «Gráficos de fondo» para conservar los colores.</p>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,A:A,paso:paso,fecha:fechaFin,fin:true}))}catch(e){}
+  try{document.title='Informe COTP'+(persona.nombre?' · '+persona.nombre:'')+' · Hostify Tests'}catch(e){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  return 'Mi informe de organización del tiempo y procrastinación (Hostify Tests): perfil «'+PERFILES[c.perfil].n+'».\n'+
+    'Organización del tiempo: '+c.org+'/100 ('+c.nOrg.n+') · Procrastinación: '+c.proc+'/100 ('+c.nProc.n+').\n'+
+    SECCIONES.map(function(s){return s.corto+': '+c.sec[s.id]}).join(' · ');
+}
+
+/* ---------- imagen para historias (1080×1920) ----------
+   Zona segura: nada por encima de y=218 ni por debajo de H−400.
+   Sin respuestas abiertas ni áreas bajas: perfil, índice y fortalezas. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',SF='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,serif){x.font=(peso||400)+' '+px+'px '+(serif?SF:F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,pf=PERFILES[c.perfil];
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0c1816');g.addColorStop(.55,'#16302c');g.addColorStop(1,'#1f4d47');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-40,H-420,0,W-40,H-420,760);r.addColorStop(0,'rgba(168,132,74,.55)');r.addColorStop(1,'rgba(168,132,74,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#a8844a';x.beginPath();x.arc(M+11,229,11,0,Math.PI*2);x.fill();
+  fuente(30,600);espacio(7);x.fillStyle='#c9d4d0';x.fillText('HOSTIFY TESTS · TEST ESPECIALIZADO',M+40,240);
+
+  var y=330;fuente(34,700);espacio(6);x.fillStyle='#e3c98f';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI PERFIL DE TIEMPO').slice(0,44),M,y);
+
+  espacio(0);var tm=118,ls;fuente(tm,600,1);ls=lineas(pf.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,600,1);ls=lineas(pf.n,ancho)}
+  x.fillStyle='#fff';ls.forEach(function(l){y+=tm+8;x.fillText(l,M,y)});
+
+  fuente(44,400,1);x.fillStyle='#dbe4e1';y+=24;
+  lineas(pf.tarjeta,ancho).slice(0,3).forEach(function(l){y+=58;x.fillText(l,M,y)});
+
+  y+=60;x.fillStyle='rgba(255,255,255,.08)';redondo(M,y,ancho,190,30);x.fill();
+  fuente(30,700);espacio(5);x.fillStyle='#e3c98f';x.fillText('ORGANIZACIÓN DEL TIEMPO',M+44,y+62);espacio(0);
+  fuente(96,600,1);x.fillStyle='#fff';x.fillText(String(c.org),M+44,y+158);
+  var wn=x.measureText(String(c.org)).width;fuente(40,400);x.fillStyle='#9fb0ab';x.fillText('/ 100',M+60+wn,y+158);
+  fuente(36,600);x.textAlign='right';x.fillStyle='#dbe4e1';x.fillText(c.nOrg.n.replace('Organización ',''),W-M-44,y+158);x.textAlign='left';
+  y+=190;
+
+  var fuertes=c.secOrden.filter(function(id){return c.sec[id]>=60}).slice(0,3);
+  if(fuertes.length){
+    y+=90;fuente(32,700);espacio(6);x.fillStyle='#e3c98f';x.fillText('MIS FORTALEZAS',M,y);espacio(0);
+    fuertes.forEach(function(id){var s=SECCIONES.filter(function(z){return z.id===id})[0],p=c.sec[id];y+=78;
+      fuente(46,600,1);x.fillStyle='#fff';x.fillText(s.n.length>26?s.corto:s.n,M,y);
+      fuente(44,300);x.textAlign='right';x.fillStyle='#dbe4e1';x.fillText(String(p),W-M,y);x.textAlign='left';
+      y+=24;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,14,7);x.fill();
+      x.fillStyle='#c9a86a';redondo(M,y,Math.max(20,ancho*p/100),14,7);x.fill();y+=14;
+    });
+  }else{
+    y+=90;fuente(32,700);espacio(6);x.fillStyle='#e3c98f';x.fillText('MI PRÓXIMO PASO',M,y);espacio(0);
+    fuente(46,500,1);x.fillStyle='#fff';
+    lineas('21 días para recuperar el control de mi tiempo, una acción pequeña cada día.',ancho).slice(0,3).forEach(function(l){y+=64;x.fillText(l,M,y)});
+  }
+
+  var BOX=170,by=Math.max(H-400-BOX-0,0);if(y+50>by)by=y+50;
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,BOX,30);x.fill();
+  fuente(40,600,1);x.fillStyle='#fff';x.fillText('¿Cómo manejas tu tiempo?',M+48,by+74);
+  fuente(34,600);x.fillStyle='#e3c98f';x.fillText('Descúbrelo en '+SITIO,M+48,by+128);
+  window._tarjetaLayout={contenidoFin:y,cajaInicio:by,cajaFin:by+BOX};
+  return cv;
+}
+function nombreArchivo(){return 'mi-perfil-de-tiempo.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es mi perfil de organización del tiempo. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borran de este dispositivo tus respuestas y tu reflexión. Si quieres conservar el informe, primero guárdalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:''};R={};A={};paso=0;fechaFin='';$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length||Object.keys(A).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

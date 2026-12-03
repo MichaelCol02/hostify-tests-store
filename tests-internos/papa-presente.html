@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Papá presente · Hostify Tests</title>
+<style>
+:root{--tinta:#15180f;--suave:#5f6357;--tenue:#7f8376;--marca:#4E6B3A;--marca2:#334A26;--marcasuave:#EEF3E8;--acento:#D98E3F;--acentosuave:#FBF1E5;
+ --fondo:#F5F4EF;--linea:#E4E2D8;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#b47a0e;--ambarsuave:#fcf4e4;
+ --rojo:#c9442e;--rojosuave:#fdece8;--azulsuave:#EEF3E8;
+ --titulo:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#12160e 0%,#222d19 55%,#3a4b2a 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#cfd3c6;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-family:var(--titulo);font-size:clamp(2rem,6.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{font-style:italic;color:var(--acento)}
+.hero p{color:#cfd3c6;max-width:590px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a9b09c}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca);font-weight:700;margin-bottom:.4rem}
+h2{font-family:var(--titulo);font-size:1.45rem;line-height:1.22;margin-bottom:.6rem;color:var(--marca2)}
+h3{font-size:1.06rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfcf9}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfcf9;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca2);color:#fff;border-color:var(--marca2)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfcf9;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfcf9;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--marca2);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#12160e 0%,#2a3720 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--acento);opacity:.4;filter:blur(55px)}
+.res-hero .ceja{color:var(--acento);position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.9rem,6vw,2.5rem);margin-bottom:.3rem;color:#fff;position:relative;z-index:1}
+.res-hero .lema{color:#dde1d4;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.indice{display:flex;align-items:baseline;gap:.4rem;margin-top:1rem;position:relative;z-index:1}
+.indice b{font-size:2.4rem;line-height:1;color:var(--acento)}
+.indice span{color:#a9b09c;font-size:.9rem}
+.escalera{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-top:1rem;position:relative;z-index:1}
+.escalera div{border-radius:10px;padding:.45rem .3rem;font-size:.7rem;line-height:1.2;text-align:center;background:rgba(255,255,255,.08);color:#a9b09c}
+.escalera div.on{background:var(--acento);color:#1f2a16;font-weight:700}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;color:var(--marca2)}
+.fuerte{background:var(--verdesuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.fuerte b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.frase small{display:block;color:var(--tenue);font-size:.76rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--acentosuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.edad{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.nota{background:var(--acentosuave);border-radius:16px;padding:1rem 1.1rem;margin-top:1rem;font-size:.93rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}.escalera div{font-size:.6rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Familia y paternidad</div>
+    <h1>Papá <em>presente</em></h1>
+    <p>Estar en la casa no es lo mismo que estar presente. Descubre en seis áreas cómo estás acompañando a tus hijos hoy, qué te está quitando energía y qué pasos concretos te acercan al papá que quieres ser.</p>
+    <div class="stats">
+      <div><b>44</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>6</b><span>áreas medidas</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Tus hijos no necesitan un papá perfecto. Necesitan uno que aparezca.</h2>
+    <p>La mayoría de los papás quieren estar más y mejor. Lo que se atraviesa casi nunca es falta de amor: es el trabajo, el cansancio, la plata, la costumbre o no haber tenido un modelo claro. Este test mira todo eso junto, sin juicios.</p>
+    <p>Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>36 afirmaciones</b> sobre tu día a día como papá.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías.</li>
+    </ul>
+    <p>Responde pensando en las <b>últimas dos o tres semanas</b>. Si tienes varios hijos, piensa en cómo eres con ellos en general.</p>
+    <p class="suave">Se inspira en la investigación sobre el involucramiento paterno (Michael Lamb y colegas), la crianza emocional de John Gottman y los estudios sobre coparentalidad y estrés parental. Todas las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">Con la mamá de tus hijos…</span>
+      <div class="chips" id="mamas"></div>
+    </div>
+    <div class="campo">
+      <span class="lab">Edad de tus hijos <span class="suave" style="font-weight:400">(marca todas las que apliquen)</span></span>
+      <div class="chips" id="edades"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Inspirado en la investigación sobre paternidad, coparentalidad y estrés parental. Preguntas e interpretación propias. Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   PAPÁ PRESENTE · Hostify Tests
+   Dos fuentes que se contrastan:
+   1) 36 afirmaciones 1–5 en 6 áreas (6 cada una; 16 se puntúan al revés
+      para cortar la tendencia a responder todo «bien»).
+   2) 8 situaciones con 4 opciones graduadas de 0 a 3: lo que haces cuando
+      la situación aprieta.
+   Puntaje de cada área: 75 % afirmaciones + 25 % situaciones.
+   El índice global (0–100) es el promedio de las 6 áreas y define el nivel.
+   El área «Equipo con la mamá» cambia a «Red de apoyo» si la mamá no está
+   presente en la crianza. Todo está en este archivo; no hay servidor ni
+   dependencias.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var MAMAS=[{id:'juntos',n:'Vivimos juntos'},{id:'separados',n:'Estamos separados'},{id:'solo',n:'No está en la crianza'}];
+var EDADES=[{id:'e0',n:'0 a 5 años'},{id:'e6',n:'6 a 11 años'},{id:'e12',n:'12 a 17 años'},{id:'e18',n:'18 o más'}];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_DIM=['tiempo','conexion','guia','ejemplo','equipo','cuidado'];
+
+/* ---------- las seis áreas ---------- */
+var DIM={
+ tiempo:{n:'Tiempo de calidad',corto:'Tiempo',c:'#C7782F',
+  mide:'Los ratos en que de verdad estás con tus hijos: sin pantallas, haciendo algo con ellos y no solo cerca de ellos.',
+  importa:'Los hijos no miden el amor por las horas que estás en la casa, sino por la atención que reciben. Veinte minutos de atención completa dejan más huella que una tarde entera a medias con el celular en la mano. Y los recuerdos que se llevan de la infancia casi siempre son momentos pequeños y repetidos.',
+  practicas:['Agenda 20 minutos a la semana a solas con cada hijo, haciendo algo que él escoja. Ponlo en el calendario como una reunión que no se mueve.','Crea una zona sin celular: la mesa y los primeros 15 minutos al llegar a la casa.','Convierte la logística en tiempo juntos: el trayecto al colegio, la compra del mercado o lavar el carro pueden ser conversación.'],
+  frases:['«Este rato es solo tuyo y mío.»','«¿Qué quieres que hagamos hoy los dos?»','«Me gustó mucho estar contigo hoy.»'],
+  evita:'Prometer «ahorita jugamos» y no cumplir. Para un niño, una promesa olvidada pesa más que un «hoy no puedo» dicho con honestidad.',
+  libro:{t:'Regreso al vínculo familiar (Hold On to Your Kids)',a:'Gordon Neufeld y Gabor Maté',d:'Por qué los hijos necesitan estar apegados a sus papás más que a sus amigos o pantallas, y cómo recuperar ese lugar.'},
+  fuerte:'Les doy a mis hijos tiempo de verdad',
+  retos:['Mide tu tiempo de pantalla de hoy. Solo míralo, sin juzgarte.','Celular en otro cuarto durante la comida.','Agenda tu primer rato a solas con cada hijo esta semana.','20 minutos haciendo lo que tu hijo escoja, sin mirar el celular.','Convierte un trayecto (colegio, mercado) en conversación.','Plan sencillo en familia: parque, caminata, cocinar juntos.','Pregúntale a cada hijo qué momento contigo disfrutó más esta semana.']},
+ conexion:{n:'Conexión emocional',corto:'Conexión',c:'#B4505A',
+  mide:'Si tus hijos sienten que pueden contarte lo que les pasa y si sabes acompañar sus emociones, no solo corregirlas.',
+  importa:'Muchos crecimos con papás que querían mucho pero hablaban poco de lo que sentían. Hoy se sabe que los niños cuyo papá acompaña sus emociones manejan mejor la frustración, tienen mejores amistades y buscan ayuda cuando algo grave les pasa. No se trata de volverte otro: se trata de abrir una puerta.',
+  practicas:['Cuando tu hijo esté triste, enojado o con miedo, primero nombra lo que siente («te dio mucha rabia») y después, si hace falta, corriges.','Usa los momentos de lado a lado (el carro, una caminata, antes de dormir): a muchos hijos les cuesta hablar mirándote de frente.','Cuéntales algo de ti: un miedo que tuviste a su edad, un error, algo que te emociona. Los hijos se abren con quien se abre.'],
+  frases:['«Cuéntame más, te estoy escuchando.»','«Está bien sentirse así. Aquí estoy.»','«Estoy orgulloso de ti, no por lo que hiciste, sino por quien eres.»'],
+  evita:'Frases que cierran la puerta: «no llore», «eso no es nada», «los hombres no…». Enseñan que sentir está mal y que contigo no se habla de eso.',
+  libro:{t:'Raising an Emotionally Intelligent Child (Inteligencia emocional para padres)',a:'John Gottman',d:'Los cinco pasos del «coaching emocional»: cómo acompañar las emociones de tus hijos sin consentirlos ni callarlos.'},
+  fuerte:'Mis hijos me cuentan lo que sienten',
+  retos:['Antes de dormir, pregúntale a tu hijo: «¿qué fue lo mejor y lo más difícil de hoy?».','Dile «te quiero» mirándolo, sin pedirle nada a cambio.','La próxima vez que esté molesto, nombra su emoción antes de responder.','Cuéntale algo que sentiste a su edad.','Una conversación completa sin dar consejos: solo pregunta y escucha.','Escríbele una nota corta diciéndole algo que admiras de él.','Pregúntale: «¿sientes que puedes contarme las cosas?». Recibe la respuesta sin defenderte.']},
+ guia:{n:'Guía y disciplina',corto:'Guía',c:'#2F5D7C',
+  mide:'Si pones límites claros y los sostienes con calma, sin dejarle toda la disciplina a otro y sin gobernar con miedo.',
+  importa:'Los límites le dicen a un hijo que alguien lo cuida y que el mundo es predecible. Un papá firme y cálido a la vez es uno de los factores que más protegen en la adolescencia. Lo que daña no es la firmeza: es el grito, la amenaza que no se cumple y la norma que cambia según el genio del día.',
+  practicas:['Escojan las 3 a 5 normas más importantes de la casa, explíquenlas y pónganlas a la vista.','Acuerda las consecuencias antes, cuando estés tranquilo, y que tengan relación con la falta.','Antes de corregir, acércate y baja la voz. La autoridad se nota más en la calma que en el volumen.'],
+  frases:['«Entiendo que quieras seguir. La respuesta sigue siendo no.»','«Te pongo este límite porque me importas.»','«Lo que hiciste estuvo mal. Tú no eres malo. Vamos a arreglarlo.»'],
+  evita:'Dejar la disciplina en manos de otra persona y quedarte solo con la parte divertida, o aparecer únicamente para castigar.',
+  libro:{t:'Disciplina sin lágrimas',a:'Daniel J. Siegel y Tina Payne Bryson',d:'Qué pasa en el cerebro de tu hijo (y en el tuyo) durante una pelea, y cómo conectar primero para corregir después.'},
+  fuerte:'Pongo límites con calma y firmeza',
+  retos:['Escribe las 3 normas de tu casa que más te importan.','Explícales a tus hijos el porqué de cada una.','Define con ellos una consecuencia para cuando no se cumplan.','Hoy corrige acercándote y bajando la voz.','Cumple con calma una consecuencia que ya estaba acordada.','Avisa 5 minutos antes de cada cambio de actividad (pantallas, baño, dormir).','Revisen juntos cómo les fue con las normas esta semana.']},
+ ejemplo:{n:'Ejemplo',corto:'Ejemplo',c:'#4E7A3E',
+  mide:'Si vives lo que les pides: cómo tratas a los demás, cómo manejas la rabia, si cumples tu palabra y si sabes pedir perdón.',
+  importa:'Los hijos, y en especial los varones, aprenden a ser hombres mirando a su papá; las hijas aprenden qué trato esperar de un hombre. No aprenden de lo que dices en la mesa, sino de lo que ven en el carro, en el trabajo y en una discusión. Tu ejemplo es la clase que más se repite.',
+  practicas:['Escoge una cosa que les exiges y tú no cumples (celular en la mesa, groserías, tono) y empieza tú primero.','Cuando te equivoques con ellos, pide perdón en tres partes: qué hiciste, cómo crees que se sintieron y qué harás distinto.','Cumple una promesa pequeña esta semana, aunque cueste. Tu palabra es tu autoridad.'],
+  frases:['«Tienes razón, yo tampoco lo estoy cumpliendo. Vamos a hacerlo los dos.»','«Me equivoqué contigo y te pido perdón.»','«En esta familia nos tratamos con respeto, empezando por mí.»'],
+  evita:'Exigir lo que no muestras. «Haz lo que digo, no lo que hago» enseña exactamente lo contrario de lo que buscas.',
+  libro:{t:'Padres fuertes, hijas felices',a:'Meg Meeker',d:'Una pediatra explica el peso enorme que tiene el ejemplo del papá en la vida de sus hijos. Si tienes hijos varones, de la misma autora: «Boys Should Be Boys».'},
+  fuerte:'Vivo lo que les enseño',
+  retos:['Anota una cosa que les pides a tus hijos y tú no haces.','Empieza hoy a cumplirla tú, y cuéntales.','Cumple una promesa pendiente con tus hijos.','Si pierdes la calma, pide perdón en tres partes antes de dormir.','Deja que te vean tratar con amabilidad a alguien (mesero, vigilante, vecino).','Cuéntales un valor que es importante para ti y por qué.','Pregúntales qué es lo que más admiran de ti. Escucha.']},
+ equipo:{n:'Equipo con la mamá',corto:'Equipo',c:'#7A5BA6',
+  mide:'Si la mamá de tus hijos y tú crían como equipo: acuerdos en lo importante, responsabilidad compartida y respeto delante de los hijos, vivan juntos o no.',
+  importa:'Los hijos sienten la relación entre sus papás como el piso sobre el que caminan. No necesitan que estén siempre de acuerdo, pero sí que no se desautoricen, que hablen bien el uno del otro y que los dos se hagan cargo. Además, cuando el papá asume en vez de «ayudar», la carga se reparte y la casa respira.',
+  practicas:['Siéntense una vez por semana 15 minutos, sin los niños, a ponerse de acuerdo en lo que viene: normas, colegio, plata, planes.','Escoge una tarea de crianza que desde ahora será completamente tuya, de principio a fin (citas médicas, tareas, la rutina de la noche).','Si no están de acuerdo con una decisión, sostenla frente a los hijos y discútanla después, a solas.'],
+  frases:['«Eso lo hablo con tu mamá y te contamos.»','«Tu mamá y yo estamos en el mismo equipo, aunque a veces pensemos distinto.»','«Tu mamá te quiere mucho. Los dos te queremos.»'],
+  evita:'Hablar mal de la mamá de tus hijos delante de ellos o usarlos de mensajeros. Los obliga a escoger entre las dos personas que más quieren.',
+  libro:{t:'Siete reglas de oro para vivir en pareja',a:'John Gottman y Nan Silver',d:'Lo que distingue a las parejas que funcionan: cómo discutir sin destruirse y cómo construir un equipo que se sostiene.'},
+  libroSep:{t:'Mom’s House, Dad’s House (Casa de mamá, casa de papá)',a:'Isolina Ricci',d:'Guía práctica de coparentalidad después de la separación: acuerdos, comunicación y cómo hacer que los hijos se sientan en casa en las dos casas.'},
+  fuerte:'Crío en equipo con la mamá de mis hijos',
+  retos:['Anota qué tareas de crianza haces tú y cuáles hace ella. Míralo con honestidad.','Escoge una tarea que desde hoy asumes completa.','Proponle una reunión corta para ponerse de acuerdo en 3 normas.','Habla bien de ella delante de tus hijos.','Si no estás de acuerdo con algo, sostenlo frente a los niños y háblalo después.','Agradécele en concreto algo que hace por los hijos.','Revisen juntos cómo les fue esta semana como equipo.']},
+ cuidado:{n:'Cuidado propio',corto:'Cuidado propio',c:'#2E8C83',
+  mide:'Cómo llegas a tu casa: tu sueño, tu cansancio, tu estrés con el trabajo y la plata, y si tienes con quién hablar de lo que te pesa.',
+  importa:'Un papá agotado no puede estar presente aunque quiera. El estrés del trabajo y de la plata se cuela en la paciencia, el tono y la atención, y los hijos lo sienten aunque no les cuentes nada. Cuidarte no es egoísmo: es la gasolina de todo lo demás.',
+  practicas:['Crea un ritual de llegada: antes de entrar a la casa, cinco minutos en el carro o en la escalera para respirar y dejar el trabajo afuera.','Protege tu sueño: acuéstate a una hora parecida y deja el celular fuera del cuarto.','Busca a alguien con quién hablar de lo que te preocupa: tu pareja, un amigo, un grupo de papás o un profesional.'],
+  frases:['«Hoy estoy cansado, pero quiero escucharte. ¿Me das cinco minutos para cambiarme?»','«No estoy bravo contigo, tuve un día difícil. Perdón por el tono.»','«Voy a salir a caminar un rato para volver de mejor genio.»'],
+  evita:'Desconectarte del estrés con más pantalla, más trago o más trabajo. Alivian un rato y te dejan con menos energía para tu familia.',
+  libro:{t:'Por qué dormimos',a:'Matthew Walker',d:'Lo que la ciencia sabe del sueño y por qué dormir bien cambia tu paciencia, tu ánimo y tu salud.'},
+  fuerte:'Me cuido para cuidar a mi familia',
+  retos:['Anota tres veces hoy cómo está tu energía, de 1 a 10.','Haz tu ritual de llegada: cinco minutos antes de entrar a la casa.','Acuéstate 30 minutos antes de lo habitual.','Camina o haz ejercicio 20 minutos.','Escríbele a un amigo y cuadren un café o una llamada.','Una noche sin trago ni pantalla para desconectarte: busca otra forma.','Revisa: ¿qué te recargó de verdad esta semana?']}
+};
+
+/* Si la mamá no está en la crianza, el área de equipo se lee como red de apoyo. */
+var EQUIPO_SOLO={n:'Red de apoyo',corto:'Red de apoyo',
+  mide:'Si tienes personas que te ayudan a criar, si se ponen de acuerdo contigo y si pides ayuda cuando la necesitas.',
+  importa:'Criar solo es de las tareas más exigentes que hay, y nadie está hecho para hacerlo sin apoyo. Los hijos se benefician de tener varios adultos que los cuidan con normas parecidas, y tú necesitas a quién acudir cuando te desbordas. Pedir ayuda no es debilidad: es estrategia.',
+  practicas:['Haz una lista de las personas que hoy te ayudan o podrían ayudarte (abuelos, tíos, amigos, vecinos, el colegio).','Ponte de acuerdo con quienes cuidan a tus hijos en 3 normas básicas: pantallas, sueño y trato.','Habla con tus hijos de su mamá o de su historia con respeto y sin dejar el tema en silencio.'],
+  frases:['«Puedes preguntarme lo que quieras sobre tu mamá.»','«En esta familia nos ayudamos entre todos.»','«Tu abuela y yo estamos de acuerdo en esto.»'],
+  evita:'Cargar con todo en silencio hasta reventar. Tus hijos necesitan un papá entero, no un papá heroico y agotado.',
+  libro:{t:'Ser padres conscientes',a:'Daniel J. Siegel y Mary Hartzell',d:'Cómo tu propia historia influye en tu forma de criar y cómo darles a tus hijos seguridad incluso en circunstancias difíciles.'},
+  fuerte:'Sé pedir ayuda y no crío solo',
+  retos:['Escribe la lista de personas que te ayudan o podrían ayudarte.','Pídele ayuda concreta a una de ellas esta semana.','Acuerda con quien cuida a tus hijos 3 normas básicas.','Agradécele en concreto a alguien de tu red lo que hace.','Busca un grupo, un amigo o un profesional con quién hablar de cómo te sientes.','Cuéntales a tus hijos algo bonito de su historia familiar.','Revisa: ¿con quién cuentas hoy que no tenías en cuenta el lunes?']};
+
+function dim(id){
+  var d=DIM[id];
+  if(id!=='equipo')return d;
+  var o={};for(var k in d)o[k]=d[k];
+  if(persona.mama==='solo'){for(var j in EQUIPO_SOLO)o[j]=EQUIPO_SOLO[j]}
+  else if(persona.mama==='separados'){o.libro=d.libroSep}
+  return o;
+}
+
+/* ---------- las 36 afirmaciones (r = se puntúa al revés; o = texto si la mamá no está en la crianza) ---------- */
+var ITEMS=[
+ {d:'tiempo',t:'Paso tiempo a solas con cada uno de mis hijos, haciendo algo que él disfruta, al menos una vez por semana.'},
+ {d:'tiempo',r:1,t:'Cuando estoy en la casa, buena parte del tiempo estoy pendiente del celular, el trabajo o la televisión.'},
+ {d:'tiempo',t:'Juego, salgo o comparto actividades con mis hijos porque me nace, no solo porque toca.'},
+ {d:'tiempo',r:1,t:'Llego a la casa cuando mis hijos ya están dormidos o a punto de dormirse.'},
+ {d:'tiempo',t:'Comemos juntos varias veces por semana, sin pantallas en la mesa.'},
+ {d:'tiempo',r:1,t:'Siento que el tiempo con mis hijos se me va en logística: llevar, recoger, pagar y organizar.'},
+ {d:'conexion',t:'Sé qué le preocupa a cada uno de mis hijos en este momento.'},
+ {d:'conexion',t:'Les digo a mis hijos con palabras que los quiero y que estoy orgulloso de ellos.'},
+ {d:'conexion',r:1,t:'Cuando mi hijo llora o está triste, me incomoda y trato de que se le pase rápido («no llore», «eso no es nada»).'},
+ {d:'conexion',t:'Cuando mis hijos tienen un problema, me buscan también a mí, no solo a otra persona.'},
+ {d:'conexion',t:'Abrazo o tengo gestos de cariño con mis hijos casi todos los días.'},
+ {d:'conexion',r:1,t:'Me cuesta hablar de lo que siento delante de mis hijos.'},
+ {d:'guia',t:'Mis hijos conocen las normas de la casa y saben qué pasa si no las cumplen.'},
+ {d:'guia',t:'Cuando corrijo, lo hago con un tono firme pero sin gritar ni humillar.'},
+ {d:'guia',r:1,t:'Dejo que la disciplina la ponga otra persona y yo me quedo con la parte divertida.'},
+ {d:'guia',r:1,t:'Cuando estoy cansado, dejo pasar cosas que otros días castigo.'},
+ {d:'guia',t:'Les explico a mis hijos el porqué de las normas, no solo «porque lo digo yo».'},
+ {d:'guia',r:1,t:'Uso la amenaza, el grito o el castigo físico para que me obedezcan rápido.'},
+ {d:'ejemplo',t:'Hago yo mismo lo que les pido a mis hijos: respeto, orden, buen trato y uso medido del celular.'},
+ {d:'ejemplo',t:'Mis hijos me ven tratar con respeto a los demás, también cuando estoy molesto.'},
+ {d:'ejemplo',r:1,t:'Les pido a mis hijos que no hagan cosas que yo sí hago: gritar, decir groserías, estar pegado al celular.'},
+ {d:'ejemplo',t:'Cuando me equivoco con mis hijos, les pido perdón.'},
+ {d:'ejemplo',t:'Cumplo lo que les prometo a mis hijos, también lo bueno: salidas, tiempo, planes.'},
+ {d:'ejemplo',r:1,t:'Hablo mal de otras personas delante de mis hijos (jefes, familiares, otros conductores).'},
+ {d:'equipo',t:'La mamá de mis hijos y yo estamos de acuerdo en las normas importantes.',o:'Cuento con personas de confianza (familia, amigos, el colegio) que me ayudan con la crianza.'},
+ {d:'equipo',r:1,t:'Desautorizo o contradigo a la mamá de mis hijos delante de ellos.',o:'Siento que cargo solo con todo y no le pido ayuda a nadie.'},
+ {d:'equipo',t:'Asumo tareas de crianza sin que me las tengan que pedir: citas médicas, reuniones del colegio, tareas, la rutina de la noche.',o:'Me organizo para estar en lo importante de mis hijos: citas médicas, reuniones del colegio, tareas, la rutina de la noche.'},
+ {d:'equipo',r:1,t:'Siento que en la crianza mi papel es «ayudar» a la mamá más que compartir la responsabilidad.',o:'Los adultos que cuidan a mis hijos ponen normas muy distintas a las mías y no lo hablamos.'},
+ {d:'equipo',t:'Hablo bien de la mamá de mis hijos delante de ellos, aun cuando no estamos de acuerdo.',o:'Hablo con mis hijos de su mamá o de su historia con respeto, sin dejar el tema en silencio.'},
+ {d:'equipo',r:1,t:'Las diferencias con la mamá de mis hijos se discuten delante de ellos, a los gritos o con frialdad.',o:'Cuando estoy desbordado, no tengo a quién acudir.'},
+ {d:'cuidado',t:'Duermo lo suficiente para tener paciencia con mis hijos.'},
+ {d:'cuidado',r:1,t:'Llego a la casa tan cansado o estresado que cualquier cosa me saca de quicio.'},
+ {d:'cuidado',t:'Hago ejercicio o algo que me recarga al menos una vez por semana.'},
+ {d:'cuidado',r:1,t:'El trabajo o las preocupaciones de plata me ocupan la cabeza incluso cuando estoy con mis hijos.'},
+ {d:'cuidado',t:'Tengo con quién hablar de lo que me preocupa: mi pareja, un amigo o un profesional.'},
+ {d:'cuidado',r:1,t:'Uso el trago, el celular o la televisión para desconectarme del estrés más de lo que quisiera.'}
+];
+/* Presentación intercalada: nunca dos seguidas de la misma área. */
+var ORDEN_ITEMS=[];
+(function(){for(var k=0;k<6;k++)for(var d=0;d<6;d++)ORDEN_ITEMS.push(d*6+((k+d)%6))})();
+
+/* ---------- las 8 situaciones (v = 0 a 3; 3 es la respuesta más presente) ---------- */
+var ESCENARIOS=[
+ {d:'tiempo',t:'Es sábado en la mañana. Tienes trabajo pendiente y tu hijo te pide que juegues con él.',o:[
+  {v:1,t:'Juego con él mientras voy respondiendo mensajes del trabajo.'},
+  {v:3,t:'Le doy un rato completo de juego, sin celular, y después le explico que voy a trabajar una hora.'},
+  {v:0,t:'Le digo que hoy no se puede y le pongo una película o le presto el celular.'},
+  {v:2,t:'Le prometo que jugamos más tarde, y a veces sí alcanzo a cumplirlo.'}]},
+ {d:'conexion',t:'Tu hijo llega del colegio callado y de mal genio.',o:[
+  {v:0,t:'Le digo que cambie esa cara, que no tiene razones para estar así.'},
+  {v:2,t:'Le pregunto qué le pasó y, si no quiere hablar, lo dejo así.'},
+  {v:3,t:'Le doy espacio un rato y después busco un momento tranquilo (el carro, la hora de dormir) para preguntarle cómo está, sin presionar.'},
+  {v:1,t:'Le pregunto a otra persona de la casa si sabe qué le pasa.'}]},
+ {d:'guia',t:'Ya le pediste tres veces a tu hijo que apague la consola y no hace caso.',o:[
+  {v:2,t:'Le advierto una última vez que si no la apaga mañana no hay consola, aunque no siempre lo cumplo.'},
+  {v:0,t:'Grito, desconecto la consola de un tirón y lo castigo una semana.'},
+  {v:1,t:'Me rindo y lo dejo; estoy muy cansado para pelear.'},
+  {v:3,t:'Me acerco, le hablo de frente, le recuerdo la norma y aplico con calma la consecuencia que ya habíamos acordado.'}]},
+ {d:'conexion',t:'Tu hijo de 10 años llora desconsolado porque su equipo perdió el partido.',o:[
+  {v:1,t:'Le explico todo lo que hizo mal en el partido para que la próxima vez mejore.'},
+  {v:0,t:'Le digo que deje de llorar, que es solo un partido.'},
+  {v:2,t:'Lo abrazo y lo invito a un helado para que se le pase rápido.'},
+  {v:3,t:'Lo acompaño, le digo que es normal sentirse así y le cuento de una vez que yo también perdí. Después, si quiere, hablamos del partido.'}]},
+ {d:'ejemplo',t:'Vas manejando con tus hijos y otro carro se te atraviesa de forma peligrosa.',o:[
+  {v:0,t:'Pito, le grito un insulto y sigo de mal genio un buen rato.'},
+  {v:2,t:'Me quedo callado, aunque se nota que estoy furioso.'},
+  {v:1,t:'Murmuro una grosería entre dientes y luego sigo como si nada.'},
+  {v:3,t:'Freno, respiro y aprovecho para hablar con mis hijos de cómo se maneja la rabia.'}]},
+ {d:'equipo',t:'La mamá de tus hijos le puso a tu hijo un castigo que a ti te parece exagerado.',
+  ts:'La abuela (u otro adulto que te ayuda) le permite a tu hijo cosas que en tu casa no se permiten.',o:[
+  {v:3,t:'Lo sostengo frente a mi hijo y después, a solas, hablo con ella para que la próxima vez lo acordemos juntos.',ts:'Agradezco su ayuda y busco un momento a solas para ponernos de acuerdo en dos o tres normas básicas.'},
+  {v:0,t:'Delante del niño le digo que no es para tanto y le levanto el castigo.',ts:'Le reclamo delante de mi hijo.'},
+  {v:2,t:'Lo sostengo, pero no vuelvo a tocar el tema con ella.',ts:'Le digo a mi hijo que en mi casa las reglas son otras, sin hablarlo con ella.'},
+  {v:1,t:'No digo nada, pero después le doy un permiso a escondidas.',ts:'Me aguanto y no digo nada, aunque me molesta mucho.'}]},
+ {d:'guia',t:'Tu hija adolescente te pide permiso para ir a una fiesta que te genera dudas.',o:[
+  {v:0,t:'No, y punto. No hay nada que hablar.'},
+  {v:3,t:'Le pregunto los detalles, pongo condiciones claras (hora, transporte, contacto) y decido según la confianza que se ha ganado.'},
+  {v:1,t:'Le digo que le pregunte a otra persona de la casa; que decidan ellos.'},
+  {v:2,t:'Le digo que sí, pero que me llame cada hora.'}]},
+ {d:'cuidado',t:'Tuviste un día pesado en el trabajo. Llegas a la casa y hay ruido, desorden y los niños están peleando.',o:[
+  {v:1,t:'Me encierro en el cuarto con el celular hasta que se calmen.'},
+  {v:3,t:'Aviso que necesito cinco minutos, me cambio o respiro, y después entro a poner orden con calma.'},
+  {v:0,t:'Exploto y grito para que todos se callen.'},
+  {v:2,t:'Entro a poner orden de una vez, con un tono más duro del que quisiera.'}]}
+];
+
+/* ---------- los cinco niveles ---------- */
+var NIVELES=[
+ {id:'pausa',min:0,n:'Papá en pausa',
+  lema:'Hoy la vida te tiene muy lejos de tus hijos. No es falta de amor: casi siempre es cansancio, trabajo o una etapa difícil.',
+  tarjeta:'Hice una pausa para mirar qué clase de papá quiero ser. Ese es el primer paso.',
+  desc:['Si este es tu resultado, respira. Casi ningún papá llega aquí por no querer a sus hijos. Llegamos por jornadas largas, por deudas, por una separación, por problemas de salud o simplemente porque nadie nos enseñó cómo se hace. El solo hecho de haber respondido con honestidad ya dice mucho de ti.','Hoy tus hijos probablemente te sienten cerca en lo práctico (los sostienes, te preocupas por ellos), pero lejos en lo cotidiano: en la conversación, en el juego, en saber qué les pasa. Y tú probablemente te sientes con poca energía para cambiarlo.','La buena noticia es que en este nivel los cambios pequeños se notan muchísimo. No necesitas volverte otro papá. Necesitas volver a aparecer: diez minutos de atención completa al día y cuidar un poco tu propia energía cambian el ambiente de la casa en pocas semanas.'],
+  sienten:'«Sé que mi papá trabaja mucho por nosotros. Me gustaría que tuviera más tiempo para mí.»'},
+ {id:'intermitente',min:35,n:'Papá intermitente',
+  lema:'Hay momentos en que estás de verdad, y tus hijos los atesoran. El reto es que dejen de depender del día.',
+  tarjeta:'Tengo momentos de presencia real con mis hijos y estoy aprendiendo a multiplicarlos.',
+  desc:['Tu presencia va y viene. Hay días o fines de semana en que estás de verdad: juegas, conversas, te ríes con ellos. Y hay temporadas en las que el trabajo, el cansancio o el celular se llevan casi todo.','Probablemente ya sabes qué funciona con tus hijos, pero no siempre tienes la energía o el espacio para hacerlo. Tus hijos lo notan: a veces te buscan y a veces aprenden a no esperar.','Tu siguiente paso es convertir esos buenos momentos en rituales: un día fijo, una hora fija, una costumbre que no dependa de cómo te fue en el trabajo. La constancia vale más que la intensidad.'],
+  sienten:'«Cuando mi papá está, es lo máximo. Pero no sé muy bien cuándo va a estar.»'},
+ {id:'camino',min:50,n:'Papá en camino',
+  lema:'Ya tienes una base sólida. Te faltan algunos ajustes para que tu presencia sea constante y completa.',
+  tarjeta:'Estoy construyendo, día a día, la relación que quiero con mis hijos.',
+  desc:['Estás bastante involucrado en la vida de tus hijos. Te importa, apareces y has construido buenos hábitos. Pero hay una o dos áreas que se te quedan cortas y hacen que tu presencia suba y baje.','Es el nivel de muchos papás comprometidos que sienten que podrían dar más, pero no saben bien dónde. La respuesta casi nunca es más horas: es más intención en las áreas más bajas de tu mapa.','Revisa tus dos áreas más bajas. Ahí está tu mayor oportunidad, y con acciones pequeñas vas a notar la diferencia en pocas semanas.'],
+  sienten:'«Mi papá está pendiente de mí. A veces quisiera que me entendiera un poco más.»'},
+ {id:'presente',min:65,n:'Papá presente',
+  lema:'Tus hijos saben que estás. Te ven, te buscan y saben que pueden contar contigo.',
+  tarjeta:'Mis hijos saben que estoy: me ven, me buscan y cuentan conmigo.',
+  desc:['Tienes una presencia que muchos hijos quisieran. Pasas tiempo de calidad con los tuyos, acompañas sus emociones, pones límites y das ejemplo. Probablemente tus hijos te ven como alguien confiable y cercano.','Tu reto ya no es aprender a estar, sino sostenerlo: que una temporada de más trabajo, una crisis o el paso a la adolescencia no te aleje. Las etapas cambian y lo que hoy funciona habrá que ajustarlo.','Desde aquí puedes apuntar a algo más grande: ser para tus hijos el adulto al que acuden cuando algo grave les pase, y ayudar a otros papás a estar más presentes.'],
+  sienten:'«Puedo contar con mi papá. Sé que le importo.»'},
+ {id:'huella',min:80,n:'Papá que deja huella',
+  lema:'Tu presencia es de las que se recuerdan toda la vida. Estás formando a tus hijos con tu tiempo, tu cariño y tu ejemplo.',
+  tarjeta:'Estoy dejando en mis hijos una huella de tiempo, cariño y ejemplo.',
+  desc:['Tu resultado está entre los más altos. Estás de verdad: con tiempo, con conexión, con límites claros, con ejemplo, en equipo y cuidándote para poder dar. Esa combinación es poco común y tiene un efecto enorme en cómo crecen tus hijos.','Lo que te diferencia no es que nunca falles, sino que has armado una forma de vivir donde tus hijos tienen un lugar central y donde tú también te cuidas.','Tu reto es no volverte exigente contigo mismo hasta el agotamiento y seguir ajustándote a cada etapa. Tu experiencia puede servirles a otros papás: compártela.'],
+  sienten:'«Mi papá es mi lugar seguro. Quiero ser como él.»'}
+];
+function nivelDe(p){var n=NIVELES[0];NIVELES.forEach(function(x){if(p>=x.min)n=x});return n}
+
+/* ---------- lo que necesita cada edad de su papá ---------- */
+var EDAD_GUIA={
+ e0:{n:'Si tienes hijos de 0 a 5 años',clave:'Cuerpo, juego y rutina',txt:'En esta etapa el vínculo se construye con el cuerpo: cargarlo, bañarlo, jugar en el piso, dormirlo. No es «cosa de mamá»: los niños cuyo papá participa en el cuidado diario desde pequeños se sienten más seguros y exploran con más confianza.',
+  tips:['Asume una rutina completa tú solo: el baño, la comida o la hora de dormir.','Juega en el piso a lo que él quiera, 15 minutos al día.','El juego brusco y divertido es valioso, con una regla: se para cuando alguien dice «pare».','Pantallas al mínimo, también las tuyas cuando estás con él.']},
+ e6:{n:'Si tienes hijos de 6 a 11 años',clave:'Compañero de aventuras',txt:'Tu hijo está descubriendo qué sabe hacer y dónde encaja. Te necesita como entrenador y compañero: alguien que le enseñe, lo anime y le tenga paciencia. Es la mejor edad para construir la confianza que vas a necesitar en la adolescencia.',
+  tips:['Enséñale algo que tú sabes hacer: montar bicicleta, cocinar, arreglar algo.','Ve a sus partidos, presentaciones y reuniones del colegio.','Construye ya el hábito de contarse el día antes de dormir.','Conoce a sus amigos y a los papás de sus amigos.']},
+ e12:{n:'Si tienes hijos de 12 a 17 años',clave:'Presencia sin invasión',txt:'Tu hijo necesita separarse un poco de ti para descubrir quién es, y a la vez te necesita más que nunca. Es normal que hable menos y discuta más. Tu papel pasa de director a consejero, sin soltar los límites de seguridad.',
+  tips:['Las mejores conversaciones pasan en el carro, en una comida o tarde en la noche: aprovéchalas.','Habla menos y escucha más; pregunta antes de opinar.','Negocia lo negociable (horarios, ropa, planes) y sostén lo innegociable (seguridad, respeto, alcohol, drogas).','No te tomes personal su distancia: es parte de la etapa. Sigue apareciendo.']},
+ e18:{n:'Si tienes hijos de 18 años o más',clave:'De papá a aliado',txt:'La relación se vuelve entre adultos. Tu influencia ya no viene de las normas, sino del vínculo que construiste y del ejemplo que sigues dando.',
+  tips:['Aconseja cuando te pidan consejo; en lo demás, pregunta antes de opinar.','Apoya sin rescatar: dejar que asuman sus decisiones es respetarlos.','Si hay algo de su infancia por lo que crees que debes pedir perdón, hazlo. Nunca es tarde.','Invítalos a planes de adultos: un almuerzo, un viaje corto, una conversación larga.']}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',mama:'',edades:[]};
+var R={};   // 'i0'..'i35' → 1..5 ; 's0'..'s7' → índice de opción
+var paso=0,N1=ITEMS.length,N2=ESCENARIOS.length,TOTAL=N1+N2;
+var CLAVE='hostify_papa_presente_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function solo(){return persona.mama==='solo'}
+
+function pintarChips(){
+  $('mamas').innerHTML=MAMAS.map(function(m){return '<button type="button" class="chip'+(persona.mama===m.id?' on':'')+'" onclick="mama(\''+m.id+'\')">'+m.n+'</button>'}).join('');
+  $('edades').innerHTML=EDADES.map(function(e){return '<button type="button" class="chip'+(persona.edades.indexOf(e.id)>=0?' on':'')+'" onclick="edad(\''+e.id+'\')">'+e.n+'</button>'}).join('');
+}
+function mama(id){persona.mama=id;pintarChips()}
+function edad(id){var i=persona.edades.indexOf(id);if(i>=0)persona.edades.splice(i,1);else persona.edades.push(id);pintarChips()}
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;if(!persona.edades)persona.edades=[];R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim();
+  if(!persona.mama){$('avisoIntro').textContent='Cuéntanos tu situación con la mamá de tus hijos. Así adaptamos algunas preguntas.';return}
+  if(!persona.edades.length){$('avisoIntro').textContent='Marca al menos una edad de tus hijos.';return}
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function textoItem(it){return solo()&&it.o?it.o:it.t}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Tu día a día';
+    var it=ITEMS[ORDEN_ITEMS[paso]];
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Piensa en las últimas semanas. No hay respuestas buenas ni malas: entre más honesta sea tu respuesta, más útil será tu resultado.</p>':'')+'<div class="preg">'+esc(textoItem(it))+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var si=paso-N1,sc=ESCENARIOS[si];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(si===0?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que sabes que deberías hacer. Nadie te está mirando.</p>':'')+'<div class="preg">'+esc(solo()&&sc.ts?sc.ts:sc.t)+'</div><div class="opciones">'+
+      sc.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(solo()&&o.ts?o.ts:o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function promedio(o){var s=0;ORDEN_DIM.forEach(function(d){s+=o[d]});return Math.round(s/ORDEN_DIM.length)}
+function calcular(){
+  var suma={},n={},sit={},nsit={};ORDEN_DIM.forEach(function(d){suma[d]=0;n[d]=0;sit[d]=0;nsit[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v;n[it.d]++});
+  ESCENARIOS.forEach(function(sc,i){var o=sc.o[R['s'+i]];nsit[sc.d]++;sit[sc.d]+=o?o.v:1.5});
+  var pObs={},pSit={},pct={};
+  ORDEN_DIM.forEach(function(d){
+    pObs[d]=Math.round((suma[d]-n[d])/(4*n[d])*100);
+    pSit[d]=Math.round(sit[d]/(3*nsit[d])*100);
+    pct[d]=Math.round(pObs[d]*.75+pSit[d]*.25);
+  });
+  var orden=ORDEN_DIM.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]});
+  var bajas=ORDEN_DIM.slice().sort(function(a,b){return pct[a]-pct[b]||pObs[a]-pObs[b]}).slice(0,2);
+  var indice=promedio(pct),iObs=promedio(pObs),iSit=promedio(pSit);
+  var brecha=ORDEN_DIM.slice().sort(function(a,b){return Math.abs(pSit[b]-pObs[b])-Math.abs(pSit[a]-pObs[a])})[0];
+  return {pct:pct,pObs:pObs,pSit:pSit,orden:orden,top:orden[0],bajas:bajas,indice:indice,iObs:iObs,iSit:iSit,nivel:nivelDe(indice),nObs:nivelDe(iObs),nSit:nivelDe(iSit),brecha:brecha};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En desarrollo'}:{k:'p',n:'Por fortalecer'})}
+
+function patrones(p){
+  var out=[],eq=dim('equipo').n.toLowerCase();
+  if(p.cuidado<45&&p.tiempo>=60)out.push(['Das todo, pero te estás vaciando','Le pones tiempo y ganas a tus hijos, pero tu propio tanque está en reserva. Ese ritmo no dura. Cuidarte no le quita a tu familia: es lo que te permite seguir dando.']);
+  if(p.cuidado<45&&p.tiempo<45)out.push(['El trabajo se lleva lo mejor de ti','Llegas a la casa con lo que sobra del día, y queda poco para tus hijos. Antes de exigirte más tiempo, protege tu energía: un ritual de llegada y mejor sueño pueden cambiar mucho.']);
+  if(p.guia>=65&&p.conexion<50)out.push(['Mucha norma, poca conversación','Tus hijos saben qué esperas de ellos, pero quizá les cuesta contarte lo que les pasa. Sumar conexión no le quita autoridad a tu palabra: hace que se reciba mejor.']);
+  if(p.conexion>=65&&p.guia<50)out.push(['El papá parcero','Tus hijos te quieren y te buscan, pero los límites se te quedan cortos. Ser firme no te va a quitar su cariño: les va a dar la seguridad de saber dónde está el borde.']);
+  if(p.ejemplo<50&&p.guia>=60)out.push(['Pides lo que no muestras','Tienes claras las normas, pero tus hijos ven diferencias entre lo que pides y lo que haces. Empezar tú primero es la forma más rápida de que te crean.']);
+  if(p.equipo<45)out.push(solo()?['Criando sin red','Estás cargando la crianza casi sin apoyo. Nadie está hecho para eso. Construir una red, aunque sea pequeña, es una de las mejores cosas que puedes hacer por tus hijos y por ti.']:['Dos capitanes en un mismo barco','Con la mamá de tus hijos no siempre reman para el mismo lado. Tus hijos lo sienten. Un acuerdo pequeño en tres normas y no desautorizarse delante de ellos cambia mucho el ambiente.']);
+  if(p.tiempo>=70&&p.conexion>=70)out.push(['Un refugio para tus hijos','Estás y te conectas. Eso te convierte en el adulto al que tus hijos van a acudir cuando algo grave les pase. Es uno de los mayores factores de protección. Cuídalo en cada etapa.']);
+  if(p.equipo>=70&&p.guia>=65)out.push(['Un equipo que da seguridad','Tus hijos ven adultos que se ponen de acuerdo y sostienen los límites juntos. Eso les da un piso firme. Sigue cuidando el '+eq+'.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function guiaDim(id,k){
+  var d=dim(id);
+  return '<div class="guia"><div class="ceja">Prioridad '+k+'</div><h3>'+esc(d.n)+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h3>Qué hacer esta semana</h3><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h3>Evita</h3><p>'+esc(d.evita)+'</p>'+
+   '<div class="libro"><i>📖</i><div><b>'+esc(d.libro.t)+'</b> · '+esc(d.libro.a)+'<br><span class="suave">'+esc(d.libro.d)+'</span></div></div></div>';
+}
+
+function terminar(){
+  var c=calcular(),nv=c.nivel,top=dim(c.top);
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var b1=dim(c.bajas[0]),b2=dim(c.bajas[1]);
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', así':'Así')+' estás como papá</div><h2>'+esc(nv.n)+'</h2>'+
+     '<p class="lema">'+esc(nv.lema)+'</p>'+
+     '<div class="indice"><b>'+c.indice+'</b><span>de 100 · índice de presencia</span></div>'+
+     '<div class="escalera">'+NIVELES.map(function(x){return '<div class="'+(x.id===nv.id?'on':'')+'">'+esc(x.n)+'</div>'}).join('')+'</div></div>';
+
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+esc(nv.n)+'</h2>'+nv.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="cita">Lo que probablemente sienten tus hijos: '+esc(nv.sienten)+'</div>'+
+     '<p>Tu área más fuerte es <b>'+esc(top.n.toLowerCase())+'</b> y las que más te piden atención hoy son <b>'+esc(b1.n.toLowerCase())+'</b> y <b>'+esc(b2.n.toLowerCase())+'</b>. Ahí está tu mayor oportunidad.</p></div>';
+
+  // mapa de áreas
+  h+='<div class="card"><div class="ceja">Tu mapa de presencia</div><h2>Las 6 áreas de tu paternidad</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Combina lo que dices de tu día a día (75 %) con lo que elegiste en las situaciones (25 %). Por encima de 70 es una fortaleza; por debajo de 45, un área para trabajar ya.</p>';
+  ORDEN_DIM.forEach(function(id){var p=c.pct[id],b=banda(p),d=dim(id);
+    h+='<div class="dim"><div class="cab"><b>'+esc(d.n)+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+d.c+'"></span></div></div>'});
+  h+='</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  h+='<div class="card"><div class="ceja">Tus fortalezas</div><h2>'+(fuertes.length?'Lo que ya les estás dando':'Por dónde empezar a construir')+'</h2>';
+  if(fuertes.length){
+    h+=fuertes.map(function(id){var d=dim(id);return '<div class="fuerte"><b>'+esc(d.fuerte)+' · '+c.pct[id]+'</b>'+esc(d.mide)+'</div>'}).join('')+
+       '<p class="suave">Apóyate en '+(fuertes.length>1?'estas fortalezas':'esta fortaleza')+' para trabajar lo demás. Lo que ya te sale bien en un área se puede llevar a otra.</p>';
+  }else{
+    h+='<div class="fuerte"><b>'+esc(top.n)+' · tu punto de partida</b>Es tu área más alta hoy ('+c.pct[c.top]+'). Todavía no es una fortaleza, pero es la base más firme que tienes para empezar.</div>'+
+       '<p class="suave">Haber respondido 44 preguntas con honestidad sobre tu paternidad ya dice algo: te importa estar. Eso es lo que hace que los cambios funcionen.</p>';
+  }
+  h+='</div>';
+
+  var pat=patrones(c.pct);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  // contraste
+  var gap=c.iSit-c.iObs,mismo=c.nObs.id===c.nSit.id,br=dim(c.brecha),dg=c.pSit[c.brecha]-c.pObs[c.brecha];
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(mismo?'Lo que dices y lo que eliges coinciden':(gap<0?'Cuando la situación aprieta, te cuesta más':'Cuando la situación aprieta, respondes mejor de lo que crees'))+'</h2>'+
+     '<div class="contraste"><div><small>En tu día a día</small><strong>'+esc(c.nObs.n)+' · '+c.iObs+'</strong></div><div><small>En las situaciones reales</small><strong>'+esc(c.nSit.n)+' · '+c.iSit+'</strong></div></div>';
+  if(mismo)h+='<p>Lo que contaste de tu día a día y lo que elegiste en situaciones concretas apuntan al mismo nivel. Tu foto es consistente: puedes confiar en este resultado.</p>';
+  else if(gap<0)h+='<p>Cuando describes tu día a día sales mejor que cuando te pones en situaciones concretas. Es muy común: sabemos cómo queremos ser, pero en el momento (el cansancio, la rabia, la prisa) gana la reacción. Por eso tu plan empieza por acciones pequeñas que se vuelven costumbre, no por exigirte más fuerza de voluntad.</p>';
+  else h+='<p>En las situaciones concretas elegiste respuestas más presentes que las que describe tu día a día. Sabes qué hacer cuando importa; lo que falta es que se vuelva rutina y no dependa de que te acuerdes. Tu plan de 21 días está pensado para eso.</p>';
+  if(Math.abs(dg)>=20)h+='<p class="suave">La mayor diferencia está en <b>'+esc(br.n.toLowerCase())+'</b>: '+(dg<0?'en tu día a día te ves bien, pero en la situación concreta te costó más.':'en la situación concreta respondiste mejor de lo que describe tu rutina.')+'</p>';
+  h+='</div>';
+
+  // guía práctica
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos áreas para fortalecer</h2><p>Escogimos las dos áreas más bajas de tu mapa. No intentes todo a la vez: escoge una acción de cada una y empieza esta semana.</p>'+guiaDim(c.bajas[0],1)+guiaDim(c.bajas[1],2)+'</div>';
+
+  // frases para los hijos
+  var fr=[];[c.bajas[0],c.bajas[1]].forEach(function(id){var d=dim(id);d.frases.forEach(function(f){fr.push([f,d.n])})});
+  fr.push(['«No tienes que ganarte mi cariño. Ya lo tienes.»','Para cualquier día']);
+  fr.push(['«¿Hay algo que te haya dolido de mí y no me hayas dicho?»','Para cuando quieras reparar']);
+  h+='<div class="card"><div class="ceja">Frases para usar con tus hijos</div><h2>Lo que puedes decirles esta semana</h2><p>A muchos papás no nos enseñaron las palabras. Aquí tienes algunas para empezar; dilas con tu propio estilo, mirándolos a los ojos.</p>'+
+     fr.map(function(x){return '<div class="frase"><small>'+esc(x[1])+'</small>'+esc(x[0])+'</div>'}).join('')+'</div>';
+
+  // plan 21 días
+  var dias=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  function semana(t,sub,retos){return '<div class="semana"><h3>'+esc(t)+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>'+dias[i]+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Cuéntales a tus hijos qué estás trabajando como papá y por qué.','Pregúntale a cada hijo: «¿qué hago yo que te hace sentir querido?».','Escoge la acción de la semana 1 que mejor funcionó y vuélvela fija.','Escoge la acción de la semana 2 que mejor funcionó y vuélvela fija.','Plan de papá e hijo (o hija), solo los dos, aunque sea un helado.','Escríbele a cada hijo una carta corta con lo que ves de bueno en él.','Vuelve a mirar tu mapa: ¿qué cambió en tu casa en estas tres semanas?'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción de papá por día</h2><p>La presencia se construye con gestos pequeños y repetidos, no con propósitos gigantes. Imprime esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+b1.n,b1.mide,b1.retos)+semana('Semana 2 · '+b2.n,b2.mide,b2.retos)+semana('Semana 3 · Volverlo costumbre','Juntar lo aprendido en rituales que se queden en tu familia.',integra)+'</div>';
+
+  // edades
+  var edadesSel=EDADES.filter(function(x){return persona.edades.indexOf(x.id)>=0});
+  if(edadesSel.length){
+    h+='<div class="card"><div class="ceja">Según la etapa de tus hijos</div><h2>Lo que más necesitan de su papá ahora</h2>';
+    edadesSel.forEach(function(x){var g=EDAD_GUIA[x.id];
+      h+='<div class="edad"><b>'+esc(g.n)+' · '+esc(g.clave)+'</b><p style="margin-top:.4rem">'+esc(g.txt)+'</p><ul class="lista" style="margin-top:.5rem">'+g.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'});
+    h+='</div>';
+  }
+
+  // biblioteca
+  var orden=c.bajas.concat(ORDEN_DIM.filter(function(d){return c.bajas.indexOf(d)<0}));
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir creciendo como papá</h2><p class="suave">Ordenados según tu mapa: primero los de tus áreas más bajas.</p>'+
+     orden.map(function(id){var d=dim(id),l=d.libro;return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(d.n)+' · '+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Ser papá se aprende</h2>'+
+     '<p>Ningún resultado de este test te define. Es una foto de las últimas semanas, no una sentencia. La presencia cambia con el trabajo, la salud y las etapas de la vida y, sobre todo, con las decisiones pequeñas de cada día. Por eso se puede construir.</p>'+
+     '<p>Muchos de nosotros estamos aprendiendo a ser el papá que no tuvimos. Si eres tu caso, lo que estás haciendo vale el doble.</p>'+
+     '<div class="nota"><b>Importante:</b> este test no es un diagnóstico. Si sientes que el estrés o el agotamiento te sobrepasan, si hay violencia en tu casa, si el trago o alguna sustancia se está volviendo un escape, o si notas en tus hijos tristeza, aislamiento o cambios bruscos que te preocupan, busca acompañamiento profesional. Pedir ayuda también es ser un buen papá.</div></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu nivel de presencia y tus fortalezas como papá. Solo muestra lo bueno; tus áreas por trabajar se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  return 'Papá presente (Hostify Tests): '+c.nivel.n+' · '+c.indice+'/100.\n'+ORDEN_DIM.map(function(id){return dim(id).n+': '+c.pct[id]}).join(' · ');
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: nada por encima de y=218 ni por debajo de H−400.
+   Solo muestra fortalezas reales (60 o más). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',S='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,fam){x.font=(peso||400)+' '+px+'px '+(fam||F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,nv=c.nivel;
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#10140c');g.addColorStop(.55,'#222d19');g.addColorStop(1,'#3a4b2a');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,640);r.addColorStop(0,'rgba(217,142,63,.55)');r.addColorStop(1,'rgba(217,142,63,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#D98E3F';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#cfd3c6';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=330;fuente(38,800);espacio(6);x.fillStyle='#D98E3F';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'PAPÁ PRESENTE').slice(0,40),M,y);
+
+  espacio(-1);var tm=130,ls;fuente(tm,700,S);ls=lineas(nv.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,700,S);ls=lineas(nv.n,ancho)}
+  x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+
+  espacio(0);fuente(44,400);x.fillStyle='#dde1d4';y+=20;
+  lineas(nv.tarjeta,ancho).slice(0,3).forEach(function(l){y+=56;x.fillText(l,M,y)});
+
+  y+=50;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  if(fuertes.length){
+    y+=76;fuente(34,800);espacio(6);x.fillStyle='#D98E3F';x.fillText('MIS FORTALEZAS COMO PAPÁ',M,y);espacio(0);
+    fuertes.forEach(function(id){var p=c.pct[id],d=dim(id);y+=72;
+      fuente(48,700);x.fillStyle='#fff';x.fillText(d.corto,M,y);
+      fuente(48,300);x.textAlign='right';x.fillStyle='#dde1d4';x.fillText(String(p),W-M,y);x.textAlign='left';
+      y+=22;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+      x.fillStyle=d.c;redondo(M,y,Math.max(20,ancho*p/100),16,8);x.fill();
+      y+=50;fuente(36,400);x.fillStyle='#a9b09c';x.fillText(d.fuerte,M,y);
+    });
+  }else{
+    y+=84;fuente(34,800);espacio(6);x.fillStyle='#D98E3F';x.fillText('MI PRÓXIMO PASO',M,y);espacio(0);
+    fuente(46,600);x.fillStyle='#fff';
+    lineas('21 días para estar más presente con mis hijos, una acción pequeña cada día.',ancho).slice(0,3).forEach(function(l){y+=64;x.fillText(l,M,y)});
+  }
+
+  var BOX=170,by=Math.min(H-400-BOX,y+60);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,BOX,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Y tú, qué tan presente estás?',M+48,by+74);
+  fuente(36,600);x.fillStyle='#D98E3F';x.fillText('Descúbrelo en '+SITIO,M+48,by+128);
+  window._tarjetaLayout={contenidoFin:y,cajaInicio:by,cajaFin:by+BOX};
+  return cv;
+}
+function nombreArchivo(){return 'papa-presente.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Así estoy como papá. ¿Y tú? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',mama:'',edades:[]};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

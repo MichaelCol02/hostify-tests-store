@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>El temperamento de tu hijo · Hostify Tests</title>
+<style>
+:root{--tinta:#1a1424;--suave:#655f70;--tenue:#8a8494;--marca:#6E4BB0;--marca2:#4E3285;--marcasuave:#F1ECFA;--acento:#F2A93B;--acentosuave:#FDF3E2;
+ --fondo:#f6f4f8;--linea:#e8e4ee;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;--azul:#3a6ea5;--azulsuave:#eaf1f9;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:radial-gradient(circle at 90% 110%,rgba(242,169,59,.45),rgba(242,169,59,0) 45%),linear-gradient(135deg,#120d1c 0%,#241838 55%,#45306e 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#cfc9da;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p{color:#cfc9da;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a9a2b6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfbfd;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca2);color:#fff;border-color:var(--marca2)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.nota{background:var(--acentosuave);border-radius:14px;padding:.8rem 1rem;font-size:.9rem;margin-top:.9rem}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#1a1228,#3a2760);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--acento);opacity:.35;filter:blur(50px)}
+.res-hero .ceja{color:var(--acento)}
+.res-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.3rem}
+.res-hero .lema{color:#ddd6e8;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.rasgo{padding:.9rem 0;border-bottom:1px dashed var(--linea)}
+.rasgo:last-child{border-bottom:0}
+.rasgo .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.35rem}
+.rasgo .cab b{font-weight:700}
+.polos{display:flex;justify-content:space-between;font-size:.76rem;color:var(--tenue);margin-top:.25rem}
+.eje{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--linea),#f3f0f7 50%,var(--linea))}
+.eje:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#d9d3e2}
+.eje i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.rasgo p{font-size:.93rem;margin-top:.45rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle;background:var(--marcasuave);color:var(--marca2)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h4{font-size:1rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.edad{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Familia y paternidad</div>
+    <h1>El temperamento de <em>tu hijo</em></h1>
+    <p>Cada niño y cada niña llega al mundo con una forma propia de reaccionar. Descubre el temperamento de tu peque, sus nueve rasgos y cómo acompañarle sin pelear contra su naturaleza.</p>
+    <div class="stats">
+      <div><b>45</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>9</b><span>rasgos del temperamento</span></div>
+      <div><b>2 a 12</b><span>años</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>No se trata de cambiar su forma de ser. Se trata de entenderla.</h2>
+    <p>Los psiquiatras Alexander Thomas y Stella Chess siguieron a más de un centenar de niños desde que eran bebés hasta la adultez. Encontraron que cada niño nace con un temperamento: nueve rasgos que marcan cómo se mueve, cómo reacciona a lo nuevo, con qué fuerza siente y qué tanto le afecta el mundo de afuera. Y descubrieron algo más importante: lo que más cuenta no es el temperamento en sí, sino qué tan bien encaja con la forma en que se le cría.</p>
+    <p>Este test lo respondes tú, pensando en <b>uno de tus hijos o hijas, de 2 a 12 años</b>. Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>36 afirmaciones</b> sobre lo que ves en su día a día.</li>
+      <li><b>9 situaciones reales</b> en las que eliges lo que más se parece a su reacción.</li>
+    </ul>
+    <div class="nota"><b>Importante:</b> esto no es un diagnóstico. No detecta TDAH, autismo, ansiedad ni ninguna otra condición clínica. Describe rasgos normales del temperamento para que puedas acompañar mejor. Si algo de tu hijo o hija te preocupa, consulta con pediatría o con psicología infantil.</div>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Nombre de tu hijo o hija</label>
+      <input type="text" id="nombre" placeholder="Solo el primer nombre, o como le dicen en casa" autocomplete="off">
+    </div>
+    <div class="campo">
+      <span class="lab">Edad</span>
+      <div class="chips" id="edades"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Si tienes varios hijos, responde pensando en uno solo. Cada temperamento merece su propia lectura.</p>
+    <p class="suave" style="font-size:.86rem">Las respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en el modelo de temperamento de Alexander Thomas y Stella Chess (Estudio Longitudinal de Nueva York). Preguntas e interpretación propias de Hostify. Herramienta de orientación para papás y mamás, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   EL TEMPERAMENTO DE TU HIJO · Hostify Tests
+   Lo responde el papá o la mamá pensando en un hijo o hija de 2 a 12 años.
+   Dos fuentes que se contrastan:
+   1) 36 afirmaciones 1–5 (4 por rasgo, algunas al revés): lo que ve a diario.
+   2) 9 situaciones con 4 opciones (una por rasgo, valores 0/33/67/100).
+   Cada rasgo va de 0 a 100. Puntaje final: 75 % afirmaciones + 25 % situación.
+   Perfiles de Thomas y Chess: flexible («fácil»), observador («lento para
+   entrar en calor»), intenso («difícil») y mixto.
+   Lenguaje neutro: los textos usan el nombre ({n}) y nunca adjetivos con
+   género para referirse al niño o niña.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var EDADES=[{id:'e2',n:'2 a 4 años'},{id:'e5',n:'5 a 7 años'},{id:'e8',n:'8 a 12 años'}];
+var ORDEN_R=['act','rit','ace','ada','int','hum','per','dis','sen'];
+var SITIO='hostifycol.netlify.app';
+
+/* ---------- los nueve rasgos ---------- */
+var RASGO={
+ act:{n:'Nivel de actividad',corto:'Actividad',c:'#E0703A',b:'Calma',a:'Movimiento',
+  que:'Cuánto se mueve su cuerpo a lo largo del día.',
+  lect:{b:'{n} disfruta las actividades quietas y puede concentrarse sin necesidad de moverse. Le ayuda que le invites a moverse con juegos, sin presión.',
+   m:'{n} alterna bien entre momentos de movimiento y momentos de calma, según el ambiente.',
+   a:'{n} necesita moverse para estar bien. Su cuerpo pide acción, y los ratos largos sin moverse le cuestan de verdad, no por desobediencia.'},
+  fuerte:{b:'Calma para concentrarse',a:'Energía para explorar'}},
+ rit:{n:'Ritmo',corto:'Ritmo',c:'#3a6ea5',b:'Variable',a:'Predecible',
+  que:'Qué tan regulares son su sueño, su hambre y su cansancio.',
+  lect:{b:'Los ritmos de {n} cambian de un día a otro: el sueño, el hambre y el cansancio no siguen un reloj fijo. Las rutinas de afuera le ayudan a ordenar lo que su cuerpo no ordena por sí mismo.',
+   m:'Los ritmos de {n} son bastante regulares, con variaciones normales cuando cambia la rutina.',
+   a:'El cuerpo de {n} funciona casi como un reloj: el sueño, el hambre y el cansancio llegan a horas predecibles. Esto facilita mucho la vida diaria, aunque los cambios de horario le pueden afectar más.'},
+  fuerte:{b:'Se acomoda a horarios distintos',a:'Ritmos como un reloj'}},
+ ace:{n:'Acercamiento a lo nuevo',corto:'Acercamiento',c:'#2f9e6b',b:'Observa primero',a:'Se lanza',
+  que:'Su primera reacción ante personas, lugares, comidas o actividades nuevas.',
+  lect:{b:'{n} observa antes de lanzarse. Ante lo nuevo, su primera reacción es tomar distancia, y necesita tiempo para entrar en confianza. Es prudencia, no un defecto.',
+   m:'{n} se acerca a lo nuevo con algo de cautela al principio, pero se suelta en poco tiempo.',
+   a:'{n} se lanza a lo nuevo con curiosidad: personas, comidas, juegos y lugares. Su reto puede ser medir el riesgo antes de actuar.'},
+  fuerte:{b:'Observa antes de actuar',a:'Se lanza a lo nuevo'}},
+ ada:{n:'Adaptabilidad',corto:'Adaptabilidad',c:'#1f9aa8',b:'Le toma tiempo',a:'Fluye rápido',
+  que:'Qué tan rápido se acomoda después de un cambio.',
+  lect:{b:'A {n} los cambios le cuestan: pasar de una actividad a otra, un plan cancelado o una rutina nueva le piden tiempo y energía. Los avisos y la anticipación son sus mejores aliados.',
+   m:'{n} se adapta a los cambios con un periodo corto de ajuste.',
+   a:'{n} se acomoda rápido a los cambios. Puede pasar de un plan a otro sin mucho drama, y eso facilita llevarle a cualquier parte.'},
+  fuerte:{b:'Fiel a sus rutinas',a:'Fluye con los cambios'}},
+ int:{n:'Intensidad',corto:'Intensidad',c:'#d6402b',b:'Reacciones suaves',a:'Reacciones fuertes',
+  que:'La fuerza con que expresa lo que siente, sea alegría o molestia.',
+  lect:{b:'{n} expresa lo que siente con suavidad. Esto trae calma a la casa, pero también puede hacer que su malestar pase desapercibido: a veces hay que preguntar.',
+   m:'{n} expresa sus emociones con una fuerza moderada, acorde con lo que le pasa.',
+   a:'{n} siente todo en grande y lo muestra: celebra con todo el cuerpo y protesta con la misma fuerza. Su emoción no es exageración; es su volumen natural.'},
+  fuerte:{b:'Reacciona con calma',a:'Vive todo con pasión'}},
+ hum:{n:'Humor',corto:'Humor',c:'#c98512',b:'Exigente',a:'Alegre',
+  que:'El ánimo de fondo con el que vive sus días.',
+  lect:{b:'El ánimo de base de {n} tiende a lo crítico: nota primero lo que falta o lo que salió mal. No es infelicidad; muchas veces es una mente exigente que necesita aprender a ver también lo bueno.',
+   m:'El ánimo de {n} se mueve entre la alegría y la queja según lo que le pase, sin inclinarse mucho a ningún lado.',
+   a:'El ánimo de base de {n} es alegre y positivo. Sonríe con facilidad y encuentra el lado bueno de las cosas.'},
+  fuerte:{b:'Mirada crítica y exigente',a:'Alegría contagiosa'}},
+ per:{n:'Persistencia',corto:'Persistencia',c:'#6E4BB0',b:'Suelta rápido',a:'No se rinde',
+  que:'Cuánto sostiene un esfuerzo o un deseo, aunque haya obstáculos.',
+  lect:{b:'{n} suelta rápido lo que le cuesta y pasa a otra cosa. Esto le da flexibilidad, pero puede necesitar ayuda para tolerar la frustración y terminar lo que empieza.',
+   m:'{n} persiste en lo que le interesa y suelta lo que no, en un equilibrio razonable.',
+   a:'{n} no se rinde fácil: sostiene un esfuerzo por mucho tiempo y también insiste en lo que quiere. La misma fuerza que le da constancia puede volverse terquedad cuando hay que parar.'},
+  fuerte:{b:'Sabe soltar y cambiar de plan',a:'Constancia que no se rinde'}},
+ dis:{n:'Distractibilidad',corto:'Distracción',c:'#8a5cc2',b:'Foco firme',a:'Lo nota todo',
+  que:'Qué tanto los estímulos de afuera le sacan de lo que está haciendo.',
+  lect:{b:'{n} se mantiene en lo suyo aunque haya ruido alrededor. Su foco es firme, aunque a veces cueste sacarle de lo que está haciendo.',
+   m:'{n} se distrae en la medida esperada para su edad.',
+   a:'{n} lo nota todo: un ruido, alguien que pasa, una luz. Eso le da una percepción muy fina, pero también le saca de lo que está haciendo. Necesita ambientes con pocos estímulos para concentrarse.'},
+  fuerte:{b:'Foco a prueba de ruido',a:'Atención que lo capta todo'}},
+ sen:{n:'Sensibilidad sensorial',corto:'Sensibilidad',c:'#e5466f',b:'Resistente',a:'Muy sensible',
+  que:'Qué tan fuerte percibe sonidos, texturas, luces, sabores y olores (lo que Thomas y Chess llamaron umbral de respuesta).',
+  lect:{b:'{n} tolera bien el ruido, las texturas y los cambios sensoriales. Esto le da resistencia, aunque a veces puede no notar señales de su propio cuerpo, como el frío o un golpe.',
+   m:'{n} percibe los estímulos de forma promedio: algunas cosas le molestan, la mayoría no.',
+   a:'{n} percibe el mundo con el volumen alto: ruidos, etiquetas, texturas, olores y luces le llegan con más fuerza que a otras personas. No es exageración; su sistema nervioso registra más.'},
+  fuerte:{b:'Resistente al ruido y al caos',a:'Sensibilidad fina'}}
+};
+
+/* ---------- parte 1: afirmaciones (r = se puntúa al revés) ---------- */
+var ITEMS=[
+ {r:'act',t:'{n} prefiere juegos de correr, saltar o trepar a los juegos quietos.'},
+ {r:'act',t:'En la mesa o en el carro, {n} se mueve, cambia de posición o se para muchas veces.'},
+ {r:'act',inv:1,t:'{n} puede pasar un buen rato en una actividad tranquila, como armar algo o mirar un libro, sin necesidad de moverse.'},
+ {r:'act',t:'Al final del día, {n} todavía tiene energía de sobra cuando el resto de la casa ya no da más.'},
+ {r:'rit',t:'{n} se duerme y se despierta más o menos a la misma hora casi todos los días.'},
+ {r:'rit',t:'El hambre de {n} llega a horas predecibles.'},
+ {r:'rit',inv:1,t:'Es difícil saber si {n} va a dormir bien o mal una noche cualquiera.'},
+ {r:'rit',inv:1,t:'Los hábitos de {n} (cuánto come, cuándo le da sueño, cuándo se cansa) cambian mucho de un día a otro.'},
+ {r:'ace',t:'Ante un niño o un adulto que no conoce, {n} se acerca y habla sin mucha demora.'},
+ {r:'ace',inv:1,t:'En un lugar nuevo, {n} se queda cerca de ti y observa un buen rato antes de soltarse.'},
+ {r:'ace',t:'{n} quiere probar las comidas, los juegos o las actividades nuevas apenas se las ofrecen.'},
+ {r:'ace',inv:1,t:'La primera reacción de {n} ante algo desconocido es decir que no.'},
+ {r:'ada',t:'Cuando los planes cambian a última hora, {n} se acomoda sin mucho problema.'},
+ {r:'ada',inv:1,t:'Después de un cambio grande (casa, colegio, profesor, la llegada de un bebé), a {n} le toma semanas volver a su normalidad.'},
+ {r:'ada',t:'Si al principio {n} rechaza algo nuevo, en pocos días ya lo acepta.'},
+ {r:'ada',inv:1,t:'Pasar de una actividad a otra (dejar el juego para bañarse, salir del parque) le cuesta mucho a {n}.'},
+ {r:'int',t:'Cuando {n} siente alegría, se nota en todo su cuerpo: grita, salta, celebra en grande.'},
+ {r:'int',t:'Cuando algo le molesta, {n} llora o protesta con mucha fuerza.'},
+ {r:'int',inv:1,t:'Incluso cuando algo no le gusta, {n} lo expresa con calma y en voz baja.'},
+ {r:'int',t:'Las emociones de {n}, buenas o malas, se sienten en toda la casa.'},
+ {r:'hum',t:'{n} se despierta de buen ánimo la mayoría de los días.'},
+ {r:'hum',inv:1,t:'{n} tiende a fijarse en lo que salió mal más que en lo que salió bien.'},
+ {r:'hum',t:'{n} sonríe, se ríe y hace bromas con facilidad.'},
+ {r:'hum',inv:1,t:'Aun en días sin problemas, {n} se queja o protesta con frecuencia.'},
+ {r:'per',t:'Cuando algo le cuesta, como armar un rompecabezas o aprender un truco, {n} sigue intentándolo.'},
+ {r:'per',t:'{n} puede concentrarse mucho rato en algo que le interesa.'},
+ {r:'per',inv:1,t:'Si algo no le sale a la primera, {n} lo deja y busca otra cosa.'},
+ {r:'per',t:'Cuando {n} quiere algo, insiste una y otra vez aunque le digas que no.'},
+ {r:'dis',t:'Un ruido, una persona que pasa o una pantalla encendida sacan a {n} de lo que está haciendo.'},
+ {r:'dis',t:'Cuando le das una instrucción, {n} se engancha con otra cosa antes de cumplirla.'},
+ {r:'dis',inv:1,t:'{n} sigue en lo suyo aunque a su alrededor haya ruido o movimiento.'},
+ {r:'dis',t:'Cuando {n} está en un mal momento, es fácil llevar su atención hacia otra cosa.'},
+ {r:'sen',t:'A {n} le molestan las etiquetas de la ropa, ciertas texturas o las medias mal puestas.'},
+ {r:'sen',t:'{n} reacciona a ruidos, luces u olores que otras personas de la casa ni notan.'},
+ {r:'sen',inv:1,t:'{n} come casi de todo sin fijarse mucho en texturas o sabores.'},
+ {r:'sen',t:'{n} nota cambios pequeños: un corte de pelo, un mueble movido, un sabor distinto en la comida.'}
+];
+/* Orden de presentación intercalado: nunca dos seguidas del mismo rasgo. */
+var ORDEN_ITEMS=(function(){var o=[];for(var k=0;k<4;k++)for(var j=0;j<9;j++)o.push(j*4+k);return o})();
+
+/* ---------- parte 2: situaciones (v = valor en el rasgo, 0 a 100) ---------- */
+var SIT=[
+ {r:'act',t:'Un domingo en la tarde, sin planes y sin pantallas. Lo más probable es que {n}…',o:[
+  {v:67,t:'Busque juego activo casi todo el tiempo, con pausas cortas.'},
+  {v:0,t:'Se acomode con algo tranquilo: colorear, armar, mirar libros.'},
+  {v:100,t:'Pase en movimiento casi toda la tarde: correr, trepar, saltar en la cama.'},
+  {v:33,t:'Alterne un rato tranquilo con un rato de juego activo.'}]},
+ {r:'rit',t:'Es un sábado sin horarios. A la hora de dormir, {n}…',o:[
+  {v:33,t:'Depende: a veces cae temprano y a veces no tiene nada de sueño.'},
+  {v:100,t:'Le da sueño a la hora de siempre, casi como un reloj.'},
+  {v:0,t:'Nunca se sabe: su sueño cambia mucho de una noche a otra.'},
+  {v:67,t:'Se duerme un poco más tarde, pero cerca de su hora.'}]},
+ {r:'ace',t:'Llegan a una fiesta infantil donde {n} no conoce a nadie.',o:[
+  {v:67,t:'Mira un rato desde tu lado y luego se suma al juego.'},
+  {v:0,t:'Pide irse o no se despega de ti en toda la fiesta.'},
+  {v:100,t:'En pocos minutos ya está jugando con otros niños.'},
+  {v:33,t:'Pasa buena parte de la fiesta a tu lado y se suma apenas al final.'}]},
+ {r:'ada',t:'Le cuentas a {n} que el paseo del fin de semana se canceló y que harán otro plan.',o:[
+  {v:100,t:'Se entusiasma rápido con el nuevo plan.'},
+  {v:33,t:'Le cuesta: pregunta por el paseo y anda de mal genio buena parte del día.'},
+  {v:67,t:'Se queja un momento y luego se acomoda.'},
+  {v:0,t:'Le dura mucho: llanto, protesta, y vuelve al tema durante días.'}]},
+ {r:'int',t:'Alguien daña algo que {n} construyó con mucho esfuerzo. Su reacción más probable es…',o:[
+  {v:67,t:'Llora o protesta fuerte, pero se calma pronto.'},
+  {v:0,t:'Se le nota la molestia, pero apenas dice algo.'},
+  {v:100,t:'Explota: grita, llora con todo el cuerpo y cuesta mucho calmarle.'},
+  {v:33,t:'Dice con firmeza que eso no le gustó.'}]},
+ {r:'hum',t:'Al recoger a {n} después del colegio o de una actividad, lo más común es que…',o:[
+  {v:33,t:'Llegue con quejas o con cara de pocos amigos, aunque el día haya sido normal.'},
+  {v:100,t:'Llegue contando lo bueno del día, con buen ánimo.'},
+  {v:0,t:'Casi siempre llegue de mal genio o quejándose de algo.'},
+  {v:67,t:'Llegue con un ánimo neutro y se vaya alegrando.'}]},
+ {r:'per',t:'{n} está armando algo difícil (un rompecabezas, una torre, una tarea) y no le sale.',o:[
+  {v:67,t:'Sigue intentando un buen rato, con alguna pausa.'},
+  {v:0,t:'Lo deja enseguida y busca otra cosa.'},
+  {v:100,t:'No para hasta que le sale, aunque se frustre y ya sea hora de hacer otra cosa.'},
+  {v:33,t:'Lo intenta un par de veces y te pide ayuda para terminarlo.'}]},
+ {r:'dis',t:'Le pides a {n} que vaya al cuarto por sus zapatos.',o:[
+  {v:33,t:'Vuelve con los zapatos, pero después de detenerse en algo por el camino.'},
+  {v:100,t:'Llega al cuarto y ya olvidó a qué iba.'},
+  {v:0,t:'Va directo y vuelve con los zapatos.'},
+  {v:67,t:'Se queda jugando con algo y hay que recordárselo.'}]},
+ {r:'sen',t:'Le compras a {n} ropa nueva de una tela distinta a la que usa siempre.',o:[
+  {v:67,t:'Se queja de que pica o aprieta y prefiere no usarla.'},
+  {v:0,t:'Se la pone y ni lo nota.'},
+  {v:100,t:'Se la quita de inmediato: esa sensación le resulta insoportable.'},
+  {v:33,t:'Comenta algo de la tela, pero la usa.'}]}
+];
+
+/* ---------- los perfiles ---------- */
+var PERFIL={
+ F:{n:'Temperamento flexible',clasico:'Lo que Thomas y Chess llamaron «niño fácil»',
+  lema:'Fluye con los cambios, se acerca a lo nuevo y casi siempre encuentra el lado bueno.',
+  tarjeta:'Fluye con los cambios y encuentra el lado bueno de las cosas.',
+  desc:['{n} tiene lo que Alexander Thomas y Stella Chess llamaron un temperamento «fácil», y que aquí preferimos llamar flexible. Sus ritmos suelen ser predecibles, se acerca a lo nuevo con curiosidad, se adapta a los cambios sin mucho drama y su ánimo de base es positivo. En su estudio, cerca de 4 de cada 10 niños tenían este perfil.',
+   'Esto no significa que no tenga días malos ni que no necesite nada. Significa que su forma natural de estar en el mundo le facilita encajar en casi cualquier ambiente: el colegio, las visitas, los viajes. Para ti, la crianza se siente más liviana, y eso es un regalo que vale la pena disfrutar sin culpa.',
+   'El cuidado con este temperamento es sutil: como casi nunca protesta, sus necesidades pueden pasar desapercibidas. Los niños flexibles a veces se acomodan a todo, incluso a lo que no les gusta, y aprenden a no pedir. Tu tarea es mirar más allá de su buena cara.'],
+  siente:'«Me gusta probar cosas y casi todo me parece bien. A veces no digo lo que me molesta para no causar problemas.»',
+  fortalezas:['Se adapta a cambios de rutina, de lugar y de personas.','Su buen ánimo contagia a quienes le rodean.','Suele hacer amigos y confiar en los adultos con facilidad.','Recupera la calma rápido después de un mal momento.'],
+  necesita:['Que le preguntes de verdad cómo está, aunque parezca que todo va bien.','Permiso para decir que algo no le gusta.','Tiempo a solas contigo: quien no reclama también necesita atención.','Retos a su medida, para que su facilidad no se vuelva comodidad.'],
+  frases:['«Me encanta lo fácil que haces amigos. ¿Hubo algo que hoy no te gustó?»','«Puedes decirme que algo no te gusta. No me voy a enojar.»','«Gracias por adaptarte al cambio de plan. Sé que no era lo que esperabas.»','«Hoy escoges tú.»'],
+  cuidado:'Que su flexibilidad haga que siempre sea quien cede: con hermanos, primos o amigos más intensos. Asegúrate de que también le toque escoger.'},
+ O:{n:'Temperamento observador',clasico:'Lo que Thomas y Chess llamaron «lento para entrar en calor»',
+  lema:'Mira antes de lanzarse, necesita su tiempo y, cuando entra en confianza, se entrega por completo.',
+  tarjeta:'Mira antes de lanzarse y, cuando confía, se entrega por completo.',
+  desc:['{n} tiene un temperamento observador. Thomas y Chess lo llamaron «lento para entrar en calor»: ante lo nuevo, su primera reacción es detenerse, mirar y tomar distancia. Sus reacciones suelen ser suaves, no explosivas, y necesita más tiempo que otros para entrar en confianza con personas, lugares o comidas nuevas. Cerca de 15 de cada 100 niños tienen este perfil.',
+   'Lo más importante que puedes saber: no es una timidez que haya que corregir ni falta de carácter. Es una forma prudente de procesar el mundo. Cuando se le da tiempo, sin presión, {n} casi siempre termina participando, y muchas veces con más profundidad que quien se lanzó de primeras.',
+   'El riesgo está en el afán de los adultos: empujar, comparar («mira a tu primo, ya está jugando») o hablar en su nombre para salir del momento incómodo. Eso suele aumentar la resistencia. Lo que más le ayuda es anticipar, acompañar y esperar.'],
+  siente:'«Cuando todo es nuevo, prefiero mirar primero. Si me apuras, me cierro. Si me esperas, me abro.»',
+  fortalezas:['Prudencia: piensa antes de actuar y corre menos riesgos innecesarios.','Observa detalles que otros pasan por alto.','Cuando confía en alguien, crea vínculos profundos y leales.','Una vez que algo le gusta, suele mantenerse en ello.'],
+  necesita:['Saber con anticipación qué va a pasar y quién va a estar.','Tiempo para mirar antes de participar, sin que nadie le apure.','Una persona de confianza a su lado en los primeros minutos.','Que reconozcas sus pasos pequeños, no solo el resultado final.'],
+  frases:['«Puedes mirar un rato. Cuando quieras, entramos juntos.»','«Ayer te costó y hoy lo intentaste. Eso es valentía.»','«No tienes que saludar de beso. Puedes decir hola con la mano.»','«Me gusta cómo te fijas en todo antes de decidir.»'],
+  cuidado:'Ponerle la etiqueta de «tímido» o «tímida» delante de otros. Las etiquetas se vuelven identidad. Mejor: «le gusta conocer a la gente con calma».'},
+ I:{n:'Temperamento intenso',clasico:'Lo que Thomas y Chess llamaron «niño difícil»; hoy se habla de temperamento intenso o de carácter fuerte',
+  lema:'Siente todo en grande: la alegría, la rabia y el amor. Tiene una fuerza enorme que necesita cauce.',
+  tarjeta:'Siente todo en grande y tiene una fuerza enorme para lo que ama.',
+  desc:['{n} tiene un temperamento intenso. Thomas y Chess lo llamaron «difícil», una palabra que hoy se evita porque lo difícil no es el niño o la niña, sino el encaje con lo que se le pide. Sus reacciones son fuertes, sus ritmos pueden ser irregulares, los cambios le cuestan y su ánimo puede inclinarse hacia la protesta. Cerca de 1 de cada 10 niños tiene este perfil.',
+   'Criar un temperamento así cansa, y es probable que a veces te preguntes qué estás haciendo mal. La respuesta suele ser: nada. Hay quienes nacen con el volumen más alto. Thomas y Chess encontraron que, cuando los adultos entienden el temperamento y no lo toman como algo personal, estos niños crecen tan bien como cualquiera.',
+   'La misma intensidad que hoy agota es la que, bien encauzada, se convierte en pasión, liderazgo, energía para defender lo justo y capacidad de entregarse a lo que ama. Tu tarea no es apagarla, sino enseñarle a manejar el volumen.'],
+  siente:'«Lo que siento es enorme y a veces me gana. No quiero portarme mal; es que todavía no sé frenar.»',
+  fortalezas:['Pasión: cuando algo le gusta, se entrega del todo.','Energía y determinación para lo que se propone.','Expresa lo que siente: nunca tienes que adivinar.','Sentido de justicia y capacidad de liderazgo en potencia.'],
+  necesita:['Un adulto que mantenga la calma cuando llega su tormenta.','Rutinas predecibles y avisos antes de cada cambio.','Límites firmes, pocos y claros, sostenidos sin gritos.','Saber que le quieres igual después de cada explosión.'],
+  frases:['«Estoy aquí. Tu rabia no me asusta. Vamos a esperar a que pase.»','«Sientes las cosas muy fuerte. Eso no es malo; vamos a aprender a manejarlo.»','«Te quiero incluso en tus peores momentos.»','«Esa fuerza que tienes va a mover montañas.»'],
+  cuidado:'Entrar en la lucha de poder: gritar más fuerte, castigar en caliente o ceder para que pare. Las dos cosas enseñan que la explosión funciona.'},
+ M:{n:'Temperamento mixto',clasico:'Thomas y Chess encontraron que cerca de 35 de cada 100 niños no encajan en un solo perfil',
+  lema:'No cabe en una sola casilla: combina rasgos de varios perfiles en una mezcla muy suya.',
+  tarjeta:'Una mezcla propia que no cabe en una sola casilla.',
+  desc:['{n} tiene un temperamento mixto. En el estudio de Thomas y Chess, más de un tercio de los niños no encajaba de lleno en ningún perfil: tenían algunos rasgos fáciles, otros más intensos y otros que pedían tiempo. Eso no es indefinición; es una combinación única.',
+   'Por eso, en su caso, la etiqueta dice poco y los rasgos dicen mucho. Mira con calma su mapa de nueve rasgos: ahí verás en qué momentos fluye y en cuáles se le complica. Es probable que haya situaciones donde parece tener todo bajo control y otras donde se desborda.',
+   'La clave con un temperamento mixto es dejar de esperar una sola respuesta para todo. Lo que funciona a la hora de dormir puede no servir en una fiesta. Tu ventaja: ya tienes un mapa para saber qué rasgo está en juego en cada momento.'],
+  siente:'«A veces todo me resulta fácil y otras veces no sé por qué me cuesta tanto.»',
+  fortalezas:['Flexibilidad en algunas áreas que equilibra los retos de otras.','Recursos variados para adaptarse a distintos ambientes.','Una personalidad con matices, difícil de encasillar.','Cada rasgo fuerte puede apoyar a uno más débil.'],
+  necesita:['Que leas cada situación según el rasgo que está en juego.','Paciencia con sus contrastes: no es incoherencia, es su mezcla.','Estrategias distintas para momentos distintos.','Que le ayudes a conocerse: «esto te cuesta, y esto otro te sale muy bien».'],
+  frases:['«Hoy te costó y ayer no. Pasa; vamos a ver qué fue distinto.»','«Te conozco: cuando hay mucho ruido, necesitas una pausa.»','«Me gusta que no seas igual a nadie.»','«Cuéntame qué te ayudó hoy.»'],
+  cuidado:'Leer sus días difíciles como capricho porque «otras veces sí puede». Cada contexto pone en juego rasgos distintos.'}
+};
+
+/* ---------- guías para los rasgos más retadores ---------- */
+var RETO={
+ act:{r:'act',tit:'Su energía en movimiento',
+  que:'El cuerpo de {n} pide movimiento todo el día. Cuando se le exige quietud por mucho tiempo (en la mesa, en el carro, en una ceremonia o en clase), esa energía se acumula y sale como inquietud, desorden o mal genio.',
+  necesita:'No necesita menos energía, sino más lugares y momentos para gastarla bien, y pausas de movimiento antes de pedirle quietud.',
+  practicas:['Programa movimiento fuerte antes de los momentos quietos: 15 minutos de parque antes de las tareas o de una visita.','Divide las tareas largas en bloques cortos con pausas activas: saltos, un mandado, subir y bajar escaleras.','Dale permisos de movimiento en lugares quietos: apretar una pelota, llevar algo, ayudar a repartir.','Asegura al menos una hora diaria de juego físico libre, ojalá al aire libre.'],
+  frases:['«Tu cuerpo tiene mucha energía. Vamos a buscarle un lugar.»','«Primero corremos, después nos sentamos.»','«Me encanta tu energía. Ahora necesito que la guardes cinco minutos.»'],
+  evita:'Usar el recreo o el deporte como castigo. Quitarle movimiento a quien lo necesita empeora justo lo que quieres mejorar.',
+  alerta:'Mucha actividad no es sinónimo de TDAH, y este test no lo diagnostica. Si además hay dificultades serias en el colegio y en casa durante varios meses, consulta con pediatría o psicología infantil.',
+  libro:{t:'Balanced and Barefoot',a:'Angela J. Hanscom',d:'Una terapeuta ocupacional explica por qué el juego libre y el movimiento al aire libre son clave para la atención y la calma de los niños.'},
+  retos:['Anota en qué momentos del día su energía se desborda más.','Antes de la tarea, 15 minutos de juego físico.','Inventa con {n} una pausa activa de un minuto para usar en casa.','Dale una tarea con movimiento: llevar, repartir, ordenar.','Salida al parque o a caminar, sin pantallas.','Jueguen a las estatuas o al semáforo: moverse y frenar a la señal.','Pregúntale qué juego de movimiento le gustaría hacer contigo.']},
+ rit:{r:'rit',tit:'Ritmos que cambian cada día',
+  que:'El reloj interno de {n} no es muy regular. Un día tiene sueño temprano y otro no tiene sueño a medianoche; un día devora y otro apenas come. No es capricho: su cuerpo no marca el paso por sí mismo, y la falta de ritmo puede traducirse en cansancio, irritabilidad y peleas a la hora de dormir o de comer.',
+  necesita:'Un ritmo externo que le ayude a ordenar el interno: rutinas fijas, sin pelear contra su cuerpo.',
+  practicas:['Fija una hora para acostarse y otra para levantarse, también los fines de semana, con máximo una hora de diferencia.','Crea un ritual de noche igual cada día: baño, pijama, cuento, luz baja.','Ofrece comidas y meriendas a horas fijas, aunque coma poco; no le obligues a terminar.','Apaga las pantallas al menos una hora antes de dormir.'],
+  frases:['«No tienes que dormirte ya. Solo vamos a descansar en la cama.»','«Es la hora de comer. Si no tienes hambre, igual nos sentamos juntos.»','«Mañana nos levantamos a la misma hora, aunque sea sábado.»'],
+  evita:'Convertir la comida o el sueño en una pelea de poder. Ofrece la estructura y deja que su cuerpo se ajuste poco a poco.',
+  libro:{t:'Healthy Sleep Habits, Happy Child',a:'Marc Weissbluth',d:'Un pediatra especialista en sueño explica cómo crear rutinas de descanso según la edad.'},
+  retos:['Durante tres días, anota a qué hora le da sueño y hambre.','Define con quien más cuida a {n} una hora fija para dormir.','Empieza el ritual de noche: los mismos pasos, en el mismo orden.','Apaga las pantallas una hora antes de dormir.','Ofrece las comidas a horas fijas, sin obligar.','Mantén la hora de levantarse durante el fin de semana.','Revisa tus notas: ¿cambió algo en su sueño o en su ánimo?']},
+ ace:{r:'ace',tit:'Lo nuevo le pide tiempo',
+  que:'Ante personas, lugares, comidas o actividades nuevas, la primera respuesta de {n} es retirarse: decir que no, esconderse detrás de ti o quedarse mirando. Si se le presiona, la resistencia crece; si se le da tiempo, casi siempre termina acercándose.',
+  necesita:'Anticipación, compañía en los primeros minutos y la certeza de que no le vas a obligar ni a exponer.',
+  practicas:['Anticipa lo nuevo: cuéntale antes quién va a estar, qué van a hacer y cuánto va a durar; si se puede, muéstrale fotos del lugar.','Llega temprano a fiestas y lugares nuevos, cuando hay menos gente.','Ofrece las comidas nuevas muchas veces y en porciones mínimas, al lado de una que ya conoce.','Acompáñale los primeros minutos y retírate poco a poco, avisando.'],
+  frases:['«Puedes mirar primero. Yo me quedo contigo.»','«No tienes que probarlo hoy. Solo déjalo en tu plato.»','«Me di cuenta de que hoy te acercaste un poquito más. Eso cuenta.»'],
+  evita:'Exponer o comparar: «saluda, no seas así», «mira a tu primo». Hablar de su timidez delante de otros la refuerza.',
+  libro:{t:'Quiet Power: The Secret Strengths of Introverted Kids',a:'Susan Cain',d:'Sobre los niños que prefieren observar antes de actuar y cómo ayudarles a brillar sin forzarles a ser quienes no son.'},
+  retos:['Piensa en la próxima situación nueva y cuéntale a {n} cómo será.','Practiquen en casa con un juego de roles: saludar, pedir algo, presentarse.','Ofrece una comida nueva en una porción mínima, sin presión.','Llega temprano a un plan y quédate a su lado los primeros minutos.','Invita a un solo amigo o amiga a casa: terreno conocido, persona nueva.','Celebra un paso pequeño que dio hacia algo nuevo.','Pregúntale: «¿qué te ayuda cuando algo es nuevo?».']},
+ ada:{r:'ada',tit:'Los cambios le cuestan',
+  que:'Para {n}, cambiar de actividad, de plan o de rutina tiene un costo alto. Dejar el juego para bañarse, salir del parque o enterarse de que el plan cambió puede desatar protestas o un mal genio que dura. No es que no quiera obedecer: su cerebro necesita más tiempo para soltar una cosa y tomar otra.',
+  necesita:'Avisos con tiempo, transiciones con pasos claros y la mayor previsibilidad posible.',
+  practicas:['Avisa antes de cada cambio: «en cinco minutos nos vamos», y otra vez a los dos minutos.','Usa un reloj visual o un temporizador para que vea el tiempo que queda.','Haz un tablero de la rutina con dibujos o fotos para que sepa qué viene después.','Cuando un plan cambie, explícale el nuevo plan con detalle antes de moverse.'],
+  frases:['«En cinco minutos terminamos. ¿Qué quieres hacer en esos cinco minutos?»','«Sé que no esperabas este cambio. Es normal que te moleste.»','«Primero terminamos esto, y después sigue aquello.»'],
+  evita:'Cambiar de actividad sin aviso o arrancarle del juego de un momento a otro. Cada transición brusca suma tensión para la siguiente.',
+  libro:{t:'El cerebro del niño',a:'Daniel J. Siegel y Tina Payne Bryson',d:'Doce estrategias para acompañar el desarrollo del cerebro infantil, muy útiles para las transiciones y los momentos de bloqueo.'},
+  retos:['Identifica las tres transiciones del día que más le cuestan.','Usa el aviso de cinco minutos en todas las transiciones de hoy.','Arma con {n} un tablero de rutina con dibujos.','Usa un temporizador para terminar un juego.','Si algo cambia, explícalo con calma y con detalle.','Prepara el lunes desde el domingo: ropa, maleta y horario.','Reconoce una transición que salió bien: «saliste del parque sin pelear».']},
+ int:{r:'int',tit:'Emociones a todo volumen',
+  que:'Las emociones de {n} llegan con fuerza: una alegría que se oye en toda la casa y una rabia o un llanto que parecen desproporcionados. Durante una crisis, la parte de su cerebro que razona está desconectada; por eso los sermones y las amenazas en ese momento no sirven.',
+  necesita:'Un adulto que no se contagie de su tormenta, que le ayude a nombrar lo que siente y que le enseñe, en calma, a bajar el volumen.',
+  practicas:['Durante la crisis, menos palabras: acompaña, protege y espera. Lo que hay que enseñar se habla después.','Ponle nombre a sus emociones en momentos de calma, con un termómetro de colores del 1 al 5.','Crea con {n} un rincón de calma con cojines, un peluche, agua y un dibujo de respiraciones.','Practiquen juntos respiraciones divertidas: inflar un globo imaginario, soplar una vela.'],
+  frases:['«Estás con mucha rabia. Aquí estoy. No me voy a ir.»','«Tu rabia está permitida. Pegar no.»','«Cuando vuelva la calma, me cuentas qué pasó.»'],
+  evita:'Responder a su intensidad con la tuya: gritar más fuerte, castigar en caliente o ceder para que pare. Las dos cosas le enseñan que la explosión funciona.',
+  libro:{t:'Raising Your Spirited Child',a:'Mary Sheedy Kurcinka',d:'El libro de referencia sobre niños intensos, persistentes y sensibles, inspirado en el trabajo de Thomas y Chess, con estrategias para cada rasgo.'},
+  retos:['Observa qué pasa justo antes de sus explosiones y anótalo.','Enséñale el termómetro de emociones del 1 al 5.','Armen juntos su rincón de calma.','En la próxima crisis, di menos de diez palabras y quédate cerca.','Practiquen la respiración del globo antes de dormir.','Después de una crisis, conversen con calma: ¿qué sentiste?, ¿qué te ayudó?','Dile a {n} algo que admiras de su intensidad.']},
+ hum:{r:'hum',tit:'Un ánimo que mira lo que falta',
+  que:'El ánimo de base de {n} se inclina a la queja, a lo que salió mal o a lo que no le gustó. Esto puede desgastar a la familia y hacer que parezca que nada le satisface. Pero el humor es un rasgo del temperamento, no un juicio sobre tu crianza.',
+  necesita:'Adultos que no se tomen su queja como algo personal, que le enseñen a notar lo bueno sin negarle lo que siente y que estén atentos por si el desánimo es algo más.',
+  practicas:['Crea un ritual para cerrar el día: una cosa buena, una cosa difícil y una cosa que espera de mañana.','Valida antes de animar: «te molestó que lloviera» antes de «pero mira el lado bueno».','Muéstrale cómo notas tú lo bueno: di en voz alta cosas pequeñas que agradeces.','Celebra con detalle sus momentos de alegría para que también se reconozca en ellos.'],
+  frases:['«Entiendo que no te gustó. ¿Hubo algo, aunque sea pequeñito, que sí?»','«Tienes buen ojo para ver lo que se puede mejorar.»','«Me gusta oírte reír. Cuéntame qué te dio risa.»'],
+  evita:'Responder con «deja de quejarte» o «nunca estás feliz». Las etiquetas negativas se vuelven profecías.',
+  alerta:'Si notas tristeza constante, pérdida de interés en lo que antes disfrutaba, cambios en el sueño o el apetito, o frases sobre no querer estar, consulta pronto con un profesional. Eso ya no es temperamento.',
+  libro:{t:'Niños optimistas',a:'Martin E. P. Seligman',d:'El padre de la psicología positiva explica cómo enseñar a los niños a interpretar lo que les pasa de forma más esperanzadora.'},
+  retos:['Empieza el ritual: una cosa buena, una difícil y una que espera de mañana.','Hoy valida cada queja antes de responder.','Di en voz alta tres cosas que agradeces del día.','Busquen juntos algo que les dé risa: un video, un juego, un chiste.','Escribe una nota con algo bueno que viste en {n} y déjala en su cama.','Empiecen un frasco de buenos momentos: cada noche, un papelito.','Lean juntos los papelitos del frasco.']},
+ perA:{r:'per',tit:'Una voluntad que no suelta',
+  que:'{n} sostiene lo que quiere con una fuerza admirable: no suelta el rompecabezas, el juego ni el «quiero». Esa persistencia es oro para aprender, pero se vuelve lucha de poder cuando hay que parar, cambiar de actividad o aceptar un no.',
+  necesita:'Límites firmes y pocos, con opciones dentro de ellos, y adultos que no entren en el pulso.',
+  practicas:['Da opciones dentro del límite: «¿te bañas antes o después de guardar los juguetes?».','Decide qué batallas valen la pena: escoge tres normas no negociables y sé flexible en lo demás.','Avisa antes de interrumpir lo que le apasiona y ofrécele guardar su proyecto para seguir después.','Di que no una vez, con calma, y no reabras la negociación si insiste.'],
+  frases:['«Me encanta que no te rindas. Ahora vamos a guardarlo para mañana.»','«La respuesta es no. Sé que no te gusta.»','«Puedes escoger: esto o aquello.»'],
+  evita:'Ceder después de mucha insistencia. Si el no se vuelve sí a la décima vez, aprende que insistir funciona, y el siguiente pulso será más largo.',
+  libro:{t:'El niño explosivo',a:'Ross W. Greene',d:'Para niños que se frustran con facilidad y se aferran a lo que quieren: cómo resolver problemas con ellos en lugar de entrar en pulsos.'},
+  retos:['Escribe tus tres normas no negociables.','Hoy ofrece dos opciones en cada momento de conflicto.','Di que no una vez a algo y sostenlo sin volver a negociar.','Cuando esté en algo que le apasiona, avisa cinco minutos antes de interrumpir.','Ayúdale a guardar un proyecto para seguir mañana.','Reconoce su constancia en algo que terminó.','Resuelvan juntos un conflicto que se repite: «¿qué se te ocurre para que esto funcione para los dos?».']},
+ perB:{r:'per',tit:'Lo difícil le hace soltar',
+  que:'Cuando algo cuesta, {n} tiende a dejarlo y buscar otra cosa. Esa capacidad de soltar le da flexibilidad, pero en lo que exige esfuerzo (aprender a leer, a montar en bicicleta, las tareas del colegio) puede necesitar ayuda para sostener un poco más.',
+  necesita:'Retos pequeños, apoyo para tolerar la frustración y elogios al esfuerzo, no a la facilidad.',
+  practicas:['Divide lo difícil en pasos muy pequeños y celebra cada uno.','Usa un temporizador: «intentémoslo cinco minutos más y después decides».','Elogia el esfuerzo y la estrategia («probaste otra forma»), no el talento («qué inteligente»).','Cuéntale cosas que a ti te costaron y cómo las lograste.'],
+  frases:['«Todavía no te sale. Todavía.»','«Probemos un ratico más y después descansamos.»','«Me fijé en lo mucho que lo intentaste.»'],
+  evita:'Terminar las cosas por {n} cuando se frustra. Rescatarle cada vez le enseña que no es capaz.',
+  libro:{t:'Mindset: la actitud del éxito',a:'Carol S. Dweck',d:'Por qué elogiar el esfuerzo y no el talento hace a los niños más persistentes ante los retos.'},
+  retos:['Escoge una tarea que suele abandonar y divídela en pasos.','Usa la palabra «todavía» cada vez que diga «no puedo».','Hoy elogia solo el esfuerzo, no el resultado.','Usa el temporizador: cinco minutos más antes de soltar.','Cuéntale algo que a ti te costó aprender.','Celebra un paso pequeño que logró sin ayuda.','Conversen: ¿qué fue lo más difícil que hizo esta semana?']},
+ dis:{r:'dis',tit:'Una atención que lo capta todo',
+  que:'{n} nota todo lo que pasa a su alrededor: un ruido, una luz, alguien que entra. Por eso le cuesta mantenerse en una tarea o seguir una instrucción de varios pasos. Es un rasgo del temperamento, con un lado bueno: también es fácil sacarle de un mal momento con otra cosa.',
+  necesita:'Ambientes con pocos estímulos, instrucciones cortas y ayudas visuales para no perder el hilo.',
+  practicas:['Da una instrucción a la vez, a su altura y mirándole a los ojos; pídele que la repita.','Prepara un lugar de tareas despejado: sin televisión, sin celular cerca y de espaldas a la puerta o la ventana.','Usa listas con dibujos para las rutinas de varios pasos, como vestirse o alistar la maleta.','Trabajen en bloques cortos según su edad, con descansos breves.'],
+  frases:['«Mírame. Una sola cosa: trae tus zapatos.»','«¿Qué es lo que vas a hacer? Dímelo tú.»','«Vamos a quitar lo que distrae y lo hacemos juntos.»'],
+  evita:'Dar órdenes desde otro cuarto o en cadena («báñate, recoge y alista la maleta»). Su atención se queda con la primera o con ninguna.',
+  alerta:'Distraerse con facilidad es un rasgo normal del temperamento, y este test no diagnostica TDAH ni ninguna otra condición. Si la distracción afecta mucho su aprendizaje, sus amistades o su seguridad durante varios meses, consulta con pediatría, neuropediatría o psicología infantil.',
+  libro:{t:'Smart but Scattered',a:'Peg Dawson y Richard Guare',d:'Cómo fortalecer las funciones ejecutivas de los niños: organización, atención, memoria de trabajo y manejo del tiempo.'},
+  retos:['Observa qué cosas de la casa le distraen más.','Hoy da todas las instrucciones de a una, a su altura.','Arma con {n} su lugar de tareas sin distracciones.','Hagan una lista con dibujos para la rutina de la mañana.','Hagan la tarea en bloques cortos con descansos.','Jueguen a «Simón dice» o a la memoria para entrenar la atención jugando.','Reconoce un momento de concentración: «te vi muy en lo tuyo».']},
+ sen:{r:'sen',tit:'Un mundo que le llega con más volumen',
+  que:'Ruidos, etiquetas, costuras, texturas de comida, olores o luces fuertes le llegan a {n} con más intensidad que a la mayoría. Lo que para otros es una molestia menor, para {n} puede ser insoportable, y eso explica muchos llantos «sin razón» en lugares llenos o a la hora de vestirse.',
+  necesita:'Que le creas cuando dice que algo le molesta, adaptaciones razonables y momentos para recargarse después de ambientes muy estimulantes.',
+  practicas:['Cree en su molestia: si dice que la media le aprieta, para su cuerpo es real.','Elige ropa sin etiquetas y telas suaves; déjale escoger entre dos opciones.','Planea pausas de calma después de fiestas, centros comerciales o días muy agitados.','Ten a mano herramientas de calma: audífonos para el ruido, su cobija o un objeto suave.'],
+  frases:['«Te creo. Para ti eso se siente muy fuerte.»','«Hay mucho ruido. ¿Quieres salir un ratico conmigo?»','«Tu cuerpo nota cosas que otros no notan. Eso también es un don.»'],
+  evita:'Decirle «estás exagerando» o «eso no molesta». Negar lo que siente le enseña a desconfiar de su cuerpo.',
+  alerta:'Si la sensibilidad es tan fuerte que le impide comer variado, vestirse o participar en actividades normales, consulta con pediatría o con terapia ocupacional.',
+  libro:{t:'El don de la sensibilidad en la infancia',a:'Elaine N. Aron',d:'Una guía para criar a niños altamente sensibles, que perciben y sienten con más intensidad que la mayoría.'},
+  retos:['Anota qué sensaciones le molestan más: ruidos, ropa, comidas, luces.','Revisa su ropa: quita etiquetas y aparta la que le incomoda.','Antes de un plan ruidoso, acuerden una señal para pedir una pausa.','Después de un día agitado, regálale media hora de calma.','Déjale escoger entre dos opciones de ropa o de comida.','Prepárale una caja de calma con objetos agradables al tacto.','Conversen: ¿qué cosas te hacen sentir bien en el cuerpo?']}
+};
+
+/* ---------- bondad de ajuste: cuando tu temperamento y el suyo chocan ---------- */
+var AJUSTE=[
+ ['Si tú vas rápido y {n} observa primero','Tu afán puede sentirse como presión. En lo nuevo, baja la velocidad; en lo conocido, deja que lleve el paso.'],
+ ['Si tú reaccionas fuerte y {n} también','Dos tormentas no se calman entre sí. Tu calma es la primera herramienta, y la que más le enseña.'],
+ ['Si tú amas el orden y {n} tiene ritmos variables','La rutina ayuda, pero la rigidez pelea con su cuerpo. Busca estructura con margen.'],
+ ['Si tú necesitas calma y {n} necesita movimiento','Busquen lugares y horarios donde su energía no choque con tu descanso, en lugar de pedirle que se apague.']
+];
+var ENCAJE=['Piensa en tu propio temperamento: ¿en qué te pareces a {n} y en qué no?','Escoge una situación diaria en la que sus temperamentos chocan y cambia una sola cosa.','Cuéntale a {n} cómo eras cuando tenías su edad.','Comparte este resultado con quienes más cuidan a {n}: pareja, abuelos o profesores.','Escribe tres cosas de su temperamento que te hacen sentir orgullo.','Hagan un plan que encaje con su temperamento: a su ritmo y a su manera.','Repasa las tres semanas: ¿qué funcionó? Quédate con dos prácticas.'];
+
+/* ---------- lo que pasa en cada edad ---------- */
+var EDAD_GUIA={
+ e2:{clave:'El temperamento en estado puro',txt:'Entre los 2 y los 4 años el temperamento se ve sin filtros: todavía no hay autocontrol que lo module. Los berrinches, la timidez fuerte o la energía sin freno son esperables. Tu calma y tus rutinas funcionan como el freno que su cerebro aún no tiene.',
+  tips:['Rutinas muy predecibles y pocas palabras.','Anticipa con cuentos o juegos lo que va a pasar.','Acompaña las emociones fuertes en lugar de razonar en medio de ellas.']},
+ e5:{clave:'Empieza a conocerse',txt:'Entre los 5 y los 7 años, su temperamento se encuentra con reglas, horarios y grupos grandes. Es el momento de ponerle palabras a cómo es: «a ti te cuestan los cambios», «tú sientes todo muy fuerte». Conocerse es el primer paso para regularse.',
+  tips:['Nómbrale sus rasgos sin juicio y con cariño.','Conversa con su profesor o profesora sobre lo que le ayuda.','Enséñale herramientas sencillas: respirar, pedir una pausa, avisar que algo le molesta.']},
+ e8:{clave:'De conocerse a manejarse',txt:'Entre los 8 y los 12 años ya puede reflexionar sobre su forma de ser y empezar a manejarla por su cuenta. Tu rol pasa de regular por {n} a enseñarle a regularse. También es la edad en que empieza a compararse: necesita saber que su temperamento no es un defecto.',
+  tips:['Pregúntale qué le ayuda cuando algo le cuesta y toma en serio sus ideas.','Ayúdale a escoger actividades que encajen con su temperamento.','Muéstrale personas admiradas que comparten sus rasgos.']}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',edad:''};
+var R={},paso=0,N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+var CLAVE='hostify_temperamento_hijo_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function nom(){return persona.nombre||'tu peque'}
+function Nom(){var n=nom();return n.charAt(0).toUpperCase()+n.slice(1)}
+function t(s){return String(s).replace(/(^|[.!?]\s+|«)\{n\}/g,function(m,p){return p+Nom()}).replace(/\{n\}/g,nom())}
+
+function pintarChips(){
+  $('edades').innerHTML=EDADES.map(function(e){return '<button type="button" class="chip'+(persona.edad===e.id?' on':'')+'" onclick="eda(\''+e.id+'\')">'+e.n+'</button>'}).join('');
+}
+function eda(id){persona.edad=id;pintarChips()}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  if(persona.nombre)persona.nombre=persona.nombre.charAt(0).toUpperCase()+persona.nombre.slice(1);
+  if(!persona.edad){$('avisoIntro').textContent='Elige la edad de tu hijo o hija.';return}
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver el resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Lo que ves en su día a día';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Piensa en cómo es en los últimos meses, no en cómo te gustaría que fuera. No hay respuestas buenas ni malas: todos los temperamentos son normales.</p>':'')+'<div class="preg">'+esc(t(ITEMS[ORDEN_ITEMS[paso]].t))+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=SIT[paso-N1];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige la opción que más se parece a lo que haría. Si dudas, piensa en lo que hace con más frecuencia.</p>':'')+'<div class="preg">'+esc(t(s.t))+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(t(o.t))+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function prom(a){var s=0;a.forEach(function(x){s+=x});return Math.round(s/a.length)}
+function indices(p){
+  return {F:prom([p.rit,p.ace,p.ada,p.hum,100-p.int]),
+          O:prom([100-p.ace,100-p.ada,100-p.int,100-p.act]),
+          I:prom([p.int,100-p.ada,100-p.rit,100-p.hum])};
+}
+function perfilDe(p){
+  var s=indices(p),o=['F','O','I'].sort(function(a,b){return s[b]-s[a]});
+  if(s[o[0]]<56)return {k:'M',s:s,cerca:o.slice(0,2)};
+  return {k:o[0],s:s,segundo:(s[o[1]]>=56&&s[o[0]]-s[o[1]]<=6)?o[1]:null};
+}
+function calcular(){
+  var suma={},pe={},sit={},pct={};ORDEN_R.forEach(function(r){suma[r]=0});
+  ITEMS.forEach(function(it,j){var v=R['i'+j]||3;suma[it.r]+=it.inv?6-v:v});
+  ORDEN_R.forEach(function(r){pe[r]=Math.round((suma[r]-4)/16*100);sit[r]=50});
+  SIT.forEach(function(s,j){var o=s.o[R['s'+j]];if(o)sit[s.r]=o.v});
+  ORDEN_R.forEach(function(r){pct[r]=Math.round(pe[r]*.75+sit[r]*.25)});
+  var perfil=perfilDe(pct),pEsc=perfilDe(pe),pSit=perfilDe(sit);
+  // los dos rasgos que más piden de ti
+  var cand=[['act',pct.act],['rit',100-pct.rit],['ace',100-pct.ace],['ada',100-pct.ada],['int',pct.int],['hum',100-pct.hum],
+    pct.per>=50?['perA',Math.round(pct.per*.9)]:['perB',100-pct.per],['dis',pct.dis],['sen',pct.sen]];
+  cand.sort(function(a,b){return b[1]-a[1]});
+  // tres rasgos más marcados: sus «superpoderes»
+  var marcados=ORDEN_R.slice().sort(function(a,b){return Math.abs(pct[b]-50)-Math.abs(pct[a]-50)}).slice(0,3);
+  var difieren=ORDEN_R.filter(function(r){return Math.abs(pe[r]-sit[r])>=45});
+  return {pct:pct,esc:pe,sit:sit,perfil:perfil,pEsc:pEsc,pSit:pSit,retos:[cand[0][0],cand[1][0]],retoMax:cand[0][1],marcados:marcados,difieren:difieren};
+}
+function polo(v){return v<40?'b':(v>60?'a':'m')}
+function fuerteDe(r,v){return RASGO[r].fuerte[v>=50?'a':'b']}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function lista(a){return '<ul class="lista">'+a.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul>'}
+function guiaReto(id,n){
+  var g=RETO[id];
+  return '<div class="guia"><div class="ceja">Área retadora '+n+' · '+RASGO[g.r].corto+'</div><h3>'+esc(g.tit)+'</h3>'+
+   '<p>'+esc(t(g.que))+'</p><p class="suave">'+esc(t(g.necesita))+'</p>'+
+   '<h4>Qué hacer en casa</h4>'+lista(g.practicas)+
+   '<h4>Frases para decirle</h4>'+g.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Evita</h4><p>'+esc(t(g.evita))+'</p>'+
+   (g.alerta?'<div class="nota">'+esc(g.alerta)+'</div>':'')+
+   '<div class="libro"><i>📖</i><div><b>'+esc(g.libro.t)+'</b> · '+esc(g.libro.a)+'<br><span class="suave">'+esc(g.libro.d)+'</span></div></div></div>';
+}
+function terminar(){
+  var c=calcular(),pf=PERFIL[c.perfil.k],edadId=persona.edad||'e5';
+  var edadN=(EDADES.filter(function(e){return e.id===edadId})[0]||{}).n||'';
+  var h='';
+
+  var sub=pf.clasico;
+  if(c.perfil.k==='M')sub+=' · con rasgos '+c.perfil.cerca.map(function(k){return {F:'flexibles',O:'observadores',I:'intensos'}[k]}).join(' e ').replace(' e o',' y o').replace(' e f',' y f');
+  else if(c.perfil.segundo)sub+=' · con rasgos del '+PERFIL[c.perfil.segundo].n.toLowerCase();
+  h+='<div class="res-hero"><div class="ceja">El temperamento de '+esc(nom())+'</div><h2>'+esc(pf.n)+'</h2>'+
+     '<p class="lema">'+esc(pf.lema)+'</p><p style="color:#b6aec4;font-size:.85rem;margin-top:.8rem;position:relative;z-index:1">'+esc(sub)+'</p></div>';
+
+  h+='<div class="card"><div class="ceja">Su lectura</div><h2>Así es '+esc(nom())+' por dentro</h2>'+pf.desc.map(function(x){return '<p>'+esc(t(x))+'</p>'}).join('')+
+     '<div class="cita">Lo que probablemente vive por dentro: '+esc(pf.siente)+'</div>'+
+     '<div class="grid2"><div><h3>Sus fortalezas</h3>'+lista(pf.fortalezas)+'</div><div><h3>Lo que necesita de ti</h3>'+lista(pf.necesita)+'</div></div>'+
+     '<h3>Un cuidado</h3><p>'+esc(t(pf.cuidado))+'</p></div>';
+
+  h+='<div class="card"><div class="ceja">Su mapa</div><h2>Los nueve rasgos de '+esc(nom())+'</h2><p class="suave">Ningún extremo es mejor que el otro. Cada rasgo es un continuo y cada punto tiene su fortaleza y su reto.</p>';
+  ORDEN_R.forEach(function(r){var x=RASGO[r],v=c.pct[r];
+    h+='<div class="rasgo"><div class="cab"><b>'+esc(x.n)+'</b><span class="suave" style="font-size:.85rem">'+esc(x.que.split(' (')[0])+'</span></div>'+
+       '<div class="eje"><i style="left:'+Math.max(3,Math.min(97,v))+'%;background:'+x.c+'"></i></div>'+
+       '<div class="polos"><span>'+x.b+'</span><span>'+x.a+'</span></div><p>'+esc(t(x.lect[polo(v)]))+'</p></div>'});
+  h+='</div>';
+
+  // dos fuentes
+  var mismo=c.pEsc.k===c.pSit.k;
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(mismo?'Lo que ves a diario y sus reacciones coinciden':'Su día a día y sus reacciones cuentan algo distinto')+'</h2>'+
+     '<div class="contraste"><div><small>En su día a día</small><strong>'+esc(PERFIL[c.pEsc.k].n)+'</strong></div><div><small>En las situaciones</small><strong>'+esc(PERFIL[c.pSit.k].n)+'</strong></div></div>'+
+     (mismo?'<p>Las afirmaciones sobre su rutina y las reacciones que elegiste en situaciones concretas apuntan al mismo perfil. Su temperamento se ve con claridad.</p>'
+       :'<p>Es muy común: en la rutina un rasgo pesa más, y en situaciones de tensión (un plan cancelado, una fiesta, algo que se daña) aparece otro. Las situaciones pesan menos en el resultado, pero muestran cómo reacciona cuando algo aprieta.</p>');
+  if(c.difieren.length)h+='<p class="suave">Donde más difieren las dos fuentes: '+c.difieren.map(function(r){return RASGO[r].corto.toLowerCase()}).join(', ')+'. Observa esos rasgos con atención en las próximas semanas.</p>';
+  h+='</div>';
+
+  // guías
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Las dos áreas que más piden de ti</h2><p>'+(c.retoMax<55?'Ninguna aparece como un reto grande. Estas son las dos que más atención piden hoy, para acompañarlas antes de que pesen.':'Son los rasgos de '+esc(nom())+' que más fricción suelen generar en casa. No son defectos para corregir, sino necesidades para acompañar.')+'</p>'+
+     guiaReto(c.retos[0],1)+guiaReto(c.retos[1],2)+'</div>';
+
+  // frases
+  h+='<div class="card"><div class="ceja">Para el día a día</div><h2>Frases para usar con '+esc(nom())+'</h2><p class="suave">Las palabras que oye de ti se vuelven la voz con la que se habla por dentro.</p>'+
+     pf.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+'</div>';
+
+  // bondad de ajuste
+  h+='<div class="card"><div class="ceja">Bondad de ajuste</div><h2>Cuando su temperamento y el tuyo se encuentran</h2><p>El hallazgo más importante de Thomas y Chess fue este: a los niños les va bien cuando lo que se les pide encaja con su temperamento. No se trata de que tú cambies tu forma de ser, sino de notar dónde chocan y ajustar lo que se pueda.</p>'+
+     AJUSTE.map(function(a){return '<div class="patron"><b>'+esc(t(a[0]))+'</b>'+esc(t(a[1]))+'</div>'}).join('')+'</div>';
+
+  // edad
+  var eg=EDAD_GUIA[edadId];
+  h+='<div class="card"><div class="ceja">Según su edad · '+esc(edadN)+'</div><h2>'+esc(eg.clave)+'</h2><p>'+esc(t(eg.txt))+'</p>'+lista(eg.tips)+'</div>';
+
+  // plan 21 días
+  var g1=RETO[c.retos[0]],g2=RETO[c.retos[1]],dias=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  function semana(ti,sub,r){return '<div class="semana"><h3>'+esc(ti)+'</h3><p class="suave">'+esc(sub)+'</p>'+r.map(function(x,i){return '<div class="dia"><b>'+dias[i]+'</b><span>'+esc(t(x))+'</span></div>'}).join('')+'</div>'}
+  h+='<div class="card"><div class="ceja">Plan de 21 días</div><h2>Un paso pequeño por día</h2><p>Los cambios con niños se hacen con acciones pequeñas y repetidas. Imprime esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+g1.tit,'Acompañar su primera área retadora.',g1.retos)+
+     semana('Semana 2 · '+g2.tit,'Acompañar su segunda área retadora.',g2.retos)+
+     semana('Semana 3 · Encajar','Ajustar la casa a su temperamento, y no al revés.',ENCAJE)+'</div>';
+
+  // libros
+  var libros=[{t:'Know Your Child',a:'Stella Chess y Alexander Thomas',d:'Los creadores del modelo explican a los papás los nueve rasgos del temperamento y la bondad de ajuste.'},
+   {t:'Raising Your Spirited Child',a:'Mary Sheedy Kurcinka',d:'Una guía práctica para entender y acompañar cada rasgo del temperamento, sobre todo en niños intensos.'}];
+  [g1.libro,g2.libro].forEach(function(l){if(!libros.some(function(x){return x.t===l.t}))libros.push(l)});
+  h+='<div class="card"><div class="ceja">Para seguir aprendiendo</div><h2>Biblioteca recomendada</h2>'+libros.map(function(l){return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  // cierre
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>No hay temperamentos buenos ni malos</h2><p>El temperamento es el punto de partida, no el destino. Con el tiempo, la crianza, las experiencias y la propia voluntad de '+esc(nom())+' van moldeando cómo lo expresa. Lo que no cambia es que necesita sentir que en casa se le ve y se le acepta tal como llegó.</p>'+
+     '<div class="nota"><b>Esto no es un diagnóstico.</b> Este test describe rasgos normales del temperamento. No detecta TDAH, autismo, ansiedad, depresión, trastornos del procesamiento sensorial ni ninguna otra condición. Si algo te preocupa de forma persistente, consulta con pediatría o con psicología infantil.</div>'+
+     '<div class="btns no-imprimir"><a class="btn sec" style="text-decoration:none" href="/tests/estilo-crianza" target="_top">¿Y tú? Haz «Tu estilo de crianza» →</a></div></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte el resultado</div><div class="compartir"><img id="tarjeta" alt="Resultado para compartir en Instagram">'+
+     '<div><h2>Su historia para Instagram</h2><p>Lista para subir, sin el nombre de tu peque: su temperamento y sus tres superpoderes. Ideal para que otras familias descubran el de sus hijos.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+function resumen(c){
+  return 'El temperamento de '+nom()+' (Hostify Tests): '+PERFIL[c.perfil.k].n+'.\n'+
+    ORDEN_R.map(function(r){return RASGO[r].corto+': '+c.pct[r]}).join(' · ')+'\n'+
+    'Áreas para acompañar: '+RETO[c.retos[0]].tit+' y '+RETO[c.retos[1]].tit+'.';
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920): sin el nombre ---------- */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,pf=PERFIL[c.perfil.k];
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#120d1c');g.addColorStop(.55,'#241838');g.addColorStop(1,'#45306e');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,620);r.addColorStop(0,'rgba(242,169,59,.5)');r.addColorStop(1,'rgba(242,169,59,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  x.fillStyle='#F2A93B';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#cfc9da';x.fillText('HOSTIFY TESTS',M+42,240);
+  var y=380;fuente(38,800);espacio(6);x.fillStyle='#F2A93B';x.fillText('EL TEMPERAMENTO DE MI PEQUE',M,y);
+  espacio(-2);var tm=130;fuente(tm,800);var ls=lineas(pf.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,800);ls=lineas(pf.n,ancho)}
+  x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+  espacio(0);fuente(44,400);x.fillStyle='#ddd6e8';y+=30;
+  lineas(pf.tarjeta,ancho).slice(0,3).forEach(function(l){y+=62;x.fillText(l,M,y)});
+  y+=60;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=90;fuente(34,800);espacio(6);x.fillStyle='#F2A93B';x.fillText('SUS SUPERPODERES',M,y);espacio(0);
+  c.marcados.forEach(function(id){var v=c.pct[id];y+=92;
+    fuente(50,700);x.fillStyle='#fff';x.fillText(fuerteDe(id,v),M,y);
+    y+=52;fuente(34,400);x.fillStyle='#b6aec4';x.fillText(RASGO[id].n,M,y);
+    y+=24;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,14,7);x.fill();
+    x.fillStyle=RASGO[id].c;x.beginPath();x.arc(M+ancho*Math.max(.03,Math.min(.97,v/100)),y+7,16,0,Math.PI*2);x.fill();
+    y+=10});
+  var by=Math.min(H-380,y+90);x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,170,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Cómo es el temperamento de tu peque?',M+48,by+74);
+  fuente(36,600);x.fillStyle='#F2A93B';x.fillText('Descúbrelo en '+SITIO,M+48,by+128);
+  return cv;
+}
+function nombreArchivo(){return 'temperamento-de-mi-peque.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es el temperamento de mi peque. ¿Conoces el de tus hijos? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var s=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copia el resumen:',s)})}else{prompt('Copia el resumen:',s)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',edad:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tus 5 grandes rasgos · Hostify Tests</title>
+<style>
+:root{--tinta:#14112a;--suave:#625e78;--tenue:#86829a;--marca:#5B4BB7;--marca2:#3A2F80;--marcasuave:#EEEBFA;--acento:#F28C6B;--acentosuave:#fdeee8;
+ --fondo:#f5f4f9;--linea:#e6e3f0;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#b47a0e;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#100c26 0%,#221a4f 55%,#3b2a6e 85%,#4a2a4f 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#cbc7e0;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p{color:#cbc7e0;max-width:580px}
+.puntos{display:flex;gap:.35rem;margin:.2rem 0 1rem}
+.puntos i{width:26px;height:6px;border-radius:99px;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a7a2c4}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em;color:var(--marca2)}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfbfe}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfbfe;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca2);color:#fff;border-color:var(--marca2)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--acento));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfbfe;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfbfe;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--marca2);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#100c26 0%,#2a1f5c 65%,#4a2a4f 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--acento);opacity:.38;filter:blur(50px)}
+.res-hero .ceja{color:var(--acento);position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.7rem,6vw,2.3rem);margin-bottom:.3rem;color:#fff;position:relative;z-index:1}
+.res-hero .sub{color:#b9b2ea;font-weight:600;position:relative;z-index:1;margin-bottom:.5rem}
+.res-hero .lema{color:#dcd9ec;font-size:1.05rem;max-width:580px;position:relative;z-index:1}
+.ejes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;position:relative;z-index:1}
+.ejes span{background:rgba(255,255,255,.1);border-radius:99px;padding:.3rem .85rem;font-size:.85rem}
+.ejes i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.4rem}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.rasgo{border-top:1px solid var(--linea);padding:1.1rem 0 .4rem}
+.rasgo:first-of-type{border-top:0;padding-top:.4rem}
+.rasgo .cab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.15rem}
+.rasgo .cab b{font-size:1.05rem}
+.rasgo .cab span{font-size:.86rem;font-weight:700;padding:.12rem .6rem;border-radius:99px}
+.bip{position:relative;height:10px;border-radius:99px;margin:.7rem 0 .3rem}
+.bip i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.bip:before,.bip:after{content:"";position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.9)}
+.bip:before{left:40%}.bip:after{left:60%}
+.polos{display:flex;justify-content:space-between;font-size:.78rem;color:var(--tenue)}
+.facetas{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem;margin-top:.7rem}
+.faceta{font-size:.84rem;color:var(--suave)}
+.faceta .fc{display:flex;justify-content:space-between}
+.mini{height:5px;background:var(--linea);border-radius:99px;overflow:hidden;margin-top:.2rem}
+.mini span{display:block;height:100%;border-radius:99px}
+.lectura{font-size:.95rem;margin-top:.7rem}
+.fc2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem;font-size:.9rem}
+.fc2 div{background:var(--fondo);border-radius:12px;padding:.6rem .8rem}
+.fc2 small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;color:var(--marca2)}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.ctx{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.ctx>b{display:block;margin-bottom:.3rem}
+.ctx.tuyo{background:var(--acentosuave)}
+.ctx small{font-size:.72rem;font-weight:700;color:#b4532f;text-transform:uppercase;letter-spacing:.08em;margin-left:.4rem}
+.ctx p{font-size:.95rem}
+.ctx p+p{margin-top:.5rem}
+.tabla{width:100%;border-collapse:collapse;font-size:.92rem;margin:.8rem 0}
+.tabla th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);text-align:right;font-weight:700;padding:.3rem .2rem}
+.tabla th:first-child{text-align:left}
+.tabla td{padding:.5rem .2rem;border-top:1px solid var(--linea);text-align:right}
+.tabla td:first-child{text-align:left;font-weight:600}
+.nota{background:var(--acentosuave);border-radius:16px;padding:1rem 1.1rem;margin-top:1rem;font-size:.93rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.facetas,.fc2{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia,.rasgo{break-inside:avoid}.res-hero,.bip{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Autoconocimiento</div>
+    <h1>Tus <em>5 grandes</em> rasgos</h1>
+    <div class="puntos"><i style="background:#B892E6"></i><i style="background:#5CC3DF"></i><i style="background:#F5A574"></i><i style="background:#6FD3A2"></i><i style="background:#8FB0F2"></i></div>
+    <p>Apertura, responsabilidad, extraversión, amabilidad y estabilidad emocional: el modelo de personalidad más estudiado del mundo, aplicado a tu vida real. Descubre cómo eres, cómo se nota en tu pareja, tu trabajo y tu familia, y qué equilibrar.</p>
+    <div class="stats">
+      <div><b>48</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>5 rasgos · 10 facetas</b><span>medidas</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Aquí no hay rasgos buenos ni malos.</h2>
+    <p>Cada rasgo es una línea con dos extremos, y los dos tienen fortalezas. Ser una persona reservada no es peor que ser muy sociable; ser flexible no es peor que ser muy estructurada. Lo que importa es conocer tu forma natural de ser y saber cuándo te conviene moverte hacia el otro lado.</p>
+    <p>Este test tiene dos partes que se contrastan:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>40 afirmaciones</b> sobre cómo te describes.</li>
+      <li><b>8 situaciones reales</b> en las que eliges lo que de verdad harías.</li>
+    </ul>
+    <p>Responde pensando en cómo eres <b>en general</b>, no en cómo te gustaría ser ni en un día especial.</p>
+    <p class="suave">Se basa en el modelo de los cinco grandes factores de la personalidad (Big Five u OCEAN), desarrollado por investigadores como Lewis Goldberg, Paul Costa y Robert McCrae, y en la división de cada rasgo en dos facetas propuesta por Colin DeYoung. Se inspira en el banco de ítems de dominio público IPIP. Las afirmaciones, las situaciones y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">¿Dónde quieres aplicar tu resultado? <span class="suave" style="font-weight:400">(marca todas las que apliquen)</span></span>
+      <div class="chips" id="contextos"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en el modelo de los cinco grandes factores de la personalidad (Big Five) e inspirado en el IPIP. Preguntas e interpretación propias de Hostify. Es una herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TUS 5 GRANDES RASGOS · Hostify Tests
+   Base: modelo de los cinco grandes (Big Five / OCEAN), con dos facetas
+   por rasgo (aspectos de DeYoung). Inspirado en el IPIP (dominio público);
+   todas las afirmaciones y la interpretación son propias.
+   Dos fuentes que se contrastan:
+   1) 40 afirmaciones 1–5 (qué tanto te describen) en 10 facetas, 4 por
+      faceta, 2 de ellas puntuadas al revés (20 inversas en total).
+   2) 8 situaciones con 4 opciones; cada situación toca dos rasgos y cada
+      opción aporta de 0 a 3 hacia el polo alto de cada uno.
+   Rasgo final: 75 % afirmaciones + 25 % situaciones. Ningún polo es «malo»:
+   el resultado se lee como una línea con dos extremos valiosos.
+   Todo el contenido está en este archivo; no hay servidor ni dependencias.
+   ===================================================================== */
+
+var ESCALA=[null,'Nada','Poco','En parte','Bastante','Totalmente'];
+var CONTEXTOS=[{id:'pareja',n:'Pareja'},{id:'trabajo',n:'Trabajo'},{id:'familia',n:'Familia'}];
+var SITIO='hostifycol.netlify.app';
+var ALTO=61,BAJO=39; // bandas: 0–39 un polo, 40–60 punto medio, 61–100 el otro polo
+var ORDEN_R=['apertura','responsabilidad','extraversion','amabilidad','estabilidad'];
+
+var LIBROS={
+ esencialismo:{t:'Esencialismo',a:'Greg McKeown',d:'Cómo distinguir lo vital de lo trivial y poner tu energía en pocas cosas bien hechas. Ideal para mentes con muchas ideas abiertas.'},
+ mindset:{t:'Mindset: la actitud del éxito',a:'Carol S. Dweck',d:'La diferencia entre creer que tus capacidades son fijas o que se pueden desarrollar, y por qué esa creencia cambia cómo enfrentas lo nuevo.'},
+ imperfeccion:{t:'Los dones de la imperfección',a:'Brené Brown',d:'Cómo soltar el perfeccionismo y la necesidad de control para vivir con más autenticidad y menos desgaste.'},
+ habitos:{t:'Hábitos atómicos',a:'James Clear',d:'Cómo pequeños cambios diarios construyen sistemas que se cumplen solos, sin depender de la fuerza de voluntad.'},
+ carnegie:{t:'Cómo ganar amigos e influir sobre las personas',a:'Dale Carnegie',d:'El clásico sobre interesarte de verdad por los demás: escuchar, preguntar y dejar que el otro sea protagonista.'},
+ introvertidos:{t:'El poder de los introvertidos en un mundo incapaz de callarse',a:'Susan Cain',d:'Por qué la reserva y la reflexión son fortalezas, y cómo hacerte escuchar sin dejar de ser quien eres.'},
+ nocupla:{t:'Cuando digo no, me siento culpable',a:'Manuel J. Smith',d:'Un clásico de la asertividad: técnicas concretas para defender lo que necesitas sin agresividad y sin culpa.'},
+ cnv:{t:'Comunicación no violenta',a:'Marshall B. Rosenberg',d:'Un método para decir lo que piensas y necesitas sin juzgar ni herir, y para escuchar al otro aunque no estés de acuerdo.'},
+ goleman:{t:'Inteligencia emocional',a:'Daniel Goleman',d:'Cómo reconocer y manejar tus emociones y las de los demás, y por qué eso pesa tanto como el talento.'},
+ autocompasion:{t:'Sé amable contigo mismo',a:'Kristin Neff',d:'La investigación sobre la autocompasión: tratarte con la misma comprensión que le darías a alguien que quieres, para salir más rápido de la preocupación y la autocrítica.'}
+};
+
+/* ---------- las 10 facetas ---------- */
+var FACETAS={
+ imaginacion:{n:'Imaginación y novedad',r:'apertura'},
+ curiosidad:{n:'Curiosidad intelectual',r:'apertura'},
+ orden:{n:'Orden y planeación',r:'responsabilidad'},
+ constancia:{n:'Constancia',r:'responsabilidad'},
+ entusiasmo:{n:'Entusiasmo social',r:'extraversion'},
+ iniciativa:{n:'Iniciativa y voz',r:'extraversion'},
+ compasion:{n:'Compasión',r:'amabilidad'},
+ cooperacion:{n:'Cooperación',r:'amabilidad'},
+ calma:{n:'Calma ante la tensión',r:'estabilidad'},
+ serenidad:{n:'Serenidad interior',r:'estabilidad'}
+};
+
+/* ---------- los cinco rasgos ----------
+   polo: nombre de cada punto de la línea (bajo, medio, alto).
+   izq/der: etiquetas neutras de los dos extremos. */
+var RASGOS={
+ apertura:{n:'Apertura',c:'#8A5CC2',ct:'#C3A2EC',fac:['imaginacion','curiosidad'],izq:'Lo práctico',der:'Lo nuevo',
+  mide:'Tu apetito por lo nuevo: ideas, experiencias, arte y formas distintas de ver el mundo.',
+  polo:{bajo:'Mente práctica',medio:'Mente versátil',alto:'Mente exploradora'},
+  lectura:{alto:'Te atrae lo nuevo: ideas, lugares, preguntas sin respuesta fácil. Conectas cosas que otros ven separadas y te aburre la repetición. Tu mente funciona como un laboratorio que siempre está probando algo.',
+   medio:'Combinas curiosidad con sentido práctico. Te abres a lo nuevo cuando le ves sentido y también sabes valorar lo que ya funciona. Puedes conversar tanto con quien sueña como con quien ejecuta.',
+   bajo:'Prefieres lo concreto, lo probado y lo útil. Valoras las tradiciones, las rutinas que funcionan y las ideas que se pueden aplicar mañana. Donde otros se dispersan en teorías, tú aterrizas.'},
+  fuerza:{alto:'Creatividad, visión y facilidad para aprender cosas nuevas.',medio:'Ir de la idea a la práctica sin perderte en ninguna de las dos.',bajo:'Realismo, sentido práctico y los pies en la tierra.'},
+  cuidado:{alto:'Dispersarte entre demasiadas ideas o aburrirte de lo que exige repetición.',medio:'Quedarte en la zona cómoda por no inclinarte del todo hacia ningún lado.',bajo:'Descartar ideas nuevas antes de probarlas y quedarte atrás cuando el entorno cambia.'},
+  ctx:{pareja:{alto:'Buscas una relación que no se estanque: planes nuevos, conversaciones profundas, viajes, proyectos. Si tu pareja es más de rutinas, recuerda que su estabilidad también te sostiene.',
+    medio:'Disfrutas tanto los planes de siempre como sorprender con algo distinto. Esa flexibilidad ayuda a que la relación no se vuelva ni rutina ni caos.',
+    bajo:'Das estabilidad: tus costumbres y rituales compartidos hacen que la relación se sienta como un lugar seguro. Probar de vez en cuando un plan distinto le da aire nuevo.'},
+   trabajo:{alto:'Brillas en la innovación, la estrategia y los problemas sin manual. Te cuesta más lo repetitivo: alíate con alguien que aterrice y haga seguimiento.',
+    medio:'Puedes proponer mejoras sin desordenar lo que ya funciona. Eres un buen puente entre quienes idean y quienes ejecutan.',
+    bajo:'Eres quien hace que las cosas funcionen con métodos probados. Ante un cambio, pide datos y propón probarlo en pequeño en lugar de resistirte.'},
+   familia:{alto:'Llevas a tu familia a descubrir cosas: lugares, comidas, preguntas. Cuida no menospreciar las tradiciones que para otros son importantes.',
+    medio:'Respetas las tradiciones familiares y también te animas a proponer algo nuevo. Ayudas a que convivan generaciones distintas.',
+    bajo:'Cuidas las tradiciones y los rituales que unen a la familia. Escuchar con curiosidad las ideas de los más jóvenes te acerca mucho a ellos.'}},
+  guia:{alto:{t:'Aterrizar tus ideas',i:'Tu imaginación es un regalo. Equilibrarla no es apagarla: es convertir más ideas en hechos y valorar también lo que ya funciona.',
+    practicas:['Antes de empezar algo nuevo, termina o cierra de forma consciente algo que ya tenías abierto.','Escribe tus ideas en una sola lista y escoge solo una por mes para llevarla a la práctica.','Cuando alguien defienda la forma de siempre, pregúntale qué es lo que más valora de ella antes de proponer un cambio.'],
+    frases:['«Tengo una idea; ¿me ayudas a ver cómo la aterrizamos?»','«De esto que ya funciona, ¿qué deberíamos cuidar si lo cambiamos?»','«Dejo esta idea en mi lista y por ahora termino lo que empecé.»'],
+    evita:'Abandonar proyectos cuando dejan de ser novedad, o hacer sentir a otros que sus costumbres son aburridas.',libro:'esencialismo',
+    retos:['Haz una lista de todos tus proyectos e ideas abiertos.','Escoge una sola idea y escribe su primer paso concreto.','Da ese primer paso hoy, aunque sea pequeño.','Pregúntale a alguien práctico qué debilidad le ve a tu idea, y escucha sin defenderte.','Termina una tarea repetitiva sin cambiar de actividad a la mitad.','Disfruta a propósito una rutina o tradición que sueles saltarte.','Revisa: ¿qué idea pasó esta semana de la cabeza a los hechos?']},
+   bajo:{t:'Abrirte a lo nuevo sin perder tu base',i:'Tu sentido práctico te da estabilidad. Equilibrarlo es darte permiso de probar cosas nuevas, en pequeño y sin presión, para no quedarte atrás cuando el mundo cambia.',
+    practicas:['Una vez por semana, prueba algo nuevo de bajo riesgo: una comida, una ruta, un tipo de música.','Ante una idea distinta, di primero qué le ves de bueno y después lo que no te convence.','Dedica 15 minutos a la semana a aprender sobre un tema que no tenga utilidad inmediata.'],
+    frases:['«No lo había pensado así. Cuéntame más.»','«Probémoslo en pequeño y vemos cómo nos va.»','«¿Qué es lo que te emociona de esta idea?»'],
+    evita:'Decir «eso no va a funcionar» antes de entender la propuesta, o cerrar la conversación con «siempre lo hemos hecho así».',libro:'mindset',
+    retos:['Toma una ruta distinta para llegar a un lugar de siempre.','Prueba una comida o receta que nunca hayas probado.','Escucha un pódcast o lee un artículo sobre un tema que no conozcas.','Ante una idea nueva de alguien, di primero tres cosas buenas que le ves.','Visita un lugar de tu ciudad al que nunca hayas ido.','Pregúntale a alguien muy distinto a ti cómo ve un tema que te importa.','Escribe qué aprendiste esta semana que no sabías.']}}},
+ responsabilidad:{n:'Responsabilidad',c:'#0F7C9C',ct:'#5CC3DF',fac:['orden','constancia'],izq:'Flexibilidad',der:'Estructura',
+  mide:'Cómo te organizas, cumples y sostienes el esfuerzo: orden, planeación y constancia.',
+  polo:{bajo:'Estilo flexible',medio:'Estilo equilibrado',alto:'Estilo estructurado'},
+  lectura:{alto:'Te gusta tener las cosas bajo control: planeas, ordenas y terminas lo que empiezas. La gente sabe que si tú lo tienes, está resuelto. Tu palabra y tu agenda son confiables.',
+   medio:'Sabes organizarte cuando hace falta, sin que la agenda te gobierne. Planeas lo importante y dejas espacio para improvisar en lo demás.',
+   bajo:'Funcionas mejor con libertad que con estructura. Improvisas con soltura, te adaptas rápido a los cambios y no te angustia que las cosas no salgan según el plan. La rigidez te ahoga.'},
+  fuerza:{alto:'Confiabilidad, disciplina y capacidad de llevar las cosas hasta el final.',medio:'Planear lo necesario y conservar margen para adaptarte.',bajo:'Adaptabilidad, espontaneidad y calma ante lo imprevisto.'},
+  cuidado:{alto:'La rigidez, el perfeccionismo y la dificultad para soltar el control.',medio:'Que en épocas de mucha carga se te escapen detalles importantes.',bajo:'Aplazar, olvidar compromisos o dejar cosas a medias, y que otros carguen con eso.'},
+  ctx:{pareja:{alto:'Eres quien recuerda las fechas, organiza las cuentas y planea las vacaciones. Ojo con convertir la relación en una lista de pendientes: deja espacio para lo espontáneo.',
+    medio:'Aportas orden sin agobiar. Pueden repartirse las responsabilidades con naturalidad y todavía sorprenderse.',
+    bajo:'Le das frescura y espontaneidad a la relación. Si tu pareja es más de planear, cumplirle en lo pequeño (horas, cuentas, encargos) vale mucho para su confianza.'},
+   trabajo:{alto:'Eres la persona a la que le confían lo crítico. Cuida que tu estándar alto no se vuelva microgestión ni te impida delegar.',
+    medio:'Cumples con lo importante y te adaptas cuando cambian las prioridades. Un sistema sencillo de pendientes te ayudará a no perder detalles.',
+    bajo:'Brillas en entornos cambiantes, en crisis y en tareas creativas. Apóyate en herramientas externas (recordatorios, listas) para que tus compromisos no dependan de tu memoria.'},
+   familia:{alto:'Sostienes la logística de la casa: horarios, pagos, compras. Delegar y aceptar que otros lo hagan «a su manera» te quita peso y les da protagonismo.',
+    medio:'Aportas estructura en lo esencial y flexibilidad en lo cotidiano. Tu casa funciona sin sentirse un cuartel.',
+    bajo:'Aportas el juego, la improvisación y la flexibilidad. Acordar unas pocas rutinas fijas (comidas, horarios, tareas) le da tranquilidad a todo el mundo en casa.'}},
+  guia:{alto:{t:'Soltar un poco el control',i:'Tu disciplina es una fortaleza enorme. Equilibrarla es aprender a soltar: delegar, aceptar lo «suficientemente bueno» y dejar espacio para lo imprevisto.',
+    practicas:['Define cuándo algo está «suficientemente bien» antes de empezar, y respétalo.','Delega una tarea completa sin revisarla a cada paso.','Agenda cada semana un espacio sin plan, de verdad libre.'],
+    frases:['«Hazlo a tu manera; lo importante es el resultado.»','«Esto ya está bien. Lo entregamos así.»','«No lo tenía en el plan, pero vamos.»'],
+    evita:'Rehacer lo que otros hicieron, corregir detalles que no cambian el resultado o enojarte cuando el plan cambia.',libro:'imperfeccion',
+    retos:['Identifica una tarea que revisas de más y decide desde ya cuándo está lista.','Delega algo y no lo corrijas.','Deja una tarde sin agenda y mira qué surge.','Entrega algo «suficientemente bueno» sin pulirlo más.','Acepta un plan de último momento.','Pregúntale a alguien cercano si alguna vez tu orden le ha pesado. Escucha sin justificarte.','Escribe qué pasó cuando soltaste el control esta semana.']},
+   bajo:{t:'Darle estructura a tu libertad',i:'Tu flexibilidad te hace ágil. Equilibrarla es construir unas pocas estructuras que trabajen por ti, para que tus compromisos no dependan de tu memoria ni de tu ánimo.',
+    practicas:['Anota cada compromiso en el momento en que lo haces, siempre en el mismo lugar.','Divide lo grande en pasos de 15 minutos y empieza por el primero.','Escoge cada mañana las tres tareas que sí o sí deben salir hoy.'],
+    frases:['«Déjame anotarlo para que no se me pase.»','«Te lo entrego el viernes.» (y lo entregas el jueves)','«Voy a hacer solo los primeros 15 minutos.»'],
+    evita:'Prometer en el aire, dejarlo todo para la última noche o confiar en que «después me acuerdo».',libro:'habitos',
+    retos:['Escribe en una sola lista todos tus pendientes.','Anota cada compromiso de hoy en el momento en que lo haces.','Escoge tus tres tareas clave de mañana antes de dormir.','Dedica 15 minutos a la tarea que más estás aplazando.','Entrega algo un día antes de lo prometido.','Ordena un solo espacio: tu escritorio, tu maleta o tu carpeta de archivos.','Revisa tu lista: ¿qué cumpliste esta semana gracias a tenerlo escrito?']}}},
+ extraversion:{n:'Extraversión',c:'#E07A3F',ct:'#F5A574',fac:['entusiasmo','iniciativa'],izq:'Reflexión',der:'Sociabilidad',
+  mide:'De dónde sacas tu energía: de la gente y la acción, o de la calma y la reflexión.',
+  polo:{bajo:'Energía reflexiva',medio:'Energía de doble vía',alto:'Energía social'},
+  lectura:{alto:'Te recargas con la gente y la acción. Hablas con facilidad, tomas la iniciativa y llenas de energía los espacios. Pasar mucho tiempo a solas te apaga.',
+   medio:'Te mueves entre dos mundos: disfrutas de la gente y también necesitas tus ratos de silencio. Puedes liderar una conversación o escuchar desde un lado, según lo que pida el momento.',
+   bajo:'Te recargas en la calma. Prefieres pocas personas y conversaciones profundas a los grupos grandes. Piensas antes de hablar, y cuando hablas, se nota que lo pensaste.'},
+  fuerza:{alto:'Iniciativa, entusiasmo contagioso y facilidad para conectar.',medio:'Adaptarte a ambientes muy distintos: la fiesta y la biblioteca.',bajo:'Profundidad, escucha, concentración y vínculos de calidad.'},
+  cuidado:{alto:'Hablar más de lo que escuchas o decidir con prisa.',medio:'No tener claro cuándo necesitas gente y cuándo silencio, y terminar con la energía agotada.',bajo:'Que tus ideas no se escuchen porque no las dices, o que te lean como una persona distante.'},
+  ctx:{pareja:{alto:'Llenas la relación de planes, amistades y movimiento. Si tu pareja es más reservada, su necesidad de calma no es rechazo: es su forma de recargar.',
+    medio:'Puedes salir y también quedarte en casa. Tu reto es decir con claridad qué necesitas cada fin de semana, para que tu pareja no tenga que adivinar.',
+    bajo:'Ofreces una intimidad profunda y conversaciones de verdad. Contar lo que piensas y sientes, aunque te cueste, evita que tu pareja tenga que adivinar.'},
+   trabajo:{alto:'Te va bien en ventas, liderazgo, atención al público y todo lo que pide energía con la gente. Haz espacio para escuchar antes de proponer.',
+    medio:'Puedes presentar frente a un grupo y también concentrarte en solitario. Eres una pieza valiosa en cualquier equipo.',
+    bajo:'Rindes en tareas que piden concentración, análisis y profundidad. Prepara tus ideas por escrito antes de las reuniones para asegurarte de decirlas.'},
+   familia:{alto:'Eres quien organiza los encuentros y anima las reuniones. Revisa que quienes hablan menos en casa también tengan espacio.',
+    medio:'Disfrutas las reuniones familiares y también los momentos de a dos. Eso te permite conectar con cada quien a su ritmo.',
+    bajo:'Tu familia encuentra en ti calma y conversaciones de fondo. Avisar cuando necesitas espacio, en lugar de solo desaparecer, evita malentendidos.'}},
+  guia:{alto:{t:'Dar espacio a los demás y a la pausa',i:'Tu energía mueve a la gente. Equilibrarla es aprender a hacer silencio: escuchar más, pensar antes de decidir y recargarte también en la calma.',
+    practicas:['En cada conversación, haz dos preguntas antes de contar algo tuyo.','En las reuniones, habla después de que al menos dos personas hayan opinado.','Agenda un rato a la semana a solas, sin pantallas ni planes.'],
+    frases:['«Cuéntame tú primero: ¿cómo lo ves?»','«Déjame pensarlo y mañana te digo.»','«No hemos escuchado a todo el mundo. ¿Tú qué opinas?»'],
+    evita:'Llenar todos los silencios, interrumpir con entusiasmo o decidir por el grupo porque nadie más habló rápido.',libro:'carnegie',
+    retos:['Ten una conversación en la que hables menos de la mitad del tiempo.','En una reunión, deja que todos opinen antes que tú.','Pasa una hora a solas sin celular.','Pregúntale a alguien que habla poco qué piensa de un tema.','Antes de una decisión, espera un día para responder.','Haz un plan tranquilo con una sola persona.','Escribe qué escuchaste esta semana que no habrías escuchado hablando.']},
+   bajo:{t:'Hacer que tu voz se escuche',i:'Tu calma y tu profundidad son valiosas. Equilibrarlas no es volverte el alma de la fiesta: es asegurarte de que tus ideas lleguen y de que la gente sepa lo que piensas.',
+    practicas:['Prepara antes de cada reunión una idea que quieras decir, y dila en los primeros diez minutos.','Toma la iniciativa de escribirle a alguien una vez por semana.','Planea tus encuentros sociales con un tiempo de recarga antes y después.'],
+    frases:['«Tengo una idea que quiero compartir.»','«Me encantaría ir; me quedo un par de horas.»','«Necesito un rato a solas para recargar. No es contigo.»'],
+    evita:'Quedarte con una buena idea por esperar el momento perfecto, o desaparecer sin avisar cuando te agotas.',libro:'introvertidos',
+    retos:['Di una idea propia en la próxima reunión o conversación de grupo.','Escríbele a alguien a quien hace tiempo no saludas.','Inicia una conversación corta con alguien nuevo.','Propón tú un plan, con lugar y hora.','Comparte algo personal con alguien de confianza.','Avisa con claridad cuando necesites tiempo a solas.','Escribe qué pasó cuando tomaste la iniciativa esta semana.']}}},
+ amabilidad:{n:'Amabilidad',c:'#2F9E6B',ct:'#6FD3A2',fac:['compasion','cooperacion'],izq:'Franqueza',der:'Conciliación',
+  mide:'Cómo te relacionas con los demás: empatía, cooperación y la forma en que manejas el desacuerdo.',
+  polo:{bajo:'Franqueza directa',medio:'Trato equilibrado',alto:'Corazón conciliador'},
+  lectura:{alto:'Te importa que los demás estén bien. Cooperas, cedes con facilidad y buscas la armonía. La gente se siente cuidada contigo y confía en tus intenciones.',
+   medio:'Combinas empatía con franqueza. Cuidas las relaciones, pero no a costa de callar lo importante. Sabes cuándo ceder y cuándo sostener tu posición.',
+   bajo:'Dices lo que piensas, defiendes tus ideas y no te dejas presionar por quedar bien. Prefieres una verdad incómoda a una armonía falsa, y en una negociación nadie te pasa por encima.'},
+  fuerza:{alto:'Empatía, cooperación y capacidad de crear confianza.',medio:'Cuidar el vínculo sin renunciar a tu opinión.',bajo:'Honestidad, criterio propio y firmeza para negociar.'},
+  cuidado:{alto:'Decir que sí cuando quieres decir que no, y cargar con lo que otros no asumen.',medio:'Que con algunas personas te cueste encontrar el tono justo.',bajo:'Sonar duro sin querer, o ganar la discusión y perder la relación.'},
+  ctx:{pareja:{alto:'Das mucho y cuidas los detalles. Expresar lo que tú necesitas, aunque genere un pequeño desacuerdo, también es amor: tu pareja no lo puede adivinar.',
+    medio:'Cuidas la relación y también dices lo que te molesta. Esa mezcla ayuda a resolver los conflictos antes de que crezcan.',
+    bajo:'Tu honestidad da claridad: tu pareja sabe dónde está parada. Empezar por lo que valoras antes de lo que te molesta hará que tu verdad se escuche mejor.'},
+   trabajo:{alto:'Eres el pegamento del equipo y la primera persona en ayudar. Aprende a negociar tus condiciones y a decir que no a lo que te sobrecarga.',
+    medio:'Colaboras bien y también sabes defender tu punto. Puedes mediar en los conflictos con credibilidad.',
+    bajo:'Aportas mucho en la negociación, la auditoría y las decisiones difíciles. Reconocer en público el trabajo de los demás multiplica tu influencia.'},
+   familia:{alto:'Eres quien concilia, consuela y cede para que haya paz. Cuida que no seas siempre tú quien renuncia a lo suyo.',
+    medio:'Puedes mediar en los conflictos familiares sin tomar partido de más. La gente confía en tu sentido de justicia.',
+    bajo:'Eres quien dice lo que nadie se atreve a decir. Tu honestidad ordena, pero en familia el tono pesa tanto como el contenido.'}},
+  guia:{alto:{t:'Poner límites con cariño',i:'Tu bondad es un regalo para quienes te rodean. Equilibrarla es incluirte: decir que no, pedir lo que necesitas y sostener tu opinión sin sentir culpa.',
+    practicas:['Antes de decir que sí, date un tiempo: «déjame revisar y te confirmo».','Practica un «no» amable a la semana, con una sola explicación.','En un desacuerdo, di tu opinión completa antes de buscar el punto medio.'],
+    frases:['«Te agradezco que pensaras en mí. Esta vez no puedo.»','«Entiendo tu punto. Yo lo veo distinto.»','«Para mí esto es importante y quiero que lo tengamos en cuenta.»'],
+    evita:'Decir «no importa» cuando sí importa, o acumular molestias en silencio hasta que explotan.',libro:'nocupla',
+    retos:['Antes de aceptar un pedido hoy, responde «déjame revisar y te confirmo».','Di un «no» amable con una sola explicación.','Pide de forma directa algo que necesitas.','En un desacuerdo, da tu opinión antes de buscar el punto medio.','Identifica una tarea que haces por otra persona y que le corresponde a ella. Devuélvela con cariño.','Dedica una hora a algo solo para ti, sin culpa.','Escribe qué pasó cuando te tuviste en cuenta esta semana: ¿se rompió algo o se fortaleció?']},
+   bajo:{t:'Decir la verdad sin herir',i:'Tu franqueza es valiosa: nadie duda de lo que piensas. Equilibrarla es cuidar el cómo, para que tu verdad construya y no rompa.',
+    practicas:['Antes de una crítica, di algo concreto que valoras de la persona o de su trabajo.','Haz una pregunta para entender antes de dar tu opinión.','Cuando ganes una discusión, pregúntate si la relación salió más fuerte o más débil.'],
+    frases:['«Valoro mucho lo que hiciste aquí. Hay algo que creo que podemos mejorar.»','«Ayúdame a entender por qué lo ves así.»','«Creo que lo dije mal. Lo que quería decir es…»'],
+    evita:'Corregir en público, usar el sarcasmo o justificar un tono duro con «es que yo soy así».',libro:'cnv',
+    retos:['Antes de cada crítica de hoy, di primero algo que valoras.','En una discusión, haz una pregunta para entender antes de opinar.','Reconoce en público el trabajo de alguien.','Empieza tus mensajes de trabajo con un «¿cómo vas?» antes de ir al punto.','Cede en algo pequeño que no es importante para ti pero sí para la otra persona.','Pide perdón por una vez en que tu tono fue más duro de lo necesario.','Pregúntale a alguien cercano cómo se siente cuando le corriges. Escucha sin defenderte.']}}},
+ estabilidad:{n:'Estabilidad emocional',c:'#3F6FD6',ct:'#8FB0F2',fac:['calma','serenidad'],izq:'Sensibilidad',der:'Serenidad',
+  mide:'Cómo vives las emociones difíciles: estrés, preocupación y frustración, y qué tan rápido vuelves a tu centro.',
+  polo:{bajo:'Sensibilidad intensa',medio:'Sensibilidad equilibrada',alto:'Temple sereno'},
+  lectura:{alto:'Mantienes la calma cuando otros pierden la cabeza. Las críticas y los problemas te afectan, pero no te tumban, y te recuperas rápido. Tu presencia tranquiliza.',
+   medio:'Sientes el estrés como cualquiera, pero por lo general encuentras cómo volver a tu centro. En épocas de mucha presión lo notas más; en lo cotidiano, manejas bien tus emociones.',
+   bajo:'Sientes todo con intensidad. Captas los riesgos antes que nadie, te importa hacer las cosas bien y las emociones te mueven fuerte. Esa misma sensibilidad te hace una persona empática y previsora, aunque a veces te cueste soltar la preocupación.'},
+  fuerza:{alto:'Calma bajo presión y capacidad de dar seguridad a otros.',medio:'Sentir sin desbordarte en la mayoría de las situaciones.',bajo:'Anticipar riesgos, empatía y una vida emocional rica.'},
+  cuidado:{alto:'Minimizar lo que sienten otros o no notar tus propias señales de cansancio.',medio:'Que en temporadas difíciles la preocupación gane más terreno del que crees.',bajo:'Que la preocupación y el desgaste emocional te roben energía y descanso.'},
+  ctx:{pareja:{alto:'Eres el ancla en las crisis. Recuerda que tu pareja puede necesitar que valides lo que siente, no solo que le digas que todo va a estar bien.',
+    medio:'Puedes acompañar las emociones de tu pareja sin perderte en ellas. En épocas de estrés, hablar de lo que sientes evita que se acumule.',
+    bajo:'Amas con intensidad y notas cada cambio en la relación. Antes de sacar conclusiones, pregunta: muchas veces la preocupación imagina lo que no está pasando.'},
+   trabajo:{alto:'Te va bien en roles de alta presión: crisis, clientes difíciles, liderazgo. Revisa que tu calma no se lea como falta de interés por lo que preocupa al equipo.',
+    medio:'Manejas bien el estrés del día a día. En los picos de trabajo, cuida tu descanso para no perder ese equilibrio.',
+    bajo:'Tu capacidad de anticipar problemas es muy útil en planeación, calidad y manejo de riesgos. Separar lo que puedes controlar de lo que no te quitará mucha carga.'},
+   familia:{alto:'En casa eres refugio: los demás se calman contigo. Abre también espacio para mostrar lo que te preocupa; no tienes que ser siempre la roca.',
+    medio:'Puedes sostener a otros en momentos difíciles y también pedir apoyo. Esa reciprocidad fortalece a la familia.',
+    bajo:'Tu familia te importa mucho y lo vives con intensidad. Nombrar lo que sientes («hoy tengo mucho estrés») ayuda a que los demás no lo tomen como algo personal.'}},
+  guia:{alto:{t:'Conectar con las emociones, las tuyas y las de otros',i:'Tu calma es un regalo en las crisis. Equilibrarla es no pasar por encima de lo que sientes ni de lo que sienten los demás.',
+    practicas:['Cuando alguien te cuente un problema, valida antes de tranquilizar: «tiene sentido que te sientas así».','Una vez al día, pregúntate cómo te sientes de verdad y ponle nombre.','Comparte una preocupación tuya con alguien de confianza esta semana.'],
+    frases:['«Tiene todo el sentido que te sientas así.»','«A mí no me afecta tanto, pero entiendo que para ti es importante.»','«La verdad, esto también me tiene pensando.»'],
+    evita:'Decir «no es para tanto» o «relájate» a alguien que está mal, o ignorar tu propio cansancio hasta que el cuerpo te lo cobra.',libro:'goleman',
+    retos:['Ponle nombre a cómo te sientes tres veces hoy.','Cuando alguien te cuente un problema, valida antes de dar soluciones.','Comparte una preocupación tuya con alguien de confianza.','Pregúntale a alguien de tu equipo o de tu casa qué le tiene con estrés.','Revisa tu descanso y ajusta una cosa: hora de dormir, pausas o fines de semana.','Evita hoy las frases «no es para tanto» y «relájate».','Escribe qué notaste en ti y en otros al prestar atención a las emociones.']},
+   bajo:{t:'Calmar la mente y soltar la preocupación',i:'Tu sensibilidad te hace una persona atenta y empática. Equilibrarla es tener herramientas para que la emoción no tome el control: notarla, nombrarla y dejarla pasar.',
+    practicas:['Cuando sientas que la emoción sube, respira lento cuatro veces antes de responder.','Escribe tus preocupaciones en un papel y sepáralas: ¿esto depende de mí o no?','Agenda 15 minutos al día para preocuparte; fuera de ese rato, anota la preocupación y déjala para ese momento.'],
+    frases:['«Dame un momento para calmarme y lo hablamos.»','«Esto me preocupa. ¿Qué parte depende de mí?»','«Me equivoqué. Es humano y lo puedo corregir.»'],
+    evita:'Responder en caliente, darle vueltas a una conversación por días o leer el silencio de otros como rechazo.',libro:'autocompasion',
+    retos:['Practica cuatro respiraciones lentas tres veces hoy.','Escribe tus preocupaciones y marca cuáles dependen de ti.','Haz tu «rato de preocupación» de 15 minutos; fuera de él, anota y suelta.','Antes de responder un mensaje que te alteró, espera 20 minutos.','Camina 20 minutos al aire libre.','Cuando te equivoques, háblate como le hablarías a alguien que quieres.','Revisa la semana: ¿cuántas de tus preocupaciones pasaron de verdad?']}}}
+};
+
+/* ---------- las 40 afirmaciones (r = se puntúa al revés) ----------
+   Agrupadas por faceta, 4 por faceta (2 directas y 2 inversas). */
+var ITEMS=[
+ {f:'imaginacion',t:'Me pierdo en mis pensamientos imaginando posibilidades, historias o proyectos.'},
+ {f:'imaginacion',t:'Me conmueven la música, el arte o un paisaje bonito.'},
+ {f:'imaginacion',r:1,t:'Me cuesta disfrutar del arte, la poesía o la música que no entiendo a la primera.'},
+ {f:'imaginacion',r:1,t:'Prefiero lo conocido: el mismo restaurante, la misma ruta, el mismo plan.'},
+ {f:'curiosidad',t:'Me gusta conversar sobre ideas complejas o abstractas.'},
+ {f:'curiosidad',t:'Cuando algo me intriga, busco entenderlo a fondo aunque no lo necesite.'},
+ {f:'curiosidad',r:1,t:'Las conversaciones teóricas o filosóficas me parecen una pérdida de tiempo.'},
+ {f:'curiosidad',r:1,t:'Evito leer o aprender sobre temas que no tienen una utilidad inmediata.'},
+ {f:'orden',t:'Mantengo mis cosas, mis archivos y mis espacios en orden.'},
+ {f:'orden',t:'Planeo con anticipación lo que voy a hacer.'},
+ {f:'orden',r:1,t:'Dejo las cosas donde caen y después me toca buscarlas.'},
+ {f:'orden',r:1,t:'Improviso sobre la marcha en vez de seguir un plan.'},
+ {f:'constancia',t:'Termino lo que empiezo, aunque se vuelva aburrido.'},
+ {f:'constancia',t:'Cumplo mis compromisos a tiempo.'},
+ {f:'constancia',r:1,t:'Aplazo las tareas que me cuestan hasta el último momento.'},
+ {f:'constancia',r:1,t:'Me distraigo con facilidad y dejo proyectos a medias.'},
+ {f:'entusiasmo',t:'Disfruto mucho los planes con bastante gente.'},
+ {f:'entusiasmo',t:'Me río con facilidad y contagio mi alegría.'},
+ {f:'entusiasmo',r:1,t:'Después de un rato largo con gente, necesito irme a recargar a solas.'},
+ {f:'entusiasmo',r:1,t:'Prefiero un plan tranquilo en casa a una fiesta.'},
+ {f:'iniciativa',t:'En un grupo, tomo la palabra y propongo.'},
+ {f:'iniciativa',t:'Me resulta fácil hablar con personas que no conozco.'},
+ {f:'iniciativa',r:1,t:'Prefiero que otra persona lleve la conversación.'},
+ {f:'iniciativa',r:1,t:'Me cuesta hacerme notar en una reunión, aunque tenga algo que decir.'},
+ {f:'compasion',t:'Me afecta de verdad cuando alguien cercano la está pasando mal.'},
+ {f:'compasion',t:'Saco tiempo para ayudar a otras personas, aunque tenga muchas cosas encima.'},
+ {f:'compasion',r:1,t:'Los problemas emocionales de los demás me cansan rápido.'},
+ {f:'compasion',r:1,t:'Me cuesta ponerme en el lugar de alguien que piensa muy distinto a mí.'},
+ {f:'cooperacion',t:'Evito herir a los demás, aunque tenga la razón.'},
+ {f:'cooperacion',t:'Cedo en una discusión si con eso cuido la relación.'},
+ {f:'cooperacion',r:1,t:'Si algo me parece mal, lo digo sin rodeos aunque incomode.'},
+ {f:'cooperacion',r:1,t:'Discuto con facilidad cuando no estoy de acuerdo.'},
+ {f:'calma',t:'Mantengo la cabeza fría cuando las cosas se complican.'},
+ {f:'calma',t:'Me recupero rápido después de un mal momento.'},
+ {f:'calma',r:1,t:'Me irrito o me altero con facilidad.'},
+ {f:'calma',r:1,t:'Mi estado de ánimo cambia mucho de un momento a otro.'},
+ {f:'serenidad',t:'La mayor parte del tiempo me siento en paz conmigo y con mi vida.'},
+ {f:'serenidad',t:'Puedo dormir sin quedarme dándoles vueltas a los problemas.'},
+ {f:'serenidad',r:1,t:'Me preocupo por cosas que todavía no han pasado.'},
+ {f:'serenidad',r:1,t:'Me quedo pensando mucho tiempo en lo que dije o hice mal.'}
+];
+/* Orden de presentación: se alternan las facetas de modo que nunca salen
+   dos afirmaciones seguidas del mismo rasgo. */
+var SEC_FAC=['imaginacion','orden','entusiasmo','compasion','calma','curiosidad','constancia','iniciativa','cooperacion','serenidad'];
+var ORDEN_ITEMS=[];
+(function(){
+  var por={};ITEMS.forEach(function(it,i){(por[it.f]=por[it.f]||[]).push(i)});
+  for(var k=0;k<4;k++)SEC_FAC.forEach(function(f,j){ORDEN_ITEMS.push(por[f][(k+j)%4])});
+})();
+
+/* ---------- las 8 situaciones ----------
+   Cada una toca dos rasgos; v = aporte de 0 a 3 hacia el polo alto. */
+var ESCENARIOS=[
+ {r:['extraversion','apertura'],t:'Tienes un sábado libre, sin ningún plan.',o:[
+  {v:[3,1],t:'Llamo a mi grupo de siempre y nos vamos al sitio de costumbre.'},
+  {v:[0,3],t:'Me quedo en casa con un libro, una serie o un proyecto nuevo que quiero explorar.'},
+  {v:[3,3],t:'Armo un plan con amistades en un lugar donde nunca hemos estado.'},
+  {v:[0,0],t:'Descanso en casa con mi rutina: arreglar, dormir y ver lo de siempre.'}]},
+ {r:['amabilidad','estabilidad'],t:'Alguien critica tu trabajo frente a otras personas.',o:[
+  {v:[0,0],t:'Me molesto y le contesto en el mismo tono.'},
+  {v:[3,3],t:'Respiro, le agradezco el comentario y le propongo hablarlo después en privado.'},
+  {v:[3,0],t:'No digo nada, pero el comentario me da vueltas en la cabeza por días.'},
+  {v:[1,3],t:'Respondo con calma, ahí mismo, que no estoy de acuerdo y por qué.'}]},
+ {r:['responsabilidad','estabilidad'],t:'Faltan dos días para una entrega importante y todavía falta la mitad.',o:[
+  {v:[3,0],t:'Me angustio mucho, pero me encierro y trabajo hasta terminar.'},
+  {v:[0,3],t:'Confío en que va a salir y lo resuelvo a última hora, como siempre.'},
+  {v:[3,3],t:'Hago un plan por horas y lo sigo con calma.'},
+  {v:[0,0],t:'La presión me bloquea y termino aplazando más.'}]},
+ {r:['extraversion','amabilidad'],t:'En una reunión, el grupo está por tomar una decisión que te parece un error.',o:[
+  {v:[0,3],t:'Me quedo en silencio para no generar conflicto.'},
+  {v:[3,0],t:'Pido la palabra y argumento con fuerza hasta que me escuchen.'},
+  {v:[0,1],t:'No digo nada en la reunión, pero después le escribo a quien decide con mis razones, sin rodeos.'},
+  {v:[3,3],t:'Pido la palabra, reconozco lo bueno de la propuesta y planteo mi duda con tacto.'}]},
+ {r:['apertura','responsabilidad'],t:'En tu trabajo proponen cambiar por completo una forma de hacer las cosas que ya funciona.',o:[
+  {v:[0,3],t:'Prefiero lo que funciona: pido datos y un plan claro antes de cambiar.'},
+  {v:[3,0],t:'Me entusiasma y empiezo a probarlo de una vez; sobre la marcha vamos viendo.'},
+  {v:[0,1],t:'Me da pereza el cambio; sigo como venía hasta que sea obligatorio.'},
+  {v:[3,3],t:'Me entusiasma: propongo probarlo y armo un plan para medir si sirve.'}]},
+ {r:['amabilidad','responsabilidad'],t:'Una persona cercana te pide ayuda con su trasteo el mismo sábado en que pensabas avanzar en algo tuyo.',o:[
+  {v:[3,1],t:'Cancelo lo mío y le ayudo todo el día; lo mío puede esperar.'},
+  {v:[3,3],t:'Le ayudo en la mañana y reorganizo mi plan para la tarde.'},
+  {v:[0,0],t:'Le digo que no puedo y paso el día a mi ritmo, sin un plan fijo.'},
+  {v:[1,3],t:'Le digo con cariño que esta vez no puedo: ese día ya está comprometido.'}]},
+ {r:['extraversion','estabilidad'],t:'Llegas a una fiesta o a un evento donde solo conoces a una persona.',o:[
+  {v:[1,3],t:'Me quedo con la persona que conozco y disfruto una conversación tranquila.'},
+  {v:[3,1],t:'Hablo con mucha gente, aunque por dentro me pregunto qué estarán pensando de mí.'},
+  {v:[0,0],t:'Me incomoda bastante y busco una excusa para irme temprano.'},
+  {v:[3,3],t:'Me presento a varias personas y la paso muy bien.'}]},
+ {r:['apertura','estabilidad'],t:'Te ofrecen una oportunidad nueva e incierta: un proyecto en un campo que no conoces.',o:[
+  {v:[0,3],t:'La rechazo con tranquilidad: prefiero seguir creciendo en lo que ya conozco.'},
+  {v:[3,3],t:'Acepto con emoción: me encanta aprender algo nuevo y confío en que me irá bien.'},
+  {v:[0,0],t:'La rechazo: la incertidumbre me genera mucho estrés.'},
+  {v:[2,0],t:'Me atrae, pero me genera tanta ansiedad que lo pienso muchos días antes de decidir.'}]}
+];
+
+/* ---------- combinaciones que vale la pena nombrar ---------- */
+var COMBOS=[
+ {si:{apertura:'alto',responsabilidad:'bajo'},t:'Mil ideas, pocas aterrizadas',d:'Tu mente genera posibilidades sin parar, pero sin estructura muchas se quedan en el aire. Una lista única de ideas y un primer paso concreto por cada una cambian todo.'},
+ {si:{apertura:'alto',responsabilidad:'alto'},t:'Creatividad con método',d:'Imaginas y ejecutas. Es una combinación poco común: te permite convertir ideas en proyectos reales. Cuida no cargar con todo por no confiar en que otros lo harán igual de bien.'},
+ {si:{apertura:'bajo',responsabilidad:'alto'},t:'Ejecución confiable',d:'Haces que las cosas pasen con métodos probados. Cuando el entorno cambie, recuerda que probar algo nuevo en pequeño no pone en riesgo tu orden.'},
+ {si:{extraversion:'alto',amabilidad:'bajo'},t:'Liderazgo de empuje',d:'Tomas la palabra y dices lo que piensas: la gente sabe hacia dónde vas. Sumar preguntas y reconocimiento hará que te sigan por convicción y no solo por tu fuerza.'},
+ {si:{extraversion:'bajo',amabilidad:'alto'},t:'Apoyo silencioso',d:'Cuidas a los demás sin hacer ruido. El riesgo es que tus necesidades y tus ideas pasen desapercibidas: decirlas también es parte de cuidar la relación.'},
+ {si:{extraversion:'alto',amabilidad:'alto'},t:'Calidez que convoca',d:'La gente se siente bienvenida y animada contigo. Ojo con comprometerte con todo el mundo a la vez: tu energía también tiene límite.'},
+ {si:{responsabilidad:'alto',estabilidad:'bajo'},t:'Exigencia que pesa',d:'Quieres hacer las cosas bien y te preocupas cuando no salen perfectas. Definir de antemano qué es «suficientemente bueno» te quita mucha carga.'},
+ {si:{amabilidad:'alto',estabilidad:'bajo'},t:'Sientes lo de todo el mundo',d:'Te afecta lo que les pasa a los demás y lo cargas como propio. Acompañar no significa absorber: puedes estar sin llevarte el peso a casa.'},
+ {si:{extraversion:'alto',estabilidad:'alto'},t:'Presencia que da confianza',d:'Tu energía y tu calma juntas hacen que la gente se sienta segura contigo. Es una gran base para liderar y para acompañar en momentos difíciles.'},
+ {si:{extraversion:'bajo',apertura:'alto'},t:'Un mundo interior rico',d:'Tu mente está llena de ideas, preguntas e imágenes, aunque no siempre las muestres. Escribirlas o compartirlas con una persona de confianza es la forma de que vean la luz.'},
+ {si:{apertura:'bajo',extraversion:'bajo'},t:'Raíces profundas',d:'Te mueves mejor en lo conocido y con las personas de siempre. Eso da lealtad y estabilidad; un poco de novedad de vez en cuando mantiene vivas tus relaciones.'}
+];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',contextos:[]};
+var R={};      // 'i0'..'i39' → 1..5 ; 's0'..'s7' → índice de opción
+var paso=0;
+var N1=ITEMS.length,TOTAL=N1+ESCENARIOS.length;
+var CLAVE='hostify_cinco_grandes_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function pintarChips(){
+  $('contextos').innerHTML=CONTEXTOS.map(function(c){return '<button type="button" class="chip'+(persona.contextos.indexOf(c.id)>=0?' on':'')+'" onclick="ctx(\''+c.id+'\')">'+c.n+'</button>'}).join('');
+}
+function ctx(id){var i=persona.contextos.indexOf(id);if(i>=0)persona.contextos.splice(i,1);else persona.contextos.push(id);pintarChips()}
+
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;if(!persona.contextos)persona.contextos=[];R=g.R||{};paso=g.paso||0;return g}}catch(e){}
+  return null;
+}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim();
+  if(!persona.contextos.length){$('avisoIntro').textContent='Marca al menos un espacio donde quieras aplicar tu resultado.';return}
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo te describes';
+    var it=ITEMS[ORDEN_ITEMS[paso]];
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">¿Qué tanto te describe cada frase? No hay respuestas buenas ni malas: entre más honesta sea tu respuesta, más útil será tu resultado.</p>':'')+'<div class="preg">'+esc(it.t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var si=paso-N1,sc=ESCENARIOS[si];
+    $('parte').textContent='Parte 2 · Cómo actúas';
+    h=(si===0?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer. Todas las opciones son válidas.</p>':'')+'<div class="preg">'+esc(sc.t)+'</div><div class="opciones">'+
+      sc.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1){mover(1)}},260);
+}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function banda(p){return p>=ALTO?'alto':(p<=BAJO?'bajo':'medio')}
+function calcular(){
+  var suma={},n={};Object.keys(FACETAS).forEach(function(f){suma[f]=0;n[f]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.f]+=it.r?6-v:v;n[it.f]++});
+  var fac={};Object.keys(FACETAS).forEach(function(f){fac[f]=Math.round((suma[f]-n[f])/(4*n[f])*100)});
+  var sit={},nsit={};ORDEN_R.forEach(function(r){sit[r]=0;nsit[r]=0});
+  ESCENARIOS.forEach(function(sc,i){var o=sc.o[R['s'+i]];sc.r.forEach(function(r,j){sit[r]+=o?o.v[j]:1.5;nsit[r]++})});
+  var pObs={},pSit={},pct={},bnd={};
+  ORDEN_R.forEach(function(r){
+    var fs=RASGOS[r].fac;
+    pObs[r]=Math.round((fac[fs[0]]+fac[fs[1]])/2);
+    pSit[r]=nsit[r]?Math.round(sit[r]/(3*nsit[r])*100):pObs[r];
+    pct[r]=Math.round(pObs[r]*.75+pSit[r]*.25);
+    bnd[r]=banda(pct[r]);
+  });
+  // rasgos más marcados: los más lejos del punto medio (50)
+  var marcados=ORDEN_R.slice().sort(function(a,b){return Math.abs(pct[b]-50)-Math.abs(pct[a]-50)||ORDEN_R.indexOf(a)-ORDEN_R.indexOf(b)});
+  var brecha=ORDEN_R.slice().sort(function(a,b){return Math.abs(pSit[b]-pObs[b])-Math.abs(pSit[a]-pObs[a])})[0];
+  return {fac:fac,pObs:pObs,pSit:pSit,pct:pct,banda:bnd,marcados:marcados,equilibrar:marcados.slice(0,2),brecha:brecha};
+}
+function poloGuia(p){return p>=50?'alto':'bajo'}
+function nombrePerfil(c){
+  var a=c.marcados[0],b=c.marcados[1];
+  if(Math.abs(c.pct[a]-50)<=10)return 'Perfil de equilibrio';
+  var pb=RASGOS[b].polo[c.banda[b]];
+  return RASGOS[a].polo[c.banda[a]]+' con '+pb.charAt(0).toLowerCase()+pb.slice(1);
+}
+function patrones(c){
+  return COMBOS.filter(function(k){return Object.keys(k.si).every(function(r){return c.banda[r]===k.si[r]})}).slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function fondoBip(col){return 'linear-gradient(90deg,'+col+'33 0%,'+col+'80 50%,'+col+' 100%)'}
+function bloqueRasgo(id,c){
+  var r=RASGOS[id],p=c.pct[id],b=c.banda[id];
+  var h='<div class="rasgo"><div class="cab"><b style="color:'+r.c+'">'+r.n+'</b><span style="background:'+r.c+'1f;color:'+r.c+'">'+esc(r.polo[b])+' · '+p+'</span></div>'+
+   '<p class="suave" style="font-size:.88rem">'+esc(r.mide)+'</p>'+
+   '<div class="bip" style="background:'+fondoBip(r.c)+'"><i style="left:'+Math.max(2,Math.min(98,p))+'%;border:4px solid '+r.c+'"></i></div>'+
+   '<div class="polos"><span>← '+esc(r.izq)+'</span><span>'+esc(r.der)+' →</span></div>'+
+   '<div class="facetas">'+r.fac.map(function(f){var v=c.fac[f];return '<div class="faceta"><div class="fc"><span>'+FACETAS[f].n+'</span><span>'+v+'</span></div><div class="mini"><span style="width:'+Math.max(3,v)+'%;background:'+r.ct+'"></span></div></div>'}).join('')+'</div>'+
+   '<p class="lectura">'+esc(r.lectura[b])+'</p>'+
+   '<div class="fc2"><div><small>Tu fortaleza</small>'+esc(r.fuerza[b])+'</div><div><small>Para cuidar</small>'+esc(r.cuidado[b])+'</div></div></div>';
+  return h;
+}
+function libroHtml(k){var l=LIBROS[k];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}
+function guiaRasgo(id,n,c){
+  var r=RASGOS[id],g=r.guia[poloGuia(c.pct[id])];
+  return '<div class="guia"><div class="ceja" style="color:'+r.c+'">Rasgo '+n+' · '+r.n+' · '+c.pct[id]+'</div><h3>'+esc(g.t)+'</h3>'+
+   '<p>'+esc(g.i)+'</p>'+
+   '<h4>Qué hacer esta semana</h4><ul class="lista">'+g.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h4>Frases para usar</h4>'+g.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Qué evitar</h4><p>'+esc(g.evita)+'</p>'+libroHtml(g.libro)+'</div>';
+}
+
+function terminar(){
+  var c=calcular();
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var a=c.marcados[0],b=c.marcados[1],h='';
+  var titulo=nombrePerfil(c);
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', así':'Así')+' es tu personalidad</div><h2>'+esc(titulo)+'</h2>'+
+     '<p class="sub">Tus rasgos más marcados: '+RASGOS[a].n.toLowerCase()+' y '+RASGOS[b].n.toLowerCase()+'</p>'+
+     '<p class="lema">'+esc(RASGOS[a].fuerza[c.banda[a]])+' '+esc(RASGOS[b].fuerza[c.banda[b]])+'</p>'+
+     '<div class="ejes">'+ORDEN_R.map(function(id){return '<span><i style="background:'+RASGOS[id].ct+'"></i>'+RASGOS[id].n+' <b>'+c.pct[id]+'</b></span>'}).join('')+'</div></div>';
+
+  h+='<div class="card"><div class="ceja">Cómo leer tu resultado</div><h2>Cada rasgo es una línea con dos extremos valiosos</h2>'+
+     '<p>Los números van de 0 a 100 y no son una calificación: 0 no es «malo» ni 100 es «bueno». Indican hacia qué lado de la línea te inclinas. Entre 40 y 60 estás en el punto medio, donde te mueves con facilidad hacia los dos lados; por fuera de esa franja, ese rasgo se nota con fuerza en tu forma de ser.</p>'+
+     '<p class="suave">Cada rasgo combina lo que dices de ti en las afirmaciones (75 %) con lo que elegiste en las situaciones (25 %).</p></div>';
+
+  h+='<div class="card"><div class="ceja">Tu perfil completo</div><h2>Tus 5 grandes rasgos</h2>'+ORDEN_R.map(function(id){return bloqueRasgo(id,c)}).join('')+'</div>';
+
+  var pat=patrones(c);
+  if(pat.length){h+='<div class="card"><div class="ceja">Combinaciones que aparecen</div><h2>Lo que dicen tus rasgos juntos</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x.t)+'</b>'+esc(x.d)+'</div>'}).join('')+'</div>'}
+
+  // dos fuentes
+  var br=c.brecha,dg=c.pSit[br]-c.pObs[br];
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(Math.abs(dg)<20?'Cómo te describes y cómo actúas coinciden':'Cómo te describes y cómo actúas no siempre coinciden')+'</h2>'+
+     '<table class="tabla"><tr><th>Rasgo</th><th>Te describes</th><th>Actúas</th></tr>'+
+     ORDEN_R.map(function(id){return '<tr><td style="color:'+RASGOS[id].c+'">'+RASGOS[id].n+'</td><td>'+c.pObs[id]+'</td><td>'+c.pSit[id]+'</td></tr>'}).join('')+'</table>';
+  if(Math.abs(dg)<20)h+='<p>Lo que dices de ti y lo que eliges hacer en situaciones concretas apuntan al mismo lugar. Tu foto es consistente: puedes confiar en este resultado.</p>';
+  else h+='<p>La mayor diferencia está en <b>'+RASGOS[br].n.toLowerCase()+'</b>: '+(dg<0?'te describes con más '+RASGOS[br].n.toLowerCase()+' de la que mostraste en las situaciones concretas. Es muy común: la imagen que tenemos de nuestra forma de ser no siempre aparece cuando hay presión, prisa o emociones de por medio.':'en las situaciones concretas mostraste más '+RASGOS[br].n.toLowerCase()+' de la que te reconoces. Quizá ese rasgo aparece más en la acción que en la idea que tienes de ti.')+'</p><p class="suave">Las situaciones son pocas, así que tómalas como una pista, no como una sentencia. Observa durante una semana cómo actúas en momentos parecidos.</p>';
+  h+='</div>';
+
+  // en tu vida real
+  var elegidos=CONTEXTOS.filter(function(x){return persona.contextos.indexOf(x.id)>=0});
+  var otros=CONTEXTOS.filter(function(x){return persona.contextos.indexOf(x.id)<0});
+  var tres=c.marcados.slice(0,3);
+  h+='<div class="card"><div class="ceja">En tu vida real</div><h2>Cómo te afecta en pareja, trabajo y familia</h2><p class="suave">Según tus tres rasgos más marcados: '+tres.map(function(id){return RASGOS[id].n.toLowerCase()}).join(', ')+'.</p>';
+  elegidos.concat(otros).forEach(function(x){var tuyo=persona.contextos.indexOf(x.id)>=0;
+    h+='<div class="ctx'+(tuyo?' tuyo':'')+'"><b>'+(x.id==='pareja'?'En pareja':(x.id==='trabajo'?'En el trabajo':'En familia'))+(tuyo?'<small>Lo elegiste</small>':'')+'</b>'+
+      tres.map(function(id){return '<p><b style="color:'+RASGOS[id].c+'">'+RASGOS[id].n+'.</b> '+esc(RASGOS[id].ctx[x.id][c.banda[id]])+'</p>'}).join('')+'</div>'});
+  h+='</div>';
+
+  // dos rasgos a equilibrar
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos rasgos para equilibrar</h2><p>Escogimos los dos rasgos en los que estás más cerca de un extremo. No se trata de cambiar quién eres, sino de aprender a moverte hacia el otro lado cuando la situación lo pide. Esa flexibilidad es lo que más se nota en tus relaciones.</p>'+
+     guiaRasgo(c.equilibrar[0],1,c)+guiaRasgo(c.equilibrar[1],2,c)+'</div>';
+
+  // plan 21 días
+  var g1=RASGOS[c.equilibrar[0]].guia[poloGuia(c.pct[c.equilibrar[0]])],g2=RASGOS[c.equilibrar[1]].guia[poloGuia(c.pct[c.equilibrar[1]])];
+  function semana(t,sub,retos,ini){return '<div class="semana"><h3>'+esc(t)+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Escribe en una frase cómo quieres usar tu forma de ser a favor de las personas que quieres.','Escoge el reto de la semana 1 que mejor te funcionó y repítelo.','Escoge el reto de la semana 2 que mejor te funcionó y repítelo.','Ten una conversación pendiente con alguien de tu pareja, tu trabajo o tu familia usando una de tus frases.','Pregúntale a alguien cercano cuál cree que es tu mayor fortaleza. Agradece sin restarle importancia.','Pídele a dos personas de confianza que te digan qué notaron distinto en ti estas semanas.','Vuelve a mirar tu perfil: ¿qué aprendiste de ti en estos 21 días?'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Un reto pequeño por día</h2><p>La personalidad es estable, pero la conducta se entrena. Tres semanas de gestos pequeños bastan para que tú y la gente cercana noten la diferencia. Guarda esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+g1.t,RASGOS[c.equilibrar[0]].n,g1.retos,1)+semana('Semana 2 · '+g2.t,RASGOS[c.equilibrar[1]].n,g2.retos,8)+semana('Semana 3 · Tu mejor versión, en tu forma de ser','Unir lo aprendido para que tus rasgos trabajen a tu favor y a favor de tus relaciones.',integra,15)+'</div>';
+
+  // biblioteca
+  var libros=[g1.libro,g2.libro];
+  ['goleman','introvertidos','habitos','mindset'].forEach(function(k){if(libros.indexOf(k)<0)libros.push(k)});
+  libros=libros.slice(0,4);
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir conociéndote</h2><p class="suave">Primero los que más te sirven para tus dos rasgos a equilibrar.</p>'+libros.map(libroHtml).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Tu forma de ser no es un problema que resolver</h2>'+
+     '<p>Cada rasgo tiene su luz y su sombra, y el mundo necesita a todos los tipos de personas: quien explora y quien cuida lo que funciona, quien habla y quien escucha, quien concilia y quien dice la verdad sin rodeos. Conocerte te permite elegir cuándo apoyarte en tu forma natural de ser y cuándo moverte un poco hacia el otro lado.</p>'+
+     '<div class="nota"><b>Importante:</b> este test es una herramienta de autoconocimiento, no un diagnóstico psicológico. Si la preocupación, la tristeza, la irritabilidad o el estrés están afectando tu sueño, tu trabajo o tus relaciones, buscar acompañamiento profesional es una gran decisión.</div></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu perfil y tus cinco rasgos, contados desde sus fortalezas. Tus guías y tu plan se quedan aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(err){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  return 'Mis 5 grandes rasgos (Hostify Tests): '+nombrePerfil(c)+'.\n'+
+    ORDEN_R.map(function(id){return RASGOS[id].n+': '+c.pct[id]+' ('+RASGOS[id].polo[c.banda[id]].toLowerCase()+')'}).join(' · ');
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: nada por encima de y=218 ni por debajo de H−400.
+   Muestra los cinco rasgos como posición en su línea (sin «bueno» ni «malo»). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,TOPE=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  function fuente(px,peso){x.font=(peso||400)+' '+px+'px '+F}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,a=c.marcados[0];
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0e0a22');g.addColorStop(.55,'#231a52');g.addColorStop(1,'#3b2a5e');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,280,0,W-60,280,640);r.addColorStop(0,'rgba(242,140,107,.5)');r.addColorStop(1,'rgba(242,140,107,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(60,H-320,0,60,H-320,700);r2.addColorStop(0,'rgba(91,75,183,.6)');r2.addColorStop(1,'rgba(91,75,183,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#F28C6B';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#cbc7e0';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=320;fuente(36,800);espacio(6);x.fillStyle='#F28C6B';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MIS 5 GRANDES RASGOS').slice(0,42),M,y);
+
+  espacio(-2);var tm=100,ls;fuente(tm,800);ls=lineas(nombrePerfil(c),ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>64){tm-=6;fuente(tm,800);ls=lineas(nombrePerfil(c),ancho)}
+  x.fillStyle='#fff';ls.slice(0,2).forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+
+  espacio(0);fuente(42,400);x.fillStyle='#dcd9ec';y+=18;
+  lineas(RASGOS[a].fuerza[c.banda[a]],ancho).slice(0,2).forEach(function(l){y+=56;x.fillText(l,M,y)});
+
+  y+=44;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+
+  ORDEN_R.forEach(function(id){
+    var R0=RASGOS[id],p=c.pct[id],et=R0.polo[c.banda[id]];
+    y+=72;fuente(40,700);x.fillStyle='#fff';x.fillText(R0.n,M,y);
+    fuente(34,600);x.textAlign='right';x.fillStyle=R0.ct;x.fillText(et,W-M,y);x.textAlign='left';
+    y+=22;x.fillStyle='rgba(255,255,255,.14)';redondo(M,y,ancho,14,7);x.fill();
+    var cx=M+ancho*Math.max(2,Math.min(98,p))/100;
+    x.beginPath();x.arc(cx,y+7,15,0,Math.PI*2);x.fillStyle=R0.ct;x.fill();
+    x.beginPath();x.arc(cx,y+7,7,0,Math.PI*2);x.fillStyle='#fff';x.fill();
+    y+=16;
+  });
+
+  var BOX=160,by=Math.min(TOPE-BOX,y+56);by=Math.max(by,y+30);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,BOX,36);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y tú, cuáles son tus 5 grandes?',M+48,by+68);
+  fuente(34,600);x.fillStyle='#F28C6B';x.fillText('Descúbrelo en '+SITIO,M+48,by+120);
+  window._tarjetaLayout={contenidoFin:y,cajaInicio:by,cajaFin:by+BOX,tope:TOPE};
+  return cv;
+}
+function nombreArchivo(){return 'mis-5-grandes-rasgos.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Estos son mis 5 grandes rasgos. ¿Y los tuyos? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',contextos:[]};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

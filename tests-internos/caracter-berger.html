@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu carácter: cuestionario caracterológico de Gaston Berger · Hostify Tests</title>
+<style>
+:root{--noche:#0f1a2e;--noche2:#16243d;--noche3:#22355a;--oro:#b8924a;--oro2:#8a6a2c;--oroclaro:#e4c98f;--orosuave:#f6efe0;
+ --tinta:#141a26;--suave:#5f6675;--tenue:#8a909c;--fondo:#f6f3ec;--linea:#e6e0d2;--blanco:#fffdf9;
+ --azulsuave:#eaeef5;--verde:#3d7a5a;--rojo:#a9442f;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+ --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:var(--sans);line-height:1.62;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4,.serif{font-family:var(--serif)}
+.hero{background:radial-gradient(ellipse at 85% 0%,rgba(184,146,74,.28) 0%,rgba(184,146,74,0) 55%),linear-gradient(160deg,#0b1322 0%,#0f1a2e 55%,#1b2b4a 100%);color:#fff}
+.hero .in{max-width:860px;margin:0 auto;padding:2.4rem 1.2rem 2.2rem}
+.marca{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#c8cbd3;font-weight:600;display:flex;align-items:center;gap:.55rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.marca i{width:9px;height:9px;background:var(--oro);transform:rotate(45deg);display:inline-block}
+.sello{display:inline-block;border:1px solid var(--oro);color:var(--oroclaro);border-radius:99px;padding:.12rem .65rem;font-size:.66rem;letter-spacing:.16em}
+.hero h1{font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.12;font-weight:600;letter-spacing:-.01em;margin-bottom:.8rem}
+.hero h1 em{font-style:italic;color:var(--oroclaro)}
+.hero p{color:#c8cbd3;max-width:600px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.5rem;border-top:1px solid rgba(228,201,143,.25);padding-top:1.2rem}
+.stats b{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.1;color:#fff;font-weight:600}
+.stats span{font-size:.8rem;color:#9ea4b2}
+.wrap{max-width:860px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:1.6rem 1.5rem;margin-bottom:1rem}
+.ceja{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.45rem}
+h2{font-size:1.45rem;line-height:1.25;margin-bottom:.7rem;font-weight:600;color:var(--noche)}
+h3{font-size:1.12rem;margin:1.2rem 0 .4rem;font-weight:600;color:var(--noche)}
+h4{font-size:1rem;margin:1rem 0 .35rem;font-weight:600;color:var(--noche2)}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.85rem 1rem;border:1px solid var(--linea);border-radius:12px;font:inherit;background:#fff}
+input[type=text]:focus{outline:2px solid var(--oro);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--noche);color:#fff;border:0;border-radius:999px;padding:.85rem 1.55rem;font-weight:600;letter-spacing:.01em}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.oro{background:var(--oro);color:#1a1408}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:4px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--noche3),var(--oro));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.num{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--oro);font-weight:600}
+.indic{font-size:.92rem;color:var(--suave);margin:.5rem 0 1.1rem}
+.opciones button{display:flex;gap:.9rem;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--linea);background:#fff;border-radius:14px;padding:1rem 1.05rem;font-size:1rem;line-height:1.5;color:var(--tinta);transition:border-color .15s,background .15s}
+.opciones button:hover{border-color:var(--oro)}
+.opciones button i{flex:0 0 1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--oro);color:var(--oro2);font-style:normal;font-family:var(--serif);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-top:.05rem}
+.opciones button.on{background:var(--orosuave);border-color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+.opciones button.on i{background:var(--oro);color:#fff}
+.opciones .o{text-align:center;font-family:var(--serif);font-style:italic;color:var(--tenue);font-size:.9rem;margin:.35rem 0}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--noche);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.88}
+.lista{padding-left:1.15rem}
+.lista li{margin-bottom:.4rem}
+.lista li::marker{color:var(--oro)}
+/* ---------- informe ---------- */
+.portada{background:radial-gradient(ellipse at 90% 0%,rgba(184,146,74,.3) 0%,rgba(184,146,74,0) 55%),linear-gradient(165deg,#0b1322 0%,#0f1a2e 50%,#1d2e50 100%);color:#fff;border-radius:22px;padding:2.4rem 1.7rem 2rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.portada .ceja{color:var(--oroclaro)}
+.portada .filete{width:64px;height:2px;background:var(--oro);margin:1.1rem 0}
+.portada h2{color:#fff;font-size:clamp(1.9rem,6.5vw,2.8rem);line-height:1.1;margin-bottom:.4rem}
+.portada .formula{font-family:var(--serif);color:var(--oroclaro);font-size:1.1rem;letter-spacing:.04em}
+.portada .lema{color:#d5d8df;font-size:1.06rem;max-width:580px;margin-top:.9rem;font-family:var(--serif);font-style:italic}
+.portada .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.6rem;border-top:1px solid rgba(228,201,143,.25);padding-top:1.1rem;font-size:.86rem;color:#aeb4c1}
+.portada .datos b{display:block;color:#fff;font-weight:600;font-size:.98rem}
+.portada .ejes{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.portada .ejes span{border:1px solid rgba(228,201,143,.45);border-radius:99px;padding:.3rem .9rem;font-size:.88rem;color:#e9e3d4}
+.portada .ejes b{color:#fff}
+.indice{columns:2;column-gap:2rem;font-size:.93rem;padding-left:1.2rem}
+.indice li{margin-bottom:.25rem;break-inside:avoid}
+.factor{border-top:1px solid var(--linea);padding-top:1.2rem;margin-top:1.2rem}
+.factor:first-of-type{border-top:0;padding-top:0;margin-top:.4rem}
+.fcab{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.fcab h3{margin:0}
+.fcab .pts{font-family:var(--serif);font-size:1.9rem;color:var(--noche);font-weight:600;line-height:1}
+.fcab .pts small{font-size:.85rem;color:var(--tenue);font-family:var(--sans);font-weight:400}
+.riel{position:relative;height:12px;background:#eee8da;border-radius:99px;margin:.7rem 0 .3rem}
+.riel span{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--noche3),var(--oro))}
+.riel em{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--noche);opacity:.55}
+.escalaf{display:flex;justify-content:space-between;font-size:.74rem;color:var(--tenue)}
+.polo{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .6rem;border-radius:99px;background:var(--orosuave);color:var(--oro2);margin:.6rem 0 .2rem}
+.banda{font-size:.85rem;color:var(--suave);margin-left:.4rem}
+.cubo{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1rem}
+.cubo div{border:1px solid var(--linea);border-radius:14px;padding:.75rem .85rem;font-size:.86rem;background:#fff}
+.cubo div b{display:block;font-family:var(--serif);font-size:1.02rem;color:var(--noche)}
+.cubo div small{color:var(--tenue);letter-spacing:.06em}
+.cubo div.tuyo{background:var(--noche);border-color:var(--noche);color:#d5d8df}
+.cubo div.tuyo b{color:#fff}.cubo div.tuyo small{color:var(--oroclaro)}
+.cubo div.vecino{border-color:var(--oro);border-style:dashed}
+.secc{margin-top:1.1rem}
+.secc h3{display:flex;align-items:center;gap:.55rem}
+.secc h3:before{content:"";width:7px;height:7px;background:var(--oro);transform:rotate(45deg);flex:0 0 7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.cita{border-left:2px solid var(--oro);padding:.3rem 0 .3rem 1rem;margin:1rem 0;font-family:var(--serif);font-style:italic;color:var(--suave);font-size:1.05rem}
+.nota{background:var(--azulsuave);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;font-size:.94rem}
+.nota b{color:var(--noche)}
+.frontera{background:var(--orosuave);border:1px dashed var(--oro);border-radius:16px;padding:1.1rem 1.2rem;margin-top:1rem}
+.resp{border-left:2px solid var(--linea);padding:.15rem 0 .15rem .9rem;margin:.7rem 0}
+.resp q{display:block;font-family:var(--serif);font-style:italic;color:var(--tinta);quotes:"«" "»"}
+.resp small{display:block;color:var(--tenue);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem}
+.resp span{display:block;color:var(--suave);font-size:.93rem;margin-top:.2rem}
+.resp.contra{border-left-style:dashed}
+.conteo{font-size:.88rem;color:var(--suave);margin:.2rem 0 .4rem}
+.guia{border:1px solid var(--linea);border-radius:16px;padding:1.2rem 1.15rem;margin-top:1rem;background:#fff}
+.guia h3{margin-top:0}
+.frase{background:var(--fondo);border-radius:10px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem;font-family:var(--serif);font-style:italic}
+.libro{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--linea);padding:.9rem 0}
+.libro:first-of-type{border-top:0}
+.libro i{flex:0 0 2.2rem;height:2.9rem;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,var(--noche) 0 22%,var(--noche3) 22%);box-shadow:inset -3px 0 0 var(--oro)}
+.libro b{font-family:var(--serif);font-size:1.03rem;color:var(--noche)}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.5rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--oro2);font-size:.85rem;padding-top:.1rem}
+.dia u{flex:0 0 14px;height:14px;border:1.5px solid var(--oro);border-radius:3px;margin-top:.35rem;text-decoration:none}
+.aviso-clinico{border:1px solid var(--linea);border-radius:16px;padding:1.1rem 1.2rem;background:#fff;font-size:.92rem;color:var(--suave)}
+.compartir{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:16px;box-shadow:0 14px 40px rgba(15,26,46,.25);display:block}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+.solo-imprimir{display:none}
+@media(max-width:640px){.grid2,.cubo{grid-template-columns:1fr}.indice{columns:1}.card{padding:1.3rem 1.1rem}.compartir{grid-template-columns:1fr}.compartir img{max-width:270px;margin:0 auto}.portada{padding:2rem 1.25rem 1.6rem}}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+ .hero,.no-imprimir,.guardado,#intro,#test{display:none!important}
+ .solo-imprimir{display:block}
+ html,body{background:#fff;font-size:10.5pt}
+ .wrap{max-width:none;padding:0}
+ .card{border:0;border-radius:0;padding:0;margin:0 0 6mm;background:#fff}
+ .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:0;min-height:255mm;display:flex;flex-direction:column;justify-content:center;padding:18mm 14mm;margin:0;break-after:page}
+ .salto{break-before:page}
+ .guia,.resp,.libro,.dia,.frontera,.nota,.cubo div,.factor,.secc,.cita,.frase{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ .riel span,.cubo div.tuyo,.polo,.frontera,.nota,.lista li::marker{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pie{margin-top:8mm}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Autoconocimiento <span class="sello">TEST ESPECIALIZADO</span></div>
+    <h1>Tu <em>carácter</em>: cuestionario caracterológico de Gaston Berger</h1>
+    <p>El cuestionario clásico de la escuela francesa de caracterología, con un informe extenso y personal: tus tres factores de base, tu tipo de carácter entre ocho, y qué hacer con lo que eres.</p>
+    <div class="stats">
+      <div><b>30</b><span>preguntas</span></div>
+      <div><b>8–10 min</b><span>de respuesta</span></div>
+      <div><b>3 factores · 8 tipos</b><span>caracterología clásica</span></div>
+      <div><b>Informe completo</b><span>en PDF y plan de 21 días</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Test especializado</div>
+    <h2>El carácter es el armazón sobre el que se construye la personalidad.</h2>
+    <p>A comienzos del siglo XX, los psicólogos holandeses <b>Gerard Heymans</b> y <b>Enno Wiersma</b> estudiaron a miles de familias y encontraron tres propiedades que distinguen a unas personas de otras desde muy temprano. Décadas después, los filósofos franceses <b>René Le Senne</b> y <b>Gaston Berger</b> las ordenaron en un sistema completo: la <b>caracterología</b>.</p>
+    <p>Esas tres propiedades son:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>Emotividad:</b> qué tanto te conmueven los acontecimientos, incluso los pequeños.</li>
+      <li><b>Actividad:</b> qué tan natural es para ti pasar a la acción, sin que nada te empuje.</li>
+      <li><b>Resonancia</b> (primariedad o secundariedad): si lo que vives se agota en el presente o sigue resonando en ti por mucho tiempo.</li>
+    </ul>
+    <p>La combinación de las tres da ocho tipos de carácter. Este es el cuestionario que Gaston Berger propuso para identificarlos, con sus preguntas originales.</p>
+    <p class="suave">Por ser un test especializado, el informe es mucho más amplio que el de un test corriente: lee tus puntajes según su intensidad, describe tu tipo en cada área de la vida, revisa tus respuestas una por una y te deja recomendaciones, un plan de 21 días y una bibliografía. Puedes guardarlo en PDF.</p>
+  </div>
+  <div class="card">
+    <div class="ceja">Cómo responder</div>
+    <ul class="lista">
+      <li>Cada pregunta tiene dos alternativas (una tiene tres). Elige la que <b>mejor te describa</b>, aunque ninguna encaje perfecto.</li>
+      <li>Piensa en cómo eres <b>habitualmente</b>, desde hace años, no en cómo te sientes esta semana ni en cómo te gustaría ser.</li>
+      <li>Las preguntas conservan la redacción original del cuestionario, que trata de «usted». No hay respuestas buenas ni malas: todos los caracteres tienen fortalezas.</li>
+    </ul>
+    <div class="campo" style="margin-top:1.2rem">
+      <label class="lab" for="nombre">Tu nombre <span class="suave" style="font-weight:400">(opcional, para la portada de tu informe)</span></label>
+      <input type="text" id="nombre" placeholder="Como quieres que aparezca en el informe" autocomplete="name" maxlength="60">
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Si sales, tu progreso se guarda y puedes seguir después.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn oro" onclick="empezar()">Empezar el cuestionario →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte">Cuestionario caracterológico</span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Cuestionario caracterológico de Gaston Berger, según la caracterología de Heymans, Wiersma y Le Senne. Interpretación propia de Hostify. Herramienta de autoconocimiento, no un diagnóstico clínico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU CARÁCTER: CUESTIONARIO CARACTEROLÓGICO DE GASTON BERGER · Hostify Tests
+   Test especializado (premium).
+   Fuente: cuestionario original de Gaston Berger (Traité pratique d'analyse
+   du caractère, 1950) en la versión en español que entregó el dueño.
+   Las preguntas y alternativas van tal cual; solo se corrigieron errores de
+   tipeo evidentes. Cada alternativa vale 9, 5 o 1 (la persona no lo ve).
+   Calificación original:
+     preguntas 1–10  → Emotividad      (10–90)
+     preguntas 11–20 → Actividad       (10–90)
+     preguntas 21–30 → Secundariedad   (10–90)
+   ≥ 50: E / A / S ; < 50: nE / nA / P (primario).
+   Tipos de Le Senne: E nA P Nervioso · E nA S Sentimental · E A P Colérico ·
+   E A S Apasionado · nE A P Sanguíneo · nE A S Flemático ·
+   nE nA P Amorfo · nE nA S Apático.
+   Todo el contenido está en este archivo; no hay servidor ni dependencias.
+   ===================================================================== */
+
+var SITIO='hostifycol.netlify.app';
+var CLAVE='hostify_caracter_berger_v1';
+var LIMITE=50;          // criterio original
+/* Perfil de frontera: el factor quedó a una sola respuesta de cambiar de polo.
+   Cada respuesta mueve 8 puntos (4 en la pregunta 26), así que es frontera
+   todo puntaje entre 42 y 57 (en la práctica 42, 46, 50 y 54). */
+function enFrontera(s){return s>=LIMITE?s<LIMITE+8:s>=LIMITE-8}
+
+/* ---------- las 30 preguntas (texto original) ----------
+   f: factor · o: alternativas {t: texto, v: valor} · n: lectura de cada valor */
+var PREGUNTAS=[
+ {f:'E',o:[{v:9,t:'¿Toma Ud. a pecho las pequeñas cosas cuya importancia sin embargo sabe que es mínima? ¿Se trastorna a veces por insignificancias?'},{v:1,t:'¿Solo le perturban los acontecimientos graves?'}],
+  n:{9:'Las cosas pequeñas te mueven por dentro aunque sepas que no son graves: tu umbral de reacción es bajo.',1:'Reservas tu reacción para lo que de verdad es grave; lo pequeño pasa sin dejar huella.'}},
+ {f:'E',o:[{v:9,t:'¿Se entusiasma o se indigna con facilidad?'},{v:1,t:'¿Acepta Ud. tranquilamente las cosas tal como son?'}],
+  n:{9:'El entusiasmo y la indignación se encienden rápido en ti: la emoción llega antes que el razonamiento.',1:'Recibes las cosas como vienen, con poca agitación interior.'}},
+ {f:'E',o:[{v:9,t:'¿Es Ud. susceptible, se siente herido (a) fácilmente y de manera profunda por una crítica algo viva o por una observación poco amable o burlona?'},{v:1,t:'¿Soporta las críticas sin sentirse menoscabado?'}],
+  n:{9:'Las críticas y las burlas te llegan hondo; tu sensibilidad al juicio ajeno es alta.',1:'Puedes recibir una crítica sin sentir que te disminuye; separas lo que se dice de quién eres.'}},
+ {f:'E',o:[{v:9,t:'¿Se turba con facilidad ante un suceso imprevisto? ¿Se sobresalta cuando lo llaman intempestivamente? ¿Palidece o se ruboriza con facilidad?'},{v:1,t:'¿No se desconcierta Ud. sino muy difícilmente?'}],
+  n:{9:'Lo imprevisto te sacude y se nota en el cuerpo: sobresalto, rubor, palidez. Es una de las señales más clásicas de emotividad.',1:'Lo inesperado rara vez te desconcierta; tu cuerpo no delata sobresaltos.'}},
+ {f:'E',o:[{v:9,t:'¿Se acalora Ud. al hablar? ¿Eleva la voz en una conversación? ¿Siente la necesidad de emplear términos violentos o palabras demasiado expresivas?'},{v:1,t:'¿Conversa Ud. con calma, sin prisa, de una manera reposada?'}],
+  n:{9:'Cuando hablas, la emoción sube el tono y la fuerza de tus palabras.',1:'Conversas con calma; la emoción no se apodera de tu voz.'}},
+ {f:'E',o:[{v:9,t:'¿Se siente Ud. angustiado frente a una tarea nueva o ante perspectiva de cambio?'},{v:1,t:'¿Afronta Ud. la situación con serenidad?'}],
+  n:{9:'Lo nuevo y los cambios despiertan angustia antes de empezar.',1:'Afrontas lo nuevo con serenidad.'}},
+ {f:'E',o:[{v:9,t:'¿Pasa Ud. alternativamente de la exaltación al abatimiento, de la alegría a la tristeza y viceversa, por tonterías y aún sin razón aparente?'},{v:1,t:'¿Es de humor constante?'}],
+  n:{9:'Tu ánimo oscila con facilidad entre la exaltación y el abatimiento.',1:'Tu humor es estable; no subes ni bajas por pequeñeces.'}},
+ {f:'E',o:[{v:9,t:'¿Se siente frecuentemente perturbado con dudas y escrúpulos, frente a actos sin importancia? ¿Conserva Ud. a menudo en la mente un pensamiento completamente inútil y que lo hace sufrir?'},{v:1,t:'¿No conoce más que por excepción este penoso estado de preocupación?'}],
+  n:{9:'Las dudas y los pensamientos que dan vueltas te hacen sufrir incluso en asuntos menores.',1:'Rara vez las preocupaciones inútiles te atrapan.'}},
+ {f:'E',o:[{v:9,t:'¿A veces Ud. experimenta estados de miedo que le impiden realizar cualquier movimiento, o timidez que no le deja articular una sola palabra?'},{v:1,t:'¿Por el contrario, jamás los ha experimentado?'}],
+  n:{9:'Has vivido miedo o timidez que llegan a paralizarte: la emoción puede bloquear la acción.',1:'No conoces el bloqueo por miedo o por timidez.'}},
+ {f:'E',o:[{v:9,t:'¿Se siente con frecuencia desgraciado?'},{v:1,t:'¿Está generalmente contento de su suerte, y aún cuando las cosas no sucedan como Ud. quiera, piensa más en lo que será menester cambiar, que en sus propios sentimientos?'}],
+  n:{9:'Con frecuencia te sientes desgraciado: las emociones dolorosas pesan en tu día a día.',1:'Estás en general contento con tu suerte y, cuando algo falla, piensas en qué cambiar más que en lo que sientes.'}},
+
+ {f:'A',o:[{v:9,t:'¿Suele usted ocuparse activamente durante sus horas libres (estudios suplementarios, alguna acción social, trabajos manuales o en cualquier tarea voluntaria)?'},{v:1,t:'¿Pasa largos ratos sin hacer nada, soñando, meditando o simplemente distrayéndose (con lecturas entretenidas, escuchando la radio, etc.)?'}],
+  n:{9:'Tu tiempo libre se llena de hacer: estudiar, servir, construir. Es la prueba más directa de actividad, porque nada te obliga.',1:'Tu tiempo libre es para soñar, meditar o distraerte: el reposo es tu estado natural.'}},
+ {f:'A',o:[{v:9,t:'¿Lleva a cabo inmediatamente y sin dificultad lo que ha decidido hacer?'},{v:1,t:'¿Necesita usted realizar mucho esfuerzo para pasar de la idea a la acción, de la decisión a la acción?'}],
+  n:{9:'Pasas de la decisión a la acción sin fricción.',1:'Entre la idea y la acción hay un trecho que te cuesta recorrer.'}},
+ {f:'A',o:[{v:9,t:'¿Se siente estimulado por las dificultades y motivado por la idea del esfuerzo a realizar?'},{v:1,t:'¿Se desanima Ud. fácilmente ante las dificultades o ante una tarea que se anuncia demasiado ardua?'}],
+  n:{9:'Los obstáculos te estimulan en vez de frenarte: rasgo central de la persona activa.',1:'Las tareas que se anuncian arduas te desaniman antes de empezar.'}},
+ {f:'A',o:[{v:9,t:'¿Prefiere usted pasar a la acción directamente, o por lo menos forjar proyectos que realmente lo preparen para el porvenir?'},{v:1,t:'¿Le gusta soñar y meditar, ya sea sobre el pasado o sobre el futuro, o también acerca de cosas puramente imaginarias?'}],
+  n:{9:'Prefieres la acción y los proyectos concretos al ensueño.',1:'Te gusta soñar y meditar: tu mente se mueve más que tus manos.'}},
+ {f:'A',o:[{v:9,t:'¿Hace usted lo que tiene que hacer enseguida y sin que le cueste mucho (por ejemplo, escribir una carta, arreglar un problema, etc.)?'},{v:1,t:'¿Se siente inclinado a postergar las cosas?'}],
+  n:{9:'Haces enseguida lo que toca, sin que te cueste.',1:'Tiendes a postergar: la tarea espera hasta que algo la vuelve urgente.'}},
+ {f:'A',o:[{v:9,t:'¿Toma usted decisiones rápidamente, aún en los casos difíciles?'},{v:1,t:'¿Es indeciso y vacila generalmente por largo tiempo?'}],
+  n:{9:'Decides rápido aun en lo difícil.',1:'Vacilas largo tiempo antes de decidir.'}},
+ {f:'A',o:[{v:9,t:'¿Es usted movedizo e inquieto (gesticula, se levanta súbitamente de su silla, va y viene por la habitación, etc.) en ausencia de toda emoción viva?'},{v:1,t:'¿Está generalmente quieto cuando una emoción no lo agita?'}],
+  n:{9:'Tu cuerpo pide movimiento aun sin ninguna emoción que lo empuje.',1:'Sin una emoción que te agite, tu cuerpo está en reposo.'}},
+ {f:'A',o:[{v:9,t:'¿Jamás vacila usted al emprender una transformación útil cuando sabe que exigirá un esfuerzo de su parte?'},{v:1,t:'¿Retrocede ante el trabajo a realizar y prefiere contentarse, por dicha causa con el estado de cosas en el que se encuentra?'}],
+  n:{9:'Emprendes cambios útiles aunque te exijan esfuerzo.',1:'Cuando un cambio exige mucho trabajo, prefieres quedarte como estás.'}},
+ {f:'A',o:[{v:9,t:'Cuando ha impartido instrucciones para una determinada tarea, ¿Vigila su realización de cerca, asegurándose que todo quede bien hecho en las condiciones y en el momento requerido?'},{v:1,t:'¿Se desentiende de la ejecución con el sentimiento de haberse desembarazado de su preocupación?'}],
+  n:{9:'Cuando encargas algo, sigues de cerca que se cumpla: tu actividad no termina en la orden.',1:'Cuando encargas algo, sueltas la ejecución y descansas de la preocupación.'}},
+ {f:'A',o:[{v:9,t:'¿Le gusta más actuar que observar pasivamente, resultándole aburrido el simple espectáculo?'},{v:1,t:'¿Prefiere Ud. mirar que hacer (siente placer por ejemplo, en observar a menudo y largamente el desarrollo de un juego que no practica)?'}],
+  n:{9:'Prefieres actuar a mirar; el simple espectáculo te aburre.',1:'Disfrutas observar: mirar te basta y te llena.'}},
+
+ {f:'S',o:[{v:9,t:'¿Está Ud. a menudo guiado en su acción por la idea de un porvenir lejano (ahorra para la vejez, acumular o reunir materiales y datos para un trabajo a largo plazo, etc.), o por sus consecuencias?'},{v:1,t:'¿Se interesa especialmente por los resultados inmediatos?'}],
+  n:{9:'Te guía el porvenir lejano y las consecuencias de lo que haces.',1:'Te interesan sobre todo los resultados inmediatos.'}},
+ {f:'S',o:[{v:9,t:'¿Prevé Ud. «todo lo que puede hacer» y se prepara cuidadosamente para cada caso (por ejemplo, en ocasión de sus viajes o paseos hace equipajes minuciosos, estudios de itinerarios, previsión de accidentes, etc.)?'},{v:1,t:'¿Prefiere atenerse a la inspiración del momento?'}],
+  n:{9:'Lo prevés todo y te preparas para cada caso.',1:'Prefieres la inspiración del momento a la preparación minuciosa.'}},
+ {f:'S',o:[{v:9,t:'¿Tiene Ud. principios estrictos a los que trata de ceñirse?'},{v:1,t:'¿Prefiere adaptarse a las circunstancias con flexibilidad?'}],
+  n:{9:'Te ciñes a principios estrictos: tu conducta se ordena desde adentro.',1:'Te adaptas a las circunstancias con flexibilidad.'}},
+ {f:'S',o:[{v:9,t:'¿Es Ud. constante en sus proyectos (termina siempre lo que ha comenzado)?'},{v:1,t:'¿Abandona con frecuencia una tarea antes de terminar empezándolo todo sin concluir nada?'}],
+  n:{9:'Terminas lo que empiezas: tus proyectos tienen continuidad.',1:'Abandonas con frecuencia tareas antes de terminarlas.'}},
+ {f:'S',o:[{v:9,t:'¿Es Ud. constante en sus simpatías (continúa con sus amistades de infancia o frecuenta regularmente a las mismas personas y los mismos círculos)?'},{v:1,t:'¿Cambia a menudo de amigos (dejando por ej., sin razón alguna de ver a personas que antes frecuentaba)?'}],
+  n:{9:'Eres constante en tus afectos: las mismas amistades, los mismos círculos.',1:'Cambias a menudo de amistades y de círculos.'}},
+ {f:'S',o:[{v:1,t:'¿Después de un exceso de cólera o después de una afrenta se reconcilia con su circunstancial enemigo?'},{v:5,t:'¿Durante cierto tiempo permanece de mal humor?'},{v:9,t:'más aún, ¿Es difícil de reconciliar (resentimiento persistente)?'}],
+  n:{9:'Las ofensas tardan en irse: el resentimiento persiste. Es la resonancia aplicada a las heridas.',5:'Después de un enojo te quedas de mal humor un tiempo, y luego pasa.',1:'Te reconcilias pronto después de un enojo o una ofensa.'}},
+ {f:'S',o:[{v:9,t:'¿Tiene Ud. hábitos sumamente estrictos a los que está apegado? ¿Se siente atraído por el retorno regular de ciertos hechos?'},{v:1,t:'¿Siente horror por todo lo que es habitual o previsto de antemano, siendo para Ud. lo espontáneo un elemento esencial de su vida?'}],
+  n:{9:'Te apegas a tus hábitos y disfrutas lo que vuelve con regularidad.',1:'Lo espontáneo es esencial para ti; la rutina te pesa.'}},
+ {f:'S',o:[{v:9,t:'¿Le gusta el orden, la simetría, la regularidad?'},{v:1,t:'¿El orden le parece aburrido y siente la necesidad de encontrar por doquiera huella de fantasía?'}],
+  n:{9:'Te gustan el orden, la simetría y la regularidad.',1:'Buscas la fantasía en todo; el orden te aburre.'}},
+ {f:'S',o:[{v:9,t:'¿Prevé con antelación el empleo de su tiempo y de sus fuerzas? ¿Es amigo de hacer planes fijos, horarios y trazar programas?'},{v:1,t:'¿Se lanza a la acción sin regla precisa, fijada de antemano?'}],
+  n:{9:'Planeas tu tiempo y tus fuerzas: horarios, programas, planes fijos.',1:'Te lanzas a la acción sin un plan fijado de antemano.'}},
+ {f:'S',o:[{v:9,t:'¿Cuando ha adoptado una opinión se aferra a ella con obstinación?'},{v:1,t:'¿Se convence fácilmente de lo contrario y se deja seducir por la novedad de una idea?'}],
+  n:{9:'Cuando adoptas una opinión, te aferras a ella.',1:'Te convences con facilidad de lo contrario y te seduce lo nuevo.'}}
+];
+
+/* ---------- los tres factores ---------- */
+var FACTORES={
+ E:{n:'Emotividad',alto:'Emotivo',bajo:'No emotivo',sa:'E',sb:'nE',rango:[1,10],
+  def:'La emotividad no es «tener emociones» (todos las tenemos): es la facilidad con la que un acontecimiento, incluso pequeño, te conmueve y altera tu estado interior y tu cuerpo. Una persona es emotiva cuando se conmueve con más frecuencia y más intensidad de lo que justificaría la importancia del hecho.',
+  bandas:[
+   {d:10,h:29,n:'Emotividad muy baja',t:['Los acontecimientos te afectan poco y, cuando lo hacen, la reacción llega tarde y moderada. Tu serenidad es casi imperturbable: donde otras personas se sobresaltan, tú sigues pensando con claridad.','Eso te da un juicio frío muy valioso en las crisis y te ahorra mucho desgaste. El riesgo está del otro lado: que la gente te perciba distante, que no notes a tiempo lo que sienten quienes te rodean, o que tus propias emociones, por llegar despacio, se acumulen sin que les pongas nombre.']},
+   {d:30,h:49,n:'Emotividad moderada baja',t:['Sientes, pero las emociones rara vez gobiernan tu conducta. Lo pequeño pasa sin dejar huella y te conmueves sobre todo ante lo que de verdad es importante.','Tu tono de base es tranquilo y estable, lo cual da confianza a quienes conviven contigo. Puedes conmoverte profundamente en ocasiones, pero vuelves pronto a tu equilibrio. Vale la pena que cuides la expresión: a veces sientes más de lo que muestras.']},
+   {d:50,h:69,n:'Emotividad presente',t:['Las cosas te tocan. Reaccionas con sensibilidad a lo que pasa a tu alrededor, aunque todavía con buen margen de control: la emoción te informa y te da energía más de lo que te desborda.','Es un nivel que suele traducirse en calidez, intuición y capacidad de entusiasmo. En días de cansancio o de presión, sin embargo, puedes reaccionar con más fuerza de la que el hecho merecía y después necesitar tiempo para recuperar la calma.']},
+   {d:70,h:90,n:'Emotividad intensa',t:['Vibras con fuerza ante casi todo: lo bueno te exalta, lo malo te hiere y lo imprevisto te sacude, a menudo con señales físicas (sobresalto, rubor, nudo en el estómago). La emoción es el centro de tu experiencia.','Esa intensidad es fuente de sensibilidad, empatía, creatividad y una capacidad enorme de entusiasmo. También es la mayor fuente de desgaste: rumiación, cambios de ánimo y reacciones que después lamentas. Para ti, aprender a regular la emoción no es un lujo, es una herramienta básica de vida.']}]},
+ A:{n:'Actividad',alto:'Activo',bajo:'No activo',sa:'A',sb:'nA',rango:[11,20],
+  def:'La actividad no es «estar ocupado» ni trabajar mucho por obligación: es la disposición natural a actuar. Una persona es activa cuando un obstáculo, en vez de detenerla, la empuja a hacer más; y cuando actúa aunque ninguna emoción ni ninguna obligación la estén moviendo.',
+  bandas:[
+   {d:10,h:29,n:'Actividad muy baja',t:['La acción no surge sola en ti: necesitas un motivo fuerte, una emoción o una obligación clara para ponerte en marcha. Tu estado natural es el reposo, la contemplación o el ensueño.','Eso suele ir con un mundo interior rico y con la capacidad de disfrutar sin hacer. El riesgo es práctico: la postergación crónica, los proyectos que se quedan en idea y la sensación de que la vida pasa mientras decides. Las estructuras externas (horarios, compromisos con otros) son tus mejores aliadas.']},
+   {d:30,h:49,n:'Actividad moderada baja',t:['Actúas cuando hay una razón para hacerlo, pero tu tendencia de base es la reflexión y el reposo. Entre la decisión y la acción hay un trecho que a veces te cuesta recorrer.','Cuando la emoción o el deber empujan, puedes actuar con energía y hacerlo bien. Lo que te cuesta es la constancia del arranque: empezar, decidir rápido, perseverar ante lo arduo. Pequeños hábitos que te pongan en movimiento sin depender del ánimo hacen una gran diferencia.']},
+   {d:50,h:69,n:'Actividad presente',t:['La acción te resulta natural. Pasas de la idea al hecho sin demasiada fricción y las dificultades, en general, te animan más de lo que te frenan.','Es un nivel muy funcional: haces, terminas y das seguimiento sin agotarte. Tu reto puede ser elegir bien en qué gastas esa energía y dejar espacio para la pausa y la reflexión.']},
+   {d:70,h:90,n:'Actividad muy alta',t:['Necesitas hacer. El ocio pasivo te aburre, los obstáculos te estimulan y decides rápido. Tu energía arrastra a otros y te convierte en motor de cualquier proyecto.','El riesgo es el activismo: no saber parar, llenar todo el tiempo, impacientarte con el ritmo de los demás o actuar antes de haber pensado lo suficiente. Para ti, la pausa deliberada es tan importante como la acción.']}]},
+ S:{n:'Resonancia',alto:'Secundario',bajo:'Primario',sa:'S',sb:'P',rango:[21,30],
+  def:'La resonancia describe cuánto tiempo siguen actuando en ti las impresiones. En la persona primaria, lo vivido produce todo su efecto en el momento y luego se apaga: vive en el presente. En la persona secundaria, lo vivido sigue resonando mucho después y organiza su conducta: el pasado y el futuro pesan tanto como el presente.',
+  bandas:[
+   {d:10,h:29,n:'Primariedad marcada',t:['Vives intensamente en el presente. Las impresiones se renuevan rápido: lo de ayer pesa poco y el mañana se resolverá mañana. Cambias de idea, de plan o de ambiente con facilidad.','Eso te da espontaneidad, frescura, adaptación rápida y una gran capacidad de perdonar y empezar de nuevo. El costo está en la continuidad: proyectos que se dispersan, compromisos que se diluyen y dificultad para sostener un esfuerzo largo cuando la novedad se acaba.']},
+   {d:30,h:49,n:'Tendencia primaria',t:['El presente pesa más que el pasado y el futuro, aunque mantienes algunas constancias importantes. Te adaptas bien a los cambios y no te quedas mucho tiempo en lo que ya pasó.','Eres una persona flexible y de reacción rápida, con buena capacidad de reconciliación. Te conviene apoyarte en algún sistema (agenda, compromisos públicos, rutinas mínimas) para que tus mejores proyectos lleguen hasta el final.']},
+   {d:50,h:69,n:'Tendencia secundaria',t:['Lo que vives sigue resonando en ti. Organizas, prevés, eres fiel a tus personas y a tus principios, y tus decisiones de hoy tienen en cuenta lo que pasó y lo que vendrá.','Es la base de la constancia y de la confiabilidad. Su sombra, cuando aparece, es una cierta lentitud para soltar: una ofensa que tarda en irse o un hábito que defiendes aunque ya no te sirva.']},
+   {d:70,h:90,n:'Secundariedad muy marcada',t:['El pasado y el futuro gobiernan tu presente. Tienes principios firmes, hábitos sólidos, planes a largo plazo y una fidelidad a toda prueba. Lo que empiezas, lo terminas.','Esa solidez es admirable y te hace una persona en la que se puede confiar plenamente. El riesgo es la rigidez: dificultad para cambiar de opinión o de costumbre, rencor persistente, angustia ante lo imprevisto y la tendencia a vivir más en lo que fue o en lo que será que en lo que está pasando.']}]}
+};
+var ORDEN_F=['E','A','S'];
+
+/* ---------- los ocho tipos de Le Senne y Berger ----------
+   Clave: E/n + A/n + S/P  (por ejemplo 'EnAP' = emotivo, no activo, primario). */
+var TIPOS={
+ EnAP:{n:'Nervioso',f:'Emotivo · No activo · Primario',
+  lema:'Sensibilidad viva, imaginación rápida y sed de experiencias nuevas.',
+  tarjeta:'Siento con intensidad, imagino rápido y busco la belleza y lo nuevo.',
+  intro:['El tipo nervioso combina una emotividad viva con una actividad que no nace sola y una resonancia corta. Todo te impresiona, pero las impresiones se renuevan rápido: una emoción reemplaza a la otra antes de convertirse en un plan. Por eso tu vida interior es intensa, cambiante y llena de color.','En la caracterología clásica, el nervioso es el carácter del artista, del poeta y de quien necesita sentir para vivir. Busca la novedad, la belleza, lo que estimula; se aburre con lo monótono y florece en lo que despierta su interés. Su gran tarea es aprender a dar continuidad a lo que siente: convertir el entusiasmo en obra.'],
+  rasgos:['Sensibilidad fina para captar matices, ambientes y estados de ánimo.','Imaginación abundante y gusto por lo original, lo artístico y lo expresivo.','Necesidad de estímulo y novedad; la rutina se te hace pesada.','Humor variable: pasas con facilidad del entusiasmo al desánimo.','Tendencia a actuar por impulso emocional más que por plan.'],
+  emociones:'Vives las emociones en primera fila y con mucha intensidad, pero no se quedan mucho tiempo: llegan, te sacuden y dan paso a otras. Eso te permite recuperarte rápido de las tristezas, aunque también puede hacerte sentir a merced de tu ánimo. Necesitas expresar lo que sientes (hablarlo, escribirlo, crear con ello) para que no se vuelva inquietud.',
+  accion:'Actúas a impulsos. Cuando algo te apasiona eres capaz de una energía sorprendente; cuando no, te cuesta arrancar y postergas. Lo que te mueve no es el deber abstracto sino el interés del momento, por eso rindes mucho más cuando tu tarea tiene algo de juego, de belleza o de novedad.',
+  tiempo:'Vives en el presente. El pasado pesa poco y el futuro se siente lejano, así que los plazos largos y el ahorro te resultan difíciles. Tu fuerza es la intensidad del ahora; tu reto, sostener algo valioso durante meses.',
+  fortalezas:['Creatividad y originalidad: ves posibilidades que otros no ven.','Empatía rápida: captas lo que sienten los demás.','Capacidad de entusiasmar y de dar color a cualquier grupo.','Flexibilidad: te adaptas rápido a lo nuevo.','Sentido estético y gusto por lo bien hecho y lo bello.'],
+  ciegos:['Dejar proyectos a medias cuando se acaba la novedad.','Postergar lo que no te motiva hasta que se vuelve urgente.','Decidir según el ánimo del momento y arrepentirte después.','Buscar estímulo constante y confundir aburrimiento con infelicidad.','Prometer con entusiasmo y no tener energía para cumplir.'],
+  estres:'Bajo presión tiendes a dispersarte, a huir hacia lo que te da alivio inmediato (distracciones, compras, pantallas) o a dramatizar el problema. Te ayuda bajar el estímulo, dividir la tarea en pasos muy pequeños y contar con una persona que te acompañe a sostener el ritmo.',
+  pareja:'En pareja eres una persona apasionada, detallista y llena de sorpresas, con una gran capacidad de hacer sentir especial a quien amas. Tu reto es la constancia en los días comunes, cuando la emoción baja: el amor también se demuestra en la rutina. Te ayuda alguien que te dé estabilidad sin apagar tu chispa, y aprender a no tomar cada altibajo del ánimo como una crisis de la relación.',
+  familia:'Con los hijos y la familia eres juego, creatividad y ternura: tu casa puede ser un lugar lleno de vida. Lo que más te cuesta es la constancia en las normas y las rutinas, que los niños necesitan. Acordar pocas reglas claras y apoyarte en hábitos fijos (horarios, rituales de la noche) te permite ser la persona cálida que eres sin que la casa dependa de tu ánimo.',
+  trabajo:'Rindes en trabajos variados, creativos y con autonomía; te apagas en lo repetitivo y muy controlado. Eres excelente para generar ideas, comunicar y diseñar experiencias. Te conviene trabajar con plazos cortos, entregas frecuentes y con alguien que complemente tu continuidad.',
+  liderazgo:'Lideras inspirando: contagias entusiasmo y visión. Tu riesgo como líder es la inconstancia: cambiar de prioridades seguido o perder interés en la ejecución. Rodéate de personas organizadas y sostén pocos objetivos a la vez.',
+  estudio:'Aprendes mejor con imágenes, historias, ejemplos y variedad. Los estudios largos y áridos te cuestan. Divide el material en sesiones cortas, cambia de formato (leer, explicar, dibujar) y ponte metas de corto plazo con recompensa.',
+  valores:'Según Le Senne, el nervioso orienta su vida hacia lo que lo conmueve y lo distrae: la belleza, la novedad, la expresión de sí. Su gran valor es lo estético y lo vivido con intensidad.',
+  vocaciones:['Artes plásticas, música, literatura y actuación','Diseño, publicidad y comunicación','Periodismo y oficios creativos con variedad','Turismo, eventos y experiencias'],
+  personajes:'Charles Baudelaire, Edgar Allan Poe y Alfred de Musset, citados por Le Senne como ejemplos de este carácter.'},
+ EnAS:{n:'Sentimental',f:'Emotivo · No activo · Secundario',
+  lema:'Profundidad interior, fidelidad y una vida emocional que deja huella.',
+  tarjeta:'Siento hondo, pienso despacio y soy fiel a lo que amo.',
+  intro:['El tipo sentimental une una emotividad viva con una actividad que no nace sola y una resonancia larga. Lo que vives te conmueve y, además, se queda en ti: lo recuerdas, lo rumias, lo conviertes en reflexión. Por eso eres una persona de vida interior profunda, que se conoce a sí misma y que da gran valor a la intimidad y a la sinceridad.','La caracterología clásica describe al sentimental como un carácter introspectivo, delicado, fiel y a veces melancólico. Su riqueza está adentro: en lo que piensa, siente y valora. Su gran tarea es atreverse a pasar al acto y no dejar que la reflexión y el miedo a equivocarse le impidan vivir.'],
+  rasgos:['Vida interior rica: piensas, sientes y recuerdas con profundidad.','Sensibilidad a la crítica y al juicio de los demás.','Fidelidad a las personas, a los recuerdos y a los principios.','Timidez o reserva ante lo nuevo y ante la gente desconocida.','Tendencia a la introspección y, a veces, a la melancolía.'],
+  emociones:'Tus emociones son profundas y duraderas. Una alegría te acompaña por días, pero una herida también. Tiendes a guardarte lo que sientes y a darle muchas vueltas, lo que te hace muy consciente de ti, pero también vulnerable a la rumiación y a la culpa. Necesitas espacios seguros donde poner en palabras lo que llevas por dentro.',
+  accion:'Te cuesta pasar de la idea a la acción, sobre todo cuando hay riesgo de equivocarte o de recibir juicios. Piensas mucho antes de actuar y a veces la decisión llega tarde. Pero cuando algo coincide con tus valores profundos, eres capaz de una perseverancia silenciosa admirable.',
+  tiempo:'El pasado está muy presente en ti: recuerdos, aniversarios, lo que pudo ser. También piensas en el futuro, a veces con inquietud. Tu reto es habitar el presente sin quedar en manos de la nostalgia o de la preocupación.',
+  fortalezas:['Profundidad y autoconocimiento.','Lealtad: tus vínculos son duraderos y verdaderos.','Escucha y comprensión: entiendes el dolor ajeno.','Seriedad moral y coherencia con tus principios.','Capacidad para el trabajo reflexivo, minucioso y de largo aliento.'],
+  ciegos:['Rumiar ofensas o errores durante mucho tiempo.','Postergar decisiones por miedo a equivocarte.','Tomar las críticas como juicios sobre tu valor personal.','Aislarte cuando algo te hiere en lugar de pedir ayuda.','Subestimar tus capacidades y dejar que otros ocupen tu lugar.'],
+  estres:'Bajo presión tiendes a replegarte, a darle vueltas al problema y a culparte. La tristeza o la ansiedad pueden durar más de lo necesario. Te ayudan la escritura, el diálogo con alguien de confianza, el movimiento físico y dar un primer paso pequeño, aunque no sea perfecto.',
+  pareja:'En pareja eres una persona fiel, atenta y profunda; das mucho valor a la intimidad y a las conversaciones verdaderas. Te cuesta expresar lo que necesitas y puedes guardar heridas sin decirlas, lo cual con el tiempo pesa. Hablar a tiempo de lo que te dolió, en vez de esperar a que el otro lo adivine, es tu mayor regalo a la relación.',
+  familia:'Con los hijos y la familia eres presencia, escucha y memoria: recuerdas lo que importa a cada quien y creas tradiciones. Puedes exigirte mucho como padre, madre o familiar, y preocuparte en exceso. Confía en que tu cariño constante pesa más que cualquier error puntual.',
+  trabajo:'Rindes en trabajos que exigen profundidad, calidad y reflexión, con ambientes estables y relaciones de confianza. Te desgastan la exposición constante, la improvisación y los conflictos abiertos. Necesitas tiempo para preparar y un reconocimiento sincero de tu aporte.',
+  liderazgo:'Lideras desde el ejemplo, la coherencia y el cuidado de las personas. Tu riesgo es evitar el conflicto, demorar decisiones o cargar en silencio con lo que deberías delegar. Practica decidir con información suficiente, no con información perfecta.',
+  estudio:'Estudias bien en silencio, con tiempo y profundidad; te gusta entender a fondo. Te paraliza el miedo a no hacerlo perfecto. Fija tiempos límite para cada tarea y aprende a entregar a tiempo lo que ya está bien.',
+  valores:'Según Le Senne, el sentimental valora la intimidad, la vida interior, la sinceridad y la fidelidad. Le importa más ser que aparentar.',
+  vocaciones:['Escritura, filosofía y humanidades','Psicología, orientación y acompañamiento','Docencia, investigación y bibliotecología','Artesanía y oficios de precisión'],
+  personajes:'Jean-Jacques Rousseau, Henri-Frédéric Amiel, Maine de Biran y Søren Kierkegaard, citados en la literatura caracterológica como ejemplos de este carácter.'},
+ EAP:{n:'Colérico',f:'Emotivo · Activo · Primario',
+  lema:'Energía generosa, entusiasmo contagioso y pasión por la acción.',
+  tarjeta:'Pongo energía, entusiasmo y corazón en todo lo que hago.',
+  intro:['El tipo colérico (palabra técnica que no significa «persona de mal genio») une emotividad, actividad y primariedad. Sientes con fuerza, actúas con facilidad y vives en el presente. El resultado es una persona vital, cordial, expansiva y capaz de movilizar a los demás: la emoción se convierte en acción de inmediato.','La caracterología clásica describe al colérico como un carácter generoso, optimista y abierto, con gran facilidad de palabra y sentido de lo social. Su gran tarea es canalizar su energía: dar dirección y continuidad a lo que su entusiasmo empieza, y moderar las reacciones impulsivas.'],
+  rasgos:['Energía alta y capacidad de trabajo intensa.','Cordialidad, expansividad y facilidad para relacionarte.','Entusiasmo que se contagia y arrastra a otros.','Reacciones rápidas y a veces impulsivas.','Gusto por la acción concreta, la palabra y lo colectivo.'],
+  emociones:'Sientes con intensidad y lo expresas de inmediato: tu alegría se nota, tu indignación también. La buena noticia es que tus enojos suelen pasar rápido y no guardas rencor. El riesgo es decir o hacer en caliente algo que luego tienes que reparar.',
+  accion:'La acción es tu medio natural. Decides rápido, emprendes con entusiasmo y te crecen las dificultades. Puedes abarcar muchas cosas a la vez y a veces más de las que puedes terminar. Rindes al máximo cuando tienes un objetivo claro y personas a quienes servir o movilizar.',
+  tiempo:'Vives en el presente con intensidad. Te mueven las urgencias y las causas del momento. Planear a largo plazo no es tu fuerte, por eso te conviene alguien o algún sistema que dé continuidad a tus iniciativas.',
+  fortalezas:['Energía y capacidad de trabajo.','Generosidad y espíritu de servicio.','Facilidad de palabra y de relación.','Optimismo y capacidad de levantar el ánimo de los demás.','Valentía para actuar y tomar la iniciativa.'],
+  ciegos:['Reaccionar en caliente: palabras o decisiones impulsivas.','Abarcar demasiado y dejar cosas sin terminar.','Impacientarte con quienes van más despacio.','Hablar de más y escuchar de menos.','Confundir la intensidad con la eficacia.'],
+  estres:'Bajo presión tiendes a acelerarte, a elevar la voz, a hacer más y más cosas a la vez y a chocar con quienes frenan. Te ayudan la pausa antes de responder, el ejercicio físico para descargar energía y priorizar tres cosas por día.',
+  pareja:'En pareja eres una persona afectuosa, presente, divertida y generosa: haces planes, resuelves y das alegría. Puedes ser impulsivo en las discusiones y luego olvidar rápido lo que tu pareja todavía siente. Aprender a escuchar hasta el final y a pedir perdón con calma fortalece mucho tu relación.',
+  familia:'Con los hijos y la familia eres el motor: organizas paseos, juegas, animas y empujas a crecer. Tu riesgo es la reacción explosiva ante la desobediencia o el desorden, y la inconstancia en las normas. Tu calidez sumada a la calma en el momento de corregir es una combinación muy poderosa.',
+  trabajo:'Rindes en trabajos de contacto humano, acción, movimiento y resultados visibles: ventas, servicio, gestión de equipos, proyectos sociales. Te desgastan la oficina silenciosa y el papeleo. Necesitas variedad y una causa que te importe.',
+  liderazgo:'Lideras desde el frente, con energía y cercanía; la gente te sigue porque ve tu compromiso. Tu riesgo es decidir rápido sin consultar, sobrecargar al equipo y descuidar el seguimiento. Delega con claridad y apóyate en alguien que planee.',
+  estudio:'Aprendes haciendo, discutiendo y enseñando a otros. Te cuesta el estudio solitario y prolongado. Estudia en grupo, con ejercicios prácticos, y en bloques cortos con pausas activas.',
+  valores:'Según Le Senne, el colérico valora la acción, el progreso, la causa común y el servicio a los demás. Tiene un fuerte sentido de lo social y de lo popular.',
+  vocaciones:['Política, liderazgo social y comunitario','Ventas, emprendimiento y negocios','Periodismo, oratoria y comunicación','Docencia, entrenamiento y animación de grupos'],
+  personajes:'Georges Danton, Victor Hugo, Denis Diderot y Jean Jaurès, citados por Le Senne como ejemplos de este carácter.'},
+ EAS:{n:'Apasionado',f:'Emotivo · Activo · Secundario',
+  lema:'Una gran obra sostenida por la emoción, la energía y la constancia.',
+  tarjeta:'Pongo toda mi fuerza al servicio de una obra que vale la pena.',
+  intro:['El tipo apasionado reúne los tres factores en su forma más intensa: emotividad, actividad y secundariedad. Sientes con fuerza, actúas con facilidad y lo vivido resuena en ti largo tiempo. Eso produce algo característico: la capacidad de concentrar toda tu energía en una gran meta y sostenerla durante años.','La caracterología clásica considera al apasionado el carácter de las grandes obras: ambición, disciplina, sentido del deber y capacidad de mando. Su gran tarea es que la pasión no se vuelva dureza: cuidar a las personas mientras persigue su objetivo y aprender a soltar lo que ya no sirve.'],
+  rasgos:['Capacidad de concentrar la energía en una meta y sostenerla.','Ambición en el buen sentido: quieres hacer algo que valga la pena.','Autodisciplina y sentido del deber.','Intensidad emocional controlada y dirigida.','Seriedad, autoridad natural y gusto por lo grande.'],
+  emociones:'Tus emociones son intensas y duraderas, pero las pones al servicio de tus fines. Puedes contener mucho por dentro mientras actúas con eficacia afuera. El riesgo es que esa tensión se acumule, o que la emoción reprimida salga como dureza o como enojo persistente.',
+  accion:'Actúas con energía y con plan. Lo que empiezas, lo terminas. Te estimulan las dificultades y te organizas para vencerlas. Rindes al máximo cuando tu trabajo está al servicio de una causa que consideras grande.',
+  tiempo:'Vives con la mirada puesta en el futuro, apoyado en la experiencia del pasado. Planeas a largo plazo y sacrificas lo inmediato por lo importante. Tu reto es disfrutar el camino, no solo la meta.',
+  fortalezas:['Capacidad de trabajo enorme y constancia.','Visión de largo plazo y sentido de propósito.','Autoridad natural y capacidad de organizar a otros.','Fidelidad a tus compromisos y a tus principios.','Capacidad de sacrificio por lo que vale la pena.'],
+  ciegos:['Exigir a los demás lo que te exiges a ti.','Caer en la dureza o el autoritarismo cuando la meta se ve amenazada.','Descuidar el descanso, la salud o los afectos por la obra.','Guardar resentimientos y no olvidar las ofensas.','Dificultad para cambiar de plan aunque haga falta.'],
+  estres:'Bajo presión tiendes a endurecerte, a controlar más, a trabajar sin pausa y a cargar con todo. Puedes volverte impaciente y cortante. Te ayudan pausas obligatorias en tu agenda, la delegación real y espacios donde puedas expresar lo que sientes sin tener que resolver nada.',
+  pareja:'En pareja eres una persona leal, protectora, comprometida y seria con los proyectos en común. Amas con intensidad y para siempre. Tu riesgo es que el trabajo o tus metas ocupen el lugar de la relación, o que tu firmeza se perciba como control. Cuidar tiempos sin agenda y preguntar antes de decidir equilibra tu fuerza.',
+  familia:'Con los hijos y la familia eres un pilar: das dirección, estructura, valores y ejemplo de esfuerzo. Puedes ser muy exigente y esperar de los demás tu misma intensidad. Que tus hijos sientan que los quieres por lo que son, no solo por lo que logran, es tu tarea más importante.',
+  trabajo:'Rindes en trabajos con responsabilidad, metas ambiciosas y autonomía para organizar. Te frustran la mediocridad, la improvisación y la falta de propósito. Necesitas un proyecto grande en el cual invertir tu fuerza.',
+  liderazgo:'Eres el líder clásico: visión, disciplina, capacidad de mando y de sacrificio. Tu riesgo es la dureza, el control excesivo y la dificultad para delegar o escuchar disensos. Las personas te siguen mejor cuando además de tu fuerza ven tu cuidado.',
+  estudio:'Estudias con método, constancia y ambición; te fijas metas altas y las cumples. Cuida no sacrificar el sueño y la salud por el rendimiento, y aprende a aceptar resultados buenos que no son perfectos.',
+  valores:'Según Le Senne, el apasionado orienta su vida hacia la obra a realizar, el deber, la grandeza y, a menudo, lo religioso o lo trascendente.',
+  vocaciones:['Dirección de organizaciones y emprendimientos de largo plazo','Investigación científica, medicina y cirugía','Derecho, magistratura y servicio público','Vocaciones de misión, fundación de obras sociales o religiosas'],
+  personajes:'Napoleón Bonaparte, Blaise Pascal, Ludwig van Beethoven y Louis Pasteur, citados por Le Senne y Berger como ejemplos de este carácter.'},
+ nEAP:{n:'Sanguíneo',f:'No emotivo · Activo · Primario',
+  lema:'Sentido práctico, sangre fría y una gran facilidad para el mundo.',
+  tarjeta:'Me muevo con soltura, resuelvo con sentido práctico y me adapto a todo.',
+  intro:['El tipo sanguíneo une una emotividad baja con una actividad alta y una resonancia corta. Te mueves por el mundo con soltura, sangre fría y sentido práctico: observas, calculas, actúas y te adaptas. Las emociones no te nublan el juicio y el pasado no te ata.','La caracterología clásica describe al sanguíneo como un carácter objetivo, realista, sociable y hábil, con gran capacidad para los negocios, la diplomacia y la vida social. Su gran tarea es dar profundidad y constancia a su eficacia: comprometerse con valores y personas más allá de lo conveniente en el momento.'],
+  rasgos:['Sangre fría y objetividad para ver las cosas como son.','Sentido práctico y facilidad para resolver.','Sociabilidad, cortesía y soltura en ambientes diversos.','Adaptación rápida a personas y circunstancias nuevas.','Curiosidad por el mundo y gusto por los hechos concretos.'],
+  emociones:'Las emociones te tocan poco y pasan rápido. Eso te da una calma muy útil en las crisis y te permite ver con claridad donde otros se agitan. El riesgo es transmitir frialdad o no registrar lo que los demás sienten, y tomar a la ligera lo que para otros es importante.',
+  accion:'Actúas con eficacia y sin dramatismo. Decides según los hechos, te adaptas a lo que pide la situación y encuentras soluciones prácticas. Te mueve el resultado concreto y el reconocimiento; te aburren las discusiones teóricas.',
+  tiempo:'Vives en el presente y lo aprovechas. Te adaptas rápido a los cambios. Planear a largo plazo y sostener compromisos cuando ya no resultan cómodos es tu reto.',
+  fortalezas:['Calma y objetividad bajo presión.','Habilidad práctica y capacidad de resolver.','Facilidad para relacionarte y negociar.','Adaptabilidad y flexibilidad.','Buen juicio sobre personas y situaciones.'],
+  ciegos:['Superficialidad en los compromisos cuando dejan de ser convenientes.','Escepticismo o ironía ante lo que otros viven con emoción.','Priorizar el éxito o la comodidad sobre los principios.','Dispersarte en muchas actividades sin profundizar.','Subestimar el impacto emocional de tus decisiones en otros.'],
+  estres:'Bajo presión sueles mantener la calma, pero puedes caer en el cinismo, buscar salidas fáciles o desentenderte de lo que no tiene solución rápida. Te ayuda preguntarte qué es lo correcto (no solo lo conveniente) y cuidar a las personas afectadas.',
+  pareja:'En pareja eres una persona agradable, divertida y práctica, y una gran compañía para cualquier plan. Tu calma da seguridad. Tu riesgo es la falta de expresión emocional y que tu pareja sienta que no le das importancia a lo que vive. Preguntar «¿cómo te sientes con esto?» y escuchar sin resolver hace una gran diferencia.',
+  familia:'Con los hijos y la familia eres resolución, buen humor y apertura al mundo: llevas a conocer, enseñas a desenvolverse. Puedes quitarle importancia a emociones que para los niños son enormes. Validar antes de resolver («entiendo que estés triste») les enseña que su mundo interior también cuenta.',
+  trabajo:'Rindes en trabajos con contacto humano, negociación, resultados concretos y variedad: comercio, gestión, derecho, medicina, relaciones públicas. Te desgastan la rutina rígida y la teoría sin aplicación.',
+  liderazgo:'Lideras con pragmatismo, calma y habilidad para negociar. Sabes leer a las personas y mover recursos. Tu riesgo es el oportunismo o la falta de una visión de fondo. Define valores claros para tu equipo y sostenlos aunque no convengan en el momento.',
+  estudio:'Aprendes bien lo práctico, lo útil y lo aplicable; te cuesta lo abstracto y la memoria de largo plazo. Relaciona cada tema con un uso real y repasa con constancia, no solo antes del examen.',
+  valores:'Según Le Senne, el sanguíneo valora el éxito social, lo práctico, la experiencia concreta y la buena vida. Es el carácter del realismo.',
+  vocaciones:['Diplomacia, relaciones públicas y negociación','Comercio, negocios y gerencia','Medicina, ingeniería práctica y oficios técnicos','Derecho y administración'],
+  personajes:'Voltaire, Talleyrand y Francis Bacon, citados en la literatura caracterológica como ejemplos de este carácter.'},
+ nEAS:{n:'Flemático',f:'No emotivo · Activo · Secundario',
+  lema:'Método, constancia, objetividad y una palabra que se cumple.',
+  tarjeta:'Trabajo con método, cumplo mi palabra y sostengo lo que empiezo.',
+  intro:['El tipo flemático combina una emotividad baja con una actividad alta y una resonancia larga. Eres una persona tranquila, objetiva, metódica y constante: actúas sin agitación, con plan, y lo que empiezas lo terminas. En ti, la acción está guiada por principios y no por impulsos.','La caracterología clásica describe al flemático como el carácter de la ley, el orden y la puntualidad: serio, digno de confianza, tolerante y de gran capacidad de trabajo. Su gran tarea es dar calidez a su rectitud: expresar afecto, flexibilizar hábitos y abrirse a lo nuevo.'],
+  rasgos:['Calma y dominio de ti en casi cualquier situación.','Método, orden y puntualidad.','Constancia: sostienes esfuerzos largos sin perder el rumbo.','Objetividad y sentido de la justicia.','Fidelidad a tus principios y a tu palabra.'],
+  emociones:'Tus emociones son moderadas y estables. Rara vez pierdes el control y piensas antes de reaccionar. El riesgo es que los demás no sepan lo que sientes, o que tú tardes en reconocerlo. Expresar el afecto con palabras y gestos, no solo con hechos, enriquece mucho tus vínculos.',
+  accion:'Actúas con método y perseverancia. Planeas, ejecutas y das seguimiento. No te dejas llevar por modas ni impulsos. Te mueve el deber, la coherencia y el trabajo bien hecho.',
+  tiempo:'Tienes una relación ordenada con el tiempo: horarios, planes, puntualidad. Piensas en el largo plazo y aprendes de la experiencia. Tu reto es la flexibilidad ante lo imprevisto.',
+  fortalezas:['Confiabilidad: tu palabra se cumple.','Constancia y capacidad de trabajo sostenido.','Objetividad y sentido de la justicia.','Calma que tranquiliza a los demás.','Capacidad para la organización, el análisis y la investigación.'],
+  ciegos:['Rigidez con horarios, normas y costumbres.','Transmitir frialdad o distancia aunque te importen las personas.','Dificultad para expresar afecto con palabras.','Resistencia a los cambios y a las ideas nuevas.','Juzgar con severidad a quien es desordenado o impulsivo.'],
+  estres:'Bajo presión aumenta tu rigidez, controlas más y te encierras en la rutina o en el trabajo. Puedes desconectarte de lo emocional. Te ayudan los espacios de juego, el contacto con la naturaleza y hablar con alguien de confianza sobre lo que te preocupa.',
+  pareja:'En pareja eres una persona leal, estable, cumplidora y protectora: das una seguridad muy valiosa. Tu riesgo es la falta de expresividad y de espontaneidad. Decir «te quiero» y «gracias» en voz alta, y salir de la rutina de vez en cuando, alimenta mucho tu relación.',
+  familia:'Con los hijos y la familia eres orden, ejemplo y justicia: das límites claros y coherentes. Puede costarte la flexibilidad y la expresión del afecto. Los momentos de juego sin agenda y el abrazo sin motivo hacen que tu firmeza se sienta como amor.',
+  trabajo:'Rindes en trabajos con método, precisión, responsabilidad y reglas claras: ciencia, ingeniería, finanzas, derecho, administración, auditoría. Te desgastan el caos, la improvisación constante y los ambientes muy emocionales.',
+  liderazgo:'Lideras con orden, justicia y ejemplo. Tu equipo sabe qué esperar de ti. Tu riesgo es la rigidez y la frialdad. Reconoce en voz alta los logros, pregunta cómo están las personas y deja espacio a las ideas nuevas.',
+  estudio:'Estudias con disciplina, método y constancia; eres de quienes llevan el tema al día. Cuida no aferrarte a un solo método y ábrete a otras formas de aprender (discutir, crear, improvisar).',
+  valores:'Según Le Senne, el flemático valora la ley, el orden, la objetividad, la honestidad y la tolerancia. Es el carácter de la regla y del deber cumplido.',
+  vocaciones:['Ciencias, investigación e ingeniería','Finanzas, contabilidad y auditoría','Derecho, administración y servicio público','Docencia universitaria y tareas de precisión'],
+  personajes:'Immanuel Kant, George Washington, Benjamin Franklin y John Locke, citados por Le Senne como ejemplos de este carácter.'},
+ nEnAP:{n:'Amorfo',f:'No emotivo · No activo · Primario',
+  lema:'Tranquilidad, buen humor y una gran capacidad de disfrutar el presente.',
+  tarjeta:'Disfruto el presente, vivo con tranquilidad y me llevo bien con todo el mundo.',
+  intro:['«Amorfo» es un término técnico de la caracterología: no significa «sin forma» ni «sin valor», sino que tu carácter no impone una forma rígida a tu conducta. Una emotividad baja, una actividad que no nace sola y una resonancia corta te hacen una persona tranquila, conciliadora, de buen humor y muy capaz de disfrutar el momento.','La caracterología clásica describe a este tipo como tolerante, sociable, despreocupado y poco dado al conflicto. Su gran tarea es encontrar motivos propios para actuar y dar continuidad a lo importante: con un propósito claro y buenos hábitos, su serenidad se vuelve una gran fortaleza.'],
+  rasgos:['Tranquilidad y buen humor de base.','Tolerancia y facilidad para llevarte bien con los demás.','Capacidad de disfrutar los placeres sencillos del presente.','Poca necesidad de controlar o imponerte.','Adaptación sin dramatismo a lo que llega.'],
+  emociones:'Las emociones te afectan poco y pasan rápido. No te complicas la vida por lo que no tiene arreglo y eso te da una paz envidiable. El riesgo es la indiferencia ante lo que sí merece atención, o que los demás interpreten tu calma como falta de interés.',
+  accion:'La acción no surge sola en ti: necesitas un estímulo externo, una necesidad concreta o la compañía de otros. Cuando hay un motivo claro, cumples. Sin él, tiendes a dejar que las cosas sigan su curso. Los compromisos con otras personas y las rutinas simples te ayudan mucho.',
+  tiempo:'Vives en el presente y lo disfrutas. El futuro te preocupa poco, lo cual te libra de la ansiedad pero puede llevarte a improvisar en lo que necesitaba previsión (ahorro, salud, estudios).',
+  fortalezas:['Serenidad y ausencia de dramatismo.','Tolerancia: no juzgas con dureza.','Buen humor y facilidad para la convivencia.','Capacidad de disfrutar y de hacer disfrutar.','Flexibilidad ante los cambios.'],
+  ciegos:['Postergar lo importante hasta que se vuelve urgente.','Dejarte llevar por lo que deciden otros.','Descuidar el futuro: ahorro, salud, formación.','Dispersarte en lo placentero del momento.','Evitar el esfuerzo sostenido aunque valga la pena.'],
+  estres:'Bajo presión tiendes a desentenderte, a postergar o a buscar distracción. Te ayudan los plazos claros, la compañía de alguien que te anime a empezar y dividir la tarea en pasos muy pequeños.',
+  pareja:'En pareja eres una persona fácil de querer: tranquila, tolerante, de buen humor y sin dramas. Tu riesgo es dejar que el otro cargue con las decisiones y la organización. Tomar la iniciativa en planes, detalles y conversaciones importantes equilibra mucho la relación.',
+  familia:'Con los hijos y la familia eres paciencia, juego y buen ambiente; tu casa es un lugar sin tensiones. Te cuesta sostener normas y rutinas. Acordar con tu familia unas pocas reglas y hábitos fijos te permite mantener la cercanía sin que falte la estructura que los niños necesitan.',
+  trabajo:'Rindes en ambientes amables, con tareas claras, ritmo razonable y buen trato. Te desgastan la presión constante y la competencia agresiva. Funcionas mejor con metas concretas, plazos claros y trabajo en equipo.',
+  liderazgo:'Lideras con calma, tolerancia y buen ambiente; tu equipo se siente cómodo. Tu riesgo es la falta de dirección o de exigencia. Apóyate en metas escritas, revisiones periódicas y personas que impulsen la ejecución.',
+  estudio:'Aprendes con facilidad lo que te interesa, pero te cuesta la constancia. Estudia con otras personas, con horarios fijos y metas cortas; las rutinas hacen por ti lo que el impulso no hace.',
+  valores:'Según Le Senne, este tipo valora el placer, la tranquilidad y la buena convivencia. Su sabiduría natural es saber disfrutar de lo sencillo.',
+  vocaciones:['Hospitalidad, servicio y atención al público','Oficios manuales y técnicos con ritmo propio','Artes interpretativas y música en conjunto','Tareas operativas en equipos con buen ambiente'],
+  personajes:'La literatura caracterológica cita pocos ejemplos de este tipo; el más mencionado es el rey Luis XV de Francia.'},
+ nEnAS:{n:'Apático',f:'No emotivo · No activo · Secundario',
+  lema:'Regularidad, calma, discreción y fidelidad a lo que se ha elegido.',
+  tarjeta:'Soy constante, discreto y fiel a mis costumbres y a mis personas.',
+  intro:['«Apático» es un término técnico de la caracterología: no significa «sin interés por nada», sino una combinación de emotividad baja, actividad que no nace sola y resonancia larga. Eres una persona tranquila, reservada, regular en tus hábitos y muy fiel a lo que eliges. Te mueves despacio, pero con constancia.','La caracterología clásica describe a este tipo como sobrio, puntual, honesto, discreto y de gran estabilidad. Su gran tarea es abrirse: a lo nuevo, a la expresión de lo que siente y a metas que le den impulso más allá de la costumbre.'],
+  rasgos:['Regularidad y apego a los hábitos.','Calma y estabilidad de ánimo.','Discreción y reserva: hablas poco de ti.','Fidelidad a personas, lugares y costumbres.','Sobriedad, honestidad y sentido del deber cumplido.'],
+  emociones:'Tus emociones son discretas y estables. No te alteras fácilmente y eso te da paz. Lo que sientes, sin embargo, se queda: puedes guardar una ofensa o una preocupación por mucho tiempo sin decirla. Expresar lo que sientes, aunque sea poco a poco, te alivia y acerca a los demás.',
+  accion:'Actúas por costumbre y por deber más que por iniciativa. Una vez que algo forma parte de tu rutina, lo cumples con una regularidad admirable. Lo difícil es empezar algo nuevo o cambiar un hábito.',
+  tiempo:'Tienes una relación muy ordenada con el tiempo: lo regular, lo previsto, lo de siempre. Eso te da estabilidad. Tu reto es que la costumbre no te cierre a oportunidades nuevas.',
+  fortalezas:['Constancia y regularidad.','Confiabilidad y puntualidad.','Calma que da estabilidad a los demás.','Discreción y respeto por la intimidad ajena.','Honestidad y sobriedad.'],
+  ciegos:['Resistencia al cambio y a lo nuevo.','Encerrarte en la rutina y en tu propio mundo.','Guardar resentimientos sin expresarlos.','Falta de iniciativa en proyectos y relaciones.','Que tu reserva se lea como desinterés.'],
+  estres:'Bajo presión tiendes a aislarte y a refugiarte en la rutina. Te ayudan hablar con alguien de confianza, mover el cuerpo y dar un paso pequeño hacia la solución en lugar de esperar que el problema se resuelva solo.',
+  pareja:'En pareja eres una persona fiel, estable, predecible en el buen sentido y muy comprometida. Tu riesgo es la falta de expresión y de novedad. Decir lo que sientes y proponer de vez en cuando algo distinto le da vida a tu relación.',
+  familia:'Con los hijos y la familia eres estabilidad, rutina y presencia: los tuyos saben que pueden contar contigo siempre. Te puede costar expresar el afecto o participar en el juego. Pequeños rituales de cariño, repetidos, encajan muy bien con tu carácter.',
+  trabajo:'Rindes en trabajos regulares, con procedimientos claros, estabilidad y poco conflicto: archivo, control de calidad, mantenimiento, tareas técnicas metódicas. Te desgastan los cambios constantes y la exposición pública.',
+  liderazgo:'Si lideras, lo haces con orden, regularidad y justicia. Tu riesgo es la falta de impulso o de comunicación. Comparte la visión en voz alta, celebra los logros y apóyate en personas con iniciativa.',
+  estudio:'Aprendes con constancia y repetición, a tu ritmo. Te cuesta empezar temas nuevos. Convierte el estudio en hábito (mismo lugar, misma hora) y busca a alguien que te motive a dar el primer paso.',
+  valores:'Según Le Senne, este tipo valora la tranquilidad, la regularidad, la tradición y la fidelidad. Su virtud es la constancia silenciosa.',
+  vocaciones:['Tareas técnicas metódicas y de mantenimiento','Archivo, documentación y control de calidad','Agricultura, oficios tradicionales y artesanía','Funciones administrativas estables'],
+  personajes:'La literatura caracterológica cita como ejemplo al rey Luis XVI de Francia.'}
+};
+var ORDEN_TIPOS=['EAS','EAP','EnAS','EnAP','nEAS','nEAP','nEnAS','nEnAP'];
+
+/* ---------- recomendaciones por polo ---------- */
+var LIBROS={
+ lesenne:{t:'Tratado de caracterología',a:'René Le Senne (1945)',d:'La obra fundacional de la escuela francesa. Describe en detalle los ocho tipos, sus valores y su manera de vivir. Es la fuente de casi todo lo que dice este informe.'},
+ berger:{t:'Tratado práctico de análisis del carácter',a:'Gaston Berger (1950)',d:'El libro de donde proviene este cuestionario. Explica cómo medir los tres factores y suma factores complementarios (amplitud del campo de conciencia, avidez, ternura, intereses sensoriales, pasión intelectual) para un análisis más fino.'},
+ mounier:{t:'Tratado del carácter',a:'Emmanuel Mounier (1946)',d:'Una mirada humanista: el carácter no es un destino sino un punto de partida que la persona asume y transforma con libertad. Ideal para leer tu tipo sin encasillarte.'},
+ legall:{t:'Caracterología de los niños y de los adolescentes',a:'André Le Gall',d:'Aplica la caracterología a la educación. Muy útil si tienes hijos, estudiantes o personas a cargo y quieres entender su carácter.'},
+ agilidad:{t:'Agilidad emocional',a:'Susan David',d:'Cómo reconocer, nombrar y atravesar las emociones intensas sin que te dominen. Muy útil para la emotividad alta.'},
+ goleman:{t:'Inteligencia emocional',a:'Daniel Goleman',d:'El clásico sobre reconocer y gestionar emociones propias y ajenas. Útil tanto para regular la emotividad alta como para afinar la sensibilidad cuando es baja.'},
+ habitos:{t:'Hábitos atómicos',a:'James Clear',d:'Cómo construir sistemas de pequeños hábitos que se cumplen sin depender del ánimo. Ideal para activar la acción y para dar continuidad a lo que empiezas.'},
+ autocontrol:{t:'Autocontrol',a:'Kelly McGonigal',d:'Lo que dice la ciencia sobre la fuerza de voluntad, la postergación y cómo pasar de la intención a la acción.'},
+ mindset:{t:'Mindset: la actitud del éxito',a:'Carol S. Dweck',d:'La diferencia entre una mentalidad fija y una de crecimiento. Ayuda a flexibilizar la rigidez y a ver el error como aprendizaje.'},
+ frankl:{t:'El hombre en busca de sentido',a:'Viktor Frankl',d:'Un clásico sobre cómo el sentido y los valores orientan la vida, cualquiera sea el carácter. Muy cercano a la idea de Le Senne de que el carácter se realiza en los valores.'}
+};
+
+var RECS={
+ E_alto:{titulo:'Regular tu emotividad',
+  intro:'Tu emotividad es una riqueza: te da sensibilidad, intuición y entusiasmo. El objetivo no es sentir menos, sino que la emoción te informe sin gobernarte.',
+  practicas:['Pon nombre a lo que sientes con precisión («siento frustración», «me siento en evidencia») en vez de «estoy mal». Nombrar una emoción reduce su intensidad.','Antes de responder en caliente, aplica la regla de los 90 segundos: respira lento, cuenta hasta diez y pregúntate qué quieres lograr con tu respuesta.','Cuando un pensamiento te dé vueltas, escríbelo y anota al lado qué puedes hacer al respecto hoy. Si no hay nada, déjalo en el papel.','Cuida tu cuerpo como base de tu ánimo: sueño regular, movimiento diario y menos cafeína en los días tensos.'],
+  frases:['«Esto me afectó. Dame un momento y lo hablamos.»','«Lo que siento es real, pero no es toda la realidad.»','«¿Qué tan importante será esto en un mes?»'],
+  evita:'Tomar decisiones importantes, enviar mensajes o discutir en el pico de la emoción.',
+  libros:['agilidad','goleman'],
+  retos:['Escribe tres emociones que sentiste hoy, cada una con su nombre exacto.','Antes de responder un mensaje que te molestó, espera diez minutos.','Haz cinco minutos de respiración lenta al despertar.','Cuando algo te altere, pregúntate: ¿qué tan importante será en un mes?','Camina veinte minutos sin pantalla.','Escribe en una hoja el pensamiento que más te da vueltas y una acción concreta al lado.','Cuéntale a alguien de confianza algo que te afectó esta semana, sin pedir solución.']},
+ E_bajo:{titulo:'Afinar tu sensibilidad',
+  intro:'Tu calma es una fortaleza: piensas con claridad donde otros se agitan. Lo que vale la pena cultivar es la sintonía emocional, para que tu serenidad no se lea como distancia.',
+  practicas:['Pregunta a las personas cercanas cómo se sienten, no solo cómo les va, y escucha la respuesta completa.','Antes de dar una solución, valida: «entiendo que eso te preocupe».','Al final del día, identifica una emoción que hayas sentido, aunque haya sido leve.','Expresa en voz alta el aprecio que sientes: lo que no se dice, no siempre se nota.'],
+  frases:['«¿Cómo te sientes con esto?»','«Entiendo que para ti sea importante.»','«Me alegra mucho verte.»'],
+  evita:'Restarle importancia a lo que otros viven con intensidad («no es para tanto»).',
+  libros:['goleman','frankl'],
+  retos:['Pregúntale a tres personas cómo se sienten, no solo cómo están.','Escribe una emoción que sentiste hoy y qué la provocó.','Antes de dar un consejo, di primero «entiendo que eso te afecte».','Dile a alguien algo que valoras de esa persona.','Observa la cara de quienes te hablan y nota qué sienten.','Escucha a alguien desahogarse sin ofrecer ninguna solución.','Comparte con alguien cercano algo personal que no sueles contar.']},
+ A_alto:{titulo:'Dirigir tu energía',
+  intro:'Tu facilidad para actuar es un motor enorme. El reto no es hacer más, sino hacer lo correcto, dejar espacio a la reflexión y no agotarte ni agotar a los demás.',
+  practicas:['Cada mañana elige las tres prioridades del día antes de empezar a hacer.','Antes de decidir algo importante, duerme una noche o consulta a una persona.','Agenda pausas reales: descanso sin pantalla y sin productividad.','Pregúntale a tu equipo o familia si tu ritmo les deja espacio.'],
+  frases:['«¿Esto es urgente o solo es inmediato?»','«Antes de decidir, quiero escuchar tu opinión.»','«Hoy voy a hacer menos, pero mejor.»'],
+  evita:'El activismo: confundir moverse mucho con avanzar.',
+  libros:['habitos','frankl'],
+  retos:['Escribe tus tres prioridades del día antes de abrir el correo o el chat.','Toma una decisión hoy solo después de consultar a alguien.','Haz una pausa de quince minutos sin hacer nada productivo.','Delega una tarea que normalmente harías tú.','Termina una tarea antes de empezar otra.','Pregúntale a alguien cercano si tu ritmo le pesa.','Revisa la semana: ¿qué hiciste que no era necesario?']},
+ A_bajo:{titulo:'Activar la acción',
+  intro:'Tu mundo interior es rico y piensas antes de actuar. Lo que vale la pena entrenar es el arranque: que tus mejores ideas lleguen al mundo sin depender del ánimo del día.',
+  practicas:['Usa la regla de los dos minutos: si una tarea toma menos de dos minutos, hazla ya.','Para lo grande, define solo el primer paso físico («abrir el documento y escribir el título») y hazlo.','Ponte plazos con otras personas: un compromiso con alguien vence a la postergación.','Diseña tu entorno para la acción: deja listo lo que necesitas la noche anterior.'],
+  frases:['«No tengo que tener ganas, solo empezar cinco minutos.»','«Hecho es mejor que perfecto.»','«¿Cuál es el siguiente paso, el más pequeño?»'],
+  evita:'Esperar a sentir ganas o a tener toda la información para empezar.',
+  libros:['habitos','autocontrol'],
+  retos:['Haz hoy todas las tareas de menos de dos minutos que encuentres.','Escoge algo que postergas y trabaja en ello solo cinco minutos.','Deja preparado esta noche lo que necesitas para mañana.','Toma una decisión pequeña que llevas días aplazando.','Comprométete con alguien a entregar algo en una fecha concreta.','Ocupa una hora libre en una actividad (no en una pantalla).','Termina algo que dejaste a medias.']},
+ S_alto:{titulo:'Flexibilizar tu secundariedad',
+  intro:'Tu constancia, tu previsión y tu fidelidad son la base de tu confiabilidad. Lo que vale la pena cultivar es la flexibilidad: soltar lo que pesa, abrirte a lo nuevo y habitar el presente.',
+  practicas:['Cambia a propósito una rutina pequeña cada semana (otra ruta, otro plato, otro horario).','Cuando una ofensa te dé vueltas, decide conscientemente soltarla: escríbela, compártela o perdónala.','Ante una opinión distinta, busca primero lo que tiene de razonable antes de rebatirla.','Deja espacios sin planear en tu agenda y llénalos con lo que surja.'],
+  frases:['«Puede que tengas razón; déjame pensarlo.»','«Esto ya pasó. Hoy elijo soltarlo.»','«Probemos de otra manera esta vez.»'],
+  evita:'Aferrarte a un plan o a una opinión solo porque es la tuya o porque «siempre se ha hecho así».',
+  libros:['mindset','mounier'],
+  retos:['Cambia hoy una rutina pequeña: otra ruta, otro desayuno, otro orden.','Escucha una opinión contraria a la tuya y encuentra en ella algo razonable.','Escribe una ofensa que todavía te pesa y decide qué vas a hacer con ella.','Deja dos horas sin planear y haz lo que surja.','Prueba algo nuevo: una comida, un lugar, una actividad.','Reconcíliate o acércate a alguien con quien te distanciaste.','Pregúntate: ¿qué hábito mío ya no me sirve?']},
+ S_bajo:{titulo:'Dar continuidad a tu primariedad',
+  intro:'Tu espontaneidad, tu adaptación y tu capacidad de empezar de nuevo son una gran fortaleza. Lo que vale la pena cultivar es la continuidad: que tus mejores impulsos se conviertan en proyectos terminados.',
+  practicas:['Antes de empezar algo nuevo, pregúntate qué vas a dejar de lado para hacerlo y cuándo lo vas a terminar.','Usa una agenda o lista única y revísala cada noche: lo que no se anota, se olvida.','Escoge un solo proyecto importante y no abras otro hasta terminarlo.','Antes de una compra o decisión grande, espera 48 horas.'],
+  frases:['«Primero termino esto, después empiezo lo otro.»','«¿Cómo me voy a sentir con esto en un año?»','«Lo anoto para que no dependa de mi memoria.»'],
+  evita:'Empezar muchas cosas a la vez y abandonarlas cuando se acaba la novedad.',
+  libros:['habitos','autocontrol'],
+  retos:['Escribe todos tus proyectos abiertos en una sola lista.','Escoge uno y trabaja en él treinta minutos.','Revisa tu agenda esta noche y planea mañana.','Antes de una compra no necesaria, espera 48 horas.','Retoma el contacto con una amistad que dejaste de ver.','Termina una tarea pendiente antes de aceptar algo nuevo.','Escribe una meta para dentro de un año y el primer paso hacia ella.']}
+};
+
+/* Orden en que se citan las respuestas en la lectura pregunta por pregunta:
+   primero las más características de cada factor (números de pregunta). */
+var DIAGNOSTICAS={E:[4,3,7,8,2,1,9,5,6,10],A:[13,11,12,18,15,16,14,19,20,17],S:[24,21,29,23,26,27,22,28,25,30]};
+var LETRAS=['A','B','C'];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:''};
+var R={};      // 'q0'..'q29' → índice de la alternativa elegida
+var paso=0;
+var TOTAL=PREGUNTAS.length;
+var fecha='';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;fecha=g.fecha||'';return g}}catch(e){}
+  return null;
+}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().slice(0,60);
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();alTest(true);
+}
+function alTest(siempre){try{var t=$('test').getBoundingClientRect().top;if(siempre||t<0)window.scrollBy(0,t-12)}catch(e){}}
+function pintar(){
+  var k='q'+paso,p=PREGUNTAS[paso];
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent='Pregunta '+(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi informe →':'Siguiente →';
+  var h='<div class="num">'+(paso+1)+'</div><p class="indic">'+(p.o.length>2?'¿Cuál de estas tres alternativas te describe mejor?':'¿Cuál de estas dos alternativas te describe mejor?')+'</p><div class="opciones">';
+  p.o.forEach(function(o,i){
+    if(i>0)h+='<div class="o">o</div>';
+    h+='<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')"><i>'+LETRAS[i]+'</i><span>'+esc(o.t)+'</span></button>';
+  });
+  $('pregunta').innerHTML=h+'</div>';
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if('q'+paso===k&&paso<TOTAL-1)mover(1)},280);
+}
+function mover(d){
+  if(d>0&&R['q'+paso]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();alTest();
+}
+
+/* =====================================================================
+   CÁLCULO (calificación original del cuestionario)
+   ===================================================================== */
+function valorDe(i){var p=PREGUNTAS[i],o=p.o[R['q'+i]];return o?o.v:null}
+function claveTipo(alto){return (alto.E?'E':'nE')+(alto.A?'A':'nA')+(alto.S?'S':'P')}
+function bandaDe(f,s){var b=FACTORES[f].bandas;for(var i=0;i<b.length;i++){if(s>=b[i].d&&s<=b[i].h)return i}return s<10?0:3}
+function calcular(){
+  var suma={E:0,A:0,S:0},resp=[];
+  PREGUNTAS.forEach(function(p,i){var v=valorDe(i);if(v==null)v=5;suma[p.f]+=v;resp.push(v)});
+  var alto={},banda={},dist={};
+  ORDEN_F.forEach(function(f){alto[f]=suma[f]>=LIMITE;banda[f]=bandaDe(f,suma[f]);dist[f]=Math.abs(suma[f]-LIMITE)});
+  var tipo=claveTipo(alto);
+  var frontera=ORDEN_F.filter(function(f){return enFrontera(suma[f])});
+  var vecinos=frontera.map(function(f){var a={E:alto.E,A:alto.A,S:alto.S};a[f]=!a[f];return {f:f,tipo:claveTipo(a)}});
+  // respuestas a favor y en contra del polo de cada factor
+  var lectura={};
+  ORDEN_F.forEach(function(f){
+    var favor=[],contra=[],medio=[];
+    DIAGNOSTICAS[f].forEach(function(nq){var i=nq-1,v=resp[i];
+      if(v===5)medio.push(i);else if((v>5)===alto[f])favor.push(i);else contra.push(i)});
+    lectura[f]={favor:favor,contra:contra,medio:medio};
+  });
+  var prom=(dist.E+dist.A+dist.S)/3;
+  return {suma:suma,alto:alto,banda:banda,dist:dist,tipo:tipo,frontera:frontera,vecinos:vecinos,lectura:lectura,resp:resp,
+    nitidez:prom>=28?'muy nítido':(prom>=14?'claro':'matizado')};
+}
+function polo(f,c){return c.alto[f]?FACTORES[f].alto:FACTORES[f].bajo}
+function sigla(f,c){return c.alto[f]?FACTORES[f].sa:FACTORES[f].sb}
+
+/* =====================================================================
+   INFORME
+   ===================================================================== */
+function lista(a){return '<ul class="lista">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+function secc(t,cont){return '<div class="secc"><h3>'+t+'</h3>'+cont+'</div>'}
+function ps(a){return a.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')}
+
+function barraFactor(f,c){
+  var F=FACTORES[f],s=c.suma[f],b=F.bandas[c.banda[f]],pct=(s-10)/80*100;
+  return '<div class="factor"><div class="fcab"><h3>'+F.n+'</h3><span class="pts">'+s+' <small>de 90</small></span></div>'+
+   '<div class="riel"><span style="width:'+Math.max(2,pct)+'%"></span><em title="Límite: 50"></em></div>'+
+   '<div class="escalaf"><span>10</span><span>límite 50</span><span>90</span></div>'+
+   '<span class="polo">'+esc(polo(f,c))+' · '+sigla(f,c)+'</span><span class="banda">'+esc(b.n)+' ('+b.d+'–'+b.h+')</span>'+
+   '<p class="suave" style="margin-top:.6rem;font-size:.94rem">'+esc(F.def)+'</p>'+ps(b.t)+'</div>';
+}
+
+function cubo(c){
+  var vec=c.vecinos.map(function(v){return v.tipo});
+  return '<div class="cubo">'+ORDEN_TIPOS.map(function(k){var t=TIPOS[k],cl=k===c.tipo?'tuyo':(vec.indexOf(k)>=0?'vecino':'');
+    return '<div class="'+cl+'"><small>'+esc(t.f)+'</small><b>Tipo '+esc(t.n.toLowerCase())+'</b>'+(k===c.tipo?'Tu tipo':(cl?'Tipo vecino: estás cerca del límite':''))+'</div>'}).join('')+'</div>';
+}
+
+function bloqueFrontera(c){
+  if(!c.frontera.length){
+    return '<div class="nota"><b>Un perfil '+c.nitidez+'.</b> Ninguno de tus tres factores quedó cerca del límite de 50 (la distancia mínima fue de '+Math.min(c.dist.E,c.dist.A,c.dist.S)+' puntos). Eso significa que tu tipo está bien definido: aunque cambiaras una de tus respuestas, seguirías en el mismo tipo.</div>';
+  }
+  var h='<div class="frontera"><div class="ceja">Perfil de frontera</div>';
+  c.vecinos.forEach(function(v){
+    var F=FACTORES[v.f],s=c.suma[v.f],t=TIPOS[v.tipo];
+    h+=(c.vecinos.indexOf(v)>0?'<hr style="border:0;border-top:1px dashed var(--oro);margin:1.2rem 0">':'')+'<p><b>Tu '+F.n.toLowerCase()+' quedó en '+s+'</b>, '+(s===LIMITE?'justo en el límite':(s>LIMITE?'apenas por encima':'apenas por debajo'))+' de 50. Bastaría una sola respuesta distinta para que este factor cambiara de polo ('+esc(c.alto[v.f]?F.bajo:F.alto).toLowerCase()+' en lugar de '+esc(polo(v.f,c)).toLowerCase()+'), y tu tipo sería entonces el <b>tipo '+esc(t.n.toLowerCase())+'</b> ('+esc(t.f)+').</p>'+
+       '<p class="suave"><i>'+esc(t.lema)+'</i> '+esc(t.intro[0])+'</p>'+
+       '<p>Es muy probable que te reconozcas en rasgos de los dos tipos. Del tipo '+esc(t.n.toLowerCase())+', fíjate en especial en estos:</p>'+lista(t.rasgos.slice(0,3));
+  });
+  h+='<p class="suave" style="font-size:.9rem">Cuando un factor queda en la frontera, conviene leer los dos tipos y quedarse con la descripción que mejor encaja con la historia de tu vida. También puedes pedirle a una persona que te conozca bien que te diga cuál de los dos le suena más a ti.</p></div>';
+  return h;
+}
+
+function lecturaFactor(f,c){
+  var F=FACTORES[f],L=c.lectura[f],h='<div class="factor"><h3>'+F.n+' · '+esc(polo(f,c))+'</h3>';
+  var n=L.favor.length;
+  h+='<p class="conteo">'+n+' de 10 respuestas apuntaron hacia el polo '+esc(polo(f,c).toLowerCase())+(L.medio.length?' y 1 quedó en el punto medio':'')+'.</p>';
+  if(L.favor.length){
+    h+='<h4>Las respuestas que más pesaron</h4>';
+    L.favor.slice(0,4).forEach(function(i){var p=PREGUNTAS[i],o=p.o[R['q'+i]];
+      h+='<div class="resp"><small>Pregunta '+(i+1)+'</small><q>'+esc(o?o.t:'')+'</q><span>'+esc(p.n[o?o.v:5])+'</span></div>'});
+  }
+  if(L.medio.length){L.medio.forEach(function(i){var p=PREGUNTAS[i],o=p.o[R['q'+i]];
+      h+='<h4>En el punto medio</h4><div class="resp"><small>Pregunta '+(i+1)+'</small><q>'+esc(o?o.t:'')+'</q><span>'+esc(p.n[5])+'</span></div>'})}
+  if(L.contra.length){
+    h+='<h4>Lo que matiza tu resultado</h4><p class="suave" style="font-size:.92rem">Estas respuestas fueron en la dirección contraria. Muestran que, en estos aspectos, no encajas del todo con la descripción típica.</p>';
+    L.contra.slice(0,3).forEach(function(i){var p=PREGUNTAS[i],o=p.o[R['q'+i]];
+      h+='<div class="resp contra"><small>Pregunta '+(i+1)+'</small><q>'+esc(o?o.t:'')+'</q><span>'+esc(p.n[o?o.v:5])+'</span></div>'});
+  }else{
+    h+='<p class="suave" style="font-size:.92rem">Ninguna respuesta fue en la dirección contraria: en este factor tu perfil es completamente coherente.</p>';
+  }
+  return h+'</div>';
+}
+
+function guiaRec(f,c,n){
+  var key=f+(c.alto[f]?'_alto':'_bajo'),r=RECS[key],b=c.banda[f],s=c.suma[f];
+  var peso=(b===0||b===3)?'Por la intensidad de tu puntaje ('+s+'), esta es un área prioritaria para ti: aquí está buena parte de tus fortalezas y también de tus tropiezos.':'Tu puntaje ('+s+') está más cerca del centro, así que tómalo como afinación y no como corrección: se trata de aprovechar mejor lo que ya tienes.';
+  return '<div class="guia"><div class="ceja">'+FACTORES[f].n+' · '+esc(polo(f,c))+'</div><h3>'+esc(r.titulo)+'</h3><p>'+esc(r.intro)+'</p><p class="suave">'+esc(peso)+'</p>'+
+   '<h4>Qué hacer</h4>'+lista(r.practicas)+
+   '<h4>Frases para usar</h4>'+r.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Qué evitar</h4><p>'+esc(r.evita)+'</p></div>';
+}
+
+function hoy(){
+  try{return new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){var d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+}
+
+function terminar(){
+  var c=calcular(),t=TIPOS[c.tipo];
+  if(!fecha)fecha=hoy();
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var formula=ORDEN_F.map(function(f){return sigla(f,c)}).join(' ');
+  var porDist=ORDEN_F.slice().sort(function(a,b){return c.dist[b]-c.dist[a]});
+  var h='';
+
+  /* 1. Portada */
+  h+='<div class="portada"><div class="ceja">Hostify Tests · Informe caracterológico</div>'+
+     '<p style="color:#c8cbd3;font-size:.95rem">'+(nombre?'Preparado para <b style="color:#fff">'+nombre+'</b>':'Informe personal')+'</p>'+
+     '<div class="filete"></div><p style="color:var(--oroclaro);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase">Tu tipo de carácter</p>'+
+     '<h2>Tipo '+esc(t.n.toLowerCase())+'</h2><p class="formula">'+esc(t.f)+' · '+formula+'</p><p class="lema">'+esc(t.lema)+'</p>'+
+     '<div class="ejes">'+ORDEN_F.map(function(f){return '<span>'+FACTORES[f].n+' <b>'+c.suma[f]+'</b></span>'}).join('')+'</div>'+
+     '<div class="datos"><div>Fecha<b>'+esc(fecha)+'</b></div><div>Instrumento<b>Cuestionario de G. Berger</b></div><div>Preguntas<b>30 respondidas</b></div><div>Perfil<b>'+(c.frontera.length?'De frontera':'Bien definido')+'</b></div></div></div>';
+
+  /* 2. Cómo leer */
+  h+='<div class="card"><div class="ceja">Antes de leer</div><h2>Cómo leer este informe</h2>'+
+     '<p>La caracterología distingue entre <b>carácter</b> y <b>personalidad</b>. El carácter es la estructura de base con la que naciste o que se formó muy temprano: tu manera espontánea de reaccionar. La personalidad es lo que tú haces con ese carácter a lo largo de la vida, con tu libertad, tu educación, tu fe y tus valores. Por eso este informe no te dice quién eres del todo: te muestra el material con el que trabajas.</p>'+
+     '<p>Tus puntajes van de 10 a 90 y el límite es 50. No hay un tipo mejor que otro: cada uno tiene virtudes propias y riesgos propios, y en todos los tipos ha habido personas admirables.</p>'+
+     '<h3>Contenido</h3><ol class="indice"><li>Tus tres factores</li><li>Tu tipo de carácter</li><li>Fortalezas, puntos ciegos y estrés</li><li>Tu carácter en la vida diaria</li><li>Valores, vocaciones y ejemplos</li><li>Matices de tu perfil</li><li>Tus respuestas, una por una</li><li>Recomendaciones personalizadas</li><li>Plan de 21 días</li><li>Bibliografía</li></ol></div>';
+
+  /* 3. Factores */
+  h+='<div class="card salto"><div class="ceja">1 · Tus tres factores</div><h2>Emotividad, actividad y resonancia</h2>'+
+     '<p>Tu fórmula es <b>'+formula+'</b>: '+ORDEN_F.map(function(f){return esc(polo(f,c).toLowerCase())}).join(', ')+'. No es lo mismo un 52 que un 86: por eso cada factor se lee según su intensidad.</p>'+
+     ORDEN_F.map(function(f){return barraFactor(f,c)}).join('')+'</div>';
+
+  /* 4. Tipo */
+  h+='<div class="card salto"><div class="ceja">2 · Tu tipo de carácter</div><h2>Tipo '+esc(t.n.toLowerCase())+'</h2><p class="formula" style="color:var(--oro2);font-family:var(--serif)">'+esc(t.f)+'</p>'+ps(t.intro)+
+     (c.tipo==='nEnAP'||c.tipo==='nEnAS'?'<div class="nota"><b>Sobre el nombre.</b> «Amorfo» y «apático» son los términos técnicos que usaron Heymans, Le Senne y Berger. En caracterología no son juicios ni insultos: describen solo cómo se combinan los tres factores. Personas de este tipo llevan vidas plenas, serenas y valiosas.</div>':'')+
+     (c.tipo==='EAP'?'<div class="nota"><b>Sobre el nombre.</b> «Colérico» es el término técnico de la caracterología y no significa tener mal genio: describe a una persona emotiva, activa y que vive en el presente.</div>':'')+
+     '<h3>Dónde estás entre los ocho tipos</h3>'+cubo(c)+
+     secc('Rasgos centrales',lista(t.rasgos))+
+     secc('Cómo vives las emociones','<p>'+esc(t.emociones)+'</p>')+
+     secc('Cómo actúas','<p>'+esc(t.accion)+'</p>')+
+     secc('Tu relación con el tiempo','<p>'+esc(t.tiempo)+'</p>')+'</div>';
+
+  /* 5. Fortalezas */
+  h+='<div class="card"><div class="ceja">3 · Fortalezas, puntos ciegos y estrés</div><h2>Lo que te sale bien y lo que no alcanzas a ver</h2>'+
+     '<div class="grid2"><div>'+secc('Tus fortalezas',lista(t.fortalezas))+'</div><div>'+secc('Tus puntos ciegos',lista(t.ciegos))+'</div></div>'+
+     secc('Bajo estrés','<p>'+esc(t.estres)+'</p>')+'</div>';
+
+  /* 6. Vida */
+  h+='<div class="card salto"><div class="ceja">4 · Tu carácter en la vida diaria</div><h2>Cómo se nota tu carácter</h2>'+
+     secc('En pareja','<p>'+esc(t.pareja)+'</p>')+
+     secc('Con tus hijos y tu familia','<p>'+esc(t.familia)+'</p>')+
+     secc('En el trabajo','<p>'+esc(t.trabajo)+'</p>')+
+     secc('Como líder','<p>'+esc(t.liderazgo)+'</p>')+
+     secc('En el estudio','<p>'+esc(t.estudio)+'</p>')+'</div>';
+
+  /* 7. Valores */
+  h+='<div class="card"><div class="ceja">5 · Valores, vocaciones y ejemplos</div><h2>Lo que te mueve</h2>'+
+     secc('Valores dominantes','<p>'+esc(t.valores)+'</p>')+
+     secc('Vocaciones afines','<p class="suave" style="font-size:.92rem">Según la caracterología clásica. Son tendencias, no destinos: cualquier carácter puede destacar en cualquier oficio con motivación y formación.</p>'+lista(t.vocaciones))+
+     secc('Personajes que suelen citarse','<p>'+esc(t.personajes)+'</p><p class="suave" style="font-size:.9rem">Se citan solo como ilustración en los tratados clásicos, a partir de biografías y escritos. No son evaluaciones de esas personas ni modelos a imitar.</p>')+'</div>';
+
+  /* 8. Matices */
+  h+='<div class="card"><div class="ceja">6 · Matices de tu perfil</div><h2>'+(c.frontera.length?'Un perfil de frontera':'Un perfil bien definido')+'</h2>'+bloqueFrontera(c)+'</div>';
+
+  /* 9. Respuestas */
+  h+='<div class="card salto"><div class="ceja">7 · Tus respuestas, una por una</div><h2>Lo que más pesó en tu resultado</h2>'+
+     '<p>Cada factor se calcula con diez preguntas. Aquí están las respuestas que más definieron tu resultado y las que lo matizan, con la alternativa que elegiste.</p>'+
+     ORDEN_F.map(function(f){return lecturaFactor(f,c)}).join('')+'</div>';
+
+  /* 10. Recomendaciones */
+  h+='<div class="card salto"><div class="ceja">8 · Recomendaciones personalizadas</div><h2>Qué hacer con tu carácter</h2>'+
+     '<p>El carácter no se cambia, pero sí se educa. Mounier lo decía así: el carácter no es un destino, es una tarea. Estas recomendaciones están ordenadas según la intensidad de cada factor: primero la que más se aleja del centro.</p>'+
+     porDist.map(function(f,i){return guiaRec(f,c,i+1)}).join('')+'</div>';
+
+  /* 11. Plan 21 días */
+  function semana(n,f){var r=RECS[f+(c.alto[f]?'_alto':'_bajo')],ini=(n-1)*7+1;
+    return '<div class="semana"><h3>Semana '+n+' · '+esc(r.titulo)+'</h3><p class="suave">'+esc(r.intro)+'</p>'+
+      r.retos.map(function(x,i){return '<div class="dia"><u></u><b>Día '+(ini+i)+'</b><span>'+esc(x)+'</span></div>'}).join('')+'</div>'}
+  h+='<div class="card salto"><div class="ceja">9 · Tu plan de 21 días</div><h2>Un reto pequeño por día</h2>'+
+     '<p>Una semana por factor, empezando por el más marcado. Imprime esta página o guárdala y marca cada casilla.</p>'+
+     porDist.map(function(f,i){return semana(i+1,f)}).join('')+
+     '<p class="suave" style="margin-top:1rem">Al terminar, vuelve a leer tu informe y anota qué cambió. Tu carácter seguirá siendo el mismo; lo que crece es lo que haces con él.</p></div>';
+
+  /* 12. Bibliografía */
+  var libros=['lesenne','berger','mounier','legall'];
+  porDist.forEach(function(f){RECS[f+(c.alto[f]?'_alto':'_bajo')].libros.forEach(function(k){if(libros.indexOf(k)<0)libros.push(k)})});
+  libros=libros.slice(0,8);
+  h+='<div class="card"><div class="ceja">10 · Bibliografía</div><h2>Para profundizar</h2><p class="suave">Primero, los clásicos de la caracterología; después, lecturas prácticas elegidas según tus factores.</p>'+
+     libros.map(function(k){var l=LIBROS[k];return '<div class="libro"><i></i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  /* 13. Aviso */
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Tu carácter es un punto de partida</h2>'+
+     '<p>Ningún tipo es mejor que otro. Le Senne insistía en que cada carácter puede llegar a la plenitud por su propio camino, y que lo decisivo no es el carácter que te tocó sino los valores que eliges encarnar con él.</p>'+
+     '<div class="aviso-clinico" style="margin-top:1rem"><b>Aviso importante.</b> Este informe es una herramienta de autoconocimiento basada en la caracterología clásica de Heymans, Le Senne y Berger. No es un diagnóstico clínico ni una evaluación psicológica profesional, y no reemplaza la consulta con un profesional de la salud mental. Si la ansiedad, la tristeza, los cambios de ánimo o la falta de energía están afectando tu vida, buscar acompañamiento profesional es una gran decisión.</div></div>';
+
+  /* 14. Compartir */
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu tipo de carácter para compartir">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu tipo de carácter y tus fortalezas. Sin puntajes, sin tu nombre y sin tus puntos ciegos: eso se queda en tu informe.</p>'+
+     '<div class="btns"><button class="btn oro" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn" onclick="window.print()">Guardar informe en PDF</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>'+
+     '<p class="suave no-imprimir" style="text-align:center;font-size:.82rem;margin-top:.6rem">Para el PDF, elige «Guardar como PDF» en el destino de impresión y activa «Gráficos de fondo» para conservar la portada.</p>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true,fecha:fecha}))}catch(err){}
+  try{document.title='Informe caracterológico'+(persona.nombre?' · '+persona.nombre:'')+' · Hostify Tests'}catch(err){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  var t=TIPOS[c.tipo];
+  return 'Mi carácter (Hostify Tests · cuestionario de Gaston Berger): tipo '+t.n.toLowerCase()+' ('+t.f+').\n'+
+    ORDEN_F.map(function(f){return FACTORES[f].n+' '+c.suma[f]}).join(' · ')+' (de 10 a 90).\n'+t.lema;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Sin nombre ni puntajes. Contenido entre y=218 y y=H-400 (zonas seguras). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,TOPE=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',S='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif';
+  function fuente(px,peso,fam){x.font=(peso||400)+' '+px+'px '+(fam||F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=96,ancho=W-2*M,t=TIPOS[c.tipo];
+
+  var g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#0a1220');g.addColorStop(.55,'#0f1a2e');g.addColorStop(1,'#1d2e50');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-80,260,0,W-80,260,700);r.addColorStop(0,'rgba(184,146,74,.45)');r.addColorStop(1,'rgba(184,146,74,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(228,201,143,.35)';x.lineWidth=2;x.strokeRect(46,46,W-92,H-92);
+
+  x.save();x.translate(M+11,229);x.rotate(Math.PI/4);x.fillStyle='#b8924a';x.fillRect(-10,-10,20,20);x.restore();
+  fuente(30,600);espacio(7);x.fillStyle='#c8cbd3';x.fillText('HOSTIFY TESTS · TEST ESPECIALIZADO',M+40,240);
+
+  var y=360;fuente(34,700);espacio(7);x.fillStyle='#e4c98f';x.fillText('MI TIPO DE CARÁCTER',M,y);
+  espacio(0);var tm=150;fuente(tm,600,S);var nombreTipo=t.n;
+  while(x.measureText(nombreTipo).width>ancho&&tm>90){tm-=8;fuente(tm,600,S)}
+  y+=tm+20;x.fillStyle='#fff';x.fillText(nombreTipo,M,y);
+  y+=70;fuente(38,400,S);x.fillStyle='#e4c98f';x.fillText(t.f,M,y);
+
+  fuente(44,400,S);x.fillStyle='#d5d8df';y+=40;
+  lineas(t.tarjeta,ancho).slice(0,3).forEach(function(l){y+=62;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='#b8924a';x.fillRect(M,y,90,3);
+  y+=80;fuente(32,700);espacio(7);x.fillStyle='#e4c98f';x.fillText('MIS FORTALEZAS',M,y);espacio(0);
+  t.fortalezas.slice(0,3).forEach(function(fz){
+    fuente(40,500);var ls=lineas(fz,ancho-50).slice(0,2);
+    y+=22;ls.forEach(function(l,i){y+=54;if(i===0){x.save();x.translate(M+9,y-13);x.rotate(Math.PI/4);x.fillStyle='#b8924a';x.fillRect(-7,-7,14,14);x.restore()}x.fillStyle='#fff';x.fillText(l,M+50,y)});
+  });
+
+  var alto=170,by=Math.min(TOPE-alto,y+80);by=Math.max(by,y+40);
+  x.fillStyle='rgba(255,255,255,.07)';redondo(M,by,ancho,alto,30);x.fill();
+  x.strokeStyle='rgba(228,201,143,.4)';x.lineWidth=2;redondo(M,by,ancho,alto,30);x.stroke();
+  fuente(42,600,S);x.fillStyle='#fff';x.fillText('¿Y tú, qué carácter tienes?',M+48,by+74);
+  fuente(32,600);x.fillStyle='#e4c98f';x.fillText('Descúbrelo en '+SITIO,M+48,by+126);
+  dibujarTarjeta.ultimoY=by+alto;
+  return cv;
+}
+function nombreArchivo(){return 'mi-caracter.png'}
+function descargar(){
+  if(!window._tarjeta)return;
+  var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],text:'Este es mi tipo de carácter según el cuestionario de Gaston Berger. ¿Y el tuyo? '+SITIO}).catch(function(){});
+    }else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:''};R={};paso=0;fecha='';$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){
+    if(g.fin){terminar()}
+    else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>

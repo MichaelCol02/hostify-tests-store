@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mamá hoy · Hostify Tests</title>
+<style>
+:root{--tinta:#1c1412;--suave:#6e6466;--tenue:#8a8184;--marca:#C9654E;--marca2:#A84B37;--marcasuave:#FBEEE9;--acento:#7FA88F;--acentosuave:#EDF4EF;
+ --fondo:#f7f4f2;--linea:#ece6e3;--blanco:#fff;--verde:#4f8a66;--verdesuave:#e9f3ec;--ambar:#c08418;--ambarsuave:#fcf4e4;
+ --rojo:#c8452f;--rojosuave:#fdece8;--azul:#4f6f96;--azulsuave:#edf2f8;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.hero{background:linear-gradient(135deg,#160f0d 0%,#2a1915 55%,#5a3026 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:var(--acento);opacity:.25;filter:blur(60px);pointer-events:none}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem;position:relative;z-index:1}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#d6cbc7;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--marca);border-radius:2px;display:inline-block}
+.hero h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(2rem,6.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{color:#f0a890}
+.hero p{color:#d6cbc7;max-width:590px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#b3a8a4}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfbfa}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfbfa;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--acento));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfbfa;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfbfa;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:#1f1412;color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:before{content:"";position:absolute;left:-80px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:var(--acento);opacity:.35;filter:blur(50px)}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.4;filter:blur(50px)}
+.res-hero .ceja{color:#f0a890;position:relative;z-index:1}
+.res-hero h2{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(1.9rem,6vw,2.5rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .lema{color:#e2d8d4;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.res-hero .indice{position:relative;z-index:1;display:flex;align-items:baseline;gap:.5rem;margin-top:1rem}
+.res-hero .indice b{font-size:2.4rem;line-height:1}
+.res-hero .indice span{color:#b3a8a4;font-size:.9rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.dim p{font-size:.9rem;color:var(--suave);margin-top:.35rem}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--marcasuave);color:var(--marca2)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.frase.pide{background:var(--acentosuave)}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.fortalezas{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.fortalezas div{border-radius:18px;padding:1rem .9rem;text-align:center}
+.fortalezas i{font-style:normal;font-size:1.8rem;display:block}
+.fortalezas b{display:block;margin-top:.3rem;font-size:.95rem;line-height:1.25}
+.fortalezas small{display:block;color:var(--suave);font-size:.82rem;margin-top:.3rem;line-height:1.35}
+.cuidado{background:var(--rojosuave);border:1px solid #f3c6bc;border-radius:18px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.cuidado b{display:block;margin-bottom:.2rem}
+.cuidado p{font-size:.95rem}
+.nota{background:var(--acentosuave);border-radius:16px;padding:1rem 1.1rem;margin-top:1rem;font-size:.95rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}.fortalezas{grid-template-columns:1fr}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:inherit}
+@media(max-width:600px){.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Maternidad</div>
+    <h1>Mamá hoy: <em>carga, culpa e identidad</em></h1>
+    <p>Un alto en el camino para mirar cómo estás tú, no cómo están tus hijos. Seis áreas que casi nadie te pregunta: lo que cargas en la cabeza, la culpa, la mujer que sigues siendo, quién te sostiene, tu descanso y lo que disfrutas.</p>
+    <div class="stats">
+      <div><b>44</b><span>preguntas</span></div>
+      <div><b>10–12 min</b><span>de respuesta</span></div>
+      <div><b>6</b><span>áreas medidas</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Aquí no se califica a la mamá. Se cuida a la mujer.</h2>
+    <p>Este test no mide si eres buena mamá. Mide cómo estás hoy, con todo lo que llevas encima. Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>36 afirmaciones</b> sobre cómo te sientes en tu maternidad.</li>
+      <li><b>8 situaciones del día a día</b> en las que eliges lo que de verdad harías. Ahí se ve cómo vives, no solo cómo te sientes.</li>
+    </ul>
+    <p>Responde pensando en las <b>últimas dos o tres semanas</b>. Si crías sin pareja, cuando leas «pareja o quien cría contigo» piensa en la persona que más te ayuda: tu mamá, una hermana, el papá de tus hijos aunque no vivan juntos.</p>
+    <p class="suave">Se apoya en ideas que la investigación sobre maternidad ha estudiado a fondo: la carga mental invisible, la «mamá suficientemente buena» de Donald Winnicott, la autocompasión de Kristin Neff y la matrescencia, el cambio de identidad que vive una mujer al volverse mamá. Las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos (opcional)" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">Edad de tu hijo menor <span class="suave" style="font-weight:400">(opcional)</span></span>
+      <div class="chips" id="edades"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Si sales, tu progreso se guarda y puedes seguir después.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Test creado por Hostify para mamás. Herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   MAMÁ HOY: CARGA, CULPA E IDENTIDAD · Hostify Tests
+   Dos fuentes que se contrastan:
+   1) 36 afirmaciones 1–5 (6 por área; r = se puntúa al revés).
+   2) 8 situaciones del día a día con 4 opciones. Cada situación toca dos
+      áreas y cada opción suma de 0 a 3 en cada una.
+   Puntaje por área (0–100, más alto = mejor estás): 75 % afirmaciones +
+   25 % situaciones. En carga y culpa, alto significa carga más liviana y
+   menos culpa. Índice general: promedio de las 6 áreas.
+   Ítems con «alerta» sirven además para recomendar ayuda profesional.
+   Todo vive en este archivo: sin servidor ni recursos externos.
+   ===================================================================== */
+
+var ESCALA=[null,'Nada que ver','Poco','En parte','Bastante','Totalmente'];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_A=['C','U','I','A','D','G'];
+var EDADES=[{id:'emb',n:'Estoy en embarazo'},{id:'b0',n:'0 a 12 meses'},{id:'b1',n:'1 a 5 años'},{id:'b6',n:'6 a 12 años'},{id:'b13',n:'13 o más'}];
+
+/* ---------- las seis áreas ---------- */
+var AREA={
+ C:{n:'Carga mental',corto:'Carga',ico:'🧠',c:'#C9654E',f:'#fbeee9',
+  mide:'Cuánto de la casa y los hijos vive en tu cabeza: recordar, prever, organizar y estar pendiente de todo. Puntaje alto = una carga más repartida y liviana.',
+  importa:'La carga mental es el trabajo invisible de pensar por todos: saber que se acaban los pañales, que hay reunión del colegio, que toca la vacuna. No se ve, pero cansa tanto como hacer las tareas. Repartir tareas sueltas no basta: lo que alivia es que otra persona se adueñe de algo completo, desde acordarse hasta resolverlo.',
+  alta:'La cabeza no te toca sola. Hay acuerdos, sistemas o personas que piensan contigo, y eso te deja espacio para respirar.',
+  media:'Hay algo de reparto, pero buena parte de lo invisible sigue pasando por ti. Un par de acuerdos claros pueden aliviarte mucho.',
+  baja:'Tu cabeza es la agenda de toda la familia. Eres quien recuerda, prevé y organiza casi todo, y ese trabajo invisible te está pesando.',
+  semana:['Escribe en un papel todo lo que tienes en la cabeza sobre la casa y los hijos. Verlo afuera ya alivia.','De esa lista, escoge una responsabilidad completa (el colegio, las citas médicas, el mercado) y entrégala de principio a fin a otra persona.','Crea un calendario o una lista compartida para que lo pendiente no viva solo en tu memoria.'],
+  decirte:['«No tengo que acordarme de todo. Si algo se olvida, el mundo sigue.»','«Que yo lo haga más rápido no significa que me toque siempre a mí.»','«Mi cabeza también merece descansar.»'],
+  pedir:['«Quiero que te encargues del tema del colegio de principio a fin: reuniones, tareas y pagos. Yo no voy a estar pendiente.»','«Necesito que no me preguntes qué hay que hacer. Revisa la lista y escoge.»','«Esta semana te toca pensar el menú y hacer el mercado.»'],
+  evita:'Revisar o rehacer lo que otro hizo «a su manera». Si cada vez que alguien ayuda lo corriges, aprende que es mejor no ayudar, y la carga vuelve a ti.',
+  retos:['Escribe todo lo que tienes en la cabeza sobre la casa y los hijos.','Marca en esa lista lo que solo tú sabes o recuerdas.','Escoge una responsabilidad completa para entregar.','Habla con tu pareja o tu apoyo y entrégala, con todo lo que implica.','Crea una lista o calendario compartido.','Deja pasar una cosa hecha distinto a como la harías, sin corregir.','Revisa: ¿qué salió de tu cabeza esta semana?'],
+  fuerte:'La carga en casa es de todos'},
+ U:{n:'Culpa',corto:'Culpa',ico:'🤍',c:'#B9799A',f:'#f7eef3',
+  mide:'Qué tanto te persigue la sensación de no estar haciéndolo bien, y qué tan amable eres contigo cuando te equivocas. Puntaje alto = menos culpa y más compasión contigo.',
+  importa:'El pediatra Donald Winnicott habló de la «mamá suficientemente buena»: la que acierta muchas veces, falla otras y repara. Los niños no necesitan una mamá perfecta; necesitan una mamá presente y humana. La culpa constante no te hace mejor mamá: te desgasta y te quita la alegría de lo que sí haces bien.',
+  alta:'Tratas tus errores con amabilidad. Sabes que no tienes que ser perfecta y que reparar vale más que no fallar nunca.',
+  media:'La culpa aparece seguido, aunque a veces logras ponerla en su lugar. Te falta tratarte con la misma ternura con que tratas a tus hijos.',
+  baja:'La culpa te acompaña casi todo el tiempo: por lo que haces, por lo que no haces y por lo que haces para ti. Te estás exigiendo una perfección que nadie puede cumplir.',
+  semana:['Cada noche escribe tres cosas que hiciste bien como mamá hoy, por pequeñas que sean.','Cuando aparezca la culpa, pregúntate: «¿qué le diría a una amiga en mi lugar?». Y dítelo a ti.','Deja de seguir por una semana las cuentas de redes que te hacen sentir menos.'],
+  decirte:['«Soy una mamá suficientemente buena. Eso es lo que mis hijos necesitan.»','«Me equivoqué y lo puedo reparar. Un error no me define.»','«Cuidarme también es cuidar a mis hijos.»'],
+  pedir:['«Cuando me cuestionas delante de los niños me siento juzgada. Si algo te preocupa, hablémoslo a solas.»','«Necesito que me digas qué ves que estoy haciendo bien. Me ayuda más de lo que crees.»','«Voy a salir un rato sola. No necesito permiso, pero sí que te quedes con los niños sin hacerme sentir mal.»'],
+  evita:'Compararte con lo que muestran otras mamás en redes. Estás comparando tu vida completa con el mejor minuto de la vida de otra.',
+  retos:['Escribe tres cosas que hiciste bien hoy como mamá.','Deja de seguir una cuenta que te hace sentir menos.','Haz algo para ti sin dar explicaciones.','Cuando te equivoques hoy, repara con tu hijo y suéltalo.','Escribe la frase «soy suficientemente buena» donde la veas.','Cuéntale a una amiga una culpa que cargas y escucha qué te dice.','Relee tus tres cosas buenas de cada noche.'],
+  fuerte:'Me trato con amabilidad'},
+ I:{n:'Identidad propia',corto:'Yo',ico:'🌸',c:'#8E6FB8',f:'#f2eef9',
+  mide:'Si sigues reconociéndote como mujer más allá de ser mamá: tus gustos, tus proyectos, tus conversaciones y tus decisiones.',
+  importa:'La antropóloga Dana Raphael llamó matrescencia a la transformación de una mujer al volverse mamá: un cambio tan grande como la adolescencia. Es normal sentirse distinta. Lo que pesa es cuando la mujer que eras desaparece por completo. Una mamá con vida propia les enseña a sus hijos que crecer no significa borrarse.',
+  alta:'Sigues siendo tú. Tienes intereses, proyectos y espacios propios, y la maternidad se suma a tu identidad en lugar de reemplazarla.',
+  media:'Hay partes tuyas que siguen vivas, pero otras se fueron quedando en pausa. Vale la pena rescatar al menos una.',
+  baja:'Ser mamá ocupa casi todo tu espacio. Te cuesta reconocer qué te gusta o qué quieres tú, más allá de lo que necesitan los demás.',
+  semana:['Escribe tres cosas que te encantaban antes de ser mamá y escoge una para retomar, aunque sea en pequeño.','Agenda una hora a la semana que sea solo tuya, en el calendario, como cualquier cita importante.','Ten una conversación con una adulta sobre cualquier tema que no sean los hijos.'],
+  decirte:['«Soy mamá y también soy yo. No tengo que escoger.»','«Lo que me gusta sigue importando.»','«Mis hijos ganan cuando me ven con vida propia.»'],
+  pedir:['«Los jueves en la noche son mi hora. Te quedas con los niños y yo salgo o hago algo mío.»','«Quiero retomar algo que me gustaba. ¿Cómo nos organizamos para que tenga ese espacio?»','«Pregúntame por mí, no solo por los niños.»'],
+  evita:'Esperar a que los hijos crezcan para volver a ti. Esa mujer no se recupera de golpe: se mantiene viva con espacios pequeños y constantes.',
+  retos:['Escribe tres cosas que te encantaban antes de ser mamá.','Escoge una y dale 20 minutos hoy.','Ponte algo que te haga sentir tú.','Agenda tu hora propia de la semana.','Ten una conversación de adultas sobre algo que no sean hijos.','Escribe una meta personal, solo tuya, para este año.','Haz algo que te recuerde quién eres, sin culpa.'],
+  fuerte:'Sigo siendo yo, además de mamá'},
+ A:{n:'Red de apoyo',corto:'Apoyo',ico:'🤝',c:'#4F8A9E',f:'#ebf3f6',
+  mide:'Si tienes a quién acudir: pareja, familia, amigas o servicios que te sostienen en lo práctico y en lo emocional, y si te permites pedir ayuda.',
+  importa:'Durante casi toda la historia los niños se criaron entre muchas manos: abuelas, tías, vecinas. La mamá sola con todo es una idea reciente, y agota. La red de apoyo es uno de los factores que más protegen a una mamá del agotamiento y de la depresión posparto. Pedir ayuda no es debilidad: es sentido común.',
+  alta:'Tienes una red que te sostiene. Sabes pedir ayuda y la recibes, y no sientes que todo depende de ti.',
+  media:'Tienes algunos apoyos, pero no siempre son suficientes o no siempre te atreves a pedirlos. Tu red puede crecer.',
+  baja:'Hoy cargas mucho en soledad. Puede que no tengas a quién acudir o que te cueste pedir ayuda, y esa soledad pesa.',
+  semana:['Haz una lista de cinco personas o servicios a los que podrías pedir algo concreto (recoger a los niños, una comida, una hora de cuidado).','Pide una ayuda concreta esta semana, con día y hora.','Busca un grupo de mamás, presencial o virtual, donde se hable con honestidad.'],
+  decirte:['«Pedir ayuda es parte de criar bien.»','«No tengo que poder sola.»','«Dejar que me ayuden también es un regalo para quien ayuda.»'],
+  pedir:['«¿Podrías quedarte con los niños el sábado de 9 a 12? Necesito descansar.»','«No necesito consejos, necesito que me escuches un rato.»','«Esta semana estoy al límite. ¿Me ayudas con la comida del martes y el jueves?»'],
+  evita:'Pedir ayuda solo cuando ya no puedes más. Pide antes, en lo pequeño: así tu red se acostumbra a estar.',
+  retos:['Escribe cinco personas o servicios que podrían apoyarte.','Pide una ayuda concreta, con día y hora.','Llama a una amiga solo para hablar de ti.','Acepta la próxima ayuda que te ofrezcan sin decir «no te preocupes».','Busca un grupo o comunidad de mamás.','Agradece a alguien que te apoyó y dile qué te significó.','Revisa: ¿a quién pediste ayuda esta semana?'],
+  fuerte:'Tengo quién me sostenga'},
+ D:{n:'Descanso y cuerpo',corto:'Descanso',ico:'🌙',c:'#5E7FBF',f:'#edf1fa',
+  mide:'Tu sueño, tu energía, tus pausas y si le das a tu cuerpo lo que necesita: comida, movimiento y citas médicas.',
+  importa:'Un cuerpo agotado no puede tener paciencia, alegría ni claridad. La falta de sueño cambia el ánimo, aumenta la irritabilidad y hace que todo se vea más difícil. No se trata de dormir ocho horas con un bebé, sino de proteger lo que sí se puede: pausas, relevos y lo básico para tu cuerpo.',
+  alta:'Cuidas tu energía. Aun con hijos, logras descansar, moverte y atender tu cuerpo, y eso se nota en tu ánimo.',
+  media:'Tu cuerpo aguanta, pero con poco margen. Hay noches, comidas o pausas que se te escapan seguido.',
+  baja:'Estás funcionando con muy poca gasolina. El cansancio se acumula y tu cuerpo está pagando la cuenta de cuidar a todos menos a ti.',
+  semana:['Acuerda con alguien un relevo para dormir o descansar al menos dos veces esta semana.','Agenda esa cita médica que llevas aplazando.','Come sentada al menos una comida al día, sin estar sirviendo a otros al mismo tiempo.'],
+  decirte:['«Descansar no es un premio: es lo que me permite seguir.»','«Lo pendiente puede esperar. Mi cuerpo no.»','«Hoy basta con lo suficiente.»'],
+  pedir:['«Necesito dormir. ¿Te encargas de la noche del viernes y del sábado?»','«Mañana tengo cita médica. Necesito que recojas a los niños.»','«Voy a tomar 20 minutos para mí ahora. Quédate pendiente de ellos.»'],
+  evita:'Usar las noches, cuando por fin hay silencio, para adelantar oficio o quedarte en el celular hasta tarde. Ese rato roba el sueño que más necesitas.',
+  retos:['Acuéstate 30 minutos más temprano.','Pide un relevo para dormir o descansar.','Agenda la cita médica que vienes aplazando.','Come sentada y con calma una comida del día.','Camina 15 minutos con luz natural.','Deja el celular fuera de la cama esta noche.','Regálate una pausa real, sin pendientes.'],
+  fuerte:'Cuido mi descanso y mi cuerpo'},
+ G:{n:'Disfrute de la maternidad',corto:'Disfrute',ico:'☀️',c:'#D9982B',f:'#fcf4e4',
+  mide:'Si en medio de todo hay momentos con tus hijos que disfrutas, te llenan y te hacen reír, y si sientes orgullo de la mamá que eres.',
+  importa:'La maternidad tiene partes duras y partes hermosas, y las dos son reales. Cuando el cansancio, la culpa o la soledad se acumulan, lo bueno se vuelve difícil de ver. Recuperar el disfrute no es fingir que todo está bien: es abrirle espacio a lo que sí te llena.',
+  alta:'Disfrutas a tus hijos. Hay risas, momentos que te llenan y orgullo por la mamá que eres, con todo y errores.',
+  media:'Hay momentos lindos, pero muchas veces la prisa o el cansancio no te dejan saborearlos.',
+  baja:'Hoy la maternidad se siente más como carga que como alegría. Casi siempre no es falta de amor: es agotamiento o soledad acumulados.',
+  semana:['Escoge un momento corto del día (el baño, el cuento, el camino al colegio) y vívelo sin celular y sin prisa.','Haz con tus hijos algo que disfrutes tú también, no solo ellos.','Cada noche anota un momento lindo con tus hijos.'],
+  decirte:['«Puedo amar a mis hijos y estar cansada al mismo tiempo.»','«No tengo que disfrutar cada minuto para ser buena mamá.»','«Hoy hubo algo bonito, aunque sea pequeño.»'],
+  pedir:['«Encárgate tú de lo práctico esta tarde para que yo pueda jugar un rato con ellos sin pendientes.»','«Hagamos un plan los cuatro que disfrutemos todos, no solo los niños.»','«Cuando me veas muy apagada, pregúntame cómo estoy. A veces no me sale decirlo.»'],
+  evita:'Llenar cada momento con los niños de tareas por cumplir. A veces el mejor rato juntos no tiene ningún objetivo.',
+  retos:['Vive un momento corto con tus hijos sin celular.','Anota un momento lindo de hoy.','Ríanse juntos: un juego, un baile, un chiste malo.','Haz con ellos algo que tú también disfrutes.','Mira fotos de cuando eran más pequeños y recuerda.','Dile a cada hijo algo que te encanta de él.','Escribe por qué te sientes orgullosa de ti como mamá.'],
+  fuerte:'Disfruto ser mamá'}
+};
+
+/* ---------- parte 1: 36 afirmaciones (r = al revés; alerta = señal para recomendar ayuda) ---------- */
+var ITEMS=[
+ {a:'C',r:1,t:'Soy yo quien tiene en la cabeza casi todo lo de la casa y los hijos: citas, compras, tareas, cumpleaños, vacunas.'},
+ {a:'C',r:1,t:'Aunque esté descansando, mi mente sigue repasando pendientes.'},
+ {a:'C',t:'En mi casa hay responsabilidades de los hijos que otra persona maneja de principio a fin, sin que yo tenga que recordárselas.'},
+ {a:'C',r:1,t:'Si yo no me acuerdo de algo, nadie más se acuerda.'},
+ {a:'C',t:'Puedo soltar una tarea sin revisar después si la hicieron «bien».'},
+ {a:'C',t:'Tengo un sistema (lista, calendario compartido o acuerdos) que me saca pendientes de la cabeza.'},
+
+ {a:'U',r:1,t:'Siento culpa cuando hago algo solo para mí.'},
+ {a:'U',r:1,t:'Al final del día pienso más en lo que no hice con mis hijos que en lo que sí hice.'},
+ {a:'U',t:'Cuando me equivoco con mis hijos, reparo y sigo, sin castigarme por días.'},
+ {a:'U',r:1,t:'Me comparo con otras mamás, en persona o en redes, y salgo sintiéndome menos.'},
+ {a:'U',t:'Creo de verdad que ser una mamá suficientemente buena vale más que intentar ser perfecta.'},
+ {a:'U',r:1,alerta:1,t:'Hay días en que siento que mis hijos estarían mejor con otra mamá.'},
+
+ {a:'I',t:'Tengo gustos, intereses o proyectos que son solo míos y que sigo cultivando.'},
+ {a:'I',r:1,t:'Si me preguntan quién soy más allá de ser mamá, me cuesta responder.'},
+ {a:'I',t:'Tengo conversaciones con adultos sobre temas distintos a los hijos.'},
+ {a:'I',r:1,t:'Siento que me perdí a mí misma en algún punto de la maternidad.'},
+ {a:'I',t:'Me reconozco cuando me miro al espejo: me siento yo, aunque haya cambiado.'},
+ {a:'I',t:'Tomo decisiones pensando también en lo que yo quiero, no solo en lo que necesitan los demás.'},
+
+ {a:'A',t:'Si mañana me enfermo, tengo a quién acudir para que me ayude con los niños.'},
+ {a:'A',t:'Mi pareja o quien cría conmigo asume su parte sin que yo tenga que pedírselo cada vez.'},
+ {a:'A',r:1,t:'Me cuesta pedir ayuda; siento que debería poder sola.'},
+ {a:'A',t:'Tengo al menos una persona con quien hablo con honestidad de lo difícil de ser mamá.'},
+ {a:'A',r:1,t:'Me siento sola en la crianza, aunque haya gente alrededor.'},
+ {a:'A',t:'Cuando pido ayuda, la recibo sin reproches ni cobros después.'},
+
+ {a:'D',t:'Duermo lo suficiente para funcionar la mayoría de los días.'},
+ {a:'D',r:1,alerta:1,t:'Me siento agotada de una forma que no se quita ni durmiendo.'},
+ {a:'D',t:'Tengo al menos un rato a la semana de descanso de verdad, sin hijos y sin pendientes.'},
+ {a:'D',r:1,t:'Aplazo mis citas médicas, mis comidas o mis pausas porque siempre hay algo más urgente.'},
+ {a:'D',t:'Me muevo o hago algo por mi cuerpo, aunque sea un poco, varias veces por semana.'},
+ {a:'D',r:1,t:'El cansancio me tiene con el genio corto: exploto por cosas pequeñas.'},
+
+ {a:'G',t:'Tengo momentos con mis hijos que disfruto de verdad y me llenan.'},
+ {a:'G',r:1,alerta:1,t:'Me siento desconectada o vacía con mis hijos, como si estuviera ahí pero sin sentir.'},
+ {a:'G',t:'Me río con mis hijos varias veces a la semana.'},
+ {a:'G',t:'Siento orgullo por la mamá que estoy siendo, con todo y errores.'},
+ {a:'G',r:1,t:'Siento que la maternidad es más carga que alegría.'},
+ {a:'G',t:'Logro estar presente en los momentos simples (el baño, la comida, el cuento) sin pensar en lo siguiente.'}
+];
+/* Orden intercalado: una de cada área por ronda, nunca dos seguidas de la misma. */
+var ORDEN_ITEMS=(function(){var o=[];for(var k=0;k<6;k++){ORDEN_A.forEach(function(a){var idx=ITEMS.map(function(it,i){return it.a===a?i:-1}).filter(function(i){return i>=0});o.push(idx[k])})}return o})();
+
+/* ---------- parte 2: 8 situaciones (cada opción suma 0–3 en dos áreas) ---------- */
+var ESCENARIOS=[
+ {t:'Son las 10 de la noche y los niños por fin se durmieron. Lo más probable es que…',a:['D','I'],o:[
+  {t:'Me ponga a recoger, lavar y adelantar lo de mañana hasta que caiga rendida.',v:{D:0,I:0}},
+  {t:'Me quede en el celular viendo videos hasta tarde, aunque sé que mañana lo voy a pagar.',v:{D:0,I:1}},
+  {t:'Me dé media hora para algo mío (leer, una serie, llamar a una amiga) y me acueste.',v:{D:2,I:3}},
+  {t:'Me acueste ya: lo pendiente puede esperar.',v:{D:3,I:1}}]},
+ {t:'Tu hijo amanece enfermo un martes y alguien tiene que quedarse en casa.',a:['C','A'],o:[
+  {t:'Ni se discute: me quedo yo, y además sigo organizando todo lo demás.',v:{C:0,A:0}},
+  {t:'Lo hablamos y nos turnamos según la agenda de cada uno, como algo normal.',v:{C:3,A:3}},
+  {t:'Me quedo yo, pero le pido a alguien que se encargue de la droguería y la comida.',v:{C:2,A:2}},
+  {t:'Le pido el favor a mi mamá o a alguien, pero me queda la sensación de que me tocaba a mí.',v:{C:1,A:2}}]},
+ {t:'En redes ves a una mamá con la casa impecable, los niños sonrientes y la lonchera perfecta.',a:['U','G'],o:[
+  {t:'Pienso que mis hijos merecen eso y que yo no se lo estoy dando.',v:{U:0,G:1}},
+  {t:'Sigo bajando sin que me afecte mucho: sé que es una foto, no una vida.',v:{U:3,G:2}},
+  {t:'Me da algo de envidia, pero me acuerdo de un momento lindo con mis hijos esta semana.',v:{U:2,G:3}},
+  {t:'Me pongo a organizar o a comprar cosas para que mi casa se parezca.',v:{U:1,G:0}}]},
+ {t:'Una amiga te invita el sábado a un plan solo de adultas.',a:['I','U'],o:[
+  {t:'Le digo que no: no me sentiría bien dejando a los niños.',v:{I:0,U:0}},
+  {t:'Voy, pero paso la mitad del tiempo pendiente del celular y con culpa.',v:{I:2,U:1}},
+  {t:'Organizo quién se queda con los niños y voy a disfrutar sin dar explicaciones.',v:{I:3,U:3}},
+  {t:'Digo que sí y a última hora cancelo: siempre sale algo.',v:{I:0,U:1}}]},
+ {t:'Tu pareja o quien cría contigo te pregunta: «¿en qué te ayudo?».',a:['C','A'],o:[
+  {t:'«En nada, tranquilo», y lo hago yo, que me queda más rápido.',v:{C:0,A:0}},
+  {t:'Le doy una lista de tareas sueltas para hoy.',v:{C:1,A:2}},
+  {t:'Le propongo que se adueñe de algo completo (el colegio, el mercado, las citas médicas) de principio a fin.',v:{C:3,A:3}},
+  {t:'Me da rabia que tenga que preguntar, y se lo digo de mal genio.',v:{C:1,A:1}}]},
+ {t:'Llevas varias noches durmiendo mal y tu hijo riega el jugo por tercera vez en el día.',a:['D','G'],o:[
+  {t:'Exploto y grito; después me siento fatal.',v:{D:0,G:0}},
+  {t:'Respiro, lo limpiamos juntos y hasta me río de lo absurdo del día.',v:{D:2,G:3}},
+  {t:'Me doy cuenta de que estoy al límite y pido relevo para dormir un rato.',v:{D:3,G:2}},
+  {t:'No digo nada, pero por dentro siento que no puedo más.',v:{D:0,G:1}}]},
+ {t:'Es de noche y repasas cómo te fue hoy como mamá.',a:['U','D'],o:[
+  {t:'Me acuerdo de lo que salió mal y me cuesta dormirme.',v:{U:0,D:0}},
+  {t:'Reconozco lo que hice bien, aunque haya sido un día caótico, y me duermo.',v:{U:3,D:2}},
+  {t:'Ni lo pienso: caigo dormida del cansancio.',v:{U:1,D:1}},
+  {t:'Anoto lo pendiente para mañana, me lo saco de la cabeza y descanso.',v:{U:2,D:3}}]},
+ {t:'Se acerca tu cumpleaños.',a:['A','I'],o:[
+  {t:'Organizo yo la celebración, como hago con las de todos, y casi no la disfruto.',v:{A:0,I:0}},
+  {t:'Digo con claridad qué me haría ilusión y dejo que otros lo organicen.',v:{A:3,I:3}},
+  {t:'Pasa casi como un día más; ya no espero mucho.',v:{A:1,I:0}},
+  {t:'Alguien me consiente con algo que me gusta, porque me conocen.',v:{A:3,I:2}}]}
+];
+
+/* ---------- los cinco momentos ---------- */
+var NIVELES=[
+ {min:0,id:'roja',n:'Con la batería en rojo',ico:'🔋',
+  lema:'Estás dando mucho más de lo que recibes. No es una falla tuya: es una señal de que necesitas apoyo ya.',
+  desc:['Tus respuestas muestran que hoy varias áreas de tu vida como mamá están muy cargadas: cansancio, culpa, soledad o la sensación de haberte perdido en el camino. Si es así, lo primero que queremos decirte es esto: no eres una mala mamá. Eres una mamá que lleva demasiado tiempo sosteniendo sola algo que se hizo para sostenerse entre muchos.','Cuando la batería está en rojo, no es momento de exigirte más, sino de pedir y recibir. Tu prioridad no es ser mejor mamá: es descansar, hablar con alguien y soltar lo que no es urgente. Tus hijos necesitan una mamá cuidada mucho más que una mamá perfecta.','Si además sientes una tristeza que no se va, un vacío con tus hijos o un agotamiento que no mejora durmiendo, habla con un profesional. Es una de las decisiones más valientes y amorosas que puedes tomar.'],
+  pasos:['Esta semana pide una ayuda concreta: una noche de sueño, una tarde libre o alguien que cocine.','Cuéntale a una persona de confianza cómo te sientes de verdad, sin maquillarlo.','Si la tristeza, la angustia o el agotamiento llevan más de dos semanas, busca a un profesional de salud mental.'],
+  tarjeta:'Estoy aprendiendo que cuidarme también es criar.'},
+ {min:38,id:'sosteniendo',n:'Sosteniendo demasiado',ico:'🧺',
+  lema:'Lo estás logrando, pero a costa de ti. Hay áreas que piden que alguien más cargue contigo.',
+  desc:['Tu casa funciona y tus hijos están cuidados, en buena parte gracias a ti. Pero tus respuestas muestran que ese esfuerzo te está costando: algunas áreas, como tu descanso, tu espacio propio o la culpa, están pidiendo atención.','Este es el punto en que muchas mamás siguen adelante «porque toca», hasta que el cuerpo o el ánimo obligan a parar. La buena noticia es que todavía hay margen para cambiar el rumbo con ajustes pequeños: repartir una responsabilidad, proteger un rato propio, hablarte con más amabilidad.','Tu perfil te muestra las dos áreas por donde empezar. No intentes cambiar todo: con una o dos, las demás suelen aliviarse por arrastre.'],
+  pasos:['Escoge tu área más baja y trabájala con el plan de 21 días.','Entrega una responsabilidad completa a otra persona esta semana.','Apóyate en tu área más fuerte: ahí tienes recursos.'],
+  tarjeta:'Estoy soltando lo que no me toca cargar sola.'},
+ {min:52,id:'fragil',n:'En equilibrio frágil',ico:'🌤️',
+  lema:'Hay cosas que te sostienen y otras que te desgastan. Estás bien, pero con poco margen.',
+  desc:['Tienes áreas que funcionan y te dan aire, y otras que se tambalean cuando la semana se complica. Es probable que los días buenos se sientan muy bien y que un par de noches malas o una semana pesada te desarmen más de lo que quisieras.','Este equilibrio es real, pero frágil. Lo que lo vuelve firme no es hacer más, sino proteger lo que te recarga: tu red, tu descanso, tu espacio propio. Son las cosas que suelen sacrificarse primero cuando hay afán.','Mira tus dos áreas más bajas: son las que hoy necesitan un poco más de cuidado para que el equilibrio aguante.'],
+  pasos:['Identifica qué te recarga y ponlo en la agenda como algo fijo.','Trabaja tu área más baja con el plan de 21 días.','Repite el test en tres meses para ver cómo cambias.'],
+  tarjeta:'Estoy encontrando mi equilibrio como mamá y como mujer.'},
+ {min:66,id:'raices',n:'Con raíces y apoyo',ico:'🌿',
+  lema:'Tu maternidad tiene bases firmes: hay apoyo, espacio propio y momentos que te llenan.',
+  desc:['Tus respuestas muestran una maternidad sostenida. No significa que no haya días difíciles, sino que tienes con qué enfrentarlos: personas que te apoyan, una relación más amable contigo y momentos que disfrutas de verdad.','Muchas mamás llegan a este punto después de aprender a pedir, a soltar y a dejar de exigirse perfección. Si es tu caso, reconócelo: no es suerte, es trabajo.','Tu reto ahora es cuidar lo que funciona sin darlo por hecho, sobre todo en las épocas de cambio: un nuevo bebé, un trabajo nuevo, una mudanza.'],
+  pasos:['Anota qué te sostiene hoy para volver a eso cuando llegue una época difícil.','Fortalece tu área más baja: es lo que puede llevarte a tu centro.','Comparte lo que te ha funcionado con otra mamá que esté cansada.'],
+  tarjeta:'Mi maternidad tiene raíces firmes y gente que me sostiene.'},
+ {min:80,id:'centro',n:'En tu centro',ico:'🌻',
+  lema:'Eres mamá sin dejar de ser tú: con apoyo, con descanso, con espacio propio y con alegría.',
+  desc:['Tus respuestas muestran un bienestar alto y equilibrado en tu maternidad. La carga está repartida, la culpa no te gobierna, sigues siendo tú, tienes quién te sostenga, cuidas tu cuerpo y disfrutas a tus hijos.','Esto no quiere decir que todo sea perfecto. Quiere decir que tienes una base sólida para atravesar lo difícil sin perderte.','Toda maternidad pasa por etapas. Tu reto es sostener estos hábitos cuando cambien las cosas, y ser para otras mamás la red que tú encontraste.'],
+  pasos:['Escribe qué hábitos sostienen este momento para no soltarlos en las épocas duras.','Sé red para otra mamá: escucha, acompaña, ofrece ayuda concreta.','Sigue cuidando tus seis áreas: el equilibrio también se riega.'],
+  tarjeta:'Soy mamá sin dejar de ser yo, y lo disfruto.'}
+];
+
+/* ---------- libros (todos reales) ---------- */
+var LIBROS=[
+ {t:'Mamá desobediente: una mirada feminista a la maternidad',a:'Esther Vivas',ar:['U','I'],d:'Una mirada honesta a la maternidad real, lejos del ideal de la madre perfecta y sacrificada, y a la culpa que ese ideal produce.'},
+ {t:'Sé amable contigo mismo',a:'Kristin Neff',ar:['U'],d:'La investigadora pionera de la autocompasión explica por qué tratarte con amabilidad funciona mejor que exigirte, con ejercicios concretos.'},
+ {t:'Fair Play',a:'Eve Rodsky',ar:['C','A'],d:'Un sistema práctico para repartir en pareja la carga de la casa y los hijos, incluida la parte invisible de pensar y planear.'},
+ {t:'Hiperagotadas (Burnout)',a:'Emily Nagoski y Amelia Nagoski',ar:['D','C'],d:'Por qué tantas mujeres viven agotadas y cómo cerrar el ciclo del estrés en el cuerpo, más allá de resolver los problemas.'},
+ {t:'Matrescence',a:'Lucy Jones',ar:['I','G'],d:'Una exploración de cómo la maternidad transforma el cuerpo, la mente y la identidad de una mujer.'},
+ {t:'Los dones de la imperfección',a:'Brené Brown',ar:['U','G'],d:'Cómo soltar quién crees que deberías ser y abrazar quién eres, con menos perfeccionismo y más alegría.'}
+];
+
+var LINEAS='En Colombia puedes llamar gratis a la Línea 106 o a la Línea 192, opción 4, de orientación en salud mental. En una emergencia, marca el 123. Si estás en otro país, busca la línea de salud mental de tu localidad.';
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',edad:''};
+var R={},paso=0,N1=ITEMS.length,N2=ESCENARIOS.length,TOTAL=N1+N2;
+var CLAVE='hostify_mama_hoy_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function pintarChips(){$('edades').innerHTML=EDADES.map(function(e){return '<button type="button" class="chip'+(persona.edad===e.id?' on':'')+'" onclick="edad(\''+e.id+'\')">'+e.n+'</button>'}).join('')}
+function edad(id){persona.edad=persona.edad===id?'':id;pintarChips()}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo te sientes';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">¿Qué tanto se parece cada frase a tu vida en las últimas semanas? No hay respuestas buenas ni malas, y nadie te va a juzgar.</p>':'')+'<div class="preg">'+esc(ITEMS[ORDEN_ITEMS[paso]].t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=ESCENARIOS[paso-N1];
+    $('parte').textContent='Parte 2 · Cómo vives';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer. Si dudas, piensa en lo que haces con más frecuencia.</p>':'')+'<div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var suma={},n={},sit={},max={},alertas=0;
+  ORDEN_A.forEach(function(a){suma[a]=0;n[a]=0;sit[a]=0;max[a]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.a]+=it.r?6-v:v;n[it.a]++;if(it.alerta&&v>=4)alertas++});
+  ESCENARIOS.forEach(function(s,j){var o=s.o[R['s'+j]];s.a.forEach(function(a){max[a]+=3;sit[a]+=o?(o.v[a]||0):1})});
+  var pObs={},pSit={},pct={},tot=0,tObs=0,tSit=0;
+  ORDEN_A.forEach(function(a){
+    pObs[a]=Math.round((suma[a]-n[a])/(4*n[a])*100);
+    pSit[a]=max[a]?Math.round(sit[a]/max[a]*100):pObs[a];
+    pct[a]=Math.round(pObs[a]*.75+pSit[a]*.25);
+    tot+=pct[a];tObs+=pObs[a];tSit+=pSit[a];
+  });
+  var indice=Math.round(tot/6),iObs=Math.round(tObs/6),iSit=Math.round(tSit/6);
+  var orden=ORDEN_A.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]||ORDEN_A.indexOf(a)-ORDEN_A.indexOf(b)});
+  var bajas=orden.slice().reverse().slice(0,2);
+  var brecha=ORDEN_A.slice().sort(function(a,b){return Math.abs(pObs[b]-pSit[b])-Math.abs(pObs[a]-pSit[a])})[0];
+  var nivel=NIVELES[0];NIVELES.forEach(function(l){if(indice>=l.min)nivel=l});
+  /* Señales para recomendar ayuda: un ítem de alerta muy marcado, o un
+     agotamiento general fuerte. No es un tamizaje clínico. */
+  var senal=alertas>0||indice<38||pct.D<25||(pct.D<35&&pct.G<35);
+  return {pct:pct,pObs:pObs,pSit:pSit,indice:indice,iObs:iObs,iSit:iSit,orden:orden,top:orden[0],bajas:bajas,brecha:brecha,nivel:nivel,alertas:alertas,senal:senal};
+}
+function banda(p){return p>=70?{k:'f',n:'Bien cuidada'}:(p>=45?{k:'d',n:'Con poco margen'}:{k:'p',n:'Pide atención'})}
+
+function patrones(p){
+  var out=[];
+  if(p.C<45&&p.A<45)out.push(['Todo pasa por ti','Llevas en la cabeza casi todo y tienes poco apoyo para repartirlo. No es que no sepas delegar: es que hoy hay muy pocas manos. Construir red es tu primer paso para aliviar la carga.']);
+  if(p.C<45&&p.A>=60)out.push(['Hay ayuda, pero la cabeza sigue siendo tuya','Tienes personas que ayudan, pero el trabajo de pensar, recordar y organizar sigue en ti. El siguiente paso no es pedir más ayuda, sino entregar responsabilidades completas.']);
+  if(p.U<45&&p.G>=60)out.push(['Lo haces bien, pero no te lo crees','Disfrutas a tus hijos y tienes momentos muy lindos con ellos, y aun así la culpa no te suelta. Tu maternidad es mejor de lo que tú misma reconoces.']);
+  if(p.I<45&&p.D<45)out.push(['Te quedaste al final de la fila','Tu descanso y tu espacio propio son lo primero que se sacrifica. Cuidarte no es egoísmo: es lo que te permite seguir cuidando a otros.']);
+  if(p.U<45&&p.I<45)out.push(['La culpa te cierra la puerta','Cada vez que piensas en hacer algo para ti, la culpa aparece y te frena. Recuperar tu espacio empieza por darte permiso.']);
+  if(p.D<45&&p.G<45)out.push(['El cansancio apaga el disfrute','Tu energía y tu disfrute están bajos al mismo tiempo, y casi siempre se arrastran entre sí. No es falta de amor por tus hijos: un cuerpo agotado no tiene con qué disfrutar. Empieza por el descanso.']);
+  if(p.I>=60&&p.U<45)out.push(['Tienes tu espacio, pero lo pagas con culpa','Logras hacer cosas para ti, pero vuelves con una deuda de culpa. Ese espacio es legítimo: no tienes que pagarlo.']);
+  if(p.A>=70&&p.D>=65)out.push(['Una red que te deja respirar','Tienes quién te sostenga y eso se nota en tu descanso. Es uno de los factores que más protegen a una mamá. Cuídalo como un tesoro.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   LA RUEDA: seis sectores, el radio de cada uno según su puntaje
+   ===================================================================== */
+function sector(cx,cy,r,a0,a1){
+  var p=function(a,rr){var t=(a-90)*Math.PI/180;return (cx+Math.cos(t)*rr).toFixed(1)+','+(cy+Math.sin(t)*rr).toFixed(1)};
+  return 'M'+cx+','+cy+' L'+p(a0,r)+' A'+r+','+r+' 0 0 1 '+p(a1,r)+' Z';
+}
+function rueda(c){
+  var cx=200,cy=180,rmin=40,rmax=135,h='<svg viewBox="0 0 400 360" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="Tu rueda de bienestar en seis áreas">';
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f7f4f2" stroke="#ece6e3"/>';
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rmin+.5*(rmax-rmin))+'" fill="none" stroke="#ece6e3" stroke-dasharray="3 5"/>';
+  ORDEN_A.forEach(function(a,i){var r=rmin+(rmax-rmin)*Math.max(0,c.pct[a])/100;
+    h+='<path d="'+sector(cx,cy,r,i*60+2,i*60+58)+'" fill="'+AREA[a].c+'" fill-opacity=".85"/>'});
+  ORDEN_A.forEach(function(a,i){var t=(i*60+30-90)*Math.PI/180,rl=rmax+18,x=cx+Math.cos(t)*rl,y=cy+Math.sin(t)*rl;
+    var anc=Math.abs(Math.cos(t))<.2?'middle':(Math.cos(t)>0?'start':'end');
+    h+='<text x="'+x.toFixed(1)+'" y="'+(y-2).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" font-weight="600" fill="#1c1412">'+esc(AREA[a].corto)+'</text>'+
+       '<text x="'+x.toFixed(1)+'" y="'+(y+13).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" fill="#6e6466">'+c.pct[a]+'</text>'});
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="32" fill="#fff" stroke="#FBEEE9" stroke-width="4"/>'+
+     '<text x="'+cx+'" y="'+(cy+8)+'" text-anchor="middle" font-size="22" font-weight="800" fill="#A84B37">'+c.indice+'</text>';
+  return h+'</svg>';
+}
+
+function guiaArea(id,n){
+  var d=AREA[id];
+  return '<div class="guia"><div class="ceja">Prioridad '+n+'</div><h3>'+d.ico+' '+d.n+'</h3>'+
+   '<p>'+esc(d.baja)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h4>Qué hacer esta semana</h4><ul class="lista">'+d.semana.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h4>Frases para decirte</h4>'+d.decirte.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h4>Frases para pedir ayuda a tu pareja o tu familia</h4>'+d.pedir.map(function(x){return '<div class="frase pide">'+esc(x)+'</div>'}).join('')+
+   '<h4>Qué evitar</h4><p>'+esc(d.evita)+'</p></div>';
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function terminar(){
+  var c=calcular(),nv=c.nivel,nombre=persona.nombre?esc(persona.nombre):'';
+  var reciente=persona.edad==='b0'||persona.edad==='emb';
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', así':'Así')+' estás hoy como mamá</div><h2>'+nv.ico+' '+nv.n+'</h2>'+
+     '<p class="lema">'+esc(nv.lema)+'</p><div class="indice"><b>'+c.indice+'</b><span>de 100 · índice de bienestar materno</span></div></div>';
+
+  if(c.senal){
+    h+='<div class="cuidado"><b>Antes de seguir leyendo</b><p>Algunas de tus respuestas muestran un cansancio o una tristeza que merecen atención de verdad. '+
+      (reciente?'Después de un parto, y durante el primer año, es frecuente que aparezca la depresión posparto: tristeza que no se va, llanto, angustia, sentir vacío con el bebé o pensar que estaría mejor con otra mamá. Tiene tratamiento y no es culpa tuya. ':'Una tristeza que no se va, un agotamiento que no mejora durmiendo o sentirte vacía con tus hijos pueden ser señales de depresión (también de depresión posparto, que puede aparecer en el primer año) o de agotamiento severo. Tienen tratamiento y no son culpa tuya. ')+
+      'Habla con tu médico o con un profesional de salud mental.</p><p>'+esc(LINEAS)+' Si alguna vez piensas en hacerte daño, pide ayuda de inmediato.</p></div>';
+  }
+
+  h+='<div class="card"><div class="ceja">Tu rueda</div><h2>Así se ve tu momento</h2><p class="suave">Cada porción es un área. Entre más grande, mejor estás en ella. En carga mental y culpa, una porción grande significa carga más liviana y menos culpa. En el centro, tu índice general.</p>'+rueda(c)+'</div>';
+
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+nv.ico+' '+nv.n+'</h2>'+nv.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<h3>Tus próximos pasos</h3><ol class="lista">'+nv.pasos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+     (reciente&&!c.senal?'<div class="nota"><b>Si tu bebé tiene menos de un año o estás en embarazo:</b> el cansancio y los cambios de ánimo son esperables, pero si la tristeza, el llanto o la angustia duran más de dos semanas, consúltalo con tu médico. La depresión posparto es común y tiene tratamiento.</div>':'')+'</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(a){return c.pct[a]>=60}).slice(0,3);
+  if(fuertes.length){
+    h+='<div class="card"><div class="ceja">Lo que te sostiene</div><h2>'+(fuertes.length===1?'Tu área más fuerte':'Tus áreas más fuertes')+'</h2><p class="suave">Esto es lo que hoy está funcionando. Apóyate aquí para cuidar lo demás.</p><div class="fortalezas">'+
+       fuertes.map(function(a){var x=AREA[a];return '<div style="background:'+x.f+'"><i>'+x.ico+'</i><b>'+x.n+' · '+c.pct[a]+'</b><small>'+esc(x.alta)+'</small></div>'}).join('')+'</div></div>';
+  }else{
+    var tp=AREA[c.top];
+    h+='<div class="card"><div class="ceja">Lo que te sostiene</div><h2>'+tp.ico+' '+tp.n+'</h2><p>Hoy ninguna área está en su mejor momento, y está bien reconocerlo sin culpa. Aun así, <b>'+tp.n.toLowerCase()+'</b> es la que más te sostiene ('+c.pct[c.top]+' de 100). Desde ahí puedes empezar.</p></div>';
+  }
+
+  // perfil completo con lectura por área
+  h+='<div class="card"><div class="ceja">Tu perfil completo</div><h2>Las 6 áreas de tu maternidad hoy</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100, donde más alto siempre es mejor para ti. Por encima de 70, el área está bien cuidada; por debajo de 45, pide atención.</p>';
+  ORDEN_A.forEach(function(a){var v=c.pct[a],b=banda(v),x=AREA[a];
+    h+='<div class="dim"><div class="cab"><b>'+x.ico+' '+x.n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+v+'</span></div><div class="riel"><span style="width:'+Math.max(3,v)+'%;background:'+x.c+'"></span></div><p>'+esc(b.k==='f'?x.alta:(b.k==='d'?x.media:x.baja))+'</p></div>'});
+  h+='</div>';
+
+  // contraste de las dos fuentes
+  var dif=c.iObs-c.iSit,bp=AREA[c.brecha],db=c.pObs[c.brecha]-c.pSit[c.brecha];
+  var titulo=Math.abs(dif)<=10?'Lo que sientes y lo que haces van de la mano':(dif>0?'Te sientes mejor de lo que vives':'Vives mejor de lo que te sientes');
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+titulo+'</h2>'+
+     '<div class="contraste"><div><small>Cómo te sientes</small><strong>'+c.iObs+' de 100</strong></div><div><small>Cómo vives</small><strong>'+c.iSit+' de 100</strong></div></div>';
+  if(Math.abs(dif)<=10){h+='<p>Lo que dices sentir y lo que eliges hacer en situaciones concretas apuntan en la misma dirección. Este resultado es una foto confiable de tu momento.</p>'}
+  else if(dif>0){h+='<p>En las afirmaciones te ves con más bienestar del que muestran tus decisiones en el día a día. Es muy común: sabemos lo que nos haría bien, pero en el momento ganan la prisa, el cansancio o la costumbre de hacerlo todo.</p><p>El camino es claro: no necesitas sentir distinto, necesitas decidir distinto en momentos pequeños, como pedir relevo, aceptar el plan o acostarte temprano.</p>'}
+  else{h+='<p>Tus decisiones en el día a día son más sanas de lo que reflejan tus propias afirmaciones. Haces más por ti de lo que reconoces.</p><p>Puede que te estés midiendo con dureza, o que el cansancio esté pintando todo más gris. Date crédito por lo que sí haces.</p>'}
+  if(Math.abs(db)>=20){h+='<p class="suave">Donde más se nota la diferencia es en <b>'+bp.n.toLowerCase()+'</b>: '+(db>0?'te sientes mejor en esta área de lo que muestran tus decisiones.':'tus decisiones en esta área son mejores de lo que sientes.')+'</p>'}
+  h+='</div>';
+
+  var pat=patrones(c.pct);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos áreas para cuidar primero</h2><p>Escogimos las dos áreas más bajas de tu rueda. No son una falla: son el lugar donde un poco de cuidado va a cambiar más cómo te sientes en las próximas semanas.</p>'+guiaArea(c.bajas[0],1)+guiaArea(c.bajas[1],2)+'</div>';
+
+  // plan 21 días
+  var s1=AREA[c.bajas[0]],s2=AREA[c.bajas[1]];
+  function semana(ti,sub,r,ini){return '<div class="semana"><h3>'+ti+'</h3><p class="suave">'+esc(sub)+'</p>'+r.map(function(x,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(x)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Escribe lo que tienes en la cabeza y entrega una cosa.','Di en voz alta una cosa que hiciste bien como mamá esta semana.','Dale 20 minutos a algo que sea solo tuyo.','Pide una ayuda concreta, con día y hora.','Acuéstate temprano, sin pendientes.','Vive un rato con tus hijos sin celular y sin prisa.','Vuelve a mirar tu rueda: ¿qué cambió? Decide qué hábito te quedas.'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña por día</h2><p>No se trata de hacer más, sino de cargar distinto. Cada acción toma menos de 20 minutos. Si un día no puedes, no pasa nada: sigues al otro. Imprime esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+s1.n,s1.mide,s1.retos,1)+semana('Semana 2 · '+s2.n,s2.mide,s2.retos,8)+semana('Semana 3 · Volver a ti','Un gesto por cada área, para que toda la rueda reciba cuidado.',integra,15)+'</div>';
+
+  // libros: primero los de tus áreas más bajas
+  var libros=LIBROS.slice().sort(function(a,b){function m(l){return Math.min.apply(null,l.ar.map(function(x){return c.pct[x]}))}return m(a)-m(b)}).slice(0,4);
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para leer a tu ritmo</h2><p class="suave">Escogidos según tu perfil: primero los que más hablan de tus áreas por cuidar.</p>'+
+     libros.map(function(l){return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>No tienes que poder con todo</h2>'+
+     '<p>Este resultado es una foto de tu momento, no una calificación como mamá. La maternidad cambia con las etapas, con el apoyo que recibes y con el cuidado que te das. Haberte detenido a mirar cómo estás tú ya es un acto de cuidado, para ti y para tus hijos.</p>'+
+     '<p class="suave">Este test no es un diagnóstico. Si sientes una tristeza que no se va, angustia constante, un agotamiento que no mejora durmiendo o pensamientos de hacerte daño, busca ayuda profesional. '+esc(LINEAS)+' No tienes que pasar por esto sola.</p></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu momento como mamá, tu rueda y lo que hoy te sostiene. Solo muestra lo bueno; lo que estás cuidando se queda aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  return 'Mamá hoy (Hostify Tests): '+c.nivel.n+' · '+c.indice+' de 100.\n'+
+    ORDEN_A.map(function(a){return AREA[a].n+': '+c.pct[a]}).join(' · ');
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo el contenido entre y=218 y y=H-400. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',S='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,fam){x.font=(peso||400)+' '+px+'px '+(fam||F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,nv=c.nivel,LIM=H-400;
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#160f0d');g.addColorStop(.55,'#2a1915');g.addColorStop(1,'#5a3026');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,620);r.addColorStop(0,'rgba(201,101,78,.5)');r.addColorStop(1,'rgba(201,101,78,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(80,H-500,0,80,H-500,600);r2.addColorStop(0,'rgba(127,168,143,.40)');r2.addColorStop(1,'rgba(127,168,143,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#C9654E';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#d6cbc7';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=340;fuente(36,800);espacio(6);x.fillStyle='#f0a890';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase().slice(0,14)+' · ':'')+'MAMÁ HOY'),M,y);
+
+  espacio(-1);var t=120;fuente(t,700,S);
+  var tl=lineas(nv.n,ancho);while((tl.length>2||tl.some(function(l){return x.measureText(l).width>ancho}))&&t>70){t-=6;fuente(t,700,S);tl=lineas(nv.n,ancho)}
+  x.fillStyle='#fff';tl.slice(0,2).forEach(function(l){y+=t+4;x.fillText(l,M,y)});
+
+  espacio(0);fuente(42,400);x.fillStyle='#e2d8d4';y+=10;
+  lineas(nv.tarjeta,ancho).slice(0,2).forEach(function(l){y+=58;x.fillText(l,M,y)});
+
+  // la rueda: sectores con un mínimo amable para que siempre se vea completa
+  var fuertes=c.orden.filter(function(a){return c.pct[a]>=60}).slice(0,3),bh=150;
+  var abajo=20+60+(fuertes.length?fuertes.length*66:124)+50+bh;
+  var rmax=Math.max(140,Math.min(220,Math.floor((LIM-abajo-(y+40))/2))),rmin=Math.round(rmax*.4),fy=y+40+rmax,fx=W/2;
+  x.beginPath();x.arc(fx,fy,rmax,0,Math.PI*2);x.fillStyle='rgba(255,255,255,.07)';x.fill();
+  ORDEN_A.forEach(function(a,i){var R2=rmin+(rmax-rmin)*Math.max(0,c.pct[a])/100,a0=(i*60+2-90)*Math.PI/180,a1=(i*60+58-90)*Math.PI/180;
+    x.beginPath();x.moveTo(fx,fy);x.arc(fx,fy,R2,a0,a1);x.closePath();x.globalAlpha=.92;x.fillStyle=AREA[a].c;x.fill();x.globalAlpha=1});
+  x.beginPath();x.arc(fx,fy,64,0,Math.PI*2);x.fillStyle='#fff';x.fill();
+  fuente(52,800);x.textAlign='center';x.fillStyle='#A84B37';x.fillText(String(c.indice),fx,fy+18);x.textAlign='left';
+  y=fy+rmax+20;
+
+  // fortalezas: solo áreas de 60 o más
+  y+=60;fuente(34,800);espacio(6);x.fillStyle='#a9cdb6';
+  x.fillText(fuertes.length?'LO QUE HOY ME SOSTIENE':'LO QUE ESTOY CUIDANDO',M,y);espacio(0);
+  if(fuertes.length){
+    fuertes.forEach(function(a){y+=66;
+      x.fillStyle=AREA[a].c;x.beginPath();x.arc(M+14,y-14,14,0,Math.PI*2);x.fill();
+      fuente(44,700);x.fillStyle='#fff';x.fillText(AREA[a].fuerte,M+48,y)});
+  }else{
+    fuente(42,500);x.fillStyle='#fff';
+    lineas('Cuidarme a mí también, un paso a la vez.',ancho).slice(0,2).forEach(function(l){y+=62;x.fillText(l,M,y)});
+  }
+
+  var by=Math.min(LIM-bh,y+50);x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,bh,36);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('Mamá, ¿y tú cómo estás hoy?',M+48,by+64);
+  fuente(34,600);x.fillStyle='#f0a890';x.fillText('Descúbrelo en '+SITIO,M+48,by+114);
+  return cv;
+}
+function nombreArchivo(){return 'mama-hoy.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Así estoy hoy como mamá. ¿Y tú? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',edad:''};R={};paso=0;$('nombre').value='';pintarChips();
+  $('resultado').style.display='none';$('intro').style.display='block';window.scrollTo(0,0);
+}
+(function(){
+  var g=cargar();
+  pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

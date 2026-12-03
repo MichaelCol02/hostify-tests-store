@@ -2,6 +2,7 @@
 
 import { useCheckout } from '@/lib/hooks'
 import { formatPrecio, MONEDA } from '@/lib/pricing'
+import { esNuevo } from '@/lib/catalog'
 import { FIN_PASE, PASE, nuevosDelPase, paseActivo, precioPase, testsDelPase, valorNormalPase } from '@/lib/pase'
 import Portada from './Portada'
 
@@ -17,6 +18,7 @@ export default function PaseTotal() {
   const normal = valorNormalPase()
   const precio = precioPase()
   const ahorro = Math.round((1 - precio / normal) * 100)
+  const recientes = tests.filter((t) => esNuevo(t)).length
   const pareja = tests.filter((t) => t.people > 1).length
   const cierre = new Date(FIN_PASE).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' })
 
@@ -34,7 +36,7 @@ export default function PaseTotal() {
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand to-brand-deep px-3 py-1 text-xs font-bold uppercase tracking-wider">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-            Black Friday · solo hasta el {cierre}
+            Black Friday extendido · hasta el {cierre}
           </p>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
             {nuevos.length ? 'Todos los tests. Hoy y en 2027.' : `Los ${tests.length} tests.`}
@@ -44,7 +46,7 @@ export default function PaseTotal() {
           <p className="mt-5 max-w-xl text-lg text-white/65">
             {nuevos.length
               ? `Recibes ${tests.length} códigos: uno por cada uno de los ${hoy} tests de hoy y de los ${nuevos.length} nuevos que salen en 2027.`
-              : `Recibes ${tests.length} códigos, uno por cada test, incluidos los 7 recién lanzados.`}{' '}
+              : `Recibes ${tests.length} códigos, uno por cada test${recientes ? `, incluidos los ${recientes} recién lanzados` : ''}.`}{' '}
             Hazlos tú o regálalos a tu pareja, tus hijos o tus amigos: cada código abre su test.
           </p>
           <ul className="mt-7 grid gap-3 text-[15px] text-white/80 sm:grid-cols-2">

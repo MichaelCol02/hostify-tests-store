@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu estilo de apego · Hostify Tests</title>
+<style>
+:root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#5B6CF0;--marca2:#3B47C4;--marcasuave:#EEF0FE;
+ --fondo:#f5f5f7;--linea:#e8e8ed;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;--coral:#E8735A;--coralsuave:#fdf0ec;--teal:#2A9D8F;--tealsuave:#e8f5f3;
+ --serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0c0d17 0%,#161a3a 55%,#2a2f6b 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9c9ce;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--marca);border-radius:2px;display:inline-block}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,6.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{color:#A9B1FF}
+.hero p{color:#c9c9ce;max-width:580px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a1a1a6}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.22;margin-bottom:.6rem;font-weight:700}
+h3{font-size:1.06rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fbfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fbfbfd;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--tinta)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.nota{background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;font-size:.9rem;margin-top:1rem}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fbfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fbfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:#12142b;color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.4;filter:blur(50px)}
+.res-hero .ceja{color:#A9B1FF}
+.res-hero h2{font-size:clamp(1.9rem,6vw,2.5rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .lema{color:#d2d2d7;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.ejes{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1rem;position:relative;z-index:1}
+.ejes b{font-size:2rem;line-height:1;font-weight:800;display:block}
+.ejes span{color:#a1a1a6;font-size:.84rem}
+.cita{border-left:3px solid var(--marca);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1.15rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.dim p{font-size:.9rem;color:var(--suave);margin-top:.35rem}
+.grupo{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin:1.2rem 0 .7rem}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.mapa{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:1.4rem;align-items:center;margin-top:.6rem}
+.mapa svg{width:100%;height:auto;display:block}
+.leyenda{font-size:.88rem;color:var(--suave)}
+.leyenda div{display:flex;gap:.5rem;align-items:center;margin-bottom:.35rem}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.fuerte{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px dashed var(--linea)}
+.fuerte:last-child{border-bottom:0}
+.fuerte i{font-style:normal;font-size:1.3rem;line-height:1.3}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h3+p{margin-top:0}
+.guia .sub{margin-top:1.1rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.frase.otro{background:var(--marcasuave)}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.momento{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.1rem;display:block}
+.contraste span{font-size:.86rem;color:var(--suave)}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+@media(max-width:600px){.compartir,.mapa{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}.mapa svg{max-width:340px;margin:0 auto}}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Amor y pareja</div>
+    <h1>Tu estilo de <em>apego</em></h1>
+    <p>Para adultos, con pareja o sin ella. Descubre cómo te vinculas cuando alguien te importa: qué tanto te inquieta la distancia, qué tanto te incomoda la cercanía y qué hacer para amar con más calma.</p>
+    <div class="stats">
+      <div><b>46</b><span>preguntas</span></div>
+      <div><b>11–13 min</b><span>de respuesta</span></div>
+      <div><b>2 ejes · 6 áreas</b><span>de tu forma de vincularte</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>La forma en que amas tiene una historia.</h2>
+    <p>Desde muy temprano aprendemos qué esperar de las personas que queremos: si van a estar, si podemos pedir, si es seguro mostrarnos. El psiquiatra John Bowlby y la psicóloga Mary Ainsworth llamaron a eso <b>apego</b>. Décadas de investigación mostraron después que esas expectativas siguen vivas en la adultez y se notan, sobre todo, en la pareja.</p>
+    <p>Hoy el apego adulto se entiende en dos ejes: la <b>ansiedad</b> (qué tanto te preocupa perder a quien quieres) y la <b>evitación</b> (qué tanto te incomoda depender y estar cerca). Su combinación da cuatro estilos: seguro, ansioso, evitativo y temeroso.</p>
+    <p>Este test tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>36 afirmaciones</b> sobre cómo te ves en tus vínculos.</li>
+      <li><b>10 situaciones reales</b> en las que eliges lo que de verdad harías, no lo que deberías hacer.</li>
+    </ul>
+    <p>Al final vas a ver las dos fuentes lado a lado: <b>lo que crees de ti</b> y <b>lo que eliges cuando la situación es real</b>.</p>
+    <div class="nota"><b>Importante:</b> esta es una herramienta de autoconocimiento, no un diagnóstico clínico ni una evaluación psicológica. Las preguntas y la interpretación son propias de Hostify. Si algo de lo que vives te genera mucho malestar, lo mejor es conversarlo con un profesional de la salud mental.</div>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">Tu momento</span>
+      <div class="chips" id="estados"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Si hoy no tienes pareja, responde pensando en tu última relación importante o en cómo sueles ser cuando alguien te empieza a importar.</p>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en la teoría del apego (Bowlby, Ainsworth) y los modelos de apego adulto de ansiedad y evitación. Preguntas e interpretación propias de Hostify. Herramienta de autoconocimiento, no un diagnóstico clínico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU ESTILO DE APEGO · Hostify Tests
+   Para adultos, con pareja o sin ella. Dos fuentes que se contrastan:
+   1) 36 afirmaciones 1–5 (6 por área, r = se puntúa al revés):
+      lo que la persona cree de sí misma.
+   2) 10 situaciones con 4 opciones. Cada opción es una tendencia de apego
+      (S segura, A ansiosa, E evitativa, T temerosa) y suma 0–3 puntos a
+      las dos áreas que toca la situación.
+   Seis áreas, todas puntuadas hacia la seguridad (100 = más seguridad):
+   tres del eje de ansiedad (cal, val, rep) y tres del eje de evitación
+   (cer, con, exp). Puntaje por área: 75 % afirmaciones + 25 % situaciones.
+   Ansiedad = 100 − promedio de su eje; evitación = 100 − promedio del suyo.
+   Estilo por cuadrante (corte en 50): seguro, ansioso, evitativo, temeroso.
+   Modelo: teoría del apego (Bowlby, Ainsworth) y apego adulto en dos
+   dimensiones. Ningún ítem viene de cuestionarios comerciales ni del ECR.
+   Todos los textos usan lenguaje neutro en género.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var ESTADOS=[{id:'pareja',n:'Tengo pareja'},{id:'conociendo',n:'Estoy conociendo a alguien'},{id:'sin',n:'Hoy no tengo pareja'}];
+var ORDEN_DIM=['cal','val','rep','cer','con','exp'];
+var EJE_ANS=['cal','val','rep'],EJE_EVI=['cer','con','exp'];
+var SITIO='hostifycol.netlify.app';
+
+/* ---------- las seis áreas ---------- */
+var DIM={
+ cal:{n:'Calma ante la distancia',corto:'Calma',ico:'🌙',c:'#E8735A',eje:'ans',
+  mide:'Qué tanto puedes sostener los silencios, las demoras y los ratos de distancia de alguien que quieres sin que tu alarma interna se dispare.',
+  importa:'Es la cara más visible de la ansiedad de apego. Cuando la alarma se enciende con facilidad, un mensaje sin responder se siente como una amenaza y la energía se va en vigilar la relación en lugar de disfrutarla. La calma no se finge: se entrena, enseñándole al cuerpo que la distancia no es abandono.',
+  niv:{a:'Puedes estar lejos de quien quieres sin angustia. Los silencios y las demoras no te quitan la paz.',m:'Casi siempre manejas bien la distancia, pero hay momentos (un silencio largo, un cambio de tono) en que la inquietud crece más de lo que quisieras.',b:'La distancia te pesa mucho: un mensaje que no llega o un plan que cambia encienden la alarma y te cuesta pensar en otra cosa. No es exagerar: es un sistema de protección que aprendió a estar en guardia.'},
+  fortaleza:'Le das espacio a quien quieres sin perder la paz. Eso hace que estar contigo se sienta liviano.',
+  practicas:['Cuando sientas la alarma, nómbrala por dentro («esto es mi miedo, no un hecho») y espera 20 minutos antes de escribir o reclamar.','Respira lento durante dos minutos (inhala en 4 tiempos, exhala en 6) antes de revisar otra vez el celular. Bajar el cuerpo baja la historia que la mente se inventa.','Escribe tres explicaciones posibles para un silencio, además de la peor. Casi nunca la peor es la verdadera.'],
+  frasesTu:['«Que no me responda ya no significa que no le importo.»','«Puedo sentir la alarma y no obedecerla.»','«La distancia de hoy no borra el cariño de ayer.»'],
+  frasesOtro:['«Cuando paso mucho rato sin saber de ti me inquieto. ¿Podemos acordar avisarnos si algo cambia?»','«No necesito que me escribas todo el día; me ayuda saber más o menos cuándo hablamos.»','«Hoy me siento con la alarma prendida. No es por algo que hiciste; solo quería contártelo.»'],
+  evita:'Revisar su última conexión, mandar mensajes seguidos o «probar» a la otra persona para ver si reacciona. Cada vez que lo haces, tu cerebro aprende que la distancia es peligrosa.',
+  libro:'levine',
+  retos:['Anota qué situaciones encienden tu alarma (silencios, planes cancelados, cambios de tono).','Hoy, cuando sientas el impulso de revisar el celular, espera 20 minutos.','Practica la respiración 4–6 durante dos minutos, dos veces en el día.','Ante un silencio, escribe tres explicaciones posibles además de la peor.','Haz un plan que disfrutes sin pendiente de nadie y deja el celular en otra parte.','Usa una de las frases para decir y cuéntale a alguien de confianza qué te ayuda.','Escribe cómo te fue esta semana con la alarma: ¿qué cambió cuando no la obedeciste?']},
+ val:{n:'Valor propio en el vínculo',corto:'Valor propio',ico:'💎',c:'#D9577A',eje:'ans',
+  mide:'Si sientes que mereces amor tal como eres, o si sientes que tienes que ganarte el cariño y confirmarlo una y otra vez.',
+  importa:'En la teoría del apego, la ansiedad viene muy unida a una imagen frágil de uno mismo: «si me conocen de verdad, se van». Desde ahí se da de más, se aguanta de más y se pide confirmación todo el tiempo. Cuando el valor propio se afirma, el amor deja de ser un examen.',
+  niv:{a:'Sabes que mereces amor sin tener que ganártelo. Puedes poner límites sin temer que eso te cueste el cariño.',m:'En general te valoras, pero cuando alguien te importa mucho aparecen comparaciones o la necesidad de que te confirmen que te quieren.',b:'Hoy sientes que el cariño hay que ganarlo y que, si te muestras como eres, podrías perderlo. Esa duda te lleva a dar de más o a callar lo que necesitas. Merece toda tu atención.'},
+  fortaleza:'Sabes que tienes valor como persona, sin necesidad de demostrarlo. Eso te permite querer sin miedo a perderte.',
+  practicas:['Cada noche, escribe una cosa que hiciste bien y una cualidad tuya que no depende de nadie.','Practica un límite pequeño esta semana (un «no puedo hoy») y observa que el vínculo sigue en pie.','Cuando te compares con otra persona, cambia la pregunta: en lugar de «¿soy suficiente?», pregúntate «¿esta relación me hace bien?».'],
+  frasesTu:['«No tengo que ganarme el amor: lo merezco por ser quien soy.»','«Que alguien no me elija no dice nada de mi valor.»','«Puedo poner un límite y seguir mereciendo cariño.»'],
+  frasesOtro:['«Me haría bien escuchar de vez en cuando qué valoras de mí.»','«Hoy no puedo, y no es por falta de cariño.»','«Esto es importante para mí y prefiero decírtelo a guardármelo.»'],
+  evita:'Pedir confirmación tantas veces que la otra persona sienta que nada alcanza, o compararte con exparejas y desconocidos. La seguridad que buscas afuera solo se queda cuando la construyes adentro.',
+  libro:'neff',
+  retos:['Escribe cinco cualidades tuyas que no dependen de nadie.','Antes de dormir, anota algo que hiciste bien hoy.','Di un «no» pequeño sin dar mil explicaciones.','Cuando te compares, cambia la pregunta: «¿esta relación me hace bien?».','Pide algo que necesitas de forma clara y concreta.','Habla contigo como le hablarías a una persona amiga en un mal día.','Escribe una carta corta a tu yo de la infancia: qué necesitaba oír y hoy le dices.']},
+ rep:{n:'Reparación en el conflicto',corto:'Reparación',ico:'🧵',c:'#C98512',eje:'ans',
+  mide:'Cómo atraviesas las discusiones: si puedes esperar la calma, pedir perdón y volver a conectar, o si el conflicto se siente como el fin del vínculo.',
+  importa:'Todas las parejas discuten. Lo que distingue a las relaciones estables no es la ausencia de peleas, sino la capacidad de reparar: bajar el tono, volver al tema con calma y reconectar. Cuando la ansiedad de apego se activa en un conflicto, se insiste, se sube la voz o se lee la discusión como un abandono.',
+  niv:{a:'Sabes que una discusión no rompe un vínculo. Puedes esperar la calma, reconocer tu parte y volver a acercarte.',m:'Reparas bien la mayoría de las veces, pero en las peleas que te tocan más hondo te cuesta esperar y necesitas resolverlo ya.',b:'Los conflictos te sacuden: o insistes hasta que la otra persona responda como necesitas, o sientes que la relación se va a acabar. Aprender a pausar y reparar te va a cambiar la forma de pelear.'},
+  fortaleza:'Sabes reparar: después de una discusión vuelves a acercarte sin rencor. Eso hace a tus vínculos más fuertes con el tiempo.',
+  practicas:['Acuerda con tu pareja (o con alguien cercano) una palabra para pausar una discusión y un tiempo concreto para retomarla.','En la pausa, escribe qué sentiste y qué necesitas, en una sola frase cada uno.','Después de un roce, da el primer paso para reconectar: un gesto, una pregunta, un «¿estamos bien?».'],
+  frasesTu:['«Una discusión no es un abandono.»','«Puedo esperar a que los dos estemos en calma.»','«Pedir perdón no me hace perder; me acerca.»'],
+  frasesOtro:['«Estoy subiendo el tono. Necesito veinte minutos y seguimos hablando.»','«Perdón por cómo te lo dije. Lo que quería decir es…»','«¿Qué necesitas tú para que lo resolvamos?»'],
+  evita:'Seguir a la otra persona por la casa o por el chat cuando pidió una pausa, o revivir peleas viejas en cada discusión nueva. La urgencia por resolver suele hacer la pelea más larga.',
+  libro:'gottman',
+  retos:['Recuerda tu última discusión: ¿qué hiciste que ayudó y qué empeoró las cosas?','Elige una palabra o señal para pausar una discusión y compártela.','Escribe tu forma de pedir perdón en una frase sencilla.','Si hay un roce, espera a estar en calma antes de hablarlo.','Da tú el primer paso para reconectar después de un desacuerdo.','Pregunta «¿qué necesitas tú?» en una conversación difícil.','Escribe qué aprendiste esta semana sobre cómo discutes.']},
+ cer:{n:'Comodidad con la cercanía',corto:'Cercanía',ico:'🤝',c:'#2A9D8F',eje:'evi',
+  mide:'Qué tanto disfrutas la intimidad emocional, los planes a futuro y el cariño explícito, sin sentir que pierdes tu espacio o tu libertad.',
+  importa:'Es la cara más visible de la evitación. Cuando la cercanía incomoda, aparecen las ganas de tomar distancia justo cuando la relación se pone buena: se buscan defectos, se llena la agenda o se cambia de tema. No es falta de amor: es un sistema que aprendió que depender era riesgoso.',
+  niv:{a:'Disfrutas la cercanía sin sentir que pierdes tu espacio. Puedes compartir tu mundo interior y hacer planes con alguien.',m:'Te gusta la cercanía, pero cuando una relación se pone muy intensa o muy seria, aparece algo de incomodidad o ganas de respirar aparte.',b:'La cercanía profunda te incomoda: cuando alguien se acerca mucho, sientes encierro y te alejas. Esa distancia te ha protegido, pero también deja por fuera a quien podría quererte bien.'},
+  fortaleza:'Te sientes en casa en la cercanía: puedes abrir tu mundo y hacer espacio a otra persona sin perderte.',
+  practicas:['Cuando sientas ganas de alejarte, pregúntate: «¿esto me cuida o me aísla?». Solo nombrarlo ya cambia la respuesta.','Comparte cada día un detalle de tu mundo interior con alguien cercano: algo que te preocupó, te alegró o te sorprendió.','Cuando notes que le buscas defectos a quien se acerca, anota también tres cosas que valoras de esa persona.'],
+  frasesTu:['«Acercarme no me quita libertad.»','«Puedo necesitar espacio y aun así quedarme.»','«La cercanía también puede ser un lugar seguro.»'],
+  frasesOtro:['«Necesito un rato a solas para recargarme. No es por ti; vuelvo en un rato.»','«Me cuesta decir estas cosas, pero quiero que sepas que me importas.»','«Me gustaría que planeáramos algo juntos para el próximo mes.»'],
+  evita:'Desaparecer, enfriarte sin explicación o llenar la agenda cuando la relación se pone seria. Pedir espacio es sano; esfumarse deja a la otra persona adivinando.',
+  libro:'brown',
+  retos:['Anota en qué momentos sientes ganas de tomar distancia de alguien.','Cuéntale a alguien cercano un detalle de cómo te sientes hoy.','Cuando quieras alejarte, pregúntate: «¿esto me cuida o me aísla?».','Escribe tres cosas que valoras de una persona con la que tiendes a tomar distancia.','Propón un plan a futuro con alguien que quieres, aunque sea pequeño.','Si necesitas espacio, pídelo con palabras en lugar de desaparecer.','Recibe un abrazo o un cumplido sin hacer un chiste ni cambiar de tema.']},
+ con:{n:'Confianza para apoyarte',corto:'Confianza',ico:'🌉',c:'#3A7CA5',eje:'evi',
+  mide:'Si puedes apoyarte en otras personas cuando lo necesitas y dejar que ellas se apoyen en ti, o si prefieres resolver todo por tu cuenta.',
+  importa:'Bowlby describió la «base segura»: alguien a quien volver cuando las cosas se ponen difíciles. Las personas con más evitación suelen haber aprendido a no esperar mucho de nadie y se vuelven expertas en arreglárselas por su cuenta. Funciona, hasta que cansa. Dejarse sostener es una habilidad, no una debilidad.',
+  niv:{a:'Puedes pedir ayuda y recibirla, y también sostener a quien se apoya en ti. Para ti, depender no es un riesgo.',m:'Te apoyas en otras personas cuando la cosa es seria, pero en el día a día prefieres resolver por tu cuenta y te cuesta pedir.',b:'Hoy prefieres no depender de nadie y te incomoda que alguien dependa de ti. Esa autosuficiencia te ha servido, pero también te deja con más carga de la necesaria.'},
+  fortaleza:'Confías en los demás y te dejas sostener. Por eso tus vínculos son un lugar al que se puede volver.',
+  practicas:['Pide ayuda con algo pequeño cada semana, aunque lo pudieras resolver por tu cuenta.','La próxima vez que te pregunten cómo estás y no estés bien, di una frase verdadera en lugar de «todo bien».','Cuando alguien se apoye en ti, quédate en la conversación cinco minutos más de lo que te sale natural.'],
+  frasesTu:['«Pedir ayuda no me hace menos capaz.»','«No tengo que cargar todo por mi cuenta.»','«Dejar que me cuiden también es dar.»'],
+  frasesOtro:['«¿Me ayudas con esto? Me vendría muy bien.»','«La verdad, no estoy tan bien hoy.»','«Gracias por estar. No siempre lo digo, pero lo noto.»'],
+  evita:'Decir «todo bien» cuando no lo está, o rechazar la ayuda por orgullo. A la larga, quien te quiere siente que no hay lugar para ese cariño en tu vida.',
+  libro:'johnson',
+  retos:['Escribe tres personas en las que podrías apoyarte si lo necesitas.','Pide ayuda con algo pequeño hoy.','Cuando te pregunten cómo estás, responde con una frase verdadera.','Agradece en voz alta un apoyo que recibiste esta semana.','Deja que alguien haga algo por ti sin devolverlo de inmediato.','Escucha a alguien que se apoya en ti sin apurarte a dar soluciones.','Escribe qué sentiste al recibir ayuda: ¿qué fue lo más difícil?']},
+ exp:{n:'Expresión emocional',corto:'Expresión',ico:'💬',c:'#6C5CE7',eje:'evi',
+  mide:'Si puedes poner en palabras lo que sientes (cariño, miedo, dolor o molestia) o si tiendes a guardártelo, cambiar de tema o hablar solo de hechos.',
+  importa:'Una relación no puede responder a lo que no sabe. Cuando las emociones se guardan, la otra persona tiene que adivinar, y las cosas pequeñas se acumulan hasta volverse grandes. Expresar no es desbordarse: es decir con calma y con claridad lo que pasa por dentro.',
+  niv:{a:'Dices lo que sientes con claridad y sin vergüenza. Las personas a tu lado saben qué esperar de ti.',m:'Expresas bien lo positivo, pero lo difícil (un miedo, una molestia, un «te necesito») todavía te cuesta y a veces te lo guardas.',b:'Hoy te cuesta mucho poner en palabras lo que sientes: lo guardas, lo minimizas o lo conviertes en chiste. La gente a tu lado se queda adivinando, y tú te quedas con el peso.'},
+  fortaleza:'Pones en palabras lo que sientes. Contigo nadie tiene que adivinar, y eso da mucha tranquilidad.',
+  practicas:['Usa esta fórmula sencilla: «Cuando pasó ___, sentí ___ y necesito ___». Pruébala primero con algo pequeño.','Amplía tu vocabulario emocional: en lugar de «bien» o «mal», busca la palabra exacta (frustración, nostalgia, alivio, celos, orgullo).','Escribe lo que no te atreves a decir y léelo en voz alta antes de decirlo. Ensayar quita miedo.'],
+  frasesTu:['«Lo que siento merece ser dicho.»','«Mostrarme vulnerable también es una forma de fuerza.»','«Si no lo digo, no lo pueden saber.»'],
+  frasesOtro:['«Cuando pasó eso, sentí ___. ¿Podemos hablarlo?»','«Te extraño.» / «Te necesito.» (Dicho tal cual, sin chiste después.)','«Me costó decírtelo, pero prefiero que lo sepas.»'],
+  evita:'Responder «nada» cuando te preguntan qué te pasa, o expresar la molestia con indirectas, ironía o frialdad. La otra persona reacciona a tu silencio, no a lo que sentías.',
+  libro:'rosenberg',
+  retos:['Al final del día, nombra con una palabra exacta tres emociones que sentiste.','Dile a alguien que quieres algo bonito que sientes y no sueles decir.','Usa la fórmula «cuando pasó ___, sentí ___ y necesito ___» con algo pequeño.','Escribe algo que te molestó y no dijiste. Léelo en voz alta.','Cuando te pregunten qué te pasa, evita el «nada»: di al menos una frase.','Comparte un miedo pequeño con alguien de confianza.','Escribe qué cambió en tus conversaciones esta semana al decir más.']}
+};
+
+/* Cómo se dice cada área cuando es una fortaleza: va en la imagen. */
+var FUERTE={cal:'Doy espacio sin perder la paz',val:'Sé que merezco amor',rep:'Sé reparar después de un conflicto',
+ cer:'Disfruto la cercanía',con:'Me dejo sostener',exp:'Digo lo que siento'};
+
+/* ---------- libros (todos reales) ---------- */
+var LIBROS={
+ levine:{t:'Maneras de amar',a:'Amir Levine y Rachel Heller',d:'La ciencia del apego adulto en lenguaje sencillo: cómo reconocer tu estilo, el de la otra persona y por qué la combinación ansioso–evitativo duele tanto.'},
+ johnson:{t:'Abrázame fuerte',a:'Sue Johnson',d:'Siete conversaciones para fortalecer el vínculo, desde la terapia centrada en las emociones, construida sobre la teoría del apego.'},
+ bowlby:{t:'Una base segura',a:'John Bowlby',d:'Las conferencias del creador de la teoría del apego. Más técnico, ideal para entender de dónde viene todo.'},
+ neff:{t:'Sé amable contigo mismo',a:'Kristin Neff',d:'La autocompasión como alternativa a la autoexigencia: tratarte con el mismo cuidado con el que tratas a quien quieres.'},
+ gottman:{t:'Siete reglas de oro para vivir en pareja',a:'John M. Gottman y Nan Silver',d:'Lo que muestran décadas de investigación sobre parejas: cómo discutir, reparar y cuidar la amistad que sostiene una relación.'},
+ brown:{t:'El poder de ser vulnerable',a:'Brené Brown',d:'Por qué mostrarse, con miedo y todo, es la puerta a la conexión real.'},
+ rosenberg:{t:'Comunicación no violenta',a:'Marshall B. Rosenberg',d:'Un método práctico para decir lo que sientes y necesitas sin atacar ni callar.'}
+};
+var LIBROS_BASE=['levine','johnson','bowlby'];
+
+/* ---------- parte 1: 36 afirmaciones (6 por área) ---------- */
+var ITEMS=[
+ {d:'cal',t:'Si alguien que quiero tarda en responderme, puedo seguir con mi día sin darle muchas vueltas.'},
+ {d:'cal',r:1,t:'Cuando paso unas horas sin saber de la persona que quiero, reviso el celular una y otra vez.'},
+ {d:'cal',t:'Si se cancela un plan con alguien que me importa, me desilusiona, pero no lo leo como señal de que me va a dejar.'},
+ {d:'cal',r:1,t:'Un cambio pequeño en el tono de un mensaje me deja pensando durante horas.'},
+ {d:'cal',t:'Puedo pasar varios días lejos de alguien que quiero sin que me invada la inquietud.'},
+ {d:'cal',r:1,t:'Cuando la otra persona me pide espacio, lo siento como un rechazo hacia mí.'},
+
+ {d:'val',t:'Siento que merezco que me quieran tal como soy, sin tener que ganármelo.'},
+ {d:'val',r:1,t:'Necesito que me confirmen seguido que me quieren para sentir paz.'},
+ {d:'val',r:1,t:'Me preocupa que, si me conocen de verdad, dejen de quererme.'},
+ {d:'val',t:'Cuando alguien me elige, creo que es porque de verdad valgo la pena.'},
+ {d:'val',r:1,t:'Me comparo con exparejas o con otras personas que podrían gustarle más a quien quiero.'},
+ {d:'val',t:'Puedo poner un límite a alguien que quiero sin miedo a que eso me cueste su cariño.'},
+
+ {d:'rep',t:'Después de una discusión, confío en que la relación puede seguir firme.'},
+ {d:'rep',r:1,t:'En una discusión, subo el tono o insisto hasta que la otra persona me responda como necesito.'},
+ {d:'rep',t:'Cuando me equivoco con alguien que quiero, puedo pedir perdón sin sentir que pierdo.'},
+ {d:'rep',r:1,t:'Después de un roce, no logro estar en paz hasta que todo quede hablado de inmediato.'},
+ {d:'rep',t:'Puedo esperar a que los dos estemos en calma para hablar de lo que pasó.'},
+ {d:'rep',r:1,t:'Cuando hay tensión con alguien que quiero, pienso que la relación se va a acabar.'},
+
+ {d:'cer',t:'Disfruto la cercanía emocional con alguien sin sentir que pierdo mi espacio.'},
+ {d:'cer',r:1,t:'Cuando una relación se pone muy íntima, siento ganas de tomar distancia.'},
+ {d:'cer',t:'Me gusta que la persona con quien estoy sepa lo que me pasa por dentro.'},
+ {d:'cer',r:1,t:'Prefiero no hacer planes a largo plazo con alguien porque me hace sentir encierro.'},
+ {d:'cer',r:1,t:'Cuando alguien me demuestra mucho cariño, me incomodo y cambio de tema o hago un chiste.'},
+ {d:'cer',t:'Puedo compartir mucho tiempo con alguien sin sentir la necesidad de escaparme.'},
+
+ {d:'con',t:'Cuando tengo un problema, busco apoyo en las personas cercanas.'},
+ {d:'con',r:1,t:'Prefiero resolver todo por mi cuenta antes que depender de alguien.'},
+ {d:'con',t:'Confío en que, si lo necesito, la persona que quiero va a estar ahí.'},
+ {d:'con',r:1,t:'Me incomoda que otra persona dependa de mí emocionalmente.'},
+ {d:'con',r:1,t:'Aunque esté pasando un mal momento, digo que todo está bien.'},
+ {d:'con',t:'Recibir ayuda no me hace sentir menos capaz.'},
+
+ {d:'exp',t:'Me resulta fácil decirle a alguien lo que siento por esa persona.'},
+ {d:'exp',r:1,t:'Cuando algo me duele, me lo guardo para no mostrarme vulnerable.'},
+ {d:'exp',t:'Puedo hablar de mis miedos en una relación sin sentir vergüenza.'},
+ {d:'exp',r:1,t:'Me cuesta decir «te extraño» o «te necesito», aunque lo sienta.'},
+ {d:'exp',t:'Si algo me molesta, lo digo con calma en lugar de callarlo.'},
+ {d:'exp',r:1,t:'Cuando me preguntan cómo me siento, respondo con evasivas o hablo solo de hechos.'}
+];
+/* Orden intercalado: nunca dos seguidas de la misma área. */
+var ORDEN_ITEMS=(function(){var o=[];for(var k=0;k<6;k++)for(var d=0;d<6;d++)o.push(d*6+k);return o})();
+
+/* ---------- parte 2: 10 situaciones ----------
+   d = las dos áreas que toca; cada opción trae su tendencia (s) y los
+   puntos (v, 0 a 3) que suma a cada una de esas dos áreas. */
+var SIT=[
+ {d:['cal','val'],t:'Le escribes a alguien importante para ti un mensaje largo y personal. Pasan cuatro horas: lo leyó y no ha respondido.',o:[
+  {s:'A',v:[0,0],t:'Le escribo otra vez para preguntar si pasó algo o si dije algo que le molestó.'},
+  {s:'S',v:[3,3],t:'Asumo que está en algo y sigo con mi día. Ya responderá.'},
+  {s:'E',v:[2,1],t:'Me arrepiento de haber escrito tanto y me prometo no volver a abrirme así.'},
+  {s:'T',v:[0,0],t:'Le mando un reclamo, al rato lo borro y le escribo que no importa.'}]},
+ {d:['cer','exp'],t:'Después de unas semanas muy bonitas, la persona con quien sales te dice: «Siento que me estoy enamorando de ti».',o:[
+  {s:'E',v:[0,0],t:'Siento incomodidad, hago un chiste y en los días siguientes respondo con menos ganas.'},
+  {s:'S',v:[3,3],t:'Me alegra. Le respondo con honestidad lo que yo siento, sea lo que sea.'},
+  {s:'T',v:[0,1],t:'Por dentro me encanta y me asusta a la vez. Respondo algo confuso y después me alejo.'},
+  {s:'A',v:[2,2],t:'Me emociono muchísimo y enseguida necesito saber qué significa esto para el futuro.'}]},
+ {d:['con','exp'],t:'Tuviste una semana muy difícil y tienes el ánimo por el piso. Una persona cercana te pregunta cómo estás.',o:[
+  {s:'S',v:[3,3],t:'Le cuento lo que me pasa y le digo qué me ayudaría.'},
+  {s:'E',v:[0,0],t:'«Bien, todo bien.» Prefiero resolverlo por mi cuenta.'},
+  {s:'A',v:[2,2],t:'Le cuento todo, pero después me preocupa haberle cargado con mis cosas y le pido disculpas varias veces.'},
+  {s:'T',v:[1,1],t:'Le doy pistas de que no estoy bien, pero si pregunta más, cierro el tema.'}]},
+ {d:['rep','cal'],t:'En medio de una discusión, la otra persona te dice: «Necesito una hora para calmarme y seguimos hablando».',o:[
+  {s:'A',v:[0,0],t:'Le sigo hablando o le escribo. No soporto dejar las cosas así.'},
+  {s:'E',v:[1,2],t:'Siento alivio, y cuando vuelve prefiero no retomar el tema.'},
+  {s:'S',v:[3,3],t:'Le digo que está bien y aprovecho para calmarme yo también.'},
+  {s:'T',v:[0,0],t:'Le digo que haga lo que quiera y me quedo con rabia, con ganas de terminar todo.'}]},
+ {d:['val','rep'],t:'Alguien que quieres olvidó algo importante para ti: una fecha especial o una promesa pequeña.',o:[
+  {s:'E',v:[2,0],t:'No digo nada. Total, ya aprendí a no esperar mucho de nadie.'},
+  {s:'T',v:[0,0],t:'Me callo unos días y después exploto por otra cosa.'},
+  {s:'A',v:[0,1],t:'Pienso que no le importo lo suficiente y se lo reclamo con fuerza.'},
+  {s:'S',v:[3,3],t:'Le digo que me dolió, escucho su explicación y lo hablamos.'}]},
+ {d:['cer','con'],t:'La persona con quien estás te propone pasar todo un fin de semana con su familia o sus amistades.',o:[
+  {s:'S',v:[3,3],t:'Me gusta la idea. Si algo me incomoda, lo digo y buscamos un balance.'},
+  {s:'A',v:[2,1],t:'Acepto feliz, pero paso el fin de semana pendiente de si le caigo bien a su gente.'},
+  {s:'T',v:[1,0],t:'Acepto, me arrepiento y termino provocando una pelea antes de ir.'},
+  {s:'E',v:[0,1],t:'Pongo una excusa, o voy pero me retiro temprano con algún pretexto.'}]},
+ {d:['cal','cer'],t:'La persona con quien estás o con quien sales se va de viaje diez días.',o:[
+  {s:'T',v:[0,1],t:'Le escribo mucho los primeros días y después me desconecto de golpe.'},
+  {s:'S',v:[3,3],t:'La extraño, pero también disfruto mi tiempo. Hablamos cuando se puede.'},
+  {s:'E',v:[2,0],t:'Siento alivio de tener mi espacio y casi no le escribo.'},
+  {s:'A',v:[0,2],t:'Paso los días pendiente del celular y me angustio si no me escribe.'}]},
+ {d:['exp','val'],t:'Un comentario de tu pareja (o de alguien con quien sales) frente a otras personas te hizo sentir mal.',o:[
+  {s:'A',v:[1,0],t:'No digo nada, pero me quedo pensando que quizá me lo merecía o que soy demasiado sensible.'},
+  {s:'T',v:[0,0],t:'Le respondo con un comentario hiriente en el momento y después me siento fatal.'},
+  {s:'S',v:[3,3],t:'Después, en privado, le cuento cómo me sentí y lo que necesito.'},
+  {s:'E',v:[0,2],t:'No lo menciono. Me enfrío y pongo distancia sin explicar por qué.'}]},
+ {d:['con','rep'],t:'Te enfermas y necesitas que alguien te ayude con cosas básicas por unos días.',o:[
+  {s:'E',v:[0,1],t:'Me las arreglo por mi cuenta aunque me cueste. No me gusta que me vean así.'},
+  {s:'S',v:[3,3],t:'Pido ayuda y la recibo con gratitud.'},
+  {s:'A',v:[2,0],t:'Pido ayuda y, si no están tan pendientes como esperaba, me resiento y lo hago notar.'},
+  {s:'T',v:[1,0],t:'Quiero que me cuiden, pero cuando lo hacen me incomodo y alejo a la gente.'}]},
+ {d:['val','exp'],t:'Alguien con quien estás construyendo algo te pregunta: «¿Qué es lo que más necesitas en una relación?».',o:[
+  {s:'S',v:[3,3],t:'Le respondo con sinceridad y le pregunto qué necesita esa persona.'},
+  {s:'T',v:[0,0],t:'Me bloqueo: quiero decirle, pero me da miedo y termino respondiendo con un chiste.'},
+  {s:'A',v:[0,2],t:'Le digo lo que creo que quiere oír, para no espantarle.'},
+  {s:'E',v:[2,0],t:'Respondo algo general, como «que haya libertad», y cambio de tema.'}]}
+];
+
+/* ---------- tendencias en las situaciones ---------- */
+var TEND={
+ S:{n:'Tendencia segura',txt:'Cuando la situación se vuelve real, respondes con calma: dices lo que necesitas, das espacio y no te pierdes en el miedo.'},
+ A:{n:'Tendencia ansiosa',txt:'Cuando alguien te importa, tu alarma se enciende rápido: buscas señales, necesitas confirmación y te cuesta tolerar la incertidumbre.'},
+ E:{n:'Tendencia evitativa',txt:'Cuando algo se pone intenso o serio, te proteges tomando distancia, enfriándote o resolviendo por tu cuenta.'},
+ T:{n:'Tendencia temerosa',txt:'Quieres cercanía y a la vez te asusta: te acercas con fuerza y luego te alejas, o te bloqueas sin saber qué hacer.'}
+};
+var ORDEN_TEND=['S','A','E','T'];
+
+/* ---------- los cuatro estilos ---------- */
+var ESTILOS={
+ seguro:{n:'Base segura',clasico:'Apego seguro',ico:'⚓',
+  lema:'Puedes acercarte sin perderte y tomar distancia sin perder el vínculo.',
+  tarjeta:'Me acerco con confianza y doy espacio sin miedo.',
+  desc:['Tu resultado muestra un estilo de apego seguro. En términos sencillos: cuando alguien te importa, puedes acercarte sin angustia y dar espacio sin sentir que lo pierdes. Confías en que las personas que quieres van a estar, y confías también en que, si algo no funciona, vas a estar bien.','Eso no quiere decir que no sientas miedo, celos o ganas de tomar distancia. Las personas seguras los sienten también. La diferencia es que esas emociones no toman el control: puedes nombrarlas, conversarlas y seguir adelante. Por eso tus conflictos suelen tener arreglo y tus vínculos se vuelven más firmes con el tiempo.','En la investigación sobre apego adulto, este estilo se asocia con relaciones más estables y satisfactorias, y con una mayor capacidad de sostener a otros en sus momentos difíciles. Las personas a tu lado probablemente te describen como alguien con quien es fácil hablar.','Tu reto no es cambiar tu estilo, sino cuidarlo. Bajo mucho estrés, o al lado de alguien con un estilo muy ansioso o muy evitativo, cualquiera puede perder el centro. Mira tus dos áreas más bajas: ahí está tu siguiente nivel.'],
+  fortalezas:['Dices lo que necesitas sin drama y sin callar.','Puedes dar espacio sin sentir abandono.','Reparas después de un conflicto.','Eres un lugar seguro para otras personas.'],
+  cuidar:['Asumir que todo el mundo se vincula como tú.','Quedarte demasiado tiempo en una relación que no es recíproca, por exceso de paciencia.','Cargar con la regulación de la otra persona en lugar de pedir que también trabaje lo suyo.','Descuidar tus áreas más bajas porque «en general estoy bien».'],
+  pasos:['Revisa tus dos áreas más bajas y elige una práctica para estas semanas.','Usa tu estabilidad para ayudar, sin volverte el terapeuta de tu pareja.','Si tienes pareja, conversen sobre este test: cómo se vincula cada quien.'],
+  dinamica:'Con alguien ansioso, tu calma ayuda mucho, siempre que le des señales claras. Con alguien evitativo, tu paciencia abre puertas, siempre que no te conformes con migajas. Tu estilo es el que más ayuda a que otros ganen seguridad.',
+  enPareja:['Sigue cuidando los rituales de conexión: cinco minutos al día para preguntarse cómo están.','Cuando tu pareja se active, primero calma, después soluciones.','Nombra en voz alta lo que valoras de la relación; lo seguro también necesita palabras.'],
+  sinPareja:['Confía en tu radar: si alguien te genera montaña rusa, no es química, es incertidumbre.','Fíjate en la coherencia entre lo que la persona dice y lo que hace.','Disfruta esta etapa: tu seguridad no depende de tener pareja.']},
+ ansioso:{n:'Corazón en alerta',clasico:'Apego ansioso',ico:'📡',
+  lema:'Amas con intensidad y tu radar casi nunca descansa. Aprender a calmarlo te va a devolver la paz.',
+  tarjeta:'Amo con intensidad y estoy aprendiendo a amar con calma.',
+  desc:['Tu resultado muestra un estilo de apego ansioso, también llamado preocupado. Te importa mucho la conexión y la vives con intensidad. Cuando alguien te importa, tu sistema de alarma está muy atento: notas los cambios de tono, las demoras y los silencios, y una parte de ti teme que el cariño se acabe.','Este estilo suele formarse cuando, en algún momento de la vida, el cariño se sintió impredecible: a veces estaba y a veces no. El sistema aprendió entonces a vigilar y a insistir para no perder la conexión. No es exceso de amor ni debilidad: es una estrategia de protección que tuvo sentido y que hoy puede actualizarse.','En el día a día, esto puede verse como revisar el celular, necesitar que te confirmen que te quieren, dar más de lo que recibes o sentir que una discusión es el principio del fin. Lo difícil es que la misma ansiedad que busca acercar puede terminar alejando, sobre todo de personas con un estilo más evitativo.','La buena noticia es que la investigación muestra que el apego puede volverse más seguro: con conciencia, con práctica y con vínculos consistentes. Tu gran fortaleza es tu capacidad de amar y de leer a los demás. El trabajo es aprender a calmar tu alarma desde adentro, para que el miedo deje de elegir por ti.'],
+  fortalezas:['Tienes una enorme capacidad de amar y de entregarte.','Lees las emociones de los demás con mucha sensibilidad.','Te importa cuidar los vínculos y trabajar en ellos.','Cuando te sientes en confianza, eres una compañía cálida y presente.'],
+  cuidar:['Confundir intensidad con conexión.','Pedir confirmación tantas veces que nada alcance.','Engancharte con personas distantes que mantienen viva tu alarma.','Dejar tus propios planes y amistades por estar disponible.'],
+  pasos:['Practica la pausa de 20 minutos antes de reaccionar a un silencio.','Fortalece tu valor propio: tu calma no puede depender de una respuesta.','Busca vínculos consistentes; la calma se aprende al lado de personas que cumplen.'],
+  dinamica:'Vigila la trampa más común: ansioso con evitativo. Tú te acercas, la otra persona se aleja, tú insistes más y ella se aleja más. Si te reconoces ahí, nómbrenlo juntos. Al lado de alguien seguro, tu alarma tiende a calmarse con el tiempo.',
+  enPareja:['Pide lo que necesitas con claridad («me ayuda que me avises si llegas tarde») en lugar de insinuarlo o reclamarlo.','Acuerden un ritual corto de reconexión diaria; la previsibilidad calma la alarma.','Cuando sientas angustia, dilo como emoción tuya, no como acusación.'],
+  sinPareja:['Ve despacio: la química intensa del principio suele ser tu alarma, no una señal de destino.','Fíjate en personas consistentes, aunque al principio te parezcan «menos emocionantes».','Mantén tu vida llena (amistades, proyectos, cuerpo) mientras conoces a alguien.']},
+ evitativo:{n:'Independencia que protege',clasico:'Apego evitativo',ico:'🏔️',
+  lema:'Sabes cuidarte y valerte por tu cuenta. El reto es dejar que alguien también te cuide.',
+  tarjeta:'Sé cuidarme, y estoy aprendiendo a dejarme cuidar.',
+  desc:['Tu resultado muestra un estilo de apego evitativo, también llamado desentendido. Valoras mucho tu independencia y te sientes más en control cuando resuelves por tu cuenta. Cuando una relación se pone muy cercana o muy seria, algo en ti pide espacio.','Este estilo suele formarse cuando, en algún momento, mostrar necesidad no trajo consuelo: quizá había poco espacio para las emociones o se valoraba más la fortaleza que la vulnerabilidad. El sistema aprendió entonces a no esperar mucho de nadie y a bajar el volumen de lo que siente. Esa estrategia te protegió.','En el día a día, esto puede verse como cambiar de tema cuando la conversación se pone emocional, preferir no hacer planes a largo plazo, decir «todo bien» cuando no lo está o sentir alivio cuando la otra persona se va. Muchas veces quien está a tu lado siente que no le dejas entrar, aunque tú sí sientas cariño.','No se trata de dejar de ser independiente. La seguridad no es depender de todo el mundo: es poder apoyarte cuando lo necesitas y dejar que otros se apoyen en ti. Con pasos pequeños, tu capacidad de cercanía puede crecer sin que pierdas tu centro.'],
+  fortalezas:['Eres una persona autosuficiente y resolutiva.','Mantienes la calma en crisis prácticas.','Respetas el espacio y la autonomía de los demás.','Cuando te comprometes, lo haces en serio.'],
+  cuidar:['Confundir independencia con aislamiento.','Buscarle defectos a quien se acerca de verdad.','Desaparecer o enfriarte en lugar de pedir espacio con palabras.','Idealizar relaciones pasadas o imposibles que no exigían cercanía.'],
+  pasos:['Practica pedir espacio con palabras en lugar de alejarte en silencio.','Comparte cada día un detalle de tu mundo interior con alguien cercano.','Pide ayuda con algo pequeño y nota que no pasa nada malo.'],
+  dinamica:'Vigila la trampa más común: evitativo con ansioso. La otra persona busca más cercanía, tú sientes presión y te alejas, y eso aumenta su búsqueda. Si te reconoces ahí, nómbrenlo juntos. Al lado de alguien seguro, la cercanía se vuelve menos amenazante.',
+  enPareja:['Cuando necesites espacio, dilo y di cuándo vuelves: «necesito una hora; después hablamos».','Haz el ejercicio de nombrar una emoción al día frente a tu pareja.','Recibe el cariño sin desviarlo: un «gracias» en lugar de un chiste.'],
+  sinPareja:['Fíjate si descartas a personas disponibles por «aburridas» o «intensas».','Cuando alguien te guste, quédate un poco más en la incomodidad antes de alejarte.','Revisa si tu agenda llena es un gusto o una forma de no arriesgarte.']},
+ temeroso:{n:'Cerca y lejos',clasico:'Apego temeroso (desorganizado)',ico:'🌊',
+  lema:'Deseas la cercanía y a la vez te asusta. Entender ese vaivén es el primer paso para encontrar tierra firme.',
+  tarjeta:'Estoy aprendiendo a quedarme cerca sin miedo.',
+  desc:['Tu resultado muestra un estilo de apego temeroso, que en la investigación también se relaciona con el apego desorganizado. Combina dos cosas que parecen opuestas: un deseo profundo de cercanía y un miedo grande a que esa cercanía duela. Por eso a veces te acercas con fuerza y luego te alejas de golpe.','Este estilo suele formarse cuando amar y doler estuvieron juntos: cuando la persona que debía dar seguridad también generaba miedo, confusión o rechazo. El sistema aprendió entonces dos estrategias a la vez, buscar y huir, y por eso las relaciones pueden sentirse como un vaivén agotador.','En el día a día, esto puede verse como desconfiar justo de quien te trata bien, explotar y luego sentir mucha culpa, o bloquearte cuando la conversación se pone importante. No es que no sepas amar: es que tu sistema de protección todavía no sabe si acercarse es seguro.','Lo más importante que puedes saber es que este estilo también puede cambiar, y que no tienes que hacerlo en soledad. Ir despacio, elegir personas consistentes y, si lo que viviste fue difícil, contar con acompañamiento profesional, son pasos que de verdad funcionan.'],
+  fortalezas:['Tienes una gran profundidad emocional.','Entiendes el dolor ajeno porque conoces el propio.','Tienes la valentía de mirar tu historia.','Cuando encuentras seguridad, tu lealtad es muy grande.'],
+  cuidar:['Reaccionar en caliente y después cargar con la culpa.','Desconfiar justo de quien se muestra consistente.','Repetir relaciones donde amar y doler van juntos.','Cargar en soledad con lo que viviste.'],
+  pasos:['Aprende a reconocer el vaivén: nombra cuándo quieres acercarte y cuándo huir.','Ve despacio y elige personas que cumplan lo que dicen.','Considera un acompañamiento profesional; es una forma de cuidarte, no de rendirte.'],
+  dinamica:'Con alguien ansioso o evitativo, el vaivén tiende a crecer. Con alguien seguro y paciente, tu sistema puede aprender que la cercanía no siempre duele. Lo que más te ayuda es la consistencia: personas cuyos hechos coinciden con sus palabras.',
+  enPareja:['Acuerden una señal para cuando sientas que te estás cerrando o desbordando.','Cuéntale a tu pareja, en un momento de calma, cómo es tu vaivén y qué te ayuda.','Después de una reacción fuerte, repara sin castigarte: «perdón, me asusté».'],
+  sinPareja:['Ve muy despacio al inicio: la confianza se gana con hechos, no con intensidad.','Fíjate en cómo te sientes con la persona: si sientes calma, es buena señal, aunque al principio extrañe.','Construye una red de apoyo fuera de la pareja: amistades, familia, grupo.']}
+};
+
+/* ---------- según tu momento ---------- */
+var MOMENTO={
+ pareja:{n:'Si tienes pareja',clave:'Conocerse para cuidarse',txt:'Tu estilo de apego no actúa en soledad: se encuentra con el de tu pareja. Muchas peleas que parecen ser por el celular, el tiempo o los planes son, en el fondo, dos sistemas de apego pidiendo seguridad de formas distintas.'},
+ conociendo:{n:'Si estás conociendo a alguien',clave:'Ir despacio y mirar los hechos',txt:'El inicio de una relación es cuando más se activa el apego: todo es incierto y todo importa. Es el momento ideal para observar tus reacciones y para fijarte en la coherencia de la otra persona, más que en la intensidad.'},
+ sin:{n:'Si hoy no tienes pareja',clave:'Prepararte para elegir mejor',txt:'Este es un buen momento para conocer tu estilo sin la presión de una relación. Tu apego también se nota en la amistad y la familia, y lo que trabajes hoy va a cambiar a quién eliges y cómo te vinculas mañana.'}
+};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',estado:''};
+var R={},paso=0,N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+var CLAVE='hostify_apego_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pintarChips(){
+  $('estados').innerHTML=ESTADOS.map(function(e){return '<button type="button" class="chip'+(persona.estado===e.id?' on':'')+'" onclick="est(\''+e.id+'\')">'+e.n+'</button>'}).join('');
+}
+function est(id){persona.estado=id;pintarChips()}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=Math.min(g.paso||0,TOTAL-1);return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  if(!persona.estado){$('avisoIntro').textContent='Elige tu momento: con pareja, conociendo a alguien o sin pareja.';return}
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo te ves en tus vínculos';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Responde según cómo eres hoy con las personas que más te importan. No hay respuestas buenas ni malas: entre más honestidad, más útil será tu resultado.</p>':'')+'<div class="preg">'+esc(ITEMS[ORDEN_ITEMS[paso]].t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=SIT[paso-N1];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer. Si nunca te ha pasado, piensa en lo primero que te saldría.</p>':'')+'<div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function prom(ids,obj){return ids.reduce(function(a,d){return a+obj[d]},0)/ids.length}
+function estiloDe(ans,evi){return ans>50?(evi>50?'temeroso':'ansioso'):(evi>50?'evitativo':'seguro')}
+function calcular(){
+  var suma={},sit={},max={};ORDEN_DIM.forEach(function(d){suma[d]=0;sit[d]=0;max[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v});
+  var votos={S:0,A:0,E:0,T:0};
+  SIT.forEach(function(s,j){
+    s.d.forEach(function(d){max[d]+=3});
+    var o=s.o[R['s'+j]];
+    if(o){votos[o.s]++;s.d.forEach(function(d,k){sit[d]+=o.v[k]})}
+    else{s.d.forEach(function(d){sit[d]+=1.5})}
+  });
+  var pObs={},pSit={},pct={};
+  ORDEN_DIM.forEach(function(d){
+    pObs[d]=Math.round((suma[d]-6)/24*100);
+    pSit[d]=Math.round(sit[d]/max[d]*100);
+    pct[d]=Math.round(pObs[d]*.75+pSit[d]*.25);
+  });
+  var ans=Math.round(100-prom(EJE_ANS,pct)),evi=Math.round(100-prom(EJE_EVI,pct));
+  var ansObs=Math.round(100-prom(EJE_ANS,pObs)),eviObs=Math.round(100-prom(EJE_EVI,pObs));
+  var ansSit=Math.round(100-prom(EJE_ANS,pSit)),eviSit=Math.round(100-prom(EJE_EVI,pSit));
+  var seguridad=Math.round(prom(ORDEN_DIM,pct));
+  var orden=ORDEN_DIM.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]});
+  var bajas=orden.slice().reverse().slice(0,2);
+  var tv=ORDEN_TEND.slice().sort(function(a,b){return votos[b]-votos[a]});
+  var tend=tv[0],tend2=votos[tv[1]]===votos[tv[0]]?tv[1]:null;
+  return {pct:pct,pObs:pObs,pSit:pSit,votos:votos,ans:ans,evi:evi,ansObs:ansObs,eviObs:eviObs,ansSit:ansSit,eviSit:eviSit,
+    seguridad:seguridad,orden:orden,bajas:bajas,alta:orden[0],tend:tend,tend2:tend2,
+    estilo:estiloDe(ans,evi),estiloObs:estiloDe(ansObs,eviObs),estiloSit:estiloDe(ansSit,eviSit)};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En camino'}:{k:'p',n:'Para cuidar'})}
+function nivel(p){return p>=70?'a':(p>=45?'m':'b')}
+function nivelEje(v){return v>=65?'alta':(v>50?'moderada':(v>=35?'baja-moderada':'baja'))}
+
+/* Matiz cuando el resultado está cerca del límite entre estilos. */
+function matiz(c){
+  var out=[];
+  if(Math.abs(c.ans-50)<=8)out.push(c.ans>50?'Tu ansiedad está apenas por encima de la mitad: en momentos de calma probablemente te sientes con bastante seguridad.':'Tu ansiedad está cerca de la mitad: bajo estrés pueden aparecer rasgos del estilo ansioso.');
+  if(Math.abs(c.evi-50)<=8)out.push(c.evi>50?'Tu evitación está apenas por encima de la mitad: con personas de confianza la cercanía te cuesta menos.':'Tu evitación está cerca de la mitad: cuando algo se pone muy intenso pueden aparecer rasgos del estilo evitativo.');
+  return out;
+}
+
+function patrones(p,c){
+  var out=[];
+  if(p.cal<45&&p.val<45)out.push(['La alarma y la duda juntas','Cuando la distancia te inquieta y además dudas de tu valor, cada silencio parece confirmar tu peor miedo. El trabajo no es querer menos: es afirmar tu valor para que la alarma tenga menos de dónde agarrarse.']);
+  if(p.cer<45&&p.exp<45)out.push(['Muralla con buena cara','Puedes ser una persona amable y sociable, y aun así mantener tu mundo interior bajo llave. Quienes te quieren sienten que hay una parte de ti a la que no llegan.']);
+  if(p.con<45&&p.val>=60)out.push(['Autosuficiencia que aísla','Te valoras, y eso es una fortaleza real. Pero tu confianza en ti puede estar ocupando el lugar de la confianza en los demás. Dejarte sostener no le quita nada a tu valor.']);
+  if(p.rep<45&&p.exp>=60)out.push(['Dices mucho, reparas poco','Expresas lo que sientes, pero en el conflicto te cuesta pausar y volver a acercarte. Sumar la pausa a tu capacidad de expresión cambiaría muchas discusiones.']);
+  if(p.exp<45&&p.cal<45)out.push(['Lo que no se dice, se vigila','Cuando te cuesta decir lo que necesitas, la ansiedad busca otras salidas: revisar, interpretar, esperar señales. Decirlo en voz alta suele calmar más que cualquier confirmación.']);
+  if(c.ans<40&&c.evi<40&&c.seguridad>=70)out.push(['Base firme','Tienes poca ansiedad y poca evitación. Esa combinación es la base más sólida para cualquier vínculo. Cuídala, y úsala para ser un lugar seguro para otros.']);
+  if(c.votos.A+c.votos.T+c.votos.E>=6&&c.estiloObs==='seguro')out.push(['Seguridad en la teoría, alerta en la práctica','En tus afirmaciones te ves con bastante seguridad, pero en las situaciones concretas aparecen otras respuestas. Es muy común: el apego se activa justo cuando la persona importa. Ahí vale la pena trabajar.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function guiaDim(id,n){
+  var d=DIM[id],l=LIBROS[d.libro];
+  return '<div class="guia"><div class="ceja">Prioridad '+n+' · '+(d.eje==='ans'?'eje de ansiedad':'eje de evitación')+'</div><h3>'+d.ico+' '+d.n+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h3 class="sub">Qué hacer estas semanas</h3><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h3 class="sub">Frases para decirte</h3>'+d.frasesTu.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h3 class="sub">Frases para decirle a quien quieres</h3>'+d.frasesOtro.map(function(x){return '<div class="frase otro">'+esc(x)+'</div>'}).join('')+
+   '<h3 class="sub">Qué evitar</h3><p>'+esc(d.evita)+'</p>'+
+   '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div></div>';
+}
+
+/* Mapa de los dos ejes: evitación en x, ansiedad en y (arriba = más). */
+function mapaSVG(c){
+  var S=300,P=34,L=S-2*P;
+  function X(v){return P+L*v/100}function Y(v){return P+L*(1-v/100)}
+  var h='<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="Tu lugar en el mapa del apego">';
+  h+='<rect x="'+P+'" y="'+P+'" width="'+L/2+'" height="'+L/2+'" fill="#fdf0ec"/><rect x="'+(P+L/2)+'" y="'+P+'" width="'+L/2+'" height="'+L/2+'" fill="#f3eefc"/>';
+  h+='<rect x="'+P+'" y="'+(P+L/2)+'" width="'+L/2+'" height="'+L/2+'" fill="#eaf6f0"/><rect x="'+(P+L/2)+'" y="'+(P+L/2)+'" width="'+L/2+'" height="'+L/2+'" fill="#e8f5f3"/>';
+  h+='<rect x="'+P+'" y="'+P+'" width="'+L+'" height="'+L+'" fill="none" stroke="#d2d2d7"/>';
+  h+='<line x1="'+X(50)+'" y1="'+P+'" x2="'+X(50)+'" y2="'+(P+L)+'" stroke="#c7c7cc" stroke-dasharray="4 4"/><line x1="'+P+'" y1="'+Y(50)+'" x2="'+(P+L)+'" y2="'+Y(50)+'" stroke="#c7c7cc" stroke-dasharray="4 4"/>';
+  var et=[['Ansioso',X(25),Y(92)],['Temeroso',X(75),Y(92)],['Seguro',X(25),Y(5)],['Evitativo',X(75),Y(5)]];
+  et.forEach(function(e){h+='<text x="'+e[1]+'" y="'+e[2]+'" text-anchor="middle" font-size="12" font-weight="700" fill="#6e6e73">'+e[0]+'</text>'});
+  h+='<text x="'+(P+L/2)+'" y="'+(S-8)+'" text-anchor="middle" font-size="11" fill="#86868b">Evitación →</text>';
+  h+='<text x="12" y="'+(P+L/2)+'" text-anchor="middle" font-size="11" fill="#86868b" transform="rotate(-90 12 '+(P+L/2)+')">Ansiedad →</text>';
+  h+='<circle cx="'+X(c.eviObs)+'" cy="'+Y(c.ansObs)+'" r="6" fill="none" stroke="#5B6CF0" stroke-width="2"/>';
+  h+='<rect x="'+(X(c.eviSit)-5)+'" y="'+(Y(c.ansSit)-5)+'" width="10" height="10" fill="none" stroke="#5B6CF0" stroke-width="2" transform="rotate(45 '+X(c.eviSit)+' '+Y(c.ansSit)+')"/>';
+  h+='<circle cx="'+X(c.evi)+'" cy="'+Y(c.ans)+'" r="11" fill="#5B6CF0" stroke="#fff" stroke-width="3"/>';
+  return h+'</svg>';
+}
+
+function terminar(){
+  var c=calcular(),es=ESTILOS[c.estilo],td=TEND[c.tend];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var alta=DIM[c.alta],b1=DIM[c.bajas[0]],b2=DIM[c.bajas[1]];
+  var h='';
+
+  // portada
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' estilo de apego</div><h2>'+es.ico+' '+es.n+'</h2>'+
+     '<p class="lema">'+esc(es.lema)+'</p>'+
+     '<div class="ejes"><div><b>'+c.ans+'</b><span>ansiedad · de 100</span></div><div><b>'+c.evi+'</b><span>evitación · de 100</span></div><div><b>'+c.seguridad+'</b><span>seguridad · de 100</span></div></div>'+
+     '<p style="color:#a1a1a6;font-size:.88rem;margin-top:.7rem;position:relative;z-index:1">Estilo clásico: '+esc(es.clasico.toLowerCase())+' · En situaciones reales: '+esc(td.n.toLowerCase())+(c.tend2?' y '+esc(TEND[c.tend2].n.toLowerCase()):'')+'</p></div>';
+
+  // mapa
+  var mt=matiz(c);
+  h+='<div class="card"><div class="ceja">Tu lugar en el mapa</div><h2>Dos ejes, cuatro estilos</h2>'+
+     '<p class="suave">La ansiedad mide qué tanto te preocupa perder a quien quieres. La evitación, qué tanto te incomoda la cercanía y depender. Tu estilo depende de dónde se cruzan.</p>'+
+     '<div class="mapa">'+mapaSVG(c)+'<div class="leyenda">'+
+     '<div><i style="background:#5B6CF0"></i>Tu resultado: ansiedad '+nivelEje(c.ans)+' ('+c.ans+'), evitación '+nivelEje(c.evi)+' ('+c.evi+')</div>'+
+     '<div><i style="border:2px solid #5B6CF0;background:#fff"></i>Lo que crees de ti</div>'+
+     '<div><i style="border:2px solid #5B6CF0;background:#fff;border-radius:2px;transform:rotate(45deg);width:10px;height:10px;flex-basis:10px;margin:0 1px"></i>Lo que eliges en situaciones reales</div>'+
+     (mt.length?'<p style="margin-top:.6rem">'+esc(mt.join(' '))+'</p>':'')+'</div></div></div>';
+
+  // lectura amplia
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+es.n+' <span class="suave" style="font-size:1rem;font-family:system-ui,sans-serif;font-weight:400">· '+esc(es.clasico)+'</span></h2>'+es.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<p>Hoy tu área más fuerte es <b>'+alta.n.toLowerCase()+'</b> ('+c.pct[c.alta]+'). '+esc(alta.niv[nivel(c.pct[c.alta])])+' Las que más te conviene cuidar son <b>'+b1.n.toLowerCase()+'</b> ('+c.pct[c.bajas[0]]+') y <b>'+b2.n.toLowerCase()+'</b> ('+c.pct[c.bajas[1]]+').</p>'+
+     '<div class="cita">'+esc(es.dinamica)+'</div>'+
+     '<div class="grid2"><div><h3>Lo que ya tienes</h3><ul class="lista">'+es.fortalezas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+     '<div><h3>A lo que conviene prestar atención</h3><ul class="lista">'+es.cuidar.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+     '<h3>Tus próximos pasos</h3><ol class="lista">'+es.pasos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
+
+  // seis áreas
+  h+='<div class="card"><div class="ceja">Tu mapa completo</div><h2>Las 6 áreas de tu forma de vincularte</h2><p class="suave" style="margin-bottom:.4rem">De 0 a 100, donde 100 es más seguridad. Combina lo que crees de ti (75 %) con lo que eliges en situaciones reales (25 %). Por encima de 70 es una fortaleza; por debajo de 45, un área para cuidar ya.</p>';
+  [['ans','Eje de ansiedad · cómo vives la distancia','var(--coral)'],['evi','Eje de evitación · cómo vives la cercanía','var(--teal)']].forEach(function(g){
+    h+='<div class="grupo" style="color:'+g[2]+'">'+g[1]+'</div>';
+    ORDEN_DIM.filter(function(id){return DIM[id].eje===g[0]}).forEach(function(id){var p=c.pct[id],b=banda(p),d=DIM[id];
+      h+='<div class="dim"><div class="cab"><b>'+d.ico+' '+d.n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+d.c+'"></span></div><p>'+esc(d.niv[nivel(p)])+'</p></div>'});
+  });
+  h+='</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60});
+  h+='<div class="card"><div class="ceja">Lo que aportas a un vínculo</div><h2>'+(fuertes.length?'Lo que ya juega a tu favor':'Tus fortalezas están en construcción')+'</h2>';
+  if(fuertes.length){h+=fuertes.map(function(id){var d=DIM[id];return '<div class="fuerte"><i>'+d.ico+'</i><div><b>'+esc(FUERTE[id])+'</b> · '+c.pct[id]+'<br><span class="suave">'+esc(d.fortaleza)+'</span></div></div>'}).join('')}
+  else{h+='<p>Hoy ningún área llega a 60, y eso está bien: es una foto de este momento, no de quien eres. Tu área más alta es <b>'+alta.n.toLowerCase()+'</b>. Apóyate en ella mientras trabajas las demás.</p>'}
+  h+='</div>';
+
+  // contraste
+  var ES_N={seguro:'Seguro',ansioso:'Ansioso',evitativo:'Evitativo',temeroso:'Temeroso'};
+  var mismo=c.estiloObs===c.estiloSit;
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>Lo que crees de ti vs. lo que eliges en situaciones reales</h2>'+
+     '<div class="contraste"><div><small>Lo que crees de ti</small><strong>'+ES_N[c.estiloObs]+'</strong><span>Ansiedad '+c.ansObs+' · Evitación '+c.eviObs+'</span></div>'+
+     '<div><small>Lo que eliges en la vida real</small><strong>'+ES_N[c.estiloSit]+'</strong><span>Ansiedad '+c.ansSit+' · Evitación '+c.eviSit+'</span></div></div>';
+  if(mismo)h+='<p>Las dos fuentes apuntan al mismo estilo. Lo que piensas de ti y lo que haces cuando la situación es concreta van en la misma dirección. Eso habla de un buen autoconocimiento.</p>';
+  else h+='<p>Las dos fuentes no coinciden, y eso es información valiosa. En calma solemos saber lo que es sano; cuando alguien nos importa de verdad, el sistema de apego se activa y aparecen otras respuestas. Las reacciones en situaciones reales son las que la otra persona vive contigo, por eso vale la pena mirarlas con cariño y sin juicio.</p>';
+  h+='<h3>'+esc(td.n)+(c.tend2?' / '+esc(TEND[c.tend2].n):'')+'</h3><p>'+esc(td.txt)+'</p>'+(c.tend2?'<p>'+esc(TEND[c.tend2].txt)+'</p>':'')+
+     '<p class="suave" style="font-size:.88rem">Tus elecciones en las 10 situaciones: segura '+c.votos.S+' · ansiosa '+c.votos.A+' · evitativa '+c.votos.E+' · temerosa '+c.votos.T+'. El apego adulto no es una etiqueta de por vida: con conciencia y con vínculos sanos, la seguridad se puede ganar.</p></div>';
+
+  // patrones
+  var pat=patrones(c.pct,c);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  // momento
+  var mo=MOMENTO[persona.estado]||MOMENTO.sin,tips=persona.estado==='pareja'?es.enPareja:es.sinPareja;
+  h+='<div class="card"><div class="ceja">Según tu momento</div><h2>Tu estilo, en tu vida de hoy</h2><div class="momento"><b>'+esc(mo.n)+' · '+esc(mo.clave)+'</b><p style="margin-top:.4rem">'+esc(mo.txt)+'</p><ul class="lista" style="margin-top:.5rem">'+tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
+
+  // guías
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos áreas para cuidar</h2><p>Escogimos las dos áreas más bajas de tu perfil. Trabajar en ellas es lo que más va a mover tu estilo hacia la seguridad.</p>'+guiaDim(c.bajas[0],1)+guiaDim(c.bajas[1],2)+'</div>';
+
+  // plan 21 días
+  function semana(ti,sub,retos,ini){return '<div class="semana"><h3>'+esc(ti)+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Relee lo que escribiste estas dos semanas y subraya lo que más te sorprendió.','Escribe la frase que más te ayudó y ponla donde la veas todos los días.','Repite el reto de la semana 1 que mejor te funcionó.','Repite el reto de la semana 2 que mejor te funcionó.','Cuéntale a alguien de confianza qué descubriste de tu forma de vincularte.','Escribe cómo quieres vincularte dentro de un año: qué haces distinto cuando alguien te importa.','Programa en tu calendario volver a hacer este test en unos meses y comparar.'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña cada día</h2><p>El apego cambia con experiencias repetidas, no con grandes decisiones. Imprime esta página o tómale foto y marca cada día. Ten a mano una libreta: varios retos son para escribir.</p>'+
+     semana('Semana 1 · '+b1.n,b1.mide,b1.retos,1)+semana('Semana 2 · '+b2.n,b2.mide,b2.retos,8)+semana('Semana 3 · Integrar','Juntar lo aprendido y hacerlo parte de tu forma de amar.',integra,15)+'</div>';
+
+  // biblioteca
+  var ids=[];c.orden.slice().reverse().forEach(function(d){var l=DIM[d].libro;if(ids.indexOf(l)<0)ids.push(l)});
+  var lista=ids.slice(0,2);LIBROS_BASE.forEach(function(l){if(lista.indexOf(l)<0)lista.push(l)});
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir aprendiendo</h2><p class="suave">Ordenados según tu perfil: primero los de tus áreas más bajas.</p>'+
+     lista.map(function(id){var l=LIBROS[id];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  // cierre
+  var sig=persona.estado==='pareja'?['/tests/lenguajes-amor','Descubre tu lenguaje del amor →']:['/tests/listo-para-amar','Haz el test «¿Listo para amar?» →'];
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>La seguridad se puede ganar</h2>'+
+     '<p>Ningún resultado de este test te define. Tu estilo de apego es una forma de protegerte que aprendiste, no una sentencia. La investigación muestra que muchas personas se vuelven más seguras con el tiempo, gracias a relaciones consistentes, a la reflexión y, cuando hace falta, al acompañamiento profesional.</p>'+
+     '<p>Mirar cómo amas, en lugar de culpar a la suerte o a los demás, ya es un paso hacia vínculos más sanos.</p>'+
+     '<p class="suave"><b>Esto no es un diagnóstico clínico.</b> Es una herramienta de autoconocimiento. Si vives o viviste violencia en una relación, si la ansiedad o la tristeza te sobrepasan, o si tu historia incluye experiencias muy dolorosas, busca acompañamiento de un profesional de la salud mental. Pedir ayuda también es una forma de cuidarte.</p>'+
+     '<div class="btns no-imprimir"><a class="btn sec" style="text-decoration:none" href="'+sig[0]+'" target="_top">'+sig[1]+'</a></div></div>';
+
+  // compartir
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu estilo y lo que aportas a un vínculo. Solo muestra lo bueno; lo que estás trabajando se queda aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  var es=ESTILOS[c.estilo];
+  var s='Mi resultado en «Tu estilo de apego» (Hostify Tests): '+es.n+' ('+es.clasico.toLowerCase()+').\n';
+  s+='Ansiedad '+c.ans+' · Evitación '+c.evi+' · Seguridad '+c.seguridad+' de 100.\n';
+  s+=ORDEN_DIM.map(function(d){return DIM[d].corto+': '+c.pct[d]}).join(' · ');
+  return s+'\n¿Y tú? Descúbrelo en '+SITIO;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo el contenido entre y=218 y y=H−400. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',FS='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,f){x.font=(peso||400)+' '+px+'px '+(f||F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,es=ESTILOS[c.estilo],AZUL='#5B6CF0',CLARO='#A9B1FF';
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0c0d17');g.addColorStop(.55,'#161a3a');g.addColorStop(1,'#2a2f6b');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,620);r.addColorStop(0,'rgba(91,108,240,.55)');r.addColorStop(1,'rgba(91,108,240,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+
+  x.fillStyle=AZUL;redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#c9c9ce';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  espacio(0);var tm=128;fuente(tm,700,FS);var ls=lineas(es.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,700,FS);ls=lineas(es.n,ancho)}
+  fuente(44,400);var lm=lineas(es.tarjeta,ancho).slice(0,2);
+  fuente(44,500);var vacio=lineas('Estoy aprendiendo a vincularme con más calma.',ancho);
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  var alto=160,by=H-400-alto;
+  var bloque=ls.length*(tm+6)+24+lm.length*60+56+86+(fuertes.length?fuertes.length*128:vacio.length*66);
+  var y=360+Math.max(0,Math.floor((by-90-360-bloque)/2));
+  fuente(38,800);espacio(6);x.fillStyle=CLARO;
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI ESTILO DE APEGO').slice(0,38),M,y);
+
+  espacio(0);fuente(tm,700,FS);x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+
+  fuente(44,400);x.fillStyle='#d2d2d7';y+=24;
+  lm.forEach(function(l){y+=60;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=86;fuente(34,800);espacio(6);x.fillStyle=CLARO;x.fillText('LO QUE APORTO A UN VÍNCULO',M,y);espacio(0);
+
+  if(fuertes.length){
+    fuertes.forEach(function(id){var p=c.pct[id];y+=76;
+      fuente(46,700);x.fillStyle='#fff';x.fillText(FUERTE[id],M,y);
+      fuente(46,300);x.textAlign='right';x.fillStyle='#d2d2d7';x.fillText(String(p),W-M,y);x.textAlign='left';
+      y+=28;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+      x.fillStyle=DIM[id].c;redondo(M,y,Math.max(20,ancho*p/100),16,8);x.fill();y+=24;
+    });
+  }else{
+    fuente(44,500);x.fillStyle='#fff';
+    vacio.forEach(function(l){y+=66;x.fillText(l,M,y)});
+  }
+
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Cómo te vinculas tú?',M+48,by+70);
+  fuente(36,600);x.fillStyle=CLARO;x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.fin=by+alto;dibujarTarjeta.y=y;
+  return cv;
+}
+function nombreArchivo(){return 'mi-estilo-de-apego.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es mi estilo de apego. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var s=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copia el resumen:',s)})}else{prompt('Copia el resumen:',s)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',estado:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

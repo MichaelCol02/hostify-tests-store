@@ -12,8 +12,9 @@ export function paseActivo(ahora?: number) {
   return campanaActiva(ahora)
 }
 
-/** Los tests que entran en el pase, fijos: los 13 a la venta en Black Friday y
- *  los 7 nuevos de 2027. Los que todavía no salen se pueden usar desde su fecha. */
+/** Los tests que entran en el pase, fijos: los 13 de Black Friday, los 7 del 28 de
+ *  noviembre y los 10 del 3 de diciembre. Los tests especializados (Berger,
+ *  asertividad y tiempo) no entran: se venden aparte. */
 export const PASE_INCLUYE = [
   'lenguajes-amor',
   'lenguajes-amor-pareja',
@@ -35,6 +36,16 @@ export const PASE_INCLUYE = [
   'cronotipo',
   'nivel-enfoque',
   'calidez-firmeza',
+  'apego',
+  'salud-matrimonio',
+  'amor-de-tu-hijo',
+  'temperamento-hijo',
+  'mama-hoy',
+  'papa-presente',
+  'cinco-grandes',
+  'fortalezas-caracter',
+  'inteligencia-emocional',
+  'dones-motivacionales',
 ]
 
 export function testsDelPase(): CatalogTest[] {

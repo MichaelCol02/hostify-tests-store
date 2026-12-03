@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tus dones motivacionales · Hostify Tests</title>
+<style>
+:root{--tinta:#15111c;--suave:#6e6a75;--tenue:#8a8693;--marca:#6B3FA0;--marca2:#4A2A75;--marcasuave:#F1EAF8;--oro:#D4A537;--orosuave:#FBF4E2;
+ --fondo:#f6f4f8;--linea:#e9e5ee;--blanco:#fff;--verde:#2e9e78;--verdesuave:#e6f5ef;--ambar:#b8860b;--ambarsuave:#fcf4e4;
+ --rojo:#c2413b;--rojosuave:#fbeceb;--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:radial-gradient(circle at 90% 110%,rgba(212,165,55,.55),rgba(212,165,55,0) 46%),linear-gradient(150deg,#120b1c 0%,#24143a 55%,#4A2A75 100%);color:#fff;position:relative;overflow:hidden}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem;position:relative;z-index:1}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#cfc8d9;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--oro);border-radius:2px;display:inline-block}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,6.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{font-style:italic;color:#F2CE6B}
+.hero p{color:#d6cfe0;max-width:590px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#b3abc0}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.005em}
+h3{font-size:1.06rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfbfd}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfbfd;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--oro));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfbfd;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfbfd;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+/* resultado */
+.res-hero{background:linear-gradient(150deg,#140c20 0%,#2a1742 60%,#3d2160 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--oro);opacity:.32;filter:blur(55px)}
+.res-hero:before{content:"";position:absolute;left:-80px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:var(--marca);opacity:.45;filter:blur(50px)}
+.res-hero .ceja{color:#F2CE6B;position:relative;z-index:1}
+.res-hero h2{font-size:clamp(2rem,6.4vw,2.6rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .sub{color:#e3d6f3;font-weight:600;position:relative;z-index:1;margin-bottom:.5rem}
+.res-hero .lema{color:#dcd5e6;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.ejes{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;position:relative;z-index:1}
+.ejes span{background:rgba(255,255,255,.1);border-radius:99px;padding:.3rem .9rem;font-size:.88rem}
+.ejes b{font-weight:800}
+.cita{border-left:3px solid var(--oro);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-family:var(--serif);font-style:italic;color:var(--suave);font-size:1.05rem}
+.cita small{display:block;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-style:normal;font-size:.8rem;color:var(--tenue);margin-top:.2rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--marcasuave);color:var(--marca2)}
+.t-d{background:var(--orosuave);color:var(--ambar)}
+.t-p{background:#f1f0f3;color:var(--tenue)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem}
+.sombra{background:var(--orosuave);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.sombra b{display:block;margin-bottom:.2rem}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia h4{font-size:.98rem;margin:1rem 0 .35rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.ctx{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.ctx b{display:block}
+.ctx.tuyo{background:var(--marcasuave)}
+.ctx small{font-size:.72rem;font-weight:700;color:var(--marca2);text-transform:uppercase;letter-spacing:.08em;margin-left:.4rem}
+.par{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem 0;border-bottom:1px dashed var(--linea)}
+.par:last-child{border-bottom:0}
+.par i{font-style:normal;font-size:1.4rem;line-height:1.2;flex:0 0 auto}
+.par b{display:block}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.12rem;display:block;line-height:1.3}
+.contraste em{font-style:normal;font-size:.86rem;color:var(--suave)}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+svg text{font-family:inherit}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Fe y propósito</div>
+    <h1>Tus dones <em>motivacionales</em></h1>
+    <p>Cómo te motiva Dios a servir. Descubre cuál de los siete dones de Romanos 12 mueve tu corazón, cómo se nota en tu familia, tu iglesia y tu trabajo, y cómo usarlo con madurez.</p>
+    <div class="stats">
+      <div><b>49</b><span>preguntas</span></div>
+      <div><b>12–15 min</b><span>de respuesta</span></div>
+      <div><b>7</b><span>dones de Romanos 12</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Todos tenemos algo que nos mueve a servir.</h2>
+    <p>Hay personas que ven enseguida lo que está mal y no pueden callarlo. Otras notan la silla que falta, el dato que no cuadra, a quien se está quedando atrás o el plan que nadie ha hecho. No es casualidad: en Romanos 12, el apóstol Pablo describe siete maneras distintas en que Dios motiva a las personas a servir.</p>
+    <div class="cita">«Teniendo diferentes dones, según la gracia que nos es dada…»<small>Romanos 12:6 · Reina-Valera 1960</small></div>
+    <p>Este test tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>35 afirmaciones</b> sobre lo que sientes, piensas y te nace hacer.</li>
+      <li><b>14 situaciones reales</b> de la familia, la iglesia y el trabajo, en las que eliges lo que de verdad harías primero.</li>
+    </ul>
+    <p>Responde según lo que <b>te nace</b>, no según lo que crees que deberías hacer ni según el cargo que tienes hoy. Todos los dones son buenos: no hay respuestas mejores que otras.</p>
+    <p class="suave">Está basado en los siete dones que Pablo enumera en Romanos 12:6-8: profecía (aquí la llamamos percepción), servicio, enseñanza, exhortación, dar, liderazgo y misericordia. Las preguntas y la interpretación son propias de Hostify.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos (opcional)" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">¿Dónde te gustaría servir mejor? <span class="suave" style="font-weight:400">(marca las que apliquen)</span></span>
+      <div class="chips" id="contextos"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Si sales, tu progreso se guarda y puedes seguir después.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en los dones de Romanos 12:6-8. Citas bíblicas de la Reina-Valera 1960. Preguntas e interpretación propias de Hostify. Es una herramienta de autoconocimiento y discernimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TUS DONES MOTIVACIONALES · Hostify Tests
+   Base: los siete dones de Romanos 12:6-8. Preguntas propias.
+   Dos fuentes que se contrastan:
+   1) 35 afirmaciones 1–5, 5 por don (1 de ellas puntuada al revés):
+      lo que te nace.
+   2) 14 situaciones con 4 opciones. Cada opción es un don; cada don
+      aparece en 8 situaciones (diseño balanceado). Lo que eliges hacer.
+   Puntaje por don: 70 % afirmaciones + 30 % situaciones.
+   Todo el contenido está en este archivo; no hay servidor ni dependencias.
+   ===================================================================== */
+
+var ESCALA=[null,'Nada que ver','Poco','En parte','Bastante','Totalmente'];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_D=['PE','SE','EN','EX','DA','LI','MI'];
+var CONTEXTOS=[{id:'familia',n:'Mi familia'},{id:'iglesia',n:'Mi iglesia'},{id:'trabajo',n:'Mi trabajo'}];
+
+var LIBROS={
+ precio:{t:'El precio de la gracia',a:'Dietrich Bonhoeffer',d:'Un llamado a una fe coherente, que no se queda en palabras. Bonhoeffer escribió sobre el costo de seguir a Jesús y lo vivió hasta el final.'},
+ foster:{t:'Celebración de la disciplina',a:'Richard J. Foster',d:'Un clásico sobre las disciplinas espirituales. Su capítulo sobre el servicio distingue el servicio que busca aplausos del servicio que nace del amor.'},
+ hendricks:{t:'Enseñando para cambiar vidas',a:'Howard Hendricks',d:'Siete principios para enseñar de forma que la verdad no solo se entienda, sino que transforme. Útil en el aula, en la iglesia y en la casa.'},
+ comunidad:{t:'Vida en comunidad',a:'Dietrich Bonhoeffer',d:'Un libro corto y profundo sobre cómo animarnos, escucharnos y corregirnos con amor entre hermanos. Ideal para quien quiere ver crecer a otros.'},
+ tesoro:{t:'El principio del tesoro',a:'Randy Alcorn',d:'Un libro breve sobre la generosidad: por qué dar con alegría libera el corazón y cómo administrar lo que tienes pensando en la eternidad.'},
+ sanders:{t:'Liderazgo espiritual',a:'J. Oswald Sanders',d:'Un clásico sobre el liderazgo que nace del carácter y del servicio, no del cargo. Habla de visión, disciplina, delegación y humildad.'},
+ nouwen:{t:'El regreso del hijo pródigo',a:'Henri J. M. Nouwen',d:'Una meditación sobre la parábola y el cuadro de Rembrandt. Muestra la compasión del Padre y nos invita a ser, como él, personas que reciben y abrazan.'},
+ warren:{t:'Una vida con propósito',a:'Rick Warren',d:'Cuarenta capítulos sobre para qué estás en la tierra. Dedica una sección a cómo Dios te formó para servir con tus dones, tu corazón, tus habilidades y tu historia.'}
+};
+
+/* ---------- los siete dones ---------- */
+var DON={
+ PE:{n:'Percepción',corto:'Percepción',ico:'🔍',c:'#B23A48',f:'#fbecee',ct:'#E58693',
+  biblia:'Profecía',rv:'Si el de profecía, úsese conforme a la medida de la fe.',
+  motor:'Ver y decir la verdad. Te mueve que las cosas sean como Dios quiere que sean, y te inquieta la incoherencia.',
+  lema:'Ves lo que otros no quieren ver, y te importa que la verdad se diga a tiempo.',
+  desc:['En Romanos 12 este don se llama profecía. Aquí no hablamos de adivinar el futuro, sino de una motivación muy concreta: percibir con claridad lo que está bien y lo que está mal, y sentir la necesidad de decirlo. Tienes un radar para la incoherencia, la falsedad y lo que se está desviando, en ti y en los demás.','Las personas con este don son la conciencia de un grupo. Gracias a ti, muchas familias, iglesias y equipos corrigen el rumbo antes de que sea tarde. Tu fe tiende a ser firme y tu sentido de lo correcto, profundo. Te cuesta la tibieza y prefieres una verdad incómoda a una paz falsa.'],
+  ejemplo:'Natán, que se atrevió a confrontar al rey David con una historia que le abrió los ojos (2 Samuel 12).',
+  fortalezas:['Detectas rápido cuando algo no está bien, aunque todos parezcan tranquilos.','Tienes el valor de decir lo que otros callan.','Tu coherencia inspira: se nota que vives lo que crees.','Ayudas a que los grupos vuelvan a lo esencial.'],
+  malinterpreta:['Se lee como dureza o crítica cuando en realidad es amor por lo correcto.','Tu franqueza puede parecer falta de tacto o de interés por las personas.','Tus silencios mientras evalúas se pueden leer como juicio.'],
+  sombra:['Señalar el error sin ofrecer un camino de salida.','Ver todo en blanco y negro y juzgar sin conocer la historia completa.','Volverte tan exigente contigo que te cueste recibir la gracia de Dios.'],
+  madura:'Tu don madura cuando la verdad que ves pasa primero por el amor. Antes de hablar, pregúntate: ¿esto que voy a decir busca restaurar o solo tener la razón?',
+  ctx:{familia:'En casa eres quien nota cuándo algo se está torciendo: una actitud, un hábito, un silencio. Tu familia necesita tu claridad, pero también saber que la corrección viene de alguien que la ama. Elogia el doble de lo que corriges.',
+   iglesia:'Tienes sensibilidad para lo que la iglesia está descuidando y te duele la incoherencia. Sirves muy bien en oración, en consejería con otros, en procesos de restauración y en mantener el foco en lo esencial. Canaliza tus inquietudes con los líderes, no en pasillos.',
+   trabajo:'Eres la persona que detecta el problema ético, el riesgo o el atajo peligroso. Brillas en calidad, auditoría, cumplimiento o cualquier rol donde la integridad importe. Presenta lo que ves con datos y con una propuesta, no solo con la alerta.'},
+  frases:['«Te digo esto porque me importas: veo algo que me preocupa.»','«Puede que esté equivocándome, pero esto no me cuadra. ¿Lo revisamos juntos?»','«Creo que nos estamos alejando de lo importante. ¿Qué es lo que de verdad buscamos?»'],
+  practicas:['Antes de corregir a alguien, di primero una cosa concreta que valoras de esa persona.','Cuando veas un error, lleva también una propuesta de camino.','Pregunta «¿qué pasó?» antes de concluir qué pasó.'],
+  retos:['Escribe una situación que te inquieta hoy y ora por ella antes de hablar de ella.','Elogia en voz alta a alguien a quien sueles corregir.','Antes de dar tu opinión en una conversación, haz dos preguntas.','Busca a alguien a quien hayas corregido con dureza y pregúntale cómo lo vivió.','Lee el Salmo 51 y nota cómo la verdad y la misericordia van juntas.','Di una verdad necesaria hoy, con calma y con una propuesta.','Anota dónde tu claridad ayudó esta semana y dónde solo hirió.'],
+  libro:'precio',fuerte:'Veo y digo la verdad con amor',sirve:'Oración, consejería, integridad, calidad, discernimiento'},
+ SE:{n:'Servicio',corto:'Servicio',ico:'🤲',c:'#D9822B',f:'#fcf1e4',ct:'#F2B06B',
+  biblia:'Servicio',rv:'Si de servicio, en servir.',
+  motor:'Suplir necesidades prácticas. Te mueve ver lo que falta y resolverlo con tus manos, sin esperar a que te lo pidan.',
+  lema:'Ves lo que hace falta y lo resuelves antes de que alguien lo note.',
+  desc:['Tu motivación es hacer que las cosas funcionen para los demás. Notas la silla que falta, el café que se acabó, la persona que necesita que la lleven o el arreglo pendiente en la casa de alguien. Y no te quedas en verlo: lo haces. Para ti el amor se demuestra con hechos.','Las personas con este don son el corazón práctico de cualquier comunidad. Sin ti, muchas cosas buenas se quedarían en planes. Disfrutas el trabajo concreto, terminas lo que empiezas y te alegra liberar a otros para que hagan lo suyo. Muchas veces sirves sin que nadie se entere, y eso está bien para ti.'],
+  ejemplo:'Tabita, también llamada Dorcas, que «abundaba en buenas obras» y cosía ropa para las viudas (Hechos 9:36-39).',
+  fortalezas:['Notas necesidades prácticas que otros no ven.','Actúas rápido: tu ayuda llega cuando se necesita.','Eres de fiar: lo que tomas, lo terminas.','Haces que otros puedan concentrarse en su llamado.'],
+  malinterpreta:['Se lee como que solo te importa hacer y no conversar.','Tu iniciativa puede parecer que te metes en lo que no te toca.','Como no pides reconocimiento, otros pueden creer que no lo necesitas.'],
+  sombra:['Decir que sí a todo hasta agotarte, y después sentir resentimiento.','Medir tu valor por lo que haces y no por quién eres en Dios.','Hacer las cosas por los demás en vez de enseñarles o dejarles crecer.'],
+  madura:'Tu don madura cuando sirves desde el descanso y no desde la necesidad de ser útil. Recuerda que Marta y María amaban a Jesús: aprende a sentarte también a sus pies (Lucas 10:38-42).',
+  ctx:{familia:'En casa eres quien resuelve: arregla, cocina, lleva, recoge. Tu familia descansa en ti. Cuida que no se vuelva una carga silenciosa: pide ayuda, reparte tareas y regálate tiempo sin hacer nada.',
+   iglesia:'Eres de las personas que hacen posible cada reunión: montaje, logística, hospitalidad, cocina, apoyo técnico, visitas con algo en la mano. Tu servicio predica sin palabras. Elige dónde servir en vez de cubrir todo lo que falta.',
+   trabajo:'Eres quien saca adelante lo operativo y apoya a todo el equipo. Brillas en roles de soporte, operaciones, atención y producción. Aprende a mostrar lo que haces: tu trabajo merece ser visto.'},
+  frases:['«¿En qué te puedo ayudar esta semana, de forma concreta?»','«Esta vez no puedo, pero te puedo ayudar con esto otro.»','«Gracias por pedirme ayuda. Hoy necesito que alguien me ayude a mí.»'],
+  practicas:['Antes de decir que sí, pregúntate si lo haces por amor o por miedo a decepcionar.','Pide ayuda en una tarea que siempre haces sin ayuda.','Agenda un rato de descanso real y protégelo como protegerías un compromiso.'],
+  retos:['Haz una lista de todo lo que sostienes hoy. Marca lo que podrías soltar.','Sirve a alguien en algo pequeño sin que lo sepa.','Di un «no» amable a algo que no te corresponde.','Enséñale a alguien a hacer una tarea que siempre haces por los demás.','Pide ayuda con algo, y recíbela sin justificarte.','Lee Lucas 10:38-42 y regálate media hora de quietud.','Anota dónde serviste con alegría y dónde con cansancio. ¿Qué cambió?'],
+  libro:'foster',fuerte:'Sirvo con mis manos y con alegría',sirve:'Hospitalidad, logística, apoyo, visitas, operación'},
+ EN:{n:'Enseñanza',corto:'Enseñanza',ico:'📖',c:'#2F6DB5',f:'#e9f0f9',ct:'#86B2E8',
+  biblia:'Enseñanza',rv:'El que enseña, en la enseñanza.',
+  motor:'Buscar y explicar la verdad con precisión. Te mueve que las cosas se entiendan bien y estén bien fundamentadas.',
+  lema:'Te mueve que la verdad se entienda bien, con orden, contexto y fundamento.',
+  desc:['Tu motivación es comprender y hacer comprender. Antes de creer algo quieres saber de dónde viene, si es cierto y qué dice el contexto. Disfrutas investigar, comparar, organizar ideas y luego explicarlas de forma clara. Te incomoda cuando un texto bíblico se usa fuera de su lugar.','Las personas con este don protegen a la comunidad de errores y le dan raíces profundas. Gracias a ti otros entienden la Biblia, un proceso o una decisión, y pueden sostener su fe y su trabajo con fundamento. Tu paciencia para el detalle es un regalo.'],
+  ejemplo:'Esdras, que «había preparado su corazón para inquirir la ley de Jehová y para cumplirla, y para enseñar» (Esdras 7:10).',
+  fortalezas:['Explicas con orden y claridad lo que otros enredan.','Verificas antes de afirmar: tu palabra tiene fundamento.','Ayudas a otros a pensar mejor, no solo a saber más.','Le das profundidad y raíces a tu familia y tu comunidad.'],
+  malinterpreta:['Se lee como frialdad o como que te importan más las ideas que las personas.','Tu necesidad de verificar puede parecer desconfianza.','Tus explicaciones largas pueden sonar a sermón cuando alguien solo quería un abrazo.'],
+  sombra:['Quedarte en el conocimiento sin llevarlo a la vida.','Corregir detalles en un momento en que lo importante era la persona.','Sentir orgullo intelectual o desesperarte con quien aprende más despacio.'],
+  madura:'Tu don madura cuando el conocimiento se vuelve amor y obediencia. «El conocimiento envanece, pero el amor edifica» (1 Corintios 8:1): enseña para que otros vivan, no solo para que sepan.',
+  ctx:{familia:'En casa eres quien explica, investiga antes de decidir y ayuda con las tareas. Tu familia aprende mucho contigo. Cuida el tono: no todo momento es una clase, y a veces tus hijos o tu pareja solo necesitan ser escuchados.',
+   iglesia:'Brillas en escuela dominical, grupos de estudio, discipulado, formación de maestros o preparando materiales. Tu iglesia necesita gente que ame la Palabra con rigor. Recuerda aterrizar cada enseñanza a la vida diaria.',
+   trabajo:'Eres quien entiende a fondo los procesos, documenta, capacita y resuelve dudas. Brillas en formación, análisis, investigación y calidad. Practica dar primero la conclusión y después el detalle.'},
+  frases:['«Déjame entenderlo bien antes de opinar.»','«Te lo explico en tres pasos, y me dices si quedó claro.»','«¿Qué cambiaría en tu vida si esto que aprendimos fuera verdad hoy?»'],
+  practicas:['En cada enseñanza, termina con una aplicación concreta para esta semana.','Antes de corregir un dato, pregúntate si es el momento.','Explica algo en la mitad del tiempo que te tomaría normalmente.'],
+  retos:['Estudia un pasaje corto y escribe en una frase cómo se aplica a tu semana.','Explícale algo a un niño o a alguien sin experiencia, con palabras sencillas.','En una conversación, escucha hasta el final sin corregir ningún detalle.','Prepara una enseñanza de 5 minutos y compártela en casa o con tu grupo.','Pregúntale a alguien qué le ha costado entender de la fe, y solo escucha.','Practica algo que enseñas y que te cuesta vivir.','Anota una cosa que aprendiste de alguien que sabe menos que tú.'],
+  libro:'hendricks',fuerte:'Ayudo a que la verdad se entienda',sirve:'Estudio bíblico, discipulado, formación, investigación'},
+ EX:{n:'Exhortación',corto:'Ánimo',ico:'🌱',c:'#2E9E78',f:'#e6f5ef',ct:'#7FD3B5',
+  biblia:'Exhortación',rv:'El que exhorta, en la exhortación.',
+  motor:'Ver crecer a las personas. Te mueve animar, aconsejar y dar pasos prácticos para que otros salgan adelante.',
+  lema:'Ves en las personas lo que pueden llegar a ser, y les ayudas a dar el siguiente paso.',
+  desc:['Tu motivación es que las personas crezcan y maduren. Cuando alguien está pasando por un mal momento, no solo le acompañas: le ayudas a ver qué puede aprender y le propones pasos concretos para salir adelante. Crees de verdad que Dios puede usar todo para bien.','Las personas con este don son entrenadoras del alma. Su optimismo es contagioso y su consejo es práctico. Gracias a ti mucha gente se levanta, se pone metas y vuelve a creer que puede cambiar. Te alegra ver el progreso de otros casi como si fuera tuyo.'],
+  ejemplo:'Bernabé, cuyo nombre significa «hijo de consolación», que creyó en Pablo cuando nadie lo hacía y animó a la iglesia de Antioquía (Hechos 4:36; 11:23).',
+  fortalezas:['Le das esperanza a quien la perdió.','Conviertes los problemas en pasos concretos.','La gente sale de hablar contigo con ganas de intentarlo.','Ves el potencial de las personas antes que ellas mismas.'],
+  malinterpreta:['Tu optimismo se puede leer como que no entiendes la gravedad de lo que pasa.','Tus planes de crecimiento pueden sentirse como presión.','Puede parecer que usas la Biblia como una receta rápida.'],
+  sombra:['Dar soluciones cuando la persona todavía necesitaba llorar.','Interrumpir para aconsejar antes de terminar de escuchar.','Frustrarte con quien no aplica tus consejos o crece más despacio.'],
+  madura:'Tu don madura cuando aprendes a esperar el momento. Hay un tiempo de llorar y un tiempo de levantarse (Eclesiastés 3:4): primero acompaña, después anima.',
+  ctx:{familia:'En casa eres quien anima, propone metas y cree en el potencial de cada uno. Tu familia crece contigo. Cuida no convertir cada conversación en un plan de mejora: a veces solo toca disfrutar juntos.',
+   iglesia:'Brillas en consejería, mentoría, grupos pequeños, acompañamiento de nuevos creyentes y predicación práctica. Tu iglesia necesita tu esperanza. Fórmate para acompañar bien las crisis profundas y sabe cuándo remitir a un profesional.',
+   trabajo:'Eres quien motiva al equipo, da retroalimentación útil y ayuda a otros a crecer. Brillas como mentor, coach, en formación de equipos y en servicio al cliente. Recuerda que no todos quieren crecer al mismo ritmo.'},
+  frases:['«Esto es duro, y no estás sin compañía. ¿Qué paso pequeño podrías dar esta semana?»','«Veo en ti algo que quizá tú todavía no ves.»','«¿Quieres que te dé ideas, o prefieres que hoy solo te escuche?»'],
+  practicas:['Antes de aconsejar, pregunta si la persona quiere un consejo.','Escucha una conversación completa sin proponer ningún plan.','Celebra el progreso de alguien, aunque sea pequeño.'],
+  retos:['Escríbele a alguien que está luchando solo para decirle que crees en esa persona.','En una conversación difícil, escucha diez minutos sin dar ningún consejo.','Nombra en voz alta una cualidad que ves en alguien de tu familia.','Lee Romanos 8:28 y escribe dónde has visto a Dios sacar algo bueno de algo malo.','Acompaña a alguien en un paso concreto que le cuesta dar.','Pregúntale a alguien cómo le ha ido con algo que le aconsejaste, sin juzgar.','Anota tres personas que viste crecer este año y agradece a Dios por ellas.'],
+  libro:'comunidad',fuerte:'Animo a otros a crecer',sirve:'Mentoría, consejería, grupos pequeños, formación de equipos'},
+ DA:{n:'Dar',corto:'Generosidad',ico:'🎁',c:'#C9A227',f:'#fbf5e1',ct:'#F2D46F',
+  biblia:'Dar',rv:'El que reparte, con liberalidad.',
+  motor:'Proveer recursos para que la obra de Dios avance. Te mueve poner lo que tienes al servicio de las necesidades reales.',
+  lema:'Ves una necesidad real y tu primer impulso es poner de lo tuyo para suplirla.',
+  desc:['Tu motivación es suplir necesidades con recursos: dinero, tiempo, cosas, contactos, tu casa. Pero no das a la ligera: te importa que lo que das sirva de verdad y llegue a donde tiene que llegar. Por eso tiendes a administrar con cuidado, ahorrar con propósito y vivir con sencillez para tener con qué compartir.','Las personas con este don son socias silenciosas de muchas obras buenas. Disfrutan dar sin que nadie se entere y se alegran cuando ven que su aporte multiplicó algo. Tu generosidad es un acto de fe: confías en que Dios provee.'],
+  ejemplo:'Lidia, la comerciante de púrpura que abrió su casa y sus recursos para sostener a Pablo y a la iglesia naciente (Hechos 16:14-15).',
+  fortalezas:['Ves necesidades concretas y te mueves para suplirlas.','Administras bien: tus recursos rinden.','Das con discreción, sin buscar reconocimiento.','Tu generosidad le da alas a proyectos y personas.'],
+  malinterpreta:['Tu cuidado con el dinero se puede leer como tacañería.','Tus preguntas sobre en qué se usará lo que das pueden parecer desconfianza.','Como das en silencio, otros pueden creer que no te comprometes.'],
+  sombra:['Creer que dar dinero reemplaza dar tiempo o presencia.','Usar lo que das para controlar decisiones.','Poner la seguridad en lo que acumulas y no en Dios.'],
+  madura:'Tu don madura cuando das con alegría y con las manos abiertas. «Dios ama al dador alegre» (2 Corintios 9:7): da con sabiduría, pero suelta el control de lo que diste.',
+  ctx:{familia:'En casa eres quien provee, planea las finanzas y está pendiente de las necesidades de la familia extendida. Enséñales a tus hijos o a los más jóvenes a dar. Y recuerda que tu presencia vale tanto como lo que provees.',
+   iglesia:'Brillas apoyando misiones, proyectos sociales, becas y necesidades puntuales; también en finanzas, administración y hospitalidad en tu casa. Tu fidelidad sostiene más de lo que imaginas.',
+   trabajo:'Eres quien optimiza recursos, negocia bien y ve oportunidades. Brillas en finanzas, compras, emprendimiento y gestión de proyectos. Usa tu olfato para los recursos también para generar oportunidades para otros.'},
+  frases:['«Me gustaría apoyar esto. ¿Qué es lo que más se necesita ahora?»','«No te preocupes por devolverlo: fue un regalo.»','«Hoy no puedo con dinero, pero puedo con tiempo. ¿Te sirve?»'],
+  practicas:['Da algo esta semana sin preguntar en qué se va a usar.','Además de recursos, regala una hora de tu tiempo a alguien.','Revisa tu presupuesto y define un porcentaje fijo para dar.'],
+  retos:['Haz una lista de lo que tienes y agradece a Dios por cada cosa.','Da algo de forma anónima.','Invita a alguien a comer a tu casa.','Revisa tu presupuesto y aparta algo para dar este mes.','Regala tiempo, no dinero: acompaña a alguien en una tarea.','Lee 2 Corintios 9:6-11 y escribe qué te dice sobre la alegría de dar.','Enséñale a alguien más joven por qué das.'],
+  libro:'tesoro',fuerte:'Doy con alegría y con sabiduría',sirve:'Misiones, proyectos sociales, finanzas, hospitalidad'},
+ LI:{n:'Liderazgo',corto:'Liderazgo',ico:'🧭',c:'#6B3FA0',f:'#f1eaf8',ct:'#B595E0',
+  biblia:'Presidir',rv:'El que preside, con solicitud.',
+  motor:'Organizar a las personas hacia una meta. Te mueve ver el panorama completo y convertirlo en un plan que funcione.',
+  lema:'Ves el panorama completo y sabes convertirlo en un plan con personas, pasos y fechas.',
+  desc:['En Romanos 12 se habla de «presidir»: dirigir, administrar, ir al frente. Tu motivación es ver la meta y organizar a la gente y los recursos para llegar. Cuando un grupo está a la deriva, te sale natural proponer un rumbo, repartir responsabilidades y hacer seguimiento.','Las personas con este don hacen que las cosas grandes sucedan. Saben delegar, ven las piezas que faltan y soportan críticas por el bien del proyecto. Gracias a ti, mucha gente con otros dones encuentra su lugar y su tarea.'],
+  ejemplo:'Nehemías, que organizó a todo un pueblo para reconstruir los muros de Jerusalén en 52 días, con oración, plan y valentía (Nehemías 2-6).',
+  fortalezas:['Ves la meta y el camino para llegar.','Organizas personas y recursos con eficiencia.','Delegas y ayudas a cada quien a encontrar su lugar.','Mantienes el rumbo aunque haya críticas.'],
+  malinterpreta:['Tu enfoque en la meta se puede leer como que las personas no te importan.','Delegar puede parecer que evitas el trabajo.','Tu firmeza ante las críticas puede parecer terquedad.'],
+  sombra:['Usar a las personas para lograr el proyecto.','Medir tu valor, o el de otros, por los resultados.','Asumir el control de todo y no dejar que otros lideren.'],
+  madura:'Tu don madura cuando lideras como siervo. Jesús lavó los pies de quienes guiaba (Juan 13): el mejor líder se mide por cómo están las personas al final del camino.',
+  ctx:{familia:'En casa eres quien organiza, planea las vacaciones, distribuye tareas y piensa en el futuro. Tu familia funciona gracias a ti. Cuida que la casa no se sienta como una oficina: hay momentos para no tener agenda.',
+   iglesia:'Brillas coordinando ministerios, eventos, equipos de voluntarios, proyectos y administración. Tu iglesia necesita personas que conviertan la visión en pasos. Recuerda orar antes de planear.',
+   trabajo:'Eres quien coordina, decide y lleva proyectos a término. Brillas en dirección, gestión de proyectos y emprendimiento. Escucha antes de decidir y reconoce en público el aporte de cada persona.'},
+  frases:['«¿Cuál es la meta? Pongámosle nombre, responsable y fecha.»','«Confío en ti para esto. ¿Qué necesitas de mí para lograrlo?»','«Antes de decidir, quiero escuchar cómo lo ve cada uno.»'],
+  practicas:['En la próxima reunión, escucha a todos antes de proponer el plan.','Delega una tarea importante y no la vuelvas a hacer tú.','Pregúntale a tu equipo o tu familia cómo están, antes de hablar de tareas.'],
+  retos:['Escribe la meta más importante de tu familia, tu iglesia o tu equipo para este trimestre.','Delega algo que siempre haces tú, y acompaña sin controlar.','Ten una conversación solo para saber cómo está una persona que lideras.','Lee Juan 13:1-17 y haz un servicio humilde que nadie espere de ti.','En una decisión, pide la opinión de quien suele hablar menos.','Reconoce en público el aporte de alguien.','Revisa: ¿qué logró tu equipo y cómo están sus personas?'],
+  libro:'sanders',fuerte:'Organizo personas hacia una meta',sirve:'Coordinación, administración, proyectos, eventos'},
+ MI:{n:'Misericordia',corto:'Misericordia',ico:'💗',c:'#D2668F',f:'#fbedf3',ct:'#F2A3C1',
+  biblia:'Misericordia',rv:'El que hace misericordia, con alegría.',
+  motor:'Acompañar a quien sufre. Te mueve sentir con el otro y aliviar su dolor con presencia, ternura y compasión.',
+  lema:'Sientes el dolor de los demás como propio, y tu presencia consuela.',
+  desc:['Tu motivación es aliviar el sufrimiento. Percibes cómo se siente alguien aunque no diga nada, te acercas a quien está al margen y prefieres acompañar en silencio antes que dar soluciones rápidas. Te duele la dureza y te sale natural tratar con ternura incluso a quien se equivocó.','Las personas con este don son el abrazo de Dios en la tierra. Gracias a ti, mucha gente se siente vista, comprendida y menos sola en su dolor. Tu compasión se nota en los hospitales, en los duelos, en las mesas donde alguien llora.'],
+  ejemplo:'El buen samaritano, que no pasó de largo, se acercó al herido y lo cuidó hasta el final (Lucas 10:30-37).',
+  fortalezas:['Percibes lo que otros sienten sin que lo digan.','Tu presencia trae calma y consuelo.','Te acercas a quien nadie toma en cuenta.','Tratas a las personas con ternura y dignidad.'],
+  malinterpreta:['Tu ternura se puede leer como debilidad o falta de carácter.','Tu dificultad para confrontar puede parecer que apruebas lo que está mal.','Tu sensibilidad puede parecer que todo te afecta demasiado.'],
+  sombra:['Cargar con el dolor de otros hasta agotarte emocionalmente.','Evitar decisiones necesarias por no causar dolor a nadie.','Rescatar a las personas de las consecuencias que les ayudarían a crecer.'],
+  madura:'Tu don madura cuando la compasión también sabe poner límites. Jesús lloró con quienes lloraban y también dijo verdades: la misericordia más profunda busca que la persona sane, no solo que deje de doler.',
+  ctx:{familia:'En casa eres el refugio: quien nota la tristeza, consuela y acoge. Tu familia se siente amada contigo. Cuida que tu ternura no te impida poner límites, y que alguien también cuide de ti.',
+   iglesia:'Brillas en visitas a enfermos, acompañamiento en duelo, ministerio con personas vulnerables, recibimiento de nuevos y oración por otros. Tu iglesia necesita tu corazón. Busca formación para acompañar sin cargar todo.',
+   trabajo:'Eres quien nota cuando un compañero está mal y crea un ambiente humano. Brillas en salud, educación, bienestar, servicio al cliente y recursos humanos. Protege tu energía emocional al final del día.'},
+  frases:['«No tienes que explicarme nada. Aquí estoy.»','«Lo que sientes tiene sentido.»','«Me importas, y por eso también te digo esto con cariño.»'],
+  practicas:['Ponle un límite claro a una situación que te está desgastando.','Después de acompañar a alguien, toma un rato para descansar y orar.','Practica decir una verdad difícil con la misma ternura con que consuelas.'],
+  retos:['Visita o llama a alguien que está pasando un momento difícil.','Siéntate con alguien que está al margen en tu iglesia o tu trabajo.','Escribe a quién estás cargando y entrégaselo a Dios en oración.','Pon un límite amoroso a algo que te desgasta.','Lee Lucas 10:30-37 y piensa: ¿quién es tu herido en el camino hoy?','Pídele a alguien que te acompañe a ti en algo que te pesa.','Anota cómo cuidaste a otros esta semana y cómo te cuidaste a ti.'],
+  libro:'nouwen',fuerte:'Acompaño a quien sufre',sirve:'Visitas, duelo, acogida, oración, bienestar'}
+};
+
+/* ---------- cómo conviven los dones (21 combinaciones) ---------- */
+var CONVIVE={
+ 'PE-SE':'Percepción ve lo que está mal; servicio lo arregla con las manos. Juntos convierten la verdad en acción. El roce: percepción puede sentir que servicio tapa los problemas con actividad, y servicio puede sentir que percepción critica sin ayudar.',
+ 'PE-EN':'Los dos aman la verdad: percepción la aplica al corazón, enseñanza la ordena y la fundamenta. El roce: percepción quiere actuar ya y enseñanza quiere estudiar un poco más.',
+ 'PE-EX':'Los dos quieren que la gente cambie: percepción señala el problema y exhortación muestra el camino. El roce: percepción puede ver a exhortación con demasiado optimismo, y exhortación puede ver a percepción con demasiada dureza.',
+ 'PE-DA':'Percepción ayuda a dar con discernimiento, y dar le muestra a percepción que la verdad también se dice con hechos generosos. El roce: percepción puede cuestionar a quién se da, y dar puede sentir que se juzgan sus decisiones.',
+ 'PE-LI':'Liderazgo pone el rumbo y percepción cuida que sea el correcto. El roce: percepción puede frenar el plan por una cuestión de principios, y liderazgo puede sentir que percepción no ve lo práctico.',
+ 'PE-MI':'La pareja más desafiante y más necesaria: verdad y compasión. Percepción ve el error, misericordia ve la herida. Por separado pueden caer en la dureza o en la permisividad; juntas reflejan a Jesús, «lleno de gracia y de verdad» (Juan 1:14).',
+ 'SE-EN':'Servicio hace y enseñanza explica. El roce: servicio puede sentir que enseñanza habla mucho y hace poco, y enseñanza puede ver que servicio actúa sin entender el porqué.',
+ 'SE-EX':'Exhortación anima y servicio sostiene en lo práctico. El roce: exhortación propone planes de crecimiento a largo plazo; servicio prefiere resolver lo de hoy.',
+ 'SE-DA':'Dos dones prácticos: uno da su tiempo y sus manos, el otro sus recursos. Se entienden casi sin hablar. El riesgo compartido: los dos pueden agotarse por no saber decir que no.',
+ 'SE-LI':'Liderazgo planea y servicio ejecuta: un equipo poderoso. El roce clásico: servicio salta a hacer antes de que exista el plan, y liderazgo delega cuando servicio ya lo había hecho.',
+ 'SE-MI':'Los dos sienten la necesidad del otro: servicio la práctica, misericordia la emocional. Juntos cuidan a la persona completa. El roce: servicio quiere ir rápido y misericordia quiere quedarse.',
+ 'EN-EX':'Enseñanza pregunta «¿es verdad?» y exhortación pregunta «¿cómo se vive?». Se necesitan. El roce: enseñanza puede ver ligereza en cómo exhortación usa los textos, y exhortación puede sentir que enseñanza no aterriza.',
+ 'EN-DA':'Dar valora la información precisa para decidir dónde poner recursos, y enseñanza agradece que dar sostenga la formación de otros. Se llevan bien; el riesgo es analizar tanto que la ayuda llegue tarde.',
+ 'EN-LI':'Liderazgo necesita los datos claros de enseñanza, y enseñanza necesita a liderazgo para que el conocimiento se vuelva plan. El roce: enseñanza puede demorar las decisiones con más análisis.',
+ 'EN-MI':'Enseñanza piensa y misericordia siente. El roce: enseñanza puede responder con datos a quien necesitaba un abrazo, y misericordia puede ver a enseñanza con frialdad. Juntas ofrecen verdad que consuela.',
+ 'EX-DA':'Los dos impulsan proyectos: exhortación motiva a las personas y dar provee los recursos. El roce: dar puede sentir presión ante los entusiasmos de exhortación.',
+ 'EX-LI':'Los dos miran hacia adelante y quieren ver crecer a otros. El roce: exhortación prioriza el proceso de la persona; liderazgo, el avance de la meta.',
+ 'EX-MI':'Exhortación quiere que la persona salga adelante; misericordia quiere acompañar su dolor. El roce: exhortación da pasos cuando todavía toca llorar, y misericordia puede quedarse en el dolor sin ayudar a avanzar.',
+ 'DA-LI':'Dar provee y liderazgo organiza: juntos hacen crecer las obras. El roce: dar quiere ver orden y resultados antes de dar, y liderazgo pide recursos antes de mostrar el plan.',
+ 'DA-MI':'Generosidad y compasión: los dos se conmueven ante la necesidad. El roce: misericordia da por impulso del corazón, y dar quiere hacerlo con sabiduría y seguimiento.',
+ 'LI-MI':'Liderazgo ve el equipo y la meta; misericordia ve a la persona que se está quedando atrás. El roce: liderazgo puede pasar por encima de alguien, y misericordia puede frenar decisiones necesarias.'
+};
+function par(a,b){var ia=ORDEN_D.indexOf(a),ib=ORDEN_D.indexOf(b);return CONVIVE[ia<ib?a+'-'+b:b+'-'+a]}
+
+/* ---------- parte 1: 35 afirmaciones (r = se puntúa al revés) ---------- */
+var ITEMS=[
+ {d:'PE',t:'Me incomoda mucho ver incoherencia entre lo que alguien dice creer y lo que hace.'},
+ {d:'PE',t:'Distingo con facilidad lo que está bien y lo que está mal en una situación, aunque para otros sea confusa.'},
+ {d:'PE',t:'Prefiero decir una verdad incómoda a dejar que alguien siga por un camino equivocado.'},
+ {d:'PE',t:'Cuando leo la Biblia, lo primero que busco es qué tengo que corregir en mi vida.'},
+ {d:'PE',r:1,t:'Si algo anda mal en un grupo, prefiero no decir nada para no generar conflicto.'},
+
+ {d:'SE',t:'Me doy cuenta enseguida de lo práctico que falta: una silla, un café, una mano para cargar algo.'},
+ {d:'SE',t:'Disfruto más ayudar con las manos que estar al frente hablando.'},
+ {d:'SE',t:'Siento alegría cuando una tarea queda hecha, aunque nadie sepa que la hice.'},
+ {d:'SE',t:'Me cuesta decir que no cuando alguien necesita ayuda con algo concreto.'},
+ {d:'SE',r:1,t:'Las tareas prácticas y repetitivas me aburren; prefiero que otros se encarguen.'},
+
+ {d:'EN',t:'Antes de creer algo, quiero verificar de dónde sale y si es cierto.'},
+ {d:'EN',t:'Me gusta investigar a fondo un tema y luego explicarlo de forma ordenada.'},
+ {d:'EN',t:'Me molesta cuando alguien usa un versículo fuera de su contexto.'},
+ {d:'EN',t:'Disfruto ver que alguien por fin entiende algo porque se lo expliqué paso a paso.'},
+ {d:'EN',r:1,t:'Los detalles y los datos me aburren; me quedo con la idea general.'},
+
+ {d:'EX',t:'Cuando alguien está desanimado, se me ocurren pasos concretos para que salga adelante.'},
+ {d:'EX',t:'La gente suele buscarme para pedirme un consejo práctico.'},
+ {d:'EX',t:'Creo que de las crisis se puede aprender algo y salir con más madurez.'},
+ {d:'EX',t:'Me llena ver crecer a una persona y acompañar su progreso.'},
+ {d:'EX',r:1,t:'Prefiero no meterme en el proceso de crecimiento de otros: cada quien verá.'},
+
+ {d:'DA',t:'Cuando veo una necesidad real, mi primer impulso es poner de lo mío para resolverla.'},
+ {d:'DA',t:'Administro con cuidado lo que tengo para poder ayudar a otros.'},
+ {d:'DA',t:'Disfruto dar en silencio, sin que nadie se entere.'},
+ {d:'DA',t:'Me alegra mucho cuando lo que di sirvió para que una obra o un proyecto bueno creciera.'},
+ {d:'DA',r:1,t:'Me cuesta desprenderme de lo que tengo, aunque vea que otra persona lo necesita más.'},
+
+ {d:'LI',t:'Cuando un grupo está desorganizado, me sale natural proponer un plan y repartir tareas.'},
+ {d:'LI',t:'Veo la meta grande y puedo dividirla en pasos con responsables y fechas.'},
+ {d:'LI',t:'Me frustra que una reunión termine sin decisiones claras.'},
+ {d:'LI',t:'Cuando propongo un rumbo, las personas suelen seguirlo.'},
+ {d:'LI',r:1,t:'Prefiero que otros organicen; coordinar personas me agota.'},
+
+ {d:'MI',t:'Percibo cómo se siente alguien aunque no diga nada.'},
+ {d:'MI',t:'Me nace acercarme a las personas que sufren o que nadie toma en cuenta.'},
+ {d:'MI',t:'Prefiero acompañar en silencio antes que dar soluciones rápidas.'},
+ {d:'MI',t:'Me duele mucho ver que tratan con dureza a alguien, aunque se haya equivocado.'},
+ {d:'MI',r:1,t:'Cuando alguien está triste, me impaciento si tarda en superarlo.'}
+];
+/* Orden intercalado: una de cada don por ronda, nunca dos seguidas del mismo. */
+var ORDEN_ITEMS=(function(){var o=[];for(var k=0;k<5;k++){ORDEN_D.forEach(function(d){var idx=ITEMS.map(function(it,i){return it.d===d?i:-1}).filter(function(i){return i>=0});o.push(idx[k])})}return o})();
+
+/* ---------- parte 2: 14 situaciones; cada opción es un don ----------
+   Cada don aparece exactamente en 8 situaciones. */
+var ESCENARIOS=[
+ {t:'Llega a tu grupo de la iglesia una familia recién llegada de otra ciudad, sin conocidos ni red de apoyo. ¿Qué te nace hacer primero?',o:[
+  {d:'LI',t:'Armo un plan con el grupo: quién les ayuda con el colegio, quién con el trabajo, quién los recoge el domingo.'},
+  {d:'MI',t:'Me siento con ellos a escuchar cómo se sienten lejos de su tierra.'},
+  {d:'EN',t:'Les explico cómo funciona la iglesia y les recomiendo un buen punto de partida para conocer la fe y la comunidad.'},
+  {d:'DA',t:'Averiguo qué les falta y les llevo mercado o algo que necesiten, sin hacer ruido.'}]},
+ {t:'En el trabajo, alguien del equipo comete un error grave que afecta a todos.',o:[
+  {d:'PE',t:'Le digo con claridad qué estuvo mal, porque callarlo no le ayuda a nadie.'},
+  {d:'EX',t:'Hablo con esa persona para animarla y darle pasos concretos para levantarse.'},
+  {d:'MI',t:'Noto lo mal que se siente y le acompaño sin juzgar.'},
+  {d:'LI',t:'Reorganizo las tareas para que el equipo recupere el tiempo perdido.'}]},
+ {t:'Un familiar te pide dinero prestado otra vez, y sabes que tiene un problema de fondo con cómo maneja sus finanzas.',o:[
+  {d:'SE',t:'Le ofrezco ayuda práctica: le hago una vuelta, le arreglo algo, le resuelvo una necesidad concreta.'},
+  {d:'DA',t:'Le ayudo, pero pienso bien cómo hacerlo para que de verdad le sirva y no le haga daño.'},
+  {d:'PE',t:'Le digo con amor y sin rodeos que el problema no es la plata, sino un patrón que hay que cambiar.'},
+  {d:'MI',t:'Antes de hablar de dinero, le pregunto cómo está de verdad, porque intuyo que algo le pesa.'}]},
+ {t:'Se acerca un evento grande de la iglesia (un retiro, una celebración) y todavía falta organización.',o:[
+  {d:'EN',t:'Me ofrezco a preparar el contenido o la enseñanza, y que tenga buen fundamento.'},
+  {d:'LI',t:'Hago un cronograma y reparto responsabilidades con fechas.'},
+  {d:'SE',t:'Llego temprano a montar sillas, cocinar o hacer lo que haga falta.'},
+  {d:'PE',t:'Pregunto si el evento responde al propósito de la iglesia o si es solo activismo.'}]},
+ {t:'Una persona cercana te cuenta que lleva semanas muy triste, sin ganas de nada.',o:[
+  {d:'MI',t:'Estoy ahí: la escucho, me quedo con ella y no intento arreglar nada.'},
+  {d:'EX',t:'La animo a buscar ayuda profesional y le propongo pasos pequeños para cada día.'},
+  {d:'SE',t:'Le llevo comida y le ayudo con las cosas de la casa que se le acumularon.'},
+  {d:'EN',t:'Busco información confiable para entender lo que le pasa y explicárselo con calma.'}]},
+ {t:'Te piden hablar cinco minutos en una reunión (familiar, de iglesia o del trabajo) sobre lo que has aprendido este año.',o:[
+  {d:'EX',t:'Cuento mi historia para animar a otros a dar un paso que les cuesta.'},
+  {d:'DA',t:'Hablo de lo que he aprendido al compartir lo que tengo, e invito a apoyar una necesidad concreta.'},
+  {d:'PE',t:'Hablo de una verdad que nadie está diciendo y que creo que necesitamos escuchar.'},
+  {d:'EN',t:'Organizo mis ideas en tres puntos claros, con un ejemplo y un texto que los respalde.'}]},
+ {t:'En tu trabajo arranca un proyecto importante con poco presupuesto y poco tiempo.',o:[
+  {d:'DA',t:'Busco recursos, contactos o pongo algo de lo mío para que salga adelante.'},
+  {d:'SE',t:'Me encargo de las tareas que nadie quiere hacer para que todo avance.'},
+  {d:'LI',t:'Defino metas, responsables y fechas desde el primer día.'},
+  {d:'EX',t:'Me concentro en mantener el ánimo del equipo cuando empiece a cansarse.'}]},
+ {t:'Lees un pasaje de la Biblia que te impacta mucho.',o:[
+  {d:'EN',t:'Lo estudio a fondo: el contexto, otras traducciones, qué quiso decir el autor.'},
+  {d:'PE',t:'Me confronta y siento que tengo que cambiar algo ya mismo.'},
+  {d:'DA',t:'Me mueve a compartir algo de lo que tengo con alguien que lo necesita.'},
+  {d:'SE',t:'Pienso a quién podría ayudar de forma concreta esta semana.'}]},
+ {t:'Entra una persona nueva a tu equipo de trabajo o de servicio.',o:[
+  {d:'SE',t:'Le ayudo con lo práctico: dónde está todo, le preparo el puesto, le resuelvo lo urgente.'},
+  {d:'LI',t:'Le armo un plan de inducción con metas claras para las primeras semanas.'},
+  {d:'EN',t:'Le explico a fondo cómo funcionan las cosas y por qué se hacen así.'},
+  {d:'EX',t:'Le cuento que al principio cuesta y le animo a hacer preguntas sin miedo.'}]},
+ {t:'Un joven de tu familia te cuenta que le está yendo mal en sus estudios.',o:[
+  {d:'MI',t:'Primero entiendo cómo se siente, sin regaños ni sermones.'},
+  {d:'EN',t:'Me siento a estudiar a su lado y le explico lo que no entiende.'},
+  {d:'DA',t:'Le consigo lo que le falta: un tutor, un libro, un computador.'},
+  {d:'EX',t:'Le ayudo a ver qué puede mejorar y armamos juntos un plan para el semestre.'}]},
+ {t:'Alguien de tu grupo dice que quiere dejar de congregarse porque se siente desanimado.',o:[
+  {d:'PE',t:'Le pregunto con franqueza qué está pasando de fondo, aunque la conversación sea incómoda.'},
+  {d:'LI',t:'Hablo con el grupo para que nadie más se quede por fuera y organizamos un seguimiento.'},
+  {d:'EX',t:'Le busco para animarle y le propongo un paso concreto para volver.'},
+  {d:'DA',t:'Le invito a almorzar, pago yo, y le hago sentir que su vida es valiosa para nosotros.'}]},
+ {t:'Una emergencia (una inundación, un incendio) golpea a un barrio cercano.',o:[
+  {d:'DA',t:'Dono dinero o cosas de inmediato.'},
+  {d:'MI',t:'Voy a acompañar a las familias afectadas, a escucharlas y a orar con ellas.'},
+  {d:'LI',t:'Coordino un centro de acopio y organizo a los voluntarios.'},
+  {d:'SE',t:'Voy a cargar cajas, cocinar o limpiar donde haga falta.'}]},
+ {t:'En una reunión familiar estalla una discusión fuerte entre dos parientes.',o:[
+  {d:'EN',t:'Ayudo a aclarar los hechos: qué se dijo, qué se entendió y dónde está el malentendido.'},
+  {d:'PE',t:'Digo lo que veo: aquí hay algo injusto que hay que nombrar.'},
+  {d:'LI',t:'Tomo la palabra, ordeno la conversación y propongo un acuerdo.'},
+  {d:'MI',t:'Me fijo en quién quedó herido y voy con esa persona.'}]},
+ {t:'Una persona cercana te confiesa que tomó una mala decisión y se arrepiente.',o:[
+  {d:'SE',t:'Le ayudo con lo práctico para reparar lo que se pueda.'},
+  {d:'MI',t:'Le abrazo y le digo que no está sin compañía en esto.'},
+  {d:'EX',t:'Le muestro que esto no le define y le propongo cómo empezar de nuevo.'},
+  {d:'PE',t:'Le ayudo a reconocer el error con honestidad y a pedir perdón a Dios y a quien corresponda.'}]}
+];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',contextos:[]};
+var R={};      // 'i0'..'i34' → 1..5 ; 's0'..'s13' → índice de opción
+var paso=0,N1=ITEMS.length,N2=ESCENARIOS.length,TOTAL=N1+N2;
+var CLAVE='hostify_dones_motivacionales_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function pintarChips(){
+  $('contextos').innerHTML=CONTEXTOS.map(function(c){return '<button type="button" class="chip'+(persona.contextos.indexOf(c.id)>=0?' on':'')+'" onclick="ctx(\''+c.id+'\')">'+c.n+'</button>'}).join('');
+}
+function ctx(id){var i=persona.contextos.indexOf(id);if(i>=0)persona.contextos.splice(i,1);else persona.contextos.push(id);pintarChips()}
+
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;if(!persona.contextos)persona.contextos=[];R=g.R||{};paso=g.paso||0;return g}}catch(e){}
+  return null;
+}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Lo que te nace';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">¿Qué tanto se parece cada frase a ti? Piensa en cómo eres de verdad, no en cómo te gustaría ser.</p>':'')+'<div class="preg">'+esc(ITEMS[ORDEN_ITEMS[paso]].t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=ESCENARIOS[paso-N1];
+    $('parte').textContent='Parte 2 · Lo que haces';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>te nacería hacer primero</b>. Todas las opciones son buenas: no hay una respuesta correcta.</p>':'')+'<div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var suma={},n={},sit={},apar={};
+  ORDEN_D.forEach(function(d){suma[d]=0;n[d]=0;sit[d]=0;apar[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v;n[it.d]++});
+  var resp=0;
+  ESCENARIOS.forEach(function(s,j){s.o.forEach(function(o){apar[o.d]++});var o=s.o[R['s'+j]];if(o){sit[o.d]++;resp++}});
+  var pObs={},pSit={},pct={};
+  ORDEN_D.forEach(function(d){
+    pObs[d]=Math.round((suma[d]-n[d])/(4*n[d])*100);
+    // Elegir un don en la mitad de las situaciones donde aparece ya es una señal máxima.
+    pSit[d]=resp?Math.min(100,Math.round(sit[d]/(apar[d]/2)*100)):pObs[d];
+    pct[d]=Math.round(pObs[d]*.7+pSit[d]*.3);
+  });
+  function ordenar(m){return ORDEN_D.slice().sort(function(a,b){return m[b]-m[a]||pObs[b]-pObs[a]||sit[b]-sit[a]||ORDEN_D.indexOf(a)-ORDEN_D.indexOf(b)})}
+  var orden=ordenar(pct),oObs=ordenar(pObs),oSit=ordenar(sit);
+  return {pct:pct,pObs:pObs,pSit:pSit,sit:sit,apar:apar,orden:orden,top:orden[0],seg:orden[1],menor:orden[6],
+    topObs:oObs[0],topSit:oSit[0],parejo:pct[orden[0]]-pct[orden[2]]<=5};
+}
+function banda(p){return p>=70?{k:'f',n:'Don marcado'}:(p>=50?{k:'d',n:'Presente'}:{k:'p',n:'Menos activo'})}
+
+/* =====================================================================
+   VISUAL: heptágono de los siete dones
+   ===================================================================== */
+function heptagono(c){
+  var cx=190,cy=180,R0=118,h='<svg viewBox="0 0 380 370" width="100%" style="max-width:430px;display:block;margin:0 auto" role="img" aria-label="Tu mapa de los siete dones">';
+  function pt(i,r){var a=(i*2*Math.PI/7)-Math.PI/2;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+  [.25,.5,.75,1].forEach(function(f){h+='<polygon points="'+ORDEN_D.map(function(d,i){return pt(i,R0*f).map(function(v){return v.toFixed(1)}).join(',')}).join(' ')+'" fill="none" stroke="'+(f===1?'#e0dae7':'#eeeaf2')+'"/>'});
+  ORDEN_D.forEach(function(d,i){var p=pt(i,R0);h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#eeeaf2"/>'});
+  h+='<polygon points="'+ORDEN_D.map(function(d,i){return pt(i,R0*Math.max(.04,c.pct[d]/100)).map(function(v){return v.toFixed(1)}).join(',')}).join(' ')+'" fill="#6B3FA0" fill-opacity=".18" stroke="#6B3FA0" stroke-width="2.5" stroke-linejoin="round"/>';
+  ORDEN_D.forEach(function(d,i){var p=pt(i,R0*Math.max(.04,c.pct[d]/100)),dest=d===c.top||d===c.seg;
+    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(dest?7:5)+'" fill="'+DON[d].c+'" stroke="#fff" stroke-width="2"/>'});
+  ORDEN_D.forEach(function(d,i){var p=pt(i,R0+30),ca=Math.cos((i*2*Math.PI/7)-Math.PI/2);
+    var anc=Math.abs(ca)<.25?'middle':(ca>0?'start':'end');
+    h+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]-2).toFixed(1)+'" text-anchor="'+anc+'" font-size="12.5" font-weight="700" fill="'+(d===c.top||d===c.seg?DON[d].c:'#15111c')+'">'+esc(DON[d].corto)+'</text>'+
+       '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+13).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" fill="#6e6a75">'+c.pct[d]+'</text>'});
+  return h+'</svg>';
+}
+
+function lista(a){return '<ul class="lista">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+function lecturaDon(id,principal,c){
+  var d=DON[id];
+  var h='<div class="card"><div class="ceja">'+(principal?'Tu don principal':'Tu segundo don')+' · '+c.pct[id]+' de 100</div><h2>'+d.ico+' '+esc(d.n)+'</h2>';
+  h+='<div class="cita">«'+esc(d.rv)+'»<small>Romanos 12 · Reina-Valera 1960</small></div>';
+  h+='<p><b>Lo que te mueve:</b> '+esc(d.motor)+'</p>';
+  h+=(principal?d.desc:d.desc.slice(0,1)).map(function(x){return '<p>'+esc(x)+'</p>'}).join('');
+  h+='<p class="suave"><b>Un ejemplo en la Biblia:</b> '+esc(d.ejemplo)+'</p>';
+  h+='<div class="grid2"><div><h3>Tus fortalezas</h3>'+lista(d.fortalezas)+'</div><div><h3>Cómo se malinterpreta</h3>'+lista(d.malinterpreta)+'</div></div>';
+  h+='<div class="sombra"><b>Su sombra: cuando el don se usa sin madurez</b>'+lista(d.sombra)+'</div>';
+  h+='<h3>Cómo madura</h3><p>'+esc(d.madura)+'</p>';
+  if(principal)h+='<p class="suave" style="margin-top:.6rem"><b>Dónde suele brillar:</b> '+esc(d.sirve)+'.</p>';
+  return h+'</div>';
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function terminar(){
+  var c=calcular(),t=DON[c.top],s=DON[c.seg],m=DON[c.menor];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var h='';
+
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' don motivacional</div><h2>'+t.ico+' '+esc(t.n)+'</h2>'+
+     '<p class="sub">Con '+esc(s.n.toLowerCase())+' como segundo don</p><p class="lema">'+esc(t.lema)+'</p>'+
+     '<div class="ejes">'+c.orden.slice(0,3).map(function(d){return '<span>'+esc(DON[d].corto)+' <b>'+c.pct[d]+'</b></span>'}).join('')+'</div>'+
+     (c.parejo?'<p style="color:#b3abc0;font-size:.85rem;margin-top:.8rem;position:relative;z-index:1">Tus tres dones más altos están muy parejos: lee también la lectura de tu tercer don en el mapa.</p>':'')+'</div>';
+
+  h+='<div class="card"><div class="ceja">La base</div><h2>Diferentes dones, un mismo cuerpo</h2>'+
+     '<div class="cita">«Teniendo diferentes dones, según la gracia que nos es dada…»<small>Romanos 12:6 · Reina-Valera 1960</small></div>'+
+     '<p>Pablo compara la iglesia con un cuerpo: cada miembro tiene una función distinta y todos se necesitan. Los dones de Romanos 12 se conocen como <b>dones motivacionales</b> porque no describen un cargo, sino lo que te mueve por dentro: la forma en que tu corazón reacciona ante una necesidad.</p>'+
+     '<p>Todos podemos y debemos servir, enseñar, dar, animar y tener compasión. Pero cada persona tiene una o dos motivaciones que le salen con más naturalidad y más alegría. Conocerlas te ayuda a servir donde rindes más, a entender por qué chocas con algunas personas y a valorar a quienes son distintos.</p></div>';
+
+  h+='<div class="card"><div class="ceja">Tu mapa</div><h2>Tus siete dones</h2><p class="suave">De 0 a 100. Combina lo que te nace (afirmaciones) con lo que eliges hacer (situaciones). Tienes los siete: lo que cambia es la intensidad.</p>'+heptagono(c);
+  c.orden.forEach(function(d){var v=c.pct[d],b=banda(v);
+    h+='<div class="dim"><div class="cab"><b>'+DON[d].ico+' '+esc(DON[d].n)+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+v+'</span></div><div class="riel"><span style="width:'+Math.max(3,v)+'%;background:'+DON[d].c+'"></span></div></div>'});
+  h+='</div>';
+
+  h+=lecturaDon(c.top,true,c);
+  h+=lecturaDon(c.seg,false,c);
+
+  h+='<div class="card"><div class="ceja">Tu combinación</div><h2>'+esc(t.n)+' + '+esc(s.n.toLowerCase())+'</h2>'+
+     '<p>Tu forma de servir no es un solo don, es una mezcla. La tuya combina <b>'+esc(t.motor.split('.')[0].toLowerCase())+'</b> con <b>'+esc(s.motor.split('.')[0].toLowerCase())+'</b>.</p>'+
+     '<div class="patron"><b>Cómo se llevan por dentro</b>'+esc(par(c.top,c.seg))+'</div>'+
+     '<p class="suave">Esa misma tensión que describimos entre dos personas, la vives tú por dentro. Cuando tus dos dones se equilibran, tu servicio es más completo; cuando uno se impone, aparece la sombra del otro.</p></div>';
+
+  // dos fuentes
+  var mismo=c.topObs===c.topSit;
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(mismo?'Lo que te nace y lo que haces coinciden':'Lo que te nace y lo que haces no son lo mismo')+'</h2>'+
+     '<div class="contraste"><div><small>Lo que te nace (afirmaciones)</small><strong>'+DON[c.topObs].ico+' '+esc(DON[c.topObs].n)+'</strong><em>'+c.pObs[c.topObs]+' de 100</em></div>'+
+     '<div><small>Lo que haces (situaciones)</small><strong>'+DON[c.topSit].ico+' '+esc(DON[c.topSit].n)+'</strong><em>Lo elegiste en '+c.sit[c.topSit]+' de '+c.apar[c.topSit]+' situaciones</em></div></div>';
+  if(mismo){h+='<p>Lo que dices que te mueve y lo que eliges cuando hay que actuar apuntan al mismo don. Es una señal fuerte: probablemente otras personas ya reconocen en ti esta forma de servir.</p>'}
+  else{h+='<p>En las afirmaciones apareció con más fuerza <b>'+esc(DON[c.topObs].n.toLowerCase())+'</b>, pero en las situaciones concretas elegiste más veces <b>'+esc(DON[c.topSit].n.toLowerCase())+'</b>. Es muy común: a veces lo que nos gustaría ser no es exactamente lo que hacemos cuando toca reaccionar, o el rol que tenemos hoy (en casa, en el trabajo) nos ha entrenado para responder de cierta forma.</p><p>Pregúntale a dos personas que te conozcan bien cuál de los dos ven más en ti. Los dones se confirman sirviendo y en comunidad.</p>'}
+  h+='</div>';
+
+  // convivencia con los otros dones
+  h+='<div class="card"><div class="ceja">Con los demás</div><h2>Cómo convive tu '+esc(t.n.toLowerCase())+' con los otros dones</h2><p class="suave">El cuerpo funciona cuando cada parte valora a las otras. Así suele ser tu relación con personas de cada don.</p>';
+  ORDEN_D.filter(function(d){return d!==c.top}).forEach(function(d){
+    h+='<div class="par"><i>'+DON[d].ico+'</i><div><b>Con '+esc(DON[d].n.toLowerCase())+'</b><span>'+esc(par(c.top,d))+'</span></div></div>'});
+  h+='<div class="patron" style="margin-top:1rem"><b>Tu don menos activo: '+esc(m.n.toLowerCase())+'</b>No es un defecto: es el lugar donde más necesitas a otras personas. Busca a alguien con este don cerca de ti, escucha cómo ve las cosas y deja que complete lo que a ti no te nace. Y practícalo de vez en cuando: todos estamos llamados a '+esc({PE:'decir la verdad',SE:'servir',EN:'aprender y enseñar',EX:'animarnos unos a otros',DA:'dar',LI:'administrar bien lo que se nos confía',MI:'tener compasión'}[c.menor])+'.</div></div>';
+
+  // contextos
+  var elegidos=CONTEXTOS.filter(function(x){return persona.contextos.indexOf(x.id)>=0});
+  var otros=CONTEXTOS.filter(function(x){return persona.contextos.indexOf(x.id)<0});
+  var titulo={familia:'En tu familia',iglesia:'En tu iglesia',trabajo:'En tu trabajo'};
+  h+='<div class="card"><div class="ceja">En tu vida real</div><h2>Cómo se nota tu don</h2>';
+  elegidos.concat(otros).forEach(function(x){var tuyo=persona.contextos.indexOf(x.id)>=0;
+    h+='<div class="ctx'+(tuyo?' tuyo':'')+'"><b>'+titulo[x.id]+(tuyo?'<small>Lo elegiste</small>':'')+'</b><p style="margin-top:.3rem">'+esc(t.ctx[x.id])+'</p>'+
+       '<p class="suave" style="margin-top:.4rem;font-size:.92rem">Tu segundo don suma: '+esc(s.ctx[x.id].split('. ')[0])+'.</p></div>'});
+  h+='</div>';
+
+  // frases y prácticas
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Frases para usar y qué hacer esta semana</h2><p>Palabras que ayudan a que tu don llegue con madurez, y tres prácticas para que su sombra no gane.</p>'+
+     '<div class="guia"><h3>'+t.ico+' '+esc(t.n)+'</h3><h4>Frases para usar</h4>'+t.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+'<h4>Esta semana</h4>'+lista(t.practicas)+'</div>'+
+     '<div class="guia"><h3>'+s.ico+' '+esc(s.n)+'</h3><h4>Frases para usar</h4>'+s.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+'<h4>Esta semana</h4>'+lista(s.practicas)+'</div></div>';
+
+  // plan de 21 días
+  function semana(ti,sub,r,ini){return '<div class="semana"><h3>'+esc(ti)+'</h3><p class="suave">'+esc(sub)+'</p>'+r.map(function(x,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(x)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Lee Romanos 12:1-8 despacio y subraya lo que más te habla hoy.','Escribe en una frase cómo te mueve Dios a servir.','Agradécele a alguien con '+m.n.toLowerCase()+' lo que hace y que a ti no te nace.','Sirve en algo concreto junto a alguien con un don distinto al tuyo.','Pregúntale a dos personas de confianza dónde te ven servir con más alegría.','Escoge un lugar de servicio estable para los próximos tres meses en tu familia, tu iglesia o tu trabajo.','Ora por tu don: entrégale a Dios su fuerza y su sombra.'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Un paso pequeño por día</h2><p>Los dones crecen cuando se usan con intención. Cada paso toma menos de 20 minutos. Guarda esta página o tómale foto y marca cada día.</p>'+
+     semana('Semana 1 · '+t.n,'Usar tu don principal con madurez.',t.retos,1)+
+     semana('Semana 2 · '+s.n,'Darle espacio a tu segundo don.',s.retos,8)+
+     semana('Semana 3 · Un solo cuerpo','Servir junto a otros y valorar los dones que no son los tuyos.',integra,15)+'</div>';
+
+  // libros
+  var libros=[t.libro,s.libro];['warren','foster','comunidad'].forEach(function(k){if(libros.indexOf(k)<0)libros.push(k)});libros=libros.slice(0,4);
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir creciendo</h2><p class="suave">Primero los que más hablan de tus dos dones principales.</p>'+
+     libros.map(function(k){var l=LIBROS[k];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Tu don es para otros</h2>'+
+     '<div class="cita">«Cada uno según el don que ha recibido, minístrelo a los otros…»<small>1 Pedro 4:10 · Reina-Valera 1960</small></div>'+
+     '<p>Este resultado no es una etiqueta ni un límite. Es una pista de cómo te formó Dios para servir. Los dones se descubren sirviendo, se confirman en comunidad y maduran con el carácter: el amor de 1 Corintios 13 es lo que hace que cualquier don valga.</p>'+
+     '<p class="suave">Este test es una herramienta de autoconocimiento y discernimiento, no un diagnóstico ni un sustituto del consejo de tus pastores o líderes. Conversa tu resultado con alguien de confianza.</p></div>';
+
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu don principal, tu segundo don y tus tres dones más fuertes, con su versículo.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function resumen(c){
+  return 'Mis dones motivacionales (Hostify Tests): '+DON[c.top].n+', con '+DON[c.seg].n.toLowerCase()+' como segundo don.\n'+
+    c.orden.map(function(d){return DON[d].n+': '+c.pct[d]}).join(' · ')+'\n«'+DON[c.top].rv+'» (Romanos 12)';
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Todo el contenido va entre y=218 y y=H-400 (zonas seguras de IG). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,TOPE=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',SF='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,serif){x.font=(peso||400)+' '+px+'px '+(serif?SF:F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,t=DON[c.top],s=DON[c.seg];
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#120b1c');g.addColorStop(.55,'#24143a');g.addColorStop(1,'#3d2160');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,300,0,W-60,300,640);r.addColorStop(0,'rgba(212,165,55,.5)');r.addColorStop(1,'rgba(212,165,55,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(60,H-360,0,60,H-360,700);r2.addColorStop(0,'rgba(107,63,160,.6)');r2.addColorStop(1,'rgba(107,63,160,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.fillStyle='#D4A537';redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#cfc8d9';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=350;fuente(36,800);espacio(6);x.fillStyle='#F2CE6B';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase().slice(0,14)+' · ':'')+'MI DON').slice(0,40),M,y);
+
+  espacio(-1);var tm=140;fuente(tm,700,true);while(x.measureText(t.n).width>ancho&&tm>80){tm-=6;fuente(tm,700,true)}
+  x.fillStyle='#fff';y+=tm+10;x.fillText(t.n,M,y);
+
+  espacio(0);fuente(44,600);x.fillStyle='#e3d6f3';y+=72;x.fillText('y '+s.n.toLowerCase()+' como segundo don',M,y);
+
+  fuente(42,400);x.fillStyle='#dcd5e6';y+=20;
+  lineas(t.lema,ancho).slice(0,3).forEach(function(l){y+=60;x.fillText(l,M,y)});
+
+  y+=60;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=84;fuente(34,800);espacio(6);x.fillStyle='#F2CE6B';x.fillText('MIS DONES MÁS FUERTES',M,y);espacio(0);
+  c.orden.slice(0,3).forEach(function(d){
+    var p=c.pct[d];y+=84;
+    fuente(46,700);x.fillStyle='#fff';x.fillText(DON[d].fuerte,M,y);
+    y+=26;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+    x.fillStyle=DON[d].ct;redondo(M,y,Math.max(24,ancho*p/100),16,8);x.fill();
+    y+=16;
+  });
+
+  y+=80;fuente(40,400,true);x.font='italic '+x.font;x.fillStyle='#F2CE6B';
+  lineas('«'+t.rv+'»',ancho).slice(0,2).forEach(function(l){x.fillText(l,M,y);y+=54});
+  fuente(30,500);x.fillStyle='#b3abc0';x.fillText('Romanos 12 · RVR1960',M,y);
+
+  var alto=160,by=Math.min(TOPE-alto,y+60);by=Math.max(by,y+30);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,36);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y a ti, cómo te motiva Dios a servir?',M+48,by+70);
+  fuente(34,600);x.fillStyle='#F2CE6B';x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.ultimoY=by+alto;
+  return cv;
+}
+function nombreArchivo(){return 'mis-dones-motivacionales.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Este es mi don motivacional. ¿Y el tuyo? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  R={};paso=0;$('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){
+    if(g.fin){terminar()}
+    else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>

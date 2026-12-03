@@ -12,13 +12,13 @@ export interface Oferta {
 }
 
 /** Las horas son de Colombia (UTC-5): del 15 de noviembre a las 00:00 hasta
- *  el 29 a las 23:59:59. Guardadas en UTC para que no dependan del reloj del
+ *  el sábado 5 de diciembre a las 23:59:59 (se extendió desde el 29 de noviembre). Guardadas en UTC para que no dependan del reloj del
  *  servidor, que en Netlify no está en Colombia. */
 export const CAMPANA = {
   nombre: 'Black Friday',
   gancho: '2×1 en el test individual',
   desde: Date.UTC(2026, 10, 15, 5, 0, 0),
-  hasta: Date.UTC(2026, 10, 30, 4, 59, 59),
+  hasta: Date.UTC(2026, 11, 6, 4, 59, 59),
   ofertas: {
     single: { priceCop: 20000, priceUsd: 5, creditos: 2 },
     pareja: { priceCop: 22000, priceUsd: 6, creditos: 2 },
@@ -31,8 +31,8 @@ export const CAMPANA = {
 export const PASE = {
   id: 'pase' as const,
   nombre: 'Pase total Black Friday',
-  priceCop: 99000,
-  priceUsd: 25,
+  priceCop: 50000,
+  priceUsd: 12,
   /** Meses que duran los códigos antes de vencer. */
   meses: 12,
 }

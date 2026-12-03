@@ -23,6 +23,19 @@ export const TONOS = {
 } satisfies Record<string, Tono>
 
 const POR_TEST: Record<string, keyof typeof TONOS> = {
+  'caracter-berger': 'autoconocimiento',
+  asertividad: 'autoconocimiento',
+  'tiempo-procrastinacion': 'bienestar',
+  apego: 'amor',
+  'salud-matrimonio': 'amor',
+  'amor-de-tu-hijo': 'familia',
+  'temperamento-hijo': 'familia',
+  'mama-hoy': 'familia',
+  'papa-presente': 'familia',
+  'cinco-grandes': 'autoconocimiento',
+  'fortalezas-caracter': 'autoconocimiento',
+  'dones-motivacionales': 'autoconocimiento',
+  'inteligencia-emocional': 'bienestar',
   'lenguajes-amor': 'amor',
   'lenguajes-amor-pareja': 'amor',
   'eneagrama-pareja': 'amor',

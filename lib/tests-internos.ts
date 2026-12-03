@@ -10,6 +10,19 @@ import listoParaAmar from '@/tests-internos/listo-para-amar.html'
 import cronotipo from '@/tests-internos/cronotipo.html'
 import nivelEnfoque from '@/tests-internos/nivel-enfoque.html'
 import calidezFirmeza from '@/tests-internos/calidez-firmeza.html'
+import caracterBerger from '@/tests-internos/caracter-berger.html'
+import asertividad from '@/tests-internos/asertividad.html'
+import tiempoProcrastinacion from '@/tests-internos/tiempo-procrastinacion.html'
+import apego from '@/tests-internos/apego.html'
+import saludMatrimonio from '@/tests-internos/salud-matrimonio.html'
+import amorDeTuHijo from '@/tests-internos/amor-de-tu-hijo.html'
+import temperamentoHijo from '@/tests-internos/temperamento-hijo.html'
+import mamaHoy from '@/tests-internos/mama-hoy.html'
+import papaPresente from '@/tests-internos/papa-presente.html'
+import cincoGrandes from '@/tests-internos/cinco-grandes.html'
+import fortalezasCaracter from '@/tests-internos/fortalezas-caracter.html'
+import inteligenciaEmocional from '@/tests-internos/inteligencia-emocional.html'
+import donesMotivacionales from '@/tests-internos/dones-motivacionales.html'
 
 interface TestInterno {
   html: string
@@ -28,6 +41,19 @@ const TESTS: Record<string, TestInterno> = {
   cronotipo: { html: cronotipo },
   'nivel-enfoque': { html: nivelEnfoque },
   'calidez-firmeza': { html: calidezFirmeza },
+  'caracter-berger': { html: caracterBerger },
+  asertividad: { html: asertividad },
+  'tiempo-procrastinacion': { html: tiempoProcrastinacion },
+  apego: { html: apego },
+  'salud-matrimonio': { html: saludMatrimonio },
+  'amor-de-tu-hijo': { html: amorDeTuHijo },
+  'temperamento-hijo': { html: temperamentoHijo },
+  'mama-hoy': { html: mamaHoy },
+  'papa-presente': { html: papaPresente },
+  'cinco-grandes': { html: cincoGrandes },
+  'fortalezas-caracter': { html: fortalezasCaracter },
+  'inteligencia-emocional': { html: inteligenciaEmocional },
+  'dones-motivacionales': { html: donesMotivacionales },
 }
 
 export const PREFIJO_INTERNO = 'interno:'

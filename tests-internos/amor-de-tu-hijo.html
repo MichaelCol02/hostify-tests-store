@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>El lenguaje del amor de tu hijo · Hostify Tests</title>
+<style>
+
+:root{--tinta:#1a1218;--suave:#6e6670;--tenue:#8a8189;--marca:#e2575f;--marca2:#b83a45;--marcasuave:#fdeeee;
+ --fondo:#faf6f3;--linea:#ece4e0;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#c98512;--ambarsuave:#fcf4e4;
+ --rojo:#c8352b;--rojosuave:#fdece8;--azul:#3a6ea5;--azulsuave:#eef3f9;--ciruela:#3a1530;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#140a13 0%,#2a1226 55%,#5a1f3d 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#d9cbd5;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--marca);border-radius:50%;display:inline-block}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,6.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{color:#ff9a8f}
+.hero p{color:#dccfd8;max-width:590px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#b9a9b5}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca2);font-weight:700;margin-bottom:.4rem}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin-bottom:.6rem;letter-spacing:-.005em}
+h3{font-size:1.05rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fdfbfa}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fdfbfa;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--ciruela);color:#fff;border-color:var(--ciruela)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--ciruela)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fdfbfa;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fdfbfa;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ciruela);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#1d0c1a,#3a1530);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.4;filter:blur(50px)}
+.res-hero .ceja{color:#ff9a8f;position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.9rem,6vw,2.5rem);margin-bottom:.3rem;position:relative;z-index:1}
+.res-hero .lema{color:#e6d9e1;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--marcasuave);color:var(--marca2)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin:.7rem 0}
+.patron b{display:block;margin-bottom:.2rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.97rem;font-family:var(--serif)}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--azulsuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca2);font-size:.85rem;padding-top:.1rem}
+.edad{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.par{display:grid;gap:.6rem}
+.par button{display:flex;gap:.8rem;align-items:center;text-align:left;border:1px solid var(--linea);background:#fdfbfa;border-radius:18px;padding:1.1rem 1.1rem;font-size:1.02rem;line-height:1.45}
+.par button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.o{text-align:center;color:var(--tenue);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.idioma{display:flex;gap:.9rem;align-items:center;margin-bottom:.6rem}
+.idioma .ico{flex:0 0 2.6rem;height:2.6rem;border-radius:14px;display:grid;place-items:center;font-size:1.35rem}
+.no-si{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}
+.no-si>div{border-radius:16px;padding:1rem 1.1rem}
+.no-si .no{background:var(--rojosuave)}
+.no-si .si{background:var(--verdesuave)}
+.no-si h3{margin-top:0}
+.idea{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px dashed var(--linea)}
+.idea:last-child{border-bottom:0}
+.idea i{font-style:normal;color:var(--marca)}
+@media(max-width:600px){.no-si{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Familia y paternidad</div>
+    <h1>El lenguaje del amor de <em>tu hijo</em></h1>
+    <p>Puedes amar muchísimo a tu hijo o hija y que no le llegue con la fuerza que imaginas. Descubre en qué idioma recibe amor, cómo corregir sin herirlo y qué hacer cada día para llenarle el corazón.</p>
+    <div class="stats">
+      <div><b>40</b><span>preguntas</span></div>
+      <div><b>10–12 min</b><span>de respuesta</span></div>
+      <div><b>5</b><span>lenguajes del amor</span></div>
+      <div><b>3 a 14</b><span>años</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Cada niño tiene un idioma en el que el amor le llega directo.</h2>
+    <p>Gary Chapman y el psiquiatra infantil Ross Campbell propusieron que los niños reciben amor sobre todo de cinco formas: <b>palabras de afirmación, tiempo de calidad, regalos, actos de servicio y contacto físico</b>. Todos los necesitan, pero uno de ellos les llena el «tanque emocional» más que los demás. Cuando ese tanque está lleno, un niño coopera, aprende y se corrige mejor.</p>
+    <p>Este test lo respondes tú, pensando en <b>uno de tus hijos</b>. Tiene tres partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>20 observaciones</b> sobre lo que hace en su día a día.</li>
+      <li><b>15 elecciones</b> entre dos gestos: cuál le llenaría más.</li>
+      <li><b>5 situaciones</b> reales: lo que pide, lo que reclama y lo que le duele.</li>
+    </ul>
+    <p class="suave">Las tres partes se contrastan. No es un diagnóstico: es una guía para que tu amor le llegue mejor.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Nombre de tu hijo o hija</label>
+      <input type="text" id="nombre" placeholder="Su primer nombre o como le dices en casa" autocomplete="off">
+    </div>
+    <div class="campo">
+      <span class="lab">Edad</span>
+      <div class="chips" id="edades"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Si tienes varios hijos, responde pensando en uno solo. Hermanos de la misma casa suelen tener lenguajes distintos.</p>
+    <p class="suave" style="font-size:.86rem">Las respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en la idea de los 5 lenguajes del amor de los niños, de Gary Chapman y Ross Campbell. Preguntas e interpretación propias de Hostify. Herramienta de orientación para papás y mamás, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   EL LENGUAJE DEL AMOR DE TU HIJO · Hostify Tests
+   Lo responde el papá o la mamá, pensando en un hijo o hija de 3 a 14 años.
+   Tres fuentes que se contrastan:
+   1) 20 observaciones 1–5 (4 por lenguaje): lo que se ve en su día a día.
+   2) 15 elecciones forzadas entre dos gestos (cada lenguaje aparece 6 veces).
+   3) 5 situaciones con 5 opciones (una por lenguaje): lo que pide, reclama
+      y le duele. La situación 3 (lo que le duele al corregirle) alimenta la
+      guía de disciplina; la 5 muestra cómo da cariño.
+   Puntaje: 45 % observaciones + 40 % elecciones + 15 % situaciones.
+   Lenguaje neutro en género: los textos usan {n} (su nombre).
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var EDADES=[{id:'e3',n:'3 a 5 años'},{id:'e6',n:'6 a 8 años'},{id:'e9',n:'9 a 11 años'},{id:'e12',n:'12 a 14 años'}];
+var ORDEN_L=['P','T','R','S','C'];
+var SITIO='hostifycol.netlify.app';
+
+/* ---------- los cinco lenguajes, en versión para hijos ---------- */
+var L={
+ P:{n:'Palabras de afirmación',corto:'Palabras',ico:'💬',c:'#e2575f',f:'#fdeeee',
+  lema:'Lo que le dices se le queda. Una frase tuya puede sostener su día entero.',
+  tarjeta:'Una frase sincera le llena el corazón por días.',
+  desc:['Para {n}, el amor se escucha. Un «qué bien lo intentaste», un «te quiero» sin motivo o una nota en la maleta le confirman que es importante para ti. No es vanidad ni hambre de halagos vacíos: es la forma en que su corazón comprueba que le ves.',
+   'Por eso mismo, las palabras le hieren más que a otros niños. Un grito, una etiqueta («eres un desastre») o una comparación con un hermano le duran mucho más de lo que imaginas. Lo que le dices hoy se va convirtiendo, poco a poco, en su voz interior: la que le hablará cuando se equivoque de adulto.',
+   'La clave no es elogiar todo, sino elogiar bien: el esfuerzo, la intención y lo concreto, más que el resultado o el talento. Un elogio específico vale más que diez «muy bien» automáticos.'],
+  senales:['Te muestra lo que hizo y espera tu comentario.','Pregunta «¿te gustó?» o «¿lo hice bien?».','Te dice o te escribe cosas cariñosas.','Se apaga cuando le hablas con dureza.'],
+  llena:['Elogios concretos de su esfuerzo.','Notas escritas: en la lonchera, la almohada o el espejo.','Que hables bien de {n} delante de otras personas.','Un «te quiero» dicho mirándole, sin motivo.','Palabras de ánimo antes de algo difícil.'],
+  vacia:['Los gritos y los insultos, aunque sean «en broma».','Las comparaciones con hermanos, primos o compañeros.','Las etiquetas: «un desastre», «imposible», «una pesadilla».','Que nadie note su esfuerzo.'],
+  trampa:'Un niño con este lenguaje puede volverse dependiente de la aprobación ajena. Por eso elogia el esfuerzo y el carácter más que el resultado, y enséñale a preguntarse «¿y yo qué pienso de lo que hice?».',
+  evita:['Gritar o corregir con insultos y etiquetas.','Corregir en público o delante de sus hermanos.','El sarcasmo: «¡qué bonito lo que hiciste!».','Sacar en cara errores pasados.'],
+  haz:['Habla de la conducta, no de su valor: «eso que hiciste no estuvo bien», nunca «no tienes remedio».','Baja el volumen: un tono firme y tranquilo pesa más que un grito.','Corrige en privado y con pocas palabras.','Cierra siempre con una frase de confianza en lo que puede llegar a hacer.'],
+  reconecta:'«Lo que hiciste no estuvo bien, y yo sé que puedes hacerlo mejor. Lo que siento por ti no cambia.»',
+  edades:{e3:['Nombra lo que hace bien en el momento: «guardaste todos los bloques, ¡gracias!».','Inventa canciones o rimas cariñosas con su nombre.','Un «te quiero» en cada despedida, siempre igual, como un ritual.'],
+   e6:['Notas con dibujos en la lonchera.','Un frasco de «cosas que admiro de ti»: una frase nueva cada día.','Cuéntale a la abuela, delante de {n}, algo bueno que hizo.'],
+   e9:['Elogia su esfuerzo en las tareas, no solo la nota.','Mensajes cortos en papel o en el celular antes de un examen o un partido.','Pídele su opinión y dile qué te pareció valioso de lo que dijo.'],
+   e12:['Elogios en privado: en público puede darle vergüenza.','Un mensaje inesperado: «pensé en ti, cuenta conmigo».','Una carta escrita a mano en su cumpleaños o en un momento clave.']},
+  frases:['«Me encanta cómo lo intentaste, aunque estaba difícil.»','«Vi lo que hiciste por la familia hoy. Gracias.»','«Creo en ti.»','«Eres importante para mí, no por lo que haces, sino por quien eres.»','«Me equivoqué al hablarte así. Perdóname.»']},
+ T:{n:'Tiempo de calidad',corto:'Tiempo',ico:'⏳',c:'#3a6ea5',f:'#eef3f9',
+  lema:'Para {n}, el amor es tu atención completa: sin prisa, sin pantallas, solo para su mundo.',
+  tarjeta:'Su forma de sentir amor es tu atención completa.',
+  desc:['Para {n}, el amor se mide en atención. No le basta con que estés en la casa: necesita sentir que, por un rato, es lo más importante para ti. Que te sientes en el piso a jugar, que le mires mientras habla, que el celular quede lejos.',
+   'Los niños con este lenguaje suelen «portarse mal» justo cuando más necesitan tu presencia: piden atención como pueden. Muchas veces un comportamiento difícil no se resuelve con más castigo, sino con veinte minutos diarios de atención real.',
+   'No necesitas planes caros ni largos. Necesitas ratos frecuentes, predecibles y sin interrupciones. Los momentos de transición, como el carro, la comida y la hora de dormir, son oro: ahí suele abrir su corazón.'],
+  senales:['Te pide que juegues o que mires lo que hace.','Se queja cuando estás con el celular.','Te cuenta lo más importante en los ratos a solas.','Su comportamiento empeora en épocas de mucho trabajo tuyo.'],
+  llena:['Juego uno a uno, a su ritmo.','Salidas de los dos, aunque sean un mandado.','Conversaciones a la hora de dormir.','Que le escuches sin corregir ni dar sermones.','Hacer juntos lo que le apasiona.'],
+  vacia:['Que estés con el celular mientras te habla.','Cancelar el rato prometido.','Escucharle a medias mientras haces otra cosa.','Semanas sin un momento a solas contigo.'],
+  trampa:'Con este lenguaje es fácil confundir estar con estar presente. Llevarle a mil actividades no es tiempo de calidad: lo que le llena es tu atención, no la agenda. Y si tienes varios hijos, cada uno necesita su propio rato a solas contigo.',
+  evita:['Mandarle a su cuarto por largo rato como castigo.','La «ley del hielo»: dejar de hablarle por un enojo.','Quitarle el rato especial contigo como castigo.','Corregir con prisa, mirando el celular.'],
+  haz:['Usa un tiempo fuera acompañado: «nos quedamos aquí juntos hasta que te calmes».','Después del conflicto, busca un rato a solas para conversar lo que pasó.','Mantén el rato especial pase lo que pase: no es un premio, es su alimento.','Corrige mirándole a los ojos, a su altura y sin distracciones.'],
+  reconecta:'«Estoy aquí contigo y no me voy a ningún lado. Cuando te sientas mejor, hablamos.»',
+  edades:{e3:['Diez minutos diarios de juego en el piso, que {n} dirige.','Narra lo que hace mientras juega: le hace sentir visto.','Un ritual fijo de cuento y conversación antes de dormir.'],
+   e6:['Una «cita» semanal de los dos: parque, helado o biblioteca.','Que te enseñe su juego favorito, y jugarlo con ganas.','Cocinar juntos algo sencillo.'],
+   e9:['Caminatas o vueltas en bicicleta de los dos.','Un proyecto compartido: armar algo, una huerta, una colección.','Aprovechar el carro sin pantallas para conversar.'],
+   e12:['Estar disponible a su hora: muchas conversaciones llegan tarde en la noche.','Un plan mensual de los dos, elegido por {n}.','Interésate por su música, sus series o sus juegos, sin juzgar.']},
+  frases:['«Este rato es solo tuyo y mío.»','«Cuéntame más, te estoy escuchando.»','«Guardé el celular porque quiero estar contigo.»','«Me encanta cuando hacemos esto juntos.»','«¿Qué fue lo mejor y lo más difícil de tu día?»']},
+ R:{n:'Regalos',corto:'Regalos',ico:'🎁',c:'#d4932a',f:'#fcf4e4',
+  lema:'No es el precio: es la prueba de que pensaste en {n} cuando no estaban juntos.',
+  tarjeta:'Un detalle pensado le dice: «me acordé de ti».',
+  desc:['Para {n}, el amor se puede tocar. Un detalle, por pequeño que sea, es la prueba visible de que estuvo en tu mente. No tiene que ver con el dinero ni con la cantidad: una piedra bonita, una lámina o su fruta favorita pueden valer más que un juguete caro.',
+   'Suele cuidar sus cosas como tesoros, recordar quién le dio cada una y hacerte regalos a ti: dibujos, manualidades, cosas que encontró. Cuando recibe un detalle, lo que celebra no es el objeto, sino el mensaje: «pensaron en mí».',
+   'Es el lenguaje que más se presta a malentendidos. Llenar a un niño de cosas no le llena de amor, y usar regalos para premiar o para compensar ausencias termina enseñándole a negociar. El detalle tiene que ir con tu presencia y tus palabras, nunca en su lugar.'],
+  senales:['Guarda con cuidado lo que le regalan.','Te hace regalos hechos o encontrados por su cuenta.','Pregunta qué le trajiste cuando vuelves.','Se ilumina con detalles pequeños e inesperados.'],
+  llena:['Detalles pequeños sin motivo.','Algo que mencionó hace días y no olvidaste.','Celebrar sus fechas con algo pensado para su gusto.','Un recuerdo de un paseo o de un momento especial.','Algo hecho a mano por ti.'],
+  vacia:['Que olvides su cumpleaños o una fecha importante.','Que tires o regales sus cosas sin preguntar.','Que te burles de sus «tesoros».','Que no valores lo que te regala.'],
+  trampa:'El riesgo no está en {n}, sino en cómo se use este lenguaje: regalos como soborno («si te portas bien, te compro»), como pago por buenas notas o como reemplazo del tiempo juntos. El detalle debe hablar de atención, no de cantidad.',
+  evita:['Romper, botar o regalar sus cosas como castigo.','Quitarle precisamente los regalos que le diste con cariño.','Usar los regalos como soborno o chantaje.','Burlarte de lo que guarda o colecciona.'],
+  haz:['Usa consecuencias relacionadas con la falta, no con sus objetos especiales.','Si retiras un juguete, que sea por poco tiempo, explicado y sin humillar.','Separa los detalles de la conducta: el cariño nunca se «gana» portándose bien.','Después de corregir, un gesto simbólico (una nota, un dibujo) le confirma que el vínculo sigue intacto.'],
+  reconecta:'«Te hice este dibujo porque, aunque hoy nos enojamos, siempre pienso en ti.»',
+  edades:{e3:['Una caja de tesoros para guardar lo que encuentra.','Detalles mínimos: una calcomanía, una flor del camino.','Marcar los días especiales con un detalle simbólico, siempre el mismo.'],
+   e6:['Una sorpresa en la maleta: una lámina, un dulce, una nota.','Guarden juntos sus dibujos en un álbum.','Recuerdos de cada paseo: un boleto, una piedra, una foto impresa.'],
+   e9:['Algo relacionado con su pasatiempo, aunque sea pequeño.','Un detalle cuando tiene un examen difícil o un partido.','Enséñale a hacer regalos pensados para otras personas.'],
+   e12:['Detalles que muestren que conoces sus gustos de ahora, no los de hace años.','Un objeto con historia: algo tuyo de cuando tenías su edad.','Una experiencia regalada y compartida: un concierto, un partido, una salida.']},
+  frases:['«Vi esto y pensé en ti.»','«Guardé esto porque me recordó lo que me contaste.»','«Gracias por tu regalo, lo voy a guardar siempre.»','«Esto es para que sepas que estuviste en mi mente todo el día.»','«Mi cariño no depende de cómo te portes.»']},
+ S:{n:'Actos de servicio',corto:'Servicio',ico:'🛠️',c:'#2f9e6b',f:'#eaf6f0',
+  lema:'Para {n}, el amor se demuestra haciendo: cuando le ayudas, siente que está en buenas manos.',
+  tarjeta:'Cuando le ayudan, siente que está en buenas manos.',
+  desc:['Para {n}, el amor es un verbo. Que le ayudes con lo que le cuesta, le arregles algo que se dañó o le prepares lo que necesita le dice «te quiero» más fuerte que muchas palabras. Tu ayuda le da seguridad: siente que no le toca enfrentar todo sin ti.',
+   'A veces pide ayuda con cosas que ya sabe hacer. No siempre es pereza ni dependencia: muchas veces está comprobando si sigues ahí. Ayudar de vez en cuando con algo que ya domina, sin sermón, puede llenar su tanque más de lo que imaginas.',
+   'El equilibrio es delicado: servirle no es hacerle todo. El mejor acto de servicio para un niño es enseñarle con paciencia, hombro a hombro, hasta que lo logre por su cuenta.'],
+  senales:['Pide ayuda con cosas que ya sabe hacer.','Se ofrece a ayudarte sin que se lo pidas.','Se pone de buen ánimo cuando le arreglas algo.','Le duele mucho que no cumplas una ayuda prometida.'],
+  llena:['Ayuda con una tarea que se le complica.','Que le arregles lo que se dañó.','Su comida favorita en un día difícil.','Que le enseñes, con paciencia, algo que quiere aprender.','Que aceptes y agradezcas su ayuda.'],
+  vacia:['Promesas de ayuda que no se cumplen.','Ayudar de mala gana o con quejas.','«Hazlo tú, que ya estás grande» cuando de verdad necesita apoyo.','Que rechacen su ayuda por no ser perfecta.'],
+  trampa:'La trampa aquí es la sobreprotección: hacerle todo para demostrarle cariño. Eso le quita autonomía. Ayuda con lo que de verdad le cuesta, enseña lo que puede aprender y deja que te ayude también a ti: su servicio es su forma de amarte.',
+  evita:['Negarle ayuda como castigo: «arréglatelas sin mí».','Ayudarle con rabia o con quejas mientras le corriges.','Romper una promesa de ayuda por un enojo.','Rechazar su intento de reparar lo que hizo.'],
+  haz:['Corrige enseñando: «vamos a ver juntos cómo se arregla esto».','Acompaña la reparación: limpiar juntos, pedir perdón juntos, rehacer juntos.','Cumple lo que prometes, también después de un conflicto.','Agradece cuando intenta enmendar su error, aunque no le quede perfecto.'],
+  reconecta:'«Ya pasó. Ven, lo arreglamos entre los dos.»',
+  edades:{e3:['Ayúdale a vestirse o a comer de vez en cuando, aunque ya pueda.','Arreglen juntos un juguete dañado.','Déjale «ayudarte» en tareas sencillas y agradéceselo.'],
+   e6:['Prepárale la lonchera con algo especial.','Ayúdale a organizar la maleta en la noche.','Enséñale a montar en bicicleta, amarrarse los zapatos o preparar algo sencillo.'],
+   e9:['Acompáñale en la tarea difícil, sin hacérsela.','Arreglen juntos la bicicleta o algo de la casa.','Llévale y recógele en persona cuando sea posible.'],
+   e12:['Ayúdale con un proyecto que le importa: un emprendimiento, un video, una exposición.','Enséñale habilidades de la vida adulta: cocinar, manejar dinero, hacer un trámite.','Pregúntale «¿en qué te puedo ayudar esta semana?», y cúmplelo.']},
+  frases:['«¿En qué te puedo ayudar hoy?»','«Lo hacemos juntos.»','«Gracias por ayudarme, me facilitaste el día.»','«Te enseño, y después lo intentas a tu manera.»','«Cuenta conmigo para esto.»']},
+ C:{n:'Contacto físico',corto:'Contacto',ico:'🫂',c:'#8a5cc2',f:'#f3edfa',
+  lema:'Un abrazo le dice más que mil palabras: tu cercanía es su lugar seguro.',
+  tarjeta:'Un abrazo le dice más que mil palabras.',
+  desc:['Para {n}, el amor se siente en la piel. Un abrazo al llegar, una caricia en la espalda, sentarse muy cerca de ti o un choque de manos le dan una seguridad que las palabras no alcanzan. El contacto calma su cuerpo y le confirma que está a salvo.',
+   'Suele buscar tu regazo, recostarse contra ti, jugar a luchar o pedir cosquillas. En los momentos difíciles, primero necesita un abrazo y después las palabras. Si le hablas desde lejos cuando está en crisis, le cuesta mucho más calmarse.',
+   'Este lenguaje cambia con la edad. Los más pequeños piden brazos y regazo; los más grandes pueden preferir un contacto más discreto: un apretón en el hombro, un choque de puño, sentarse al lado. Respeta su ritmo y su intimidad, sobre todo delante de amigos.'],
+  senales:['Busca tu regazo o se recuesta contra ti.','Saluda y se despide con abrazos.','Se calma más rápido con un abrazo que con palabras.','Busca contacto en el juego: lucha, cosquillas, choques de mano.'],
+  llena:['Abrazos largos al llegar y al despedirse.','Ratos acurrucados viendo algo.','Caricias en la espalda o el pelo antes de dormir.','Juego físico: lucha suave, cosquillas, caballito.','Un abrazo fuerte cuando celebra o cuando llora.'],
+  vacia:['Cualquier forma de castigo físico.','Que le apartes con brusquedad.','Días enteros sin contacto.','Que rechaces su abrazo por un enojo.'],
+  trampa:'Para estos niños, un golpe o un jalón no solo duele: rompe el idioma con que se sienten queridos. Nunca uses el cuerpo para castigar, y respeta siempre su «no»: enseñarle que su cuerpo le pertenece es parte de amarle bien.',
+  evita:['Nalgadas, palmadas, pellizcos o jalones: nunca.','Retirar el contacto como castigo.','Apartarle con brusquedad cuando busca un abrazo.','Corregir a gritos desde lejos.'],
+  haz:['Acércate y corrige a su altura, con una mano en su hombro.','En plena rabieta, quédate cerca: tu calma le presta calma.','Después de corregir, ofrece un abrazo de reconexión, sin obligarle.','Si se pone en riesgo, contén con firmeza y suavidad, nunca con rabia.'],
+  reconecta:'«Ven, dame un abrazo. Lo que pasó no cambia lo mucho que te quiero.»',
+  edades:{e3:['Brazos, regazo y cuento abrazados.','Masajes suaves con crema después del baño.','Juegos de cosquillas y caballito.'],
+   e6:['Un saludo secreto de manos, solo de ustedes.','Un abrazo de «recarga» al salir y al volver del colegio.','Leer juntos en el sofá, muy cerca.'],
+   e9:['Choques de mano y abrazos rápidos, en privado si le da pena.','Juego físico: fútbol, lucha suave, cosquillas.','Rascarle la espalda o un masaje en los hombros antes de dormir.'],
+   e12:['Respeta si en público prefiere menos contacto.','Una mano en el hombro mientras conversan.','Abrazos en casa, sin comentarios ni burlas.']},
+  frases:['«Ven, te debo un abrazo.»','«Estoy aquí, cerquita.»','«¿Quieres un abrazo o prefieres que me quede a tu lado?»','«Tu cuerpo es tuyo: si no quieres un abrazo, está bien.»','«Me encanta cuando te sientas conmigo.»']}
+};
+
+/* Nota por etapa: cómo leer el resultado según la edad. */
+var NOTA_EDAD={
+ e3:'Entre los 3 y los 5 años los niños piden amor en todos los idiomas y su lenguaje principal apenas se está definiendo. Usa este resultado como una pista, no como una etiqueta, y sigue hablando los cinco.',
+ e6:'Entre los 6 y los 8 años el lenguaje principal empieza a verse con más claridad, sobre todo en lo que pide, en lo que reclama y en cómo reacciona cuando le corriges.',
+ e9:'Entre los 9 y los 11 años el lenguaje suele estar bastante definido. Es una gran edad para conversarlo con {n}: pregúntale si se reconoce en el resultado.',
+ e12:'En la adolescencia temprana el lenguaje suele mantenerse, pero cambia el «dialecto»: menos demostraciones en público, más necesidad de respeto, privacidad y conversaciones de igual a igual. Habla su idioma sin avergonzarle.'
+};
+
+/* ---------- parte 1: observaciones (4 por lenguaje) ---------- */
+var OBS=[
+ {l:'C',t:'{n} busca tu regazo, se recuesta contra ti o se sienta muy cerca de ti.'},
+ {l:'P',t:'{n} te muestra lo que hizo y se queda esperando tu comentario.'},
+ {l:'T',t:'{n} te pide compañía: que juegues, que mires lo que hace o que te sientes a su lado.'},
+ {l:'R',t:'{n} guarda con cuidado lo que le regalan y recuerda quién le dio cada cosa.'},
+ {l:'S',t:'{n} te pide ayuda con cosas que ya sabe hacer por su cuenta.'},
+ {l:'P',t:'Un elogio sincero le cambia el ánimo a {n} por el resto del día.'},
+ {l:'R',t:'{n} se ilumina con un detalle pequeño e inesperado: un dulce, una lámina, algo que le guardaste.'},
+ {l:'C',t:'{n} saluda y se despide con abrazos, besos o algún contacto.'},
+ {l:'S',t:'{n} se ofrece a ayudarte en la casa o hace cosas por ti sin que se lo pidas.'},
+ {l:'T',t:'{n} protesta o se apaga cuando estás con el celular mientras te habla.'},
+ {l:'P',t:'{n} te dice o te escribe cosas cariñosas: «te quiero», notas, dibujos con mensajes.'},
+ {l:'S',t:'Cuando le ayudas con algo que le cuesta, {n} se pone de buen ánimo o se tranquiliza.'},
+ {l:'C',t:'{n} se calma más rápido con un abrazo o una caricia que con palabras.'},
+ {l:'T',t:'{n} aprovecha los ratos a solas contigo (el carro, la hora de dormir) para contarte cosas importantes.'},
+ {l:'R',t:'{n} te hace regalos: dibujos, manualidades o cosas que encontró.'},
+ {l:'T',t:'El comportamiento de {n} mejora claramente después de un rato de atención completa contigo.'},
+ {l:'C',t:'{n} busca contacto en el juego: lucha suave, cosquillas, choques de mano, caballito.'},
+ {l:'R',t:'Cuando vuelves de la calle o de un viaje, {n} pregunta si le trajiste algo.'},
+ {l:'P',t:'Las palabras duras o los gritos le afectan a {n} más que a otros niños de su edad.'},
+ {l:'S',t:'{n} se molesta mucho cuando le prometes ayudarle con algo y no lo cumples.'}
+];
+
+/* ---------- parte 2: elección forzada entre dos gestos ---------- */
+var GESTOS={
+ P:['Decirle, con detalle, algo que hizo bien hoy.','Dejarle una nota cariñosa en la maleta o en la almohada.','Contarle a otra persona, delante de {n}, algo bueno de su día.','Decirle «te quiero» mirándole a los ojos, sin motivo.','Animarle con palabras antes de algo que le da miedo.','Agradecerle en voz alta algo que hizo por la familia.'],
+ T:['Media hora de juego solo para {n}, sin celular.','Una salida de los dos: un helado, una caminata, un mandado juntos.','Escuchar con calma lo que quiere contarte, sin interrumpir ni corregir.','Leer o ver juntos algo que a {n} le gusta.','Quedarte un rato a su lado a la hora de dormir, conversando.','Hacer juntos su actividad favorita, aunque a ti no te encante.'],
+ R:['Traerle un detalle pequeño que muestre que pensaste en su gusto.','Sorprenderle con su comida o su antojo favorito.','Guardarle algo especial: una lámina, una piedra bonita, una postal.','Regalarle algo que mencionó hace días y creyó que habías olvidado.','Prepararle una sorpresa sencilla para celebrar un logro.','Darle algo hecho a mano por ti.'],
+ S:['Ayudarle con una tarea que se le está complicando.','Arreglarle algo que se le dañó: un juguete, la bicicleta, un aparato.','Prepararle su desayuno favorito en un día difícil.','Ayudarle a organizar su cuarto o su maleta cuando está en aprietos.','Llevarle y recogerle en persona donde necesita ir.','Enseñarle paso a paso algo que quiere aprender a hacer.'],
+ C:['Un abrazo largo al llegar a casa.','Un rato acurrucados viendo una película.','Una caricia en la espalda o en el pelo antes de dormir.','Chocar las manos, hacer cosquillas o jugar a luchar suave.','Tomarle de la mano o pasarle el brazo por los hombros mientras caminan.','Un abrazo fuerte cuando celebra algo o cuando está triste.']
+};
+/* Las 10 combinaciones más 5 repetidas: cada lenguaje aparece 6 veces. */
+var COMBOS=['PT','RS','CT','SP','RC','TS','PR','CS','TR','PC','ST','RP','SC','TR','CP'];
+var PARES=(function(){
+  var usado={P:0,T:0,R:0,S:0,C:0};
+  return COMBOS.map(function(c){var a=c[0],b=c[1];return [{l:a,t:GESTOS[a][usado[a]++]},{l:b,t:GESTOS[b][usado[b]++]}]});
+})();
+
+/* ---------- parte 3: situaciones reales (una opción por lenguaje) ---------- */
+var SIT=[
+ {t:'Después de un día difícil en el colegio, ¿qué le ayuda más a {n} a recuperarse?',o:{
+  P:'Que le digas que confías en su capacidad y que mañana será otro día.',T:'Que te sientes a escucharle sin prisa.',R:'Un detalle pequeño: su merienda favorita, una sorpresa sencilla.',S:'Que le ayudes a resolver lo que salió mal: la tarea, el problema, lo pendiente.',C:'Un abrazo largo, sin muchas palabras.'}},
+ {t:'Si pasaras una semana de viaje, ¿qué le haría más falta a {n}?',o:{
+  P:'Tus palabras: el «te quiero» y los ánimos de cada día.',T:'Los ratos de juego o de conversación contigo.',R:'Esperaría con ilusión lo que le traerías al volver.',S:'Que le ayudes con sus cosas: las tareas, el desayuno, llevarle y recogerle.',C:'Tus abrazos y el contacto de todos los días.'}},
+ {t:'Cuando le corriges, ¿qué es lo que más le duele a {n}?',o:{
+  P:'Las palabras duras o el tono con que se lo dijiste.',T:'Que te alejes o le mandes a otro lado, lejos de ti.',R:'Que le quiten o le dañen algo que valora.',S:'Que le digas que se las arregle sin tu ayuda.',C:'Que no le abraces o le apartes cuando busca contacto.'}},
+ {t:'¿Qué te reclama {n} con más frecuencia?',o:{
+  P:'«Nunca me dices nada bueno» o «¿no te gustó?».',T:'«Nunca juegas conmigo» o «siempre estás con el celular».',R:'«No me trajiste nada» o «se te olvidó».',S:'«No me ayudas» o «me dijiste que lo ibas a hacer».',C:'«No me has abrazado» o te busca para que le cargues o le acaricies.'}},
+ {t:'Cuando {n} quiere mostrarte cariño, lo más común es que…',o:{
+  P:'Te diga cosas bonitas o te escriba una nota.',T:'Te invite a hacer algo juntos.',R:'Te regale algo que hizo o encontró.',S:'Te ayude con algo sin que se lo pidas.',C:'Te abrace, se te suba encima o se recueste contra ti.'}}
+];
+var ORDEN_SIT=[['T','C','P','R','S'],['S','P','C','T','R'],['C','R','T','S','P'],['R','S','P','C','T'],['P','T','S','R','C']];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',edad:''};
+var R={},paso=0,N1=OBS.length,N2=PARES.length,N3=SIT.length,TOTAL=N1+N2+N3;
+var CLAVE='hostify_amor_hijo_v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function nom(){return persona.nombre||'tu hijo o hija'}
+function t(s){return String(s).replace(/\{n\}/g,nom())}
+function pintarChips(){
+  $('edades').innerHTML=EDADES.map(function(e){return '<button type="button" class="chip'+(persona.edad===e.id?' on':'')+'" onclick="eda(\''+e.id+'\')">'+e.n+'</button>'}).join('');
+}
+function eda(id){persona.edad=id;pintarChips()}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=g.paso||0;return g}}catch(e){}return null}
+
+function empezar(){
+  var n=$('nombre').value.trim().split(/\s+/)[0]||'';
+  persona.nombre=n?n.charAt(0).toUpperCase()+n.slice(1):'';
+  if(!persona.nombre){$('avisoIntro').textContent='Escribe el nombre de tu hijo o hija. Solo se usa en esta pantalla.';return}
+  if(!persona.edad){$('avisoIntro').textContent='Elige la edad.';return}
+  $('avisoIntro').textContent='';$('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'o'+p:(p<N1+N2?'p'+(p-N1):'s'+(p-N1-N2))}
+
+function pintar(){
+  var k=claveDe(paso);
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver el resultado →':'Siguiente →';
+  var h='';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Lo que ves en su día a día';
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Piensa en lo que has visto en los últimos meses, no en lo que te gustaría que pasara.</p>':'')+'<div class="preg">'+esc(t(OBS[paso].t))+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else if(paso<N1+N2){
+    $('parte').textContent='Parte 2 · Lo que más le llena';
+    var par=PARES[paso-N1];
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Si las dos opciones le gustarían, elige la que le haría brillar más los ojos, o la que más extrañaría si faltara.</p>':'')+
+      '<div class="preg">Si hoy solo pudieras darle uno de estos dos gestos, ¿cuál le llenaría más a '+esc(nom())+'?</div><div class="par">'+
+      par.map(function(o,i){return (i===1?'<div class="o">o</div>':'')+'<button type="button" class="'+(R[k]===o.l?'on':'')+'" onclick="elegir(\''+k+'\',\''+o.l+'\')"><span>'+esc(t(o.t))+'</span></button>'}).join('')+'</div>';
+  }else{
+    $('parte').textContent='Parte 3 · Situaciones reales';
+    var i3=paso-N1-N2,s=SIT[i3];
+    h=(i3===0?'<p class="suave" style="margin-bottom:.8rem">Elige la opción que más se parece a lo que pasa en tu casa. Si dudas, piensa en lo más frecuente.</p>':'')+
+      '<div class="preg">'+esc(t(s.t))+'</div><div class="opciones">'+
+      ORDEN_SIT[i3].map(function(l){return '<button type="button" class="'+(R[k]===l?'on':'')+'" onclick="elegir(\''+k+'\',\''+l+'\')">'+esc(t(s.o[l]))+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function calcular(){
+  var obs={},par={},sit={};ORDEN_L.forEach(function(l){obs[l]=0;par[l]=0;sit[l]=0});
+  OBS.forEach(function(it,j){obs[it.l]+=R['o'+j]||3});
+  for(var i=0;i<N2;i++){var a=R['p'+i];if(a&&par[a]!=null)par[a]++}
+  for(var j=0;j<N3;j++){var s=R['s'+j];if(s&&sit[s]!=null)sit[s]++}
+  var pObs={},pPar={},pSit={},pct={};
+  ORDEN_L.forEach(function(l){
+    pObs[l]=Math.round((obs[l]-4)/16*100);pPar[l]=Math.round(par[l]/6*100);pSit[l]=Math.round(sit[l]/5*100);
+    pct[l]=Math.round(pObs[l]*.45+pPar[l]*.40+pSit[l]*.15);
+  });
+  var orden=ORDEN_L.slice().sort(function(a,b){return pct[b]-pct[a]||pPar[b]-pPar[a]||pObs[b]-pObs[a]});
+  var topObs=ORDEN_L.slice().sort(function(a,b){return pObs[b]-pObs[a]||pct[b]-pct[a]})[0];
+  var topPar=ORDEN_L.slice().sort(function(a,b){return pPar[b]-pPar[a]||pct[b]-pct[a]})[0];
+  var rango=pct[orden[0]]-pct[orden[4]];
+  return {pct:pct,pObs:pObs,pPar:pPar,pSit:pSit,par:par,sit:sit,orden:orden,primario:orden[0],secundario:orden[1],
+    bilingue:pct[orden[0]]-pct[orden[1]]<=6,plano:rango<15,topObs:topObs,topPar:topPar,
+    duele:R.s2||orden[0],expresa:R.s4||orden[0]};
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function terminar(){
+  var c=calcular(),p=L[c.primario],s=L[c.secundario],edadId=persona.edad||'e6';
+  var edadN=(EDADES.filter(function(e){return e.id===edadId})[0]||{}).n||'';
+  var n=esc(nom()),h='';
+
+  h+='<div class="res-hero"><div class="ceja">El lenguaje del amor de '+n+'</div><h2>'+p.ico+' '+p.n+'</h2>'+
+     '<p class="lema">'+esc(t(p.lema))+'</p>'+
+     '<p style="color:#bfaeb9;font-size:.9rem;margin-top:.8rem;position:relative;z-index:1">'+(c.bilingue?'Lenguaje doble: '+s.n.toLowerCase()+' está casi empatado.':'Segundo lenguaje: '+s.n.toLowerCase()+'.')+'</p></div>';
+
+  // mapa
+  h+='<div class="card"><div class="ceja">Su mapa</div><h2>Cómo recibe amor '+n+'</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Combina lo que ves en su día a día, los gestos que elegiste y las situaciones reales.</p>';
+  c.orden.forEach(function(l,i){var x=L[l];
+    h+='<div class="dim"><div class="cab"><b>'+x.ico+' '+x.n+(i===0?'<span class="tag t-f">Principal</span>':(i===1?'<span class="tag t-d">Secundario</span>':''))+'</b><span>'+c.pct[l]+'</span></div><div class="riel"><span style="width:'+Math.max(3,c.pct[l])+'%;background:'+x.c+'"></span></div></div>'});
+  if(c.plano)h+='<p class="suave">Los cinco lenguajes quedaron cerca. Puede ser que '+n+' reciba amor de muchas formas por igual, o que su lenguaje aún se esté definiendo. En ese caso, lo más útil es mirar qué reclama y qué le duele (más abajo).</p>';
+  h+='<div class="edad"><b>A su edad ('+esc(edadN)+')</b><p style="margin-top:.3rem">'+esc(t(NOTA_EDAD[edadId]))+'</p></div></div>';
+
+  // lectura amplia
+  h+='<div class="card"><div class="ceja">Su lenguaje principal</div><div class="idioma"><div class="ico" style="background:'+p.f+'">'+p.ico+'</div><h2 style="margin:0">'+p.n+'</h2></div>'+
+     p.desc.map(function(x){return '<p>'+esc(t(x))+'</p>'}).join('')+
+     '<h3>Cómo lo pide sin decirlo</h3><ul class="lista">'+p.senales.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul>'+
+     '<div class="grid2" style="margin-top:.4rem"><div><h3>Lo que le llena</h3><ul class="lista">'+p.llena.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div>'+
+     '<div><h3>Lo que le vacía</h3><ul class="lista">'+p.vacia.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div></div>'+
+     '<h3>Un cuidado</h3><p>'+esc(t(p.trampa))+'</p></div>';
+
+  // secundario
+  h+='<div class="card"><div class="ceja">Su segundo lenguaje</div><div class="idioma"><div class="ico" style="background:'+s.f+'">'+s.ico+'</div><h2 style="margin:0">'+s.n+'</h2></div>'+
+     '<p>'+esc(t(s.lema))+'</p><p class="suave">'+(c.bilingue?'Está casi a la par del principal: puedes llegarle por cualquiera de los dos, y combinarlos multiplica el efecto.':'No es el que más le llena, pero suma mucho. Combinado con '+p.n.toLowerCase()+', el mensaje le llega completo.')+'</p>'+
+     '<h3>Lo que también le llena</h3><ul class="lista">'+s.llena.slice(0,3).map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul>'+
+     '<div class="patron"><b>Un gesto que habla sus dos idiomas</b>'+esc(combinado(c.primario,c.secundario))+'</div></div>';
+
+  // contraste
+  var mismo=c.topObs===c.topPar,ex=L[c.expresa];
+  h+='<div class="card"><div class="ceja">Tres fuentes</div><h2>'+(mismo?'Lo que ves y lo que le llena coinciden':'Lo que ves y lo que le llena apuntan a lugares distintos')+'</h2>'+
+     '<div class="contraste"><div><small>Lo que hace a diario</small><strong>'+L[c.topObs].ico+' '+L[c.topObs].corto+'</strong></div><div><small>Los gestos que elegiste</small><strong>'+L[c.topPar].ico+' '+L[c.topPar].corto+'</strong></div></div>'+
+     (mismo?'<p>Lo que observas en su rutina y los gestos que, según tú, más le llenarían apuntan a lo mismo. Su lenguaje principal está muy claro.</p>'
+       :'<p>En su día a día destaca <b>'+L[c.topObs].n.toLowerCase()+'</b>, pero cuando eliges entre dos gestos te inclinas por <b>'+L[c.topPar].n.toLowerCase()+'</b>. Pasa con frecuencia: a veces elegimos lo que a nosotros nos sale natural dar. Durante unas semanas, prueba los dos y observa con cuál se le iluminan los ojos.</p>')+
+     '<h3>Cómo da cariño '+n+'</h3><p>Cuando quiere mostrarte amor, lo hace con <b>'+ex.n.toLowerCase()+'</b>. '+(c.expresa===c.primario?'Coincide con su lenguaje principal: los niños suelen dar amor en el idioma en que lo necesitan.':'Es distinto de su lenguaje principal. Recíbelo con gratitud, pero no te confundas: lo que más le llena es '+p.n.toLowerCase()+'.')+'</p></div>';
+
+  // corregir y disciplinar
+  var du=L[c.duele];
+  h+='<div class="card"><div class="ceja">Corregir sin herir</div><h2>Cómo poner límites sin dañar su lenguaje</h2>'+
+     '<p>Corregir es parte de amar. Pero cuando la corrección ataca justo el idioma en que '+n+' recibe amor, no le llega como un límite: le llega como un rechazo. Los límites firmes funcionan mejor cuando el tanque está lleno, y siempre deben terminar en reconexión.</p>'+
+     '<div class="no-si"><div class="no"><h3>Evita</h3><ul class="lista">'+p.evita.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div>'+
+     '<div class="si"><h3>Mejor así</h3><ul class="lista">'+p.haz.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul></div></div>'+
+     '<h3>Para reconectar después</h3><div class="frase">'+esc(p.reconecta)+'</div>'+
+     '<h3>Su punto sensible</h3>'+
+     (c.duele===c.primario?'<p>Cuando le corriges, lo que más le duele es <b>'+du.n.toLowerCase()+'</b>: su mismo lenguaje principal. Esto confirma el resultado y te dice dónde cuidar más las formas.</p>'
+       :'<p>Cuando le corriges, lo que más le duele es <b>'+du.n.toLowerCase()+'</b>. No es su lenguaje principal, pero es una zona sensible: cuídala también.</p><ul class="lista">'+du.evita.slice(0,2).map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul>')+
+     '<h3>Cuatro principios para cualquier lenguaje</h3><ul class="lista">'+
+     '<li><b>Primero conecta, después corrige.</b> Un niño con el tanque vacío escucha poco y se defiende mucho.</li>'+
+     '<li><b>Corrige la conducta, no su valor.</b> «Eso no se hace» y no «eres…».</li>'+
+     '<li><b>Consecuencias relacionadas y proporcionadas.</b> Si rayó la pared, la limpia contigo; no se queda sin cumpleaños.</li>'+
+     '<li><b>Nunca castigo físico ni humillación.</b> Enseñan miedo, no criterio.</li></ul></div>';
+
+  // ideas por edad
+  h+='<div class="card"><div class="ceja">Ideas para su edad · '+esc(edadN)+'</div><h2>Cómo llenar su tanque esta semana</h2>'+
+     '<h3>'+p.ico+' En su lenguaje principal</h3>'+p.edades[edadId].map(function(x){return '<div class="idea"><i>♥</i><span>'+esc(t(x))+'</span></div>'}).join('')+
+     '<h3>'+s.ico+' En su segundo lenguaje</h3>'+s.edades[edadId].slice(0,2).map(function(x){return '<div class="idea"><i>♥</i><span>'+esc(t(x))+'</span></div>'}).join('')+'</div>';
+
+  // frases
+  h+='<div class="card"><div class="ceja">Frases para usar</div><h2>Palabras que le llegan</h2><p class="suave">Dilas con tus palabras y en tu tono. Lo que importa es que sean verdad.</p>'+
+     p.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+     '<h3>De su segundo lenguaje</h3>'+s.frases.slice(0,2).map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+'</div>';
+
+  // 21 días
+  var dias=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  function semana(ti,sub,r){return '<div class="semana"><h3>'+ti+'</h3><p class="suave">'+sub+'</p>'+r.map(function(x,i){return '<div class="dia"><b>'+dias[i]+'</b><span>'+esc(t(x))+'</span></div>'}).join('')+'</div>'}
+  var s1=p.edades[edadId].concat(['Dile: '+p.frases[0],'Dile: '+p.frases[2],'Fíjate qué gesto de esta semana recibió mejor y repítelo.','Escribe tres momentos en que viste a {n} con el tanque lleno.']);
+  var s2=['La próxima vez que debas corregir: '+lower1(p.haz[0]),'Hoy, ojo con esto: '+lower1(p.evita[0]),'Después de cualquier roce, reconecta: '+p.reconecta,lower1(p.haz[2]).replace(/^./,function(m){return m.toUpperCase()}),s.edades[edadId][0],s.edades[edadId][1],'Revisa: ¿qué castigo o reacción tuya le está hiriendo su lenguaje? Cámbialo por uno de «mejor así».'];
+  var s3=ORDEN_L.map(function(l){return L[l].ico+' '+L[l].corto+': '+L[l].edades[edadId][0]}).concat(['Pregúntale: «¿Cuándo sientes que te quiero más?».','Celebren juntos lo que cambió en estas tres semanas.']);
+  h+='<div class="card"><div class="ceja">Plan de 21 días</div><h2>Para llenar el tanque de '+n+'</h2>'+
+     semana('Semana 1 · Hablar su idioma','Un gesto diario en su lenguaje principal.',s1)+
+     semana('Semana 2 · Corregir sin herir','Límites firmes que no ataquen su lenguaje, y su segundo idioma.',s2)+
+     semana('Semana 3 · Los cinco idiomas','Un lenguaje por día: todos los niños necesitan los cinco.',s3)+'</div>';
+
+  // y tú
+  h+='<div class="card"><div class="ceja">Y tú, ¿en qué idioma amas?</div><h2>Damos amor en el idioma que nos sale natural</h2><p>Casi todos los papás y mamás aman a sus hijos en su propio lenguaje, no en el de sus hijos. Si el tuyo es distinto del de '+n+', tu cariño puede no llegarle con toda su fuerza aunque sea enorme. Conocer tu lenguaje te ayuda a ver la diferencia.</p>'+
+     '<div class="btns no-imprimir"><a class="btn sec" style="text-decoration:none" href="/tests/lenguajes-amor" target="_top">Haz «Los 5 lenguajes del amor» →</a><a class="btn sec" style="text-decoration:none" href="/tests/estilo-crianza" target="_top">Haz «Tu estilo de crianza» →</a></div></div>';
+
+  // libros
+  var libros=[{t:'Los 5 lenguajes del amor de los niños',a:'Gary Chapman y Ross Campbell',d:'El libro base de este test: cómo descubrir el lenguaje de cada hijo y usarlo también para disciplinar.'},
+   {t:'Disciplina sin lágrimas',a:'Daniel J. Siegel y Tina Payne Bryson',d:'Cómo poner límites conectando primero, con lo que hoy se sabe del cerebro infantil.'},
+   {t:'Cómo hablar para que sus hijos le escuchen y cómo escuchar para que sus hijos le hablen',a:'Adele Faber y Elaine Mazlish',d:'Frases y herramientas concretas para corregir y conversar sin herir.'},
+   {t:'Disciplina positiva',a:'Jane Nelsen',d:'Firmeza y amabilidad a la vez: consecuencias relacionadas, respetuosas y razonables.'}];
+  if(edadId==='e12'||edadId==='e9')libros.splice(1,0,{t:'Los 5 lenguajes del amor de los jóvenes',a:'Gary Chapman',d:'Cómo cambia el lenguaje del amor en la adolescencia y cómo hablarlo sin invadir.'});
+  h+='<div class="card"><div class="ceja">Para seguir aprendiendo</div><h2>Biblioteca recomendada</h2>'+libros.map(function(l){return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Que tu amor le llegue</h2><p>No se trata de dejar de hablar los otros idiomas: '+n+' necesita los cinco. Se trata de saber cuál le llena más rápido, para usarlo a diario y, sobre todo, para no atacarlo cuando corriges. Un hijo que se sabe amado acepta mejor los límites.</p>'+
+     '<p class="suave">Si notas tristeza persistente, aislamiento, cambios fuertes de conducta o dificultades que no ceden, consulta con un profesional. Este test orienta, no diagnostica.</p></div>';
+
+  // compartir
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte el resultado</div><div class="compartir"><img id="tarjeta" alt="Resultado para compartir en Instagram">'+
+     '<div><h2>Su historia para Instagram</h2><p>Lista para subir, sin el nombre de '+n+': su lenguaje del amor y cómo se reparten los cinco. Ideal para que otros papás y mamás descubran el de sus hijos.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+}
+function lower1(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+
+/* Un gesto que combina los dos lenguajes principales. */
+var COMBINA={
+ PT:'Un rato a solas en el que le dices, mirándole, lo que admiras de su semana.',
+ PR:'Un detalle pequeño acompañado de una nota escrita a mano.',
+ PS:'Ayudarle con algo que le cuesta y, al terminar, decirle qué valoras de su esfuerzo.',
+ PC:'Un abrazo largo seguido de un «estoy feliz de que seas mi familia».',
+ TR:'Una salida de los dos que termine con un recuerdo: un boleto, una foto, una piedra.',
+ TS:'Hacer juntos su proyecto o su tarea difícil, sin prisa y sin celular.',
+ TC:'Un rato acurrucados conversando o leyendo antes de dormir.',
+ RS:'Arreglarle algo suyo y devolvérselo con una sorpresa pequeña.',
+ RC:'Entregarle un detalle con un abrazo, nunca de pasada.',
+ SC:'Ayudarle con lo pendiente y después sentarse juntos, muy cerca, a descansar.'
+};
+function combinado(a,b){return COMBINA[a+b]||COMBINA[b+a]||''}
+
+/* ---------- imagen para Instagram: sin el nombre del niño ---------- */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',S='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,fam){x.font=(peso||400)+' '+px+'px '+(fam||F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,p=L[c.primario];
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#140a13');g.addColorStop(.55,'#2a1226');g.addColorStop(1,'#5a1f3d');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,620);r.addColorStop(0,'rgba(226,87,95,.55)');r.addColorStop(1,'rgba(226,87,95,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+  x.fillStyle='#e2575f';x.beginPath();x.arc(M+11,229,11,0,Math.PI*2);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#d9cbd5';x.fillText('HOSTIFY TESTS',M+42,240);
+  var y=380;fuente(38,800);espacio(6);x.fillStyle='#ff9a8f';
+  x.fillText('ASÍ SE LLENA SU CORAZÓN',M,y);
+  espacio(-1);var tm=124;fuente(tm,700,S);var ls=lineas(p.n,ancho);
+  while((ls.length>2||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,700,S);ls=lineas(p.n,ancho)}
+  x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+  espacio(0);fuente(44,400);x.fillStyle='#e6d9e1';y+=30;
+  lineas(p.tarjeta,ancho).slice(0,2).forEach(function(l){y+=62;x.fillText(l,M,y)});
+  y+=60;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=90;fuente(34,800);espacio(6);x.fillStyle='#ff9a8f';x.fillText('SUS CINCO LENGUAJES',M,y);espacio(0);
+  c.orden.forEach(function(l,i){var v=c.pct[l];y+=70;
+    fuente(i===0?44:40,i===0?700:500);x.fillStyle=i===0?'#fff':'#d9cbd5';x.fillText(L[l].ico+'  '+L[l].corto,M,y);
+    y+=24;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+    x.fillStyle=L[l].c;redondo(M,y,Math.max(20,ancho*v/100),16,8);x.fill()});
+  var by=Math.min(H-400,y+80);x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,170,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Y el lenguaje de tus hijos?',M+48,by+74);
+  fuente(36,600);x.fillStyle='#ff9a8f';x.fillText('Descúbrelo en '+SITIO,M+48,by+128);
+  return cv;
+}
+function nombreArchivo(){return 'lenguaje-del-amor-de-mi-hijo.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Descubrí en qué idioma recibe amor mi hijo o hija. ¿Y los tuyos? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',edad:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>

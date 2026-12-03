@@ -26,6 +26,9 @@ export default function BannerBlackFriday() {
   const precio = precioPase()
   const ahorro = Math.round((1 - precio / normal) * 100)
   const t = falta ?? 0
+  // Hasta el día anterior al cierre dice «extendido hasta el sábado»; el último día, «último día».
+  const cierre = new Date(FIN_PASE).toLocaleDateString('es-CO', { weekday: 'long', timeZone: 'America/Bogota' })
+  const aviso = falta !== null && falta < 86400000 ? 'Último día' : `Extendido hasta el ${cierre}`
   const partes = [
     { n: Math.floor(t / 86400000), l: 'días' },
     { n: Math.floor((t % 86400000) / 3600000), l: 'horas' },
@@ -43,7 +46,7 @@ export default function BannerBlackFriday() {
       <div className="container-x relative pb-10 pt-12 text-center sm:pt-16">
         <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] ring-1 ring-white/15">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
-          Solo hoy y mañana
+          {aviso}
         </p>
         <h2 className="mx-auto mt-5 max-w-5xl text-white" style={{ fontFamily: 'var(--font-anton), Impact, sans-serif' }}>
           <span className="block text-6xl leading-[0.95] tracking-wide sm:text-8xl lg:text-[8.5rem]">BLACK FRIDAY</span>

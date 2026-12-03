@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu inteligencia emocional · Hostify Tests</title>
+<style>
+:root{--tinta:#15121f;--suave:#64606f;--tenue:#878393;--marca:#6A4BC4;--marca2:#47308F;--marcasuave:#EFEBFA;--acento:#F4A36C;--acentosuave:#FDF1E8;
+ --fondo:#f6f5f9;--linea:#e7e4ef;--blanco:#fff;--verde:#2f9e6b;--verdesuave:#eaf6f0;--ambar:#b47a0e;--ambarsuave:#fcf4e4;
+ --rojo:#d6402b;--rojosuave:#fdece8;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hero{background:linear-gradient(135deg,#120d20 0%,#22183d 55%,#3a2768 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 2rem}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#cfc8e2;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--acento);border-radius:2px;display:inline-block}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,6.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{color:var(--acento)}
+.hero p{color:#cfc8e2;max-width:590px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.3rem;line-height:1.1}
+.stats span{font-size:.8rem;color:#a9a1c4}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:1.5rem 1.4rem;margin-bottom:1rem}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marca);font-weight:700;margin-bottom:.4rem}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin-bottom:.6rem;color:var(--marca2)}
+h3{font-size:1.05rem;margin:1.1rem 0 .4rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:14px;font:inherit;background:#fcfbfe}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);background:#fcfbfe;border-radius:999px;padding:.5rem 1rem;font-size:.92rem}
+.chip.on{background:var(--marca2);color:#fff;border-color:var(--marca2)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.osc{background:var(--marca2)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:var(--marca);width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-size:1.16rem;font-weight:600;line-height:1.4;margin:.2rem 0 1.2rem}
+.ctx{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--acentosuave);color:#a35a26;border-radius:99px;padding:.15rem .6rem;margin-bottom:.5rem}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.escala button{border:1px solid var(--linea);background:#fcfbfe;border-radius:14px;padding:.75rem .2rem;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.escala button b{display:block;font-size:1.15rem;color:var(--tinta)}
+.escala button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.escala button.on b{color:#fff}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfbfe;border-radius:16px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--marca2);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.9}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#120d20 0%,#2a1d4c 100%);color:#fff;border-radius:26px;padding:1.8rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.res-hero:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--marca);opacity:.6;filter:blur(50px)}
+.res-hero .ceja{color:var(--acento);position:relative;z-index:1}
+.res-hero h2{font-size:clamp(1.9rem,6vw,2.5rem);margin-bottom:.3rem;color:#fff;position:relative;z-index:1}
+.res-hero .lema{color:#ddd7ee;font-size:1.05rem;max-width:560px;position:relative;z-index:1}
+.indice{display:flex;align-items:baseline;gap:.4rem;margin-top:1rem;position:relative;z-index:1}
+.indice b{font-size:2.4rem;line-height:1;color:var(--acento)}
+.indice span{color:#a9a1c4;font-size:.9rem}
+.escalera{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-top:1rem;position:relative;z-index:1}
+.escalera div{border-radius:10px;padding:.45rem .3rem;font-size:.7rem;line-height:1.2;text-align:center;background:rgba(255,255,255,.08);color:#a9a1c4}
+.escalera div.on{background:var(--acento);color:#2a1d4c;font-weight:700}
+.cita{border-left:3px solid var(--acento);padding:.4rem 0 .4rem 1rem;margin:1rem 0;font-style:italic;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lista{padding-left:1.1rem}
+.lista li{margin-bottom:.4rem}
+.dim{margin-bottom:1.2rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.dim p{font-size:.9rem;color:var(--suave);margin-top:.35rem}
+.riel{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-left:.3rem;vertical-align:middle}
+.t-f{background:var(--verdesuave);color:var(--verde)}
+.t-d{background:var(--ambarsuave);color:var(--ambar)}
+.t-p{background:var(--rojosuave);color:var(--rojo)}
+.patron{background:var(--marcasuave);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;color:var(--marca2)}
+.fuerte{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px dashed var(--linea)}
+.fuerte:last-child{border-bottom:0}
+.fuerte i{font-style:normal;font-size:1.3rem;line-height:1.3}
+.guia{border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.1rem;margin-top:1rem}
+.guia h3{margin-top:0}
+.guia .sub{margin-top:1.1rem}
+.frase{background:var(--fondo);border-radius:12px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.momento{border:1px solid var(--linea);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.momento h3{margin:0 0 .3rem;font-size:1rem;color:var(--marca2)}
+.momento small{display:block;color:var(--tenue);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.5rem}
+.libro{display:flex;gap:.8rem;align-items:flex-start;background:var(--marcasuave);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+.libro i{font-style:normal;font-size:1.3rem;line-height:1.2}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--marca);font-size:.85rem;padding-top:.1rem}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.contraste div{background:var(--fondo);border-radius:16px;padding:1rem}
+.contraste small{display:block;color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.contraste strong{font-size:1.15rem}
+.dos{margin:.9rem 0}
+.dos .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.92rem;margin-bottom:.3rem}
+.dos .riel{height:7px;margin-top:.25rem}
+.dos small{display:flex;justify-content:space-between;color:var(--tenue);font-size:.76rem;margin-top:.15rem}
+.caja{background:var(--fondo);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.nota{background:var(--acentosuave);border-radius:16px;padding:1rem 1.1rem;margin-top:1rem;font-size:.93rem}
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+@media(max-width:600px){.compartir{grid-template-columns:1fr}.compartir img{max-width:280px;margin:0 auto}}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}.escalera div{font-size:.6rem}}
+@media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia,.momento{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Autoconocimiento</div>
+    <h1>Tu inteligencia <em>emocional</em></h1>
+    <p>Cómo reconoces lo que sientes, qué haces con eso y cómo te conectas con las demás personas. Descubre tus fortalezas emocionales, qué te desestabiliza y cómo responder mejor en el trabajo, en pareja y en familia.</p>
+    <div class="stats">
+      <div><b>45</b><span>preguntas</span></div>
+      <div><b>10–13 min</b><span>de respuesta</span></div>
+      <div><b>5</b><span>componentes</span></div>
+      <div><b>21 días</b><span>de plan personal</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>Sentir no es el problema. Lo que haces con lo que sientes, sí.</h2>
+    <p>Todas las personas sienten rabia, miedo, tristeza o frustración. La diferencia está en qué tan rápido te das cuenta, si la emoción decide por ti o tú decides qué hacer con ella, y qué tanto logras leer y acompañar lo que sienten quienes te rodean. Eso es la inteligencia emocional, y a diferencia de otras capacidades, se entrena toda la vida.</p>
+    <p>Este test tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>35 afirmaciones</b> sobre cómo eres en tu día a día.</li>
+      <li><b>10 situaciones reales</b> del trabajo, la pareja y la familia, en las que eliges lo que de verdad harías.</li>
+    </ul>
+    <p>Al final vas a ver las dos fuentes lado a lado: <b>cómo te describes</b> y <b>cómo respondes cuando la situación aprieta</b>. Ahí suele estar lo más revelador.</p>
+    <p class="suave">Se basa en el modelo de inteligencia emocional que Daniel Goleman popularizó a partir del trabajo de Peter Salovey y John Mayer: autoconciencia, autorregulación, motivación, empatía y habilidades sociales. Todas las preguntas y la interpretación son propias de Hostify. Es una herramienta de autoconocimiento, no una evaluación clínica ni psicológica.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que te llamemos" autocomplete="given-name">
+    </div>
+    <div class="campo">
+      <span class="lab">¿Dónde quieres manejar mejor tus emociones?</span>
+      <div class="chips" id="ambitos"></div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Responde pensando en las <b>últimas semanas</b>, no en tu mejor día ni en el peor.</p>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve.</p>
+    <div class="aviso" id="avisoIntro"></div>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte"></span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Basado en el modelo de inteligencia emocional de Daniel Goleman (a partir de Salovey y Mayer). Preguntas e interpretación propias de Hostify. Herramienta de autoconocimiento, no una evaluación clínica.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU INTELIGENCIA EMOCIONAL · Hostify Tests
+   Modelo de Goleman: autoconciencia, autorregulación, motivación,
+   empatía y habilidades sociales.
+   Dos fuentes que se contrastan:
+   1) 35 afirmaciones 1–5 (7 por componente; 3 de cada uno se puntúan al
+      revés para cortar la tendencia a responder todo «de acuerdo»).
+   2) 10 situaciones (2 por componente) de trabajo, pareja y familia, con 4
+      opciones de distinta calidad emocional, de 0 a 3 puntos.
+   Puntaje de cada componente: 70 % afirmaciones + 30 % situaciones.
+   El índice global (0–100) es el promedio de los 5 y define el nivel.
+   Ningún ítem viene de cuestionarios comerciales (ESCI, MSCEIT, EQ-i…).
+   Lenguaje neutro en género: no hay marcas de o/a.
+   ===================================================================== */
+
+var ESCALA=[null,'Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+var AMBITOS=[{id:'trabajo',n:'Trabajo'},{id:'pareja',n:'Pareja'},{id:'familia',n:'Familia'},{id:'social',n:'Amistades y vida social'}];
+var SITIO='hostifycol.netlify.app';
+var ORDEN_DIM=['auto','regu','moti','empa','soci'];
+
+/* ---------- libros (todos reales) ---------- */
+var LIBROS={
+ brackett:{t:'Permiso para sentir',a:'Marc Brackett',d:'El director del Centro de Inteligencia Emocional de Yale explica cómo reconocer, nombrar y usar tus emociones, con un método práctico para el día a día.'},
+ david:{t:'Agilidad emocional',a:'Susan David',d:'Cómo dejar de engancharte con pensamientos y emociones difíciles y actuar según tus valores, en lugar de según el impulso del momento.'},
+ duckworth:{t:'Grit: el poder de la pasión y la perseverancia',a:'Angela Duckworth',d:'Por qué la constancia y el propósito pesan más que el talento, y cómo cultivarlos a cualquier edad.'},
+ rosenberg:{t:'Comunicación no violenta',a:'Marshall B. Rosenberg',d:'Un método sencillo para escuchar de verdad y decir lo que sientes y necesitas sin atacar a la otra persona.'},
+ cruciales:{t:'Conversaciones cruciales',a:'Kerry Patterson, Joseph Grenny, Ron McMillan y Al Switzler',d:'Cómo hablar de lo difícil cuando hay mucho en juego, las opiniones chocan y las emociones están altas.'},
+ goleman:{t:'Inteligencia emocional',a:'Daniel Goleman',d:'El libro que llevó el concepto al gran público: por qué manejar las emociones importa tanto como el coeficiente intelectual.'},
+ frankl:{t:'El hombre en busca de sentido',a:'Viktor Frankl',d:'Un clásico sobre la libertad de elegir la propia actitud, incluso en las circunstancias más duras.'}
+};
+var LIBROS_BASE=['goleman','frankl'];
+
+/* ---------- los cinco componentes ---------- */
+var DIM={
+ auto:{n:'Autoconciencia',corto:'Autoconciencia',ico:'🔍',c:'#7B5CD6',libro:'brackett',
+  mide:'Qué tan bien reconoces lo que sientes mientras lo sientes, qué lo activa y cómo te afecta en lo que haces y dices.',
+  importa:'Es la base de todo lo demás: no puedes manejar una emoción que no has notado. Quien se conoce detecta antes las señales del cuerpo, distingue la rabia de la frustración o del cansancio y entiende sus propios patrones. Eso le da unos segundos de ventaja que cambian por completo la respuesta.',
+  niv:{a:'Te lees con claridad. Notas temprano lo que sientes, le pones nombre preciso y sabes qué situaciones y personas te mueven el piso. Esa claridad te permite elegir antes de reaccionar y hablar de ti con honestidad, sin exagerar ni esconder tus puntos débiles.',
+   m:'Casi siempre sabes lo que te pasa, pero hay momentos en que te das cuenta tarde: cuando ya respondiste cortante o cuando alguien te dice que te nota distinto. Afinar la lectura del cuerpo y ampliar tu vocabulario emocional te va a dar más margen.',
+   b:'Muchas veces las emociones te llegan como un ruido general («estoy mal», «estoy de mal genio») sin que sepas bien qué es ni de dónde viene. No es falta de sensibilidad: es una habilidad que casi nadie nos enseñó. Con práctica diaria se desarrolla rápido.'},
+  fortaleza:'Sabes lo que sientes y por qué. Esa claridad te deja elegir cómo responder en lugar de reaccionar.',
+  practicas:['Pon tres alarmas al día y, cuando suenen, pregúntate: «¿qué siento ahora, en una palabra?». Evita «bien» o «mal»; busca algo más preciso: tranquilidad, ansiedad, orgullo, aburrimiento.','Cuando notes tensión en el cuerpo (mandíbula, hombros, estómago), detente y pregúntate qué la causó. El cuerpo avisa antes que la mente.','Al final del día, escribe en dos líneas el momento que más te movió y qué lo activó. En dos semanas vas a ver tus patrones.'],
+  frases:['«Antes de responder, me pregunto qué estoy sintiendo de verdad.»','«No es "estoy mal": es frustración, y tiene una causa.»','«Lo que siento es información, no una orden.»'],
+  evita:'Decir que «no te pasa nada» cuando algo sí te pasa. Ignorar una emoción no la apaga: la deja actuando por debajo.',
+  retos:['Tres veces hoy, nombra lo que sientes con una palabra precisa.','Haz un escaneo del cuerpo de dos minutos: ¿dónde guardas la tensión?','Escribe qué situación de hoy te movió más y por qué.','Pregúntale a alguien de confianza cómo te nota cuando estás bajo estrés.','Identifica tu detonante más común y escríbelo.','Busca cinco palabras nuevas para nombrar emociones y usa una hoy.','Relee tus notas de la semana: ¿qué patrón se repite?']},
+ regu:{n:'Autorregulación',corto:'Autorregulación',ico:'🌊',c:'#2E8C9E',libro:'david',
+  mide:'Lo que haces con una emoción fuerte: si puedes darte una pausa, calmarte y responder de forma que no tengas que arreglar después.',
+  importa:'Regularte no es reprimir ni hacerte de piedra. Es poder sentir una emoción intensa sin que tome el control de tus palabras y tus decisiones. Entre lo que pasa y lo que respondes hay un espacio; quien se regula aprende a ensancharlo. De eso dependen muchas de las relaciones que se cuidan o se dañan.',
+  niv:{a:'Sientes con intensidad, pero rara vez la emoción decide por ti. Sabes darte una pausa, bajar la tensión de forma sana y volver a la conversación cuando estás en condiciones. Por eso la gente confía en tu manera de responder bajo presión.',
+   m:'En general manejas bien tus emociones, pero hay temas, personas o momentos de cansancio en que se te sale lo que no querías, o te quedas dándole vueltas por horas. Tener a mano dos o tres herramientas de pausa te va a ayudar mucho.',
+   b:'Cuando una emoción sube, te arrastra: respondes en caliente, explotas y después te arrepientes, o te guardas todo y te quedas rumiando. También puede que busques salidas rápidas que luego te pesan. La buena noticia es que la pausa se entrena como un músculo.'},
+  fortaleza:'Sientes con intensidad sin que la emoción tome el volante. Eso te hace una persona confiable cuando hay presión.',
+  practicas:['Usa la regla de los 20 minutos: si algo te pone a hervir, no respondas mensajes ni tomes decisiones hasta que pasen. Es el tiempo que el cuerpo necesita para bajar.','Respira más lento de lo que inhalas: cuatro segundos para tomar aire y seis para soltarlo, cinco veces. Alarga la exhalación y el cuerpo entiende que puede calmarse.','Cuando te descubras rumiando, ponle una hora: «de 6:00 a 6:15 pienso en esto». Fuera de ese horario, anótalo y suéltalo.'],
+  frases:['«Necesito un momento. Lo hablamos en un rato.»','«Puedo sentir esto con fuerza y aun así elegir qué hago.»','«No tengo que responder ya. Mañana voy a pensar mejor.»'],
+  evita:'Resolver conversaciones importantes por chat cuando estás con rabia. El texto se queda, el tono se pierde y la emoción del momento decide por ti.',
+  retos:['Detecta hoy un momento de tensión y haz cinco respiraciones largas.','Aplica la regla de los 20 minutos antes de responder algo que te molestó.','Escribe un mensaje en caliente, no lo envíes y reescríbelo al día siguiente.','Camina diez minutos cuando sientas la emoción subir.','Ponle horario a una preocupación y respétalo.','Cambia una salida rápida (celular, dulce, compras) por una pausa de verdad.','Recuerda una situación de la semana que manejaste mejor que antes. Escribe qué hiciste.']},
+ moti:{n:'Motivación',corto:'Motivación',ico:'🔥',c:'#E0883A',libro:'duckworth',
+  mide:'Tu capacidad de usar las emociones a favor de tus metas: sostener el esfuerzo, levantarte después de un tropiezo y mantener un optimismo realista.',
+  importa:'Goleman habla de una motivación que viene de adentro: hacer las cosas porque importan, no solo por el aplauso o el miedo. Esta motivación interna es la que permite aplazar un gusto inmediato, tolerar la frustración y seguir cuando el ánimo baja. No es tener ganas siempre; es saber qué hacer cuando no las tienes.',
+  niv:{a:'Sabes para qué haces lo que haces y eso te sostiene en los días grises. Te caes, aprendes y vuelves; no necesitas que alguien te aplauda para seguir. Tu optimismo es realista: ves lo difícil y aun así buscas por dónde avanzar.',
+   m:'Tienes impulso y metas claras, pero los tropiezos te pegan más de lo que quisieras o tu energía depende bastante del ánimo del día. Conectar cada tarea con su porqué y hacer los pasos más pequeños te va a dar constancia.',
+   b:'Hoy te cuesta sostener el esfuerzo: arrancas con ganas y te desinflas, un error te frena por días o sientes que sin reconocimiento externo no vale la pena seguir. A veces esto viene de cansancio acumulado o de metas que no son del todo tuyas. Vale la pena revisarlas.'},
+  fortaleza:'Te levantas después de caer y sigues por algo que te importa. Esa constancia contagia.',
+  practicas:['Escribe en una frase el porqué de tu meta más importante y ponla donde la veas. Cuando el ánimo baje, léela antes de decidir.','Cuando algo salga mal, responde por escrito tres preguntas: ¿qué salió bien?, ¿qué aprendí?, ¿qué haré distinto? Así el error se vuelve información.','Divide lo que estás aplazando en el paso más pequeño posible, uno que puedas hacer en diez minutos, y hazlo hoy.'],
+  frases:['«No tengo que tener ganas para dar el siguiente paso.»','«Esto salió mal; yo no soy un fracaso.»','«¿Para qué estoy haciendo esto? Eso es lo que importa hoy.»'],
+  evita:'Hablarte con desprecio cuando te equivocas. La autocrítica dura no motiva: desgasta y hace que evites volver a intentarlo.',
+  retos:['Escribe el porqué de tu meta principal en una frase.','Haz hoy el paso más pequeño de algo que vienes aplazando.','Revisa un error reciente con las tres preguntas: bien, aprendí, distinto.','Aplaza un gusto inmediato por algo que te importa más y nota cómo te sientes.','Celebra en voz alta un avance pequeño, tuyo o de alguien más.','Cambia una frase dura contigo por una que le dirías a una persona que quieres.','Mira la semana: ¿qué hiciste aunque no tenías ganas?']},
+ empa:{n:'Empatía',corto:'Empatía',ico:'🤝',c:'#D9577A',libro:'rosenberg',
+  mide:'Qué tanto percibes y comprendes lo que sienten otras personas, aunque no te lo digan, y si logras acompañarlas sin juzgar ni apurarlas.',
+  importa:'La empatía no es estar de acuerdo con todo ni cargar con los problemas de los demás. Es poder ponerte en el lugar de otra persona el tiempo suficiente para entender qué le pasa. Es la habilidad que más hace sentir a alguien visto y escuchado, y la que más previene conflictos en la casa y en el trabajo.',
+  niv:{a:'Lees a las personas con facilidad: notas un cambio en el tono, un silencio o una mirada, y sabes acompañar sin invadir. La gente se siente escuchada contigo. Tu reto es cuidar que esa sensibilidad no te lleve a cargar con lo que no te corresponde.',
+   m:'Te interesas de verdad por los demás, pero a veces, con prisa o con tus propias preocupaciones, saltas a dar consejos, a contar lo tuyo o te enteras tarde de que alguien la estaba pasando mal. Escuchar un poco más antes de responder hace toda la diferencia.',
+   b:'Hoy te cuesta captar lo que sienten los demás o te impacienta cuando reaccionan distinto a como tú lo harías. Tal vez la vida te ha exigido ir rápido y resolver. La empatía se puede entrenar con algo muy simple: preguntar más y opinar menos.'},
+  fortaleza:'Haces que las personas se sientan vistas y escuchadas. Eso abre conversaciones que otras personas no logran.',
+  practicas:['En tu próxima conversación importante, antes de opinar, repite con tus palabras lo que entendiste: «Lo que te molesta es…, ¿cierto?». Solo eso cambia la conversación.','Cuando alguien te cuente un problema, pregunta: «¿quieres que te ayude a resolverlo o prefieres que te escuche?». Muchas veces la respuesta te sorprenderá.','Escoge a una persona con la que choques y escribe cómo se ve la situación desde su lado. No tienes que darle la razón; solo entenderla.'],
+  frases:['«Cuéntame más. Te estoy escuchando.»','«Tiene sentido que te sientas así.»','«¿Qué necesitas de mí en este momento?»'],
+  evita:'Responder al dolor ajeno con «no es para tanto», «a mí me pasó algo peor» o un consejo inmediato. Aunque la intención sea buena, la otra persona siente que no la escuchaste.',
+  retos:['En una conversación, escucha sin interrumpir hasta que la otra persona termine.','Pregunta «¿cómo estás?» y haz una segunda pregunta antes de hablar de ti.','Antes de opinar, repite con tus palabras lo que entendiste.','Observa en una reunión o comida qué siente cada persona, sin que te lo digan.','Pregunta «¿quieres consejo o que te escuche?» y respeta la respuesta.','Escribe cómo ve un conflicto reciente la otra persona.','Agradécele a alguien algo que hizo por ti y dile cómo te hizo sentir.']},
+ soci:{n:'Habilidades sociales',corto:'Relaciones',ico:'💬',c:'#3F9E6B',libro:'cruciales',
+  mide:'Cómo manejas tus relaciones: decir lo que piensas sin herir, poner límites, resolver conflictos, pedir perdón y reconocer a los demás.',
+  importa:'Es donde las otras cuatro habilidades se vuelven acción. Puedes conocerte, regularte y entender a los demás, pero si no sabes decir lo que necesitas ni manejar un desacuerdo, las relaciones se desgastan. La buena noticia es que son habilidades concretas: frases, momentos y formas de conversar que se aprenden.',
+  niv:{a:'Te mueves bien en las relaciones: dices lo que piensas con respeto, pones límites sin romper el vínculo y buscas acuerdos cuando hay conflicto. Las personas suelen sentirse cómodas trabajando y conviviendo contigo.',
+   m:'Te relacionas bien en general, pero hay conversaciones que evitas, límites que te cuesta poner o discusiones en las que se te va la mano por querer tener la razón. Preparar las conversaciones difíciles en lugar de aplazarlas es tu siguiente paso.',
+   b:'Las relaciones te desgastan más de lo que deberían: te tragas lo que sientes hasta que explotas, evitas los conflictos hasta que crecen o terminas diciendo que sí a lo que no quieres. Aprender a decir lo tuyo con claridad y respeto te va a quitar un peso enorme.'},
+  fortaleza:'Sabes decir lo que piensas sin herir y resolver desacuerdos sin romper la relación.',
+  practicas:['Usa esta fórmula para decir algo difícil: «Cuando pasa…, me siento…, y me gustaría…». Habla de hechos y de ti, no de cómo «es» la otra persona.','Antes de una conversación difícil, escribe qué quieres para ti, para la otra persona y para la relación. Llegar con eso claro baja la tensión.','Practica un «no» amable esta semana: «Gracias por pensar en mí; esta vez no puedo». Sin justificarte de más.'],
+  frases:['«Quiero que esto salga bien para los dos. ¿Lo hablamos?»','«Me equivoqué. Lo siento, y quiero repararlo.»','«Esta vez no puedo, pero gracias por contar conmigo.»'],
+  evita:'Las indirectas, el sarcasmo y el silencio como castigo. Comunican rabia sin dar la posibilidad de resolver nada.',
+  retos:['Reconoce en voz alta algo bueno que hizo alguien de tu casa o tu equipo.','Di un «no» amable a algo que no quieres hacer.','Usa la fórmula «cuando pasa…, me siento…, me gustaría…» en una conversación.','Pide perdón por algo pendiente, sin «pero».','Prepara por escrito una conversación que vienes aplazando.','Ten esa conversación, o al menos agenda el momento para tenerla.','Revisa: ¿qué relación se sintió distinta esta semana?']}
+};
+
+/* Etiqueta corta de cada fortaleza para la imagen. */
+var FUERTE={auto:'Me conozco por dentro',regu:'Elijo cómo responder',moti:'Me levanto y sigo',empa:'Escucho de verdad',soci:'Construyo vínculos sanos'};
+
+/* ---------- parte 1: 35 afirmaciones (r = se puntúa al revés) ---------- */
+var ITEMS=[
+ {d:'auto',t:'Puedo ponerle un nombre preciso a lo que siento: distinguir si es rabia, frustración, decepción o cansancio.'},
+ {d:'auto',r:1,t:'Me doy cuenta de que estaba de mal genio solo cuando alguien me lo dice o cuando ya reaccioné.'},
+ {d:'auto',t:'Noto en el cuerpo las señales de que una emoción está subiendo: tensión, calor, un nudo en el estómago.'},
+ {d:'auto',t:'Conozco las situaciones y las personas que más me desestabilizan.'},
+ {d:'auto',r:1,t:'Paso días sintiéndome mal sin saber bien qué me pasa.'},
+ {d:'auto',t:'Reconozco mis puntos débiles con honestidad, sin exagerarlos ni esconderlos.'},
+ {d:'auto',r:1,t:'Cuando me hacen una crítica, lo primero que hago es justificarme, antes de pensar si tiene algo de razón.'},
+
+ {d:'regu',t:'Cuando estoy con rabia, puedo esperar antes de responder un mensaje o seguir una discusión.'},
+ {d:'regu',r:1,t:'Digo cosas en caliente de las que después me arrepiento.'},
+ {d:'regu',t:'Tengo maneras sanas de bajar la tensión: respirar, caminar, hablar con alguien o escribir.'},
+ {d:'regu',r:1,t:'Cuando algo me preocupa, le doy vueltas en la cabeza durante horas o días.'},
+ {d:'regu',t:'Me adapto con relativa calma cuando los planes cambian a última hora.'},
+ {d:'regu',r:1,t:'Cuando me siento mal, busco salidas rápidas que después me pesan: comer de más, comprar, el celular o el trago.'},
+ {d:'regu',t:'Puedo sentir una emoción muy fuerte sin que decida por mí lo que hago.'},
+
+ {d:'moti',t:'Sé para qué hago lo que hago, y eso me sostiene cuando el ánimo baja.'},
+ {d:'moti',r:1,t:'Cuando algo me sale mal, me cuesta mucho volver a intentarlo.'},
+ {d:'moti',t:'Puedo aplazar un gusto inmediato por algo que me importa más a largo plazo.'},
+ {d:'moti',t:'Después de un tropiezo, busco qué aprender en vez de quedarme en la culpa.'},
+ {d:'moti',r:1,t:'Si nadie reconoce lo que hago, pierdo las ganas de seguir.'},
+ {d:'moti',t:'Veo lo difícil de una situación y aun así creo que puedo hacer algo al respecto.'},
+ {d:'moti',r:1,t:'Empiezo proyectos con mucha energía y los abandono cuando dejan de ser emocionantes.'},
+
+ {d:'empa',t:'Me doy cuenta de cómo se siente alguien aunque no me lo diga, por su tono, su cara o su silencio.'},
+ {d:'empa',r:1,t:'Cuando alguien me cuenta un problema, salto rápido a darle consejos o a contar algo mío.'},
+ {d:'empa',t:'Puedo entender el punto de vista de alguien aunque no esté de acuerdo.'},
+ {d:'empa',t:'Las personas cercanas me buscan cuando necesitan desahogarse.'},
+ {d:'empa',r:1,t:'Me impaciento cuando alguien reacciona de forma más emocional de lo que me parece justo.'},
+ {d:'empa',t:'Cuando pregunto «¿cómo estás?», de verdad espero y escucho la respuesta.'},
+ {d:'empa',r:1,t:'Me entero tarde de que alguien de mi casa o de mi equipo la estaba pasando mal.'},
+
+ {d:'soci',t:'Puedo decir lo que no me gusta sin atacar y sin tragarme lo que siento.'},
+ {d:'soci',r:1,t:'Evito las conversaciones difíciles hasta que el problema crece.'},
+ {d:'soci',t:'Cuando hay un conflicto, busco una salida en la que las dos partes ganen algo.'},
+ {d:'soci',t:'Sé pedir perdón de forma sincera cuando me equivoco.'},
+ {d:'soci',r:1,t:'En una discusión me importa más ganar que entendernos.'},
+ {d:'soci',t:'Expreso aprecio y reconocimiento a las personas con quienes vivo o trabajo.'},
+ {d:'soci',r:1,t:'Me cuesta poner límites; termino diciendo que sí a cosas que no quiero.'}
+];
+/* Presentación intercalada: nunca dos seguidas del mismo componente. */
+var ORDEN_ITEMS=[];
+(function(){for(var k=0;k<7;k++)for(var d=0;d<5;d++)ORDEN_ITEMS.push(d*7+((k+d)%7))})();
+
+/* ---------- parte 2: 10 situaciones (v = 0 a 3; 3 es la respuesta más madura) ---------- */
+var SIT=[
+ {d:'auto',ctx:'Trabajo',t:'Sales de una reunión y te das cuenta de que llevas un buen rato con el pecho apretado y respondiendo cortante. Nadie te ha dicho nada.',o:[
+  {v:1,t:'Sigo con lo siguiente. Ya se me pasará.'},
+  {v:3,t:'Me detengo un momento a preguntarme qué siento y qué de la reunión lo activó.'},
+  {v:0,t:'Concluyo que el problema es que hoy todo el mundo está insoportable.'},
+  {v:2,t:'Me tomo un café para despejarme, aunque no me pregunto qué pasó.'}]},
+ {d:'regu',ctx:'Familia',t:'En un almuerzo familiar, alguien hace delante de todos un comentario sobre tu vida que te parece injusto.',o:[
+  {v:0,t:'Le respondo en el mismo tono, o peor, y el almuerzo se daña.'},
+  {v:2,t:'No respondo en el momento y después lo dejo pasar para no pelear.'},
+  {v:3,t:'Respiro, digo con calma «eso no me parece justo; lo hablamos después» y luego lo hablo en privado.'},
+  {v:1,t:'Me quedo en silencio, pero me voy con rabia y se lo cuento a otras personas por varios días.'}]},
+ {d:'moti',ctx:'Trabajo o estudio',t:'Rechazan una propuesta o un trabajo en el que pusiste semanas de esfuerzo.',o:[
+  {v:2,t:'Me desanimo unos días y luego vuelvo a intentarlo, aunque sin revisar qué falló.'},
+  {v:0,t:'Me digo que no sirvo para esto y dejo de proponer.'},
+  {v:1,t:'Culpo a quien lo rechazó y guardo el trabajo en un cajón.'},
+  {v:3,t:'Me permito sentir la frustración, pido comentarios concretos y lo ajusto para la próxima.'}]},
+ {d:'empa',ctx:'Amistad',t:'Una persona muy cercana te cuenta, entre lágrimas, que se quedó sin trabajo.',o:[
+  {v:1,t:'Le digo que no se preocupe, que seguro consigue algo mejor muy pronto.'},
+  {v:3,t:'La escucho sin apurarla, le digo que entiendo lo duro que es y le pregunto qué necesita de mí.'},
+  {v:2,t:'Le doy ideas de dónde buscar para ayudarle a resolverlo rápido.'},
+  {v:0,t:'Le cuento la vez que a mí me pasó algo parecido, o peor.'}]},
+ {d:'soci',ctx:'Pareja',t:'Hace semanas te incomoda que tu pareja deje en tus manos casi todas las tareas de la casa. (Si hoy no tienes pareja, piensa en alguien con quien convives).',o:[
+  {v:1,t:'Hago comentarios con indirectas para que se dé cuenta.'},
+  {v:0,t:'Me aguanto hasta que exploto por cualquier cosa pequeña.'},
+  {v:3,t:'Busco un momento tranquilo, le digo cómo me siento y qué propongo, sin acusar.'},
+  {v:2,t:'Se lo digo, pero en medio de una discusión y con reproche.'}]},
+ {d:'auto',ctx:'Pareja',t:'Tu pareja o una persona muy cercana te dice: «Últimamente te noto distante». Te toma por sorpresa.',o:[
+  {v:0,t:'Le digo que está imaginando cosas y cambio el tema.'},
+  {v:2,t:'Reconozco que algo me pasa, aunque no logro explicar bien qué es.'},
+  {v:1,t:'Le doy la razón para no discutir, pero no me pregunto qué me está pasando.'},
+  {v:3,t:'Le agradezco que me lo diga, me tomo un rato para revisar qué me pasa y después se lo cuento.'}]},
+ {d:'regu',ctx:'Trabajo',t:'A las 6 de la tarde te llega un correo de un cliente o de tu jefe con un reclamo que te parece injusto, escrito en mayúsculas.',o:[
+  {v:3,t:'Noto la rabia, no respondo en caliente y al día siguiente contesto con calma y con los hechos.'},
+  {v:0,t:'Respondo de inmediato, con copia a todo el mundo, para que quede claro quién tiene la razón.'},
+  {v:2,t:'Escribo una respuesta en caliente, la borro y contesto algo más corto al rato.'},
+  {v:1,t:'No respondo, pero paso la noche dándole vueltas y me cuesta dormir.'}]},
+ {d:'moti',ctx:'Vida personal',t:'Te propusiste un hábito (ejercicio, ahorro, estudio) y llevas tres días sin cumplirlo.',o:[
+  {v:0,t:'Ya fallé, así que lo dejo. No es para mí.'},
+  {v:1,t:'Espero a sentir ganas otra vez para retomarlo.'},
+  {v:3,t:'Reviso qué se atravesó, hago el plan más pequeño y lo retomo hoy mismo.'},
+  {v:2,t:'Lo retomo mañana, aunque me regaño bastante por haber fallado.'}]},
+ {d:'empa',ctx:'Familia',t:'Alguien joven de tu familia (un hijo, una hija, un sobrino o una hermana menor) llega a la casa en silencio y responde de mala gana.',o:[
+  {v:2,t:'Le pregunto qué le pasa varias veces seguidas, hasta que me conteste algo.'},
+  {v:0,t:'Le exijo que me hable bien: en esta casa se respeta.'},
+  {v:3,t:'Le digo que le noto distinto, le hago saber que estoy ahí y busco un momento tranquilo para preguntarle.'},
+  {v:1,t:'Le doy espacio y no le pregunto nada. Ya se le pasará.'}]},
+ {d:'soci',ctx:'Trabajo',t:'En tu equipo hay un choque entre dos personas que ya está afectando el ambiente de todos.',o:[
+  {v:0,t:'No me meto. No es mi problema.'},
+  {v:3,t:'Propongo una conversación con las dos personas, con reglas claras: escuchar sin interrumpir y buscar un acuerdo.'},
+  {v:1,t:'Tomo partido por quien me cae mejor.'},
+  {v:2,t:'Hablo con cada persona por aparte para entender qué pasa.'}]}
+];
+
+/* ---------- los cinco niveles ---------- */
+var NIVELES=[
+ {id:'mando',min:0,n:'Emociones al mando',corto:'Al mando',
+  lema:'Hoy tus emociones deciden más de lo que quisieras. No es un defecto: es una habilidad que nadie te enseñó y que todavía puedes aprender.',
+  tarjeta:'Di el primer paso: mirar de frente cómo manejo lo que siento.',
+  desc:['Si este es tu resultado, respira. Probablemente las emociones te toman por sorpresa: reaccionas antes de pensar, te cuesta entender qué te pasa o las relaciones te desgastan más de lo que deberían. Eso cansa, y a veces deja la sensación de estar siempre apagando incendios.','Casi nadie aprendió esto en la casa ni en el colegio. Muchas personas crecieron oyendo «no llores», «no es para tanto» o «aguántese», y llegaron a la adultez sin palabras para lo que sienten. No estás tarde: la inteligencia emocional se puede desarrollar a cualquier edad.','Este es el nivel donde los primeros cambios se notan más rápido. No necesitas transformarte: necesitas una pausa de 20 minutos, un nombre preciso para lo que sientes y una conversación bien preparada. Tu plan de 21 días empieza justo por ahí.'],
+  vives:'Después de una discusión o un mal momento piensas: «¿por qué reaccioné así?».'},
+ {id:'despertar',min:35,n:'Conciencia en despertar',corto:'En despertar',
+  lema:'Ya notas lo que te pasa, aunque a veces tarde. El reto es pasar de darte cuenta después a darte cuenta durante.',
+  tarjeta:'Estoy aprendiendo a darme cuenta a tiempo y a responder mejor.',
+  desc:['Tienes conciencia de tus emociones y de las de los demás, pero muchas veces llega cuando ya reaccionaste. Hay días en que manejas todo con calma y otros en que el cansancio, el estrés o una persona en particular te sacan de tu centro.','Probablemente sabes lo que «deberías» hacer: respirar, escuchar, decirlo con calma. Lo difícil es hacerlo en el momento, con la emoción encima. Esa distancia entre saber y hacer es normal y se acorta con práctica.','Tu siguiente paso es ganar unos segundos de ventaja: detectar antes las señales, tener herramientas concretas de pausa y frases preparadas para los momentos difíciles.'],
+  vives:'Sabes cómo te gustaría reaccionar, pero en el momento no siempre te sale.'},
+ {id:'construccion',min:50,n:'Equilibrio en construcción',corto:'En construcción',
+  lema:'Tienes bases sólidas. Ajustando una o dos piezas, tu inteligencia emocional va a ser constante, no solo de buenos días.',
+  tarjeta:'Estoy construyendo un equilibrio emocional que se nota en mis relaciones.',
+  desc:['Tienes una relación bastante sana con tus emociones. En general te entiendes, te regulas y te relacionas bien. Pero hay uno o dos componentes que se quedan atrás y hacen que, en ciertos temas o con ciertas personas, todo se complique.','Es el nivel de muchas personas que funcionan bien, pero sienten que algunas relaciones o situaciones les cuestan más de la cuenta. La diferencia entre estar aquí y tener una inteligencia emocional sólida no es más esfuerzo: es más intención en tus dos componentes más bajos.','Revisa tu mapa. Ahí está tu mayor oportunidad, y con cambios pequeños vas a notar diferencia en pocas semanas.'],
+  vives:'Te va bien con la mayoría de la gente, pero hay una relación o un tema que siempre se te complica.'},
+ {id:'solida',min:65,n:'Inteligencia emocional sólida',corto:'Sólida',
+  lema:'Te conoces, te regulas y conectas con los demás. Las personas sienten que contigo se puede hablar.',
+  tarjeta:'Me conozco, elijo cómo responder y conecto con los demás.',
+  desc:['Tienes habilidades emocionales que muchas personas quisieran. Reconoces lo que sientes, rara vez reaccionas de forma que tengas que reparar y sabes acompañar a otras personas. Probablemente te buscan para pedir consejo o para mediar cuando hay tensión.','Tu reto ya no es aprender lo básico, sino cuidarlo: que una época de mucho estrés, poco sueño o una pérdida no te devuelva a viejos patrones. Y también que tu capacidad de sostener a otras personas no te deje sin espacio para lo tuyo.','Desde aquí puedes apuntar a algo más fino: conversaciones difíciles mejor preparadas, liderar con más calidez o ayudar a tu familia y a tu equipo a manejar mejor sus emociones.'],
+  vives:'Cuando hay tensión, la gente suele mirarte a ti para que la cosa se calme.'},
+ {id:'madura',min:80,n:'Inteligencia emocional madura',corto:'Madura',
+  lema:'Tienes una madurez emocional poco común. Sientes con profundidad y aun así eliges con claridad.',
+  tarjeta:'Siento con profundidad y elijo con claridad.',
+  desc:['Tu resultado está entre los más altos. Te conoces con honestidad, manejas las emociones intensas sin reprimirlas, te sostiene un propósito claro y sabes leer y acompañar a las demás personas. En tus relaciones se nota.','Lo que te diferencia no es que no sientas rabia o miedo: es que has aprendido a usarlos como información. Tienes herramientas y las usas incluso cuando cuesta.','Tu reto es no confundir madurez con tener que estar bien siempre. También necesitas espacios donde puedas quebrarte y ser acompañado o acompañada, sin tener que sostener a nadie. Y tu capacidad puede enseñarle mucho a otras personas: compártela.'],
+  vives:'Puedes tener una conversación difícil sin perder el respeto ni la calma.'}
+];
+function nivelDe(p){var n=NIVELES[0];NIVELES.forEach(function(x){if(p>=x.min)n=x});return n}
+
+/* ---------- según dónde quieres usarla ---------- */
+var AMBITO={
+ trabajo:{n:'En el trabajo',clave:'Presión sin perder el criterio',
+  txt:'En el trabajo las emociones casi nunca se ven, pero deciden mucho: un correo respondido en caliente, una reunión en la que te callas, un compañero al que dejas de escuchar porque te cae mal. La inteligencia emocional es una de las habilidades que más diferencia a quienes lideran bien.',
+  tips:['No respondas correos ni chats importantes con rabia: espera, relee y luego envía.','Antes de una reunión tensa, define qué quieres lograr y qué tono quieres llevar.','Da reconocimiento concreto: «tu informe me ahorró dos días» vale más que «buen trabajo».','Cuando des una crítica, habla de la conducta, no de la persona.']},
+ pareja:{n:'En la pareja',clave:'Conflicto sin herida',
+  txt:'En pareja las emociones se amplifican: quien más queremos es quien más nos puede herir y a quien más fácil herimos. Las parejas que duran no son las que no discuten, sino las que saben pausar, reparar y volver a conectarse después de un desacuerdo.',
+  tips:['Si la discusión sube de tono, pidan una pausa de 20 minutos con hora de regreso, no un portazo.','Empiecen las conversaciones difíciles con suavidad: «me siento…» en lugar de «tú siempre…».','Después de una pelea, reparen: un gesto, una disculpa o un «¿cómo quedamos?».','Pregunta más por el día de tu pareja: lo pequeño sostiene lo grande.']},
+ familia:{n:'En la familia',clave:'Ser ejemplo emocional',
+  txt:'En la familia aprendemos y enseñamos a manejar las emociones, casi siempre sin darnos cuenta. Los niños y las niñas no aprenden de lo que les decimos, sino de cómo nos ven reaccionar. Y con mamá, papá, hermanos, hermanas y el resto de la familia, los viejos roles se activan solos.',
+  tips:['Nombra en voz alta lo que sientes delante de niñas y niños: «estoy con rabia; voy a respirar antes de hablar».','Valida antes de corregir: «entiendo que estés con rabia; aun así, no se pega».','Si con alguien de tu familia siempre discuten del mismo tema, acuerden no hablarlo en celebraciones.','Pide perdón a niñas y niños cuando te equivoques. Les enseña más que mil sermones.']},
+ social:{n:'En tus amistades y tu vida social',clave:'Vínculos que nutren',
+  txt:'Las amistades son uno de los mayores protectores de la salud emocional. La inteligencia emocional te ayuda a sostener vínculos que de verdad te nutren, poner límites a los que te desgastan y estar presente cuando alguien te necesita.',
+  tips:['Escribe a una persona que extrañas, sin esperar una razón especial.','Cuando alguien te cuente algo difícil, pregunta antes de aconsejar.','Revisa qué relaciones te dejan con más energía y cuáles con menos; dales tiempo en consecuencia.','Practica decir «esta vez no puedo» sin sentir que debes una explicación larga.']}
+};
+
+/* ---------- frases para momentos difíciles ---------- */
+var MOMENTOS=[
+ {d:'regu',n:'Cuando la rabia sube',adentro:'«Esto es rabia. La siento, pero no le voy a dar el control de mis palabras.»',afuera:['«Estoy con mucha rabia y no quiero decir algo injusto. Dame 20 minutos y seguimos.»','«Quiero resolver esto, pero ahora no es el momento. ¿Lo hablamos esta noche?»']},
+ {d:'auto',n:'Cuando te critican',adentro:'«Que me critiquen no me hace menos. ¿Hay algo de razón en esto?»',afuera:['«Gracias por decírmelo. Déjame pensarlo y te respondo.»','«¿Me das un ejemplo concreto? Quiero entender bien a qué te refieres.»']},
+ {d:'empa',n:'Cuando alguien que quieres está mal',adentro:'«No tengo que arreglarlo. Tengo que estar.»',afuera:['«No sé muy bien qué decir, pero aquí estoy.»','«¿Quieres que te ayude a resolverlo o prefieres que solo te escuche?»']},
+ {d:'soci',n:'Cuando necesitas decir que no',adentro:'«Decir que no a esto es decir que sí a lo que me importa.»',afuera:['«Gracias por pensar en mí. Esta vez no puedo.»','«Ahora no puedo con eso, pero te puedo ayudar con esta parte.»']},
+ {d:'moti',n:'Cuando te equivocas',adentro:'«Me equivoqué. No soy mi error; puedo aprender y reparar.»',afuera:['«Me equivoqué y lo siento. ¿Qué puedo hacer para arreglarlo?»','«Tienes razón. La próxima vez lo voy a hacer distinto.»']},
+ {d:'regu',n:'Cuando la ansiedad o el miedo aprietan',adentro:'«Esto que siento va a pasar. Ahora solo me toca el siguiente paso.»',afuera:['«Estoy con bastante ansiedad. ¿Me acompañas un momento?»','«Necesito un minuto para ordenar las ideas antes de decidir.»']},
+ {d:'soci',n:'Cuando una conversación se pone tensa',adentro:'«No necesito ganar; necesito que nos entendamos.»',afuera:['«Creo que nos estamos alejando del punto. ¿Qué es lo que más te importa a ti de esto?»','«Quiero entender tu posición antes de explicar la mía.»']}
+];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',ambito:''};
+var R={};   // 'i0'..'i34' → 1..5 ; 's0'..'s9' → índice de opción
+var paso=0,N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+var CLAVE='hostify_inteligencia_emocional_v1';
+var P_OBS=.7,P_SIT=.3;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pintarChips(){
+  $('ambitos').innerHTML=AMBITOS.map(function(a){return '<button type="button" class="chip'+(persona.ambito===a.id?' on':'')+'" onclick="amb(\''+a.id+'\')">'+a.n+'</button>'}).join('');
+}
+function amb(id){persona.ambito=id;pintarChips()}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}var g=$('guardado');g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900)}
+function cargar(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=Math.min(g.paso||0,TOTAL-1);return g}}catch(e){}return null}
+
+function empezar(){
+  persona.nombre=$('nombre').value.trim().split(/\s+/)[0]||'';
+  if(!persona.ambito){$('avisoIntro').textContent='Elige dónde quieres manejar mejor tus emociones.';return}
+  $('avisoIntro').textContent='';
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'i'+ORDEN_ITEMS[p]:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h;
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi resultado →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo eres en tu día a día';
+    var it=ITEMS[ORDEN_ITEMS[paso]];
+    h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Piensa en las últimas semanas. No hay respuestas buenas ni malas: entre más honesta sea tu respuesta, más útil será tu resultado.</p>':'')+'<div class="preg">'+esc(it.t)+'</div><div class="escala">';
+    for(var v=1;v<=5;v++){h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><b>'+v+'</b>'+ESCALA[v]+'</button>'}
+    h+='</div>';
+  }else{
+    var s=SIT[paso-N1];
+    $('parte').textContent='Parte 2 · Situaciones reales';
+    h=(paso===N1?'<p class="suave" style="margin-bottom:.8rem">Ahora elige lo que <b>de verdad</b> harías, no lo que sabes que deberías hacer. Si nunca te ha pasado, piensa en lo que te saldría primero.</p>':'')+
+      '<span class="ctx">'+esc(s.ctx)+'</span><div class="preg">'+esc(s.t)+'</div><div class="opciones">'+
+      s.o.map(function(o,i){return '<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o.t)+'</button>'}).join('')+'</div>';
+  }
+  $('pregunta').innerHTML=h;
+}
+function elegir(k,v){R[k]=v;guardar();pintar();setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260)}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();
+}
+
+/* =====================================================================
+   CÁLCULO
+   ===================================================================== */
+function promedio(o){var s=0;ORDEN_DIM.forEach(function(d){s+=o[d]});return Math.round(s/ORDEN_DIM.length)}
+function calcular(){
+  var suma={},n={},sit={},nsit={};ORDEN_DIM.forEach(function(d){suma[d]=0;n[d]=0;sit[d]=0;nsit[d]=0});
+  ITEMS.forEach(function(it,i){var v=R['i'+i]||3;suma[it.d]+=it.r?6-v:v;n[it.d]++});
+  SIT.forEach(function(s,i){var o=s.o[R['s'+i]];nsit[s.d]++;sit[s.d]+=o?o.v:1.5});
+  var pObs={},pSit={},pct={};
+  ORDEN_DIM.forEach(function(d){
+    pObs[d]=Math.round((suma[d]-n[d])/(4*n[d])*100);
+    pSit[d]=Math.round(sit[d]/(3*nsit[d])*100);
+    pct[d]=Math.round(pObs[d]*P_OBS+pSit[d]*P_SIT);
+  });
+  var orden=ORDEN_DIM.slice().sort(function(a,b){return pct[b]-pct[a]||pObs[b]-pObs[a]});
+  var bajas=ORDEN_DIM.slice().sort(function(a,b){return pct[a]-pct[b]||pObs[a]-pObs[b]}).slice(0,2);
+  var indice=promedio(pct),iObs=promedio(pObs),iSit=promedio(pSit);
+  var brecha=ORDEN_DIM.slice().sort(function(a,b){return Math.abs(pSit[b]-pObs[b])-Math.abs(pSit[a]-pObs[a])})[0];
+  return {pct:pct,pObs:pObs,pSit:pSit,orden:orden,top:orden[0],bajas:bajas,indice:indice,iObs:iObs,iSit:iSit,nivel:nivelDe(indice),brecha:brecha};
+}
+function banda(p){return p>=70?{k:'f',n:'Fortaleza'}:(p>=45?{k:'d',n:'En desarrollo'}:{k:'p',n:'Por fortalecer'})}
+function nivel3(p){return p>=70?'a':(p>=45?'m':'b')}
+
+function patrones(p){
+  var out=[];
+  if(p.auto>=65&&p.regu<45)out.push(['Te das cuenta, pero te arrastra','Sabes bien lo que sientes, pero eso no basta para frenar la reacción. Tu trabajo no es conocerte más, sino ganar segundos: pausas concretas y frases preparadas para el momento en que la emoción sube.']);
+  if(p.auto<45&&p.regu>=65)out.push(['Control sin conciencia','Te ves con buen control, pero te cuesta saber qué sientes. Ojo: a veces lo que parece calma es tapar las emociones. Lo que no se nombra suele salir por otro lado, como cansancio, irritación o malestar en el cuerpo.']);
+  if(p.empa>=65&&p.soci<45)out.push(['Sientes a los demás, pero callas lo tuyo','Captas muy bien lo que les pasa a otras personas, pero te cuesta decir lo que tú necesitas o poner límites. El riesgo es cuidar a todo el mundo menos a ti. Tu voz también cuenta en la relación.']);
+  if(p.soci>=65&&p.empa<45)out.push(['Buena conversación, poca sintonía','Te mueves con facilidad entre la gente y sabes decir las cosas, pero a veces no captas lo que la otra persona siente de verdad. Preguntar un poco más antes de proponer puede hacer tus relaciones mucho más profundas.']);
+  if(p.moti<45&&p.regu<45)out.push(['Cuando caes, cuesta levantarte','Las emociones difíciles te pegan fuerte y después cuesta recuperar el impulso. Antes de pedirte más disciplina, dale prioridad a calmar el cuerpo y a metas muy pequeñas: el ánimo vuelve con la acción, no al revés.']);
+  if(p.empa>=70&&p.regu<50)out.push(['Te contagias de lo que sienten los demás','Tu sensibilidad es una gran fortaleza, pero sin suficiente regulación las emociones ajenas se vuelven tuyas. Acompañar no es cargar: puedes estar presente sin llevarte el peso a la casa.']);
+  if(p.moti>=70&&p.empa<50)out.push(['Avanzas rápido, a veces sin mirar a los lados','Tu impulso y tu constancia son admirables, pero pueden dejar atrás a quienes van a otro ritmo. Detenerte a preguntar cómo está tu gente hace que lleguen más lejos juntos.']);
+  if(ORDEN_DIM.every(function(d){return p[d]>=70}))out.push(['Base emocional firme','Tus cinco componentes están en zona de fortaleza. Esa combinación es poco común y se nota en todas tus relaciones. Cuídala en las épocas de estrés, que es cuando más se pone a prueba.']);
+  return out.slice(0,3);
+}
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function libroHTML(id,pre){var l=LIBROS[id];return '<div class="libro"><i>📖</i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+(pre?esc(pre)+' · ':'')+esc(l.d)+'</span></div></div>'}
+function guiaDim(id,k){
+  var d=DIM[id];
+  return '<div class="guia"><div class="ceja">Prioridad '+k+'</div><h3>'+d.ico+' '+d.n+'</h3>'+
+   '<p>'+esc(d.mide)+'</p><p class="suave">'+esc(d.importa)+'</p>'+
+   '<h3 class="sub">Qué hacer estas semanas</h3><ul class="lista">'+d.practicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h3 class="sub">Frases para decirte</h3>'+d.frases.map(function(x){return '<div class="frase">'+esc(x)+'</div>'}).join('')+
+   '<h3 class="sub">Qué evitar</h3><p>'+esc(d.evita)+'</p>'+libroHTML(d.libro)+'</div>';
+}
+
+function terminar(){
+  var c=calcular(),nv=c.nivel,top=DIM[c.top];
+  var nombre=persona.nombre?esc(persona.nombre):'';
+  var b1=DIM[c.bajas[0]],b2=DIM[c.bajas[1]];
+  var h='';
+
+  // portada
+  h+='<div class="res-hero"><div class="ceja">'+(nombre?nombre+', tu':'Tu')+' inteligencia emocional</div><h2>'+esc(nv.n)+'</h2>'+
+     '<p class="lema">'+esc(nv.lema)+'</p>'+
+     '<div class="indice"><b>'+c.indice+'</b><span>de 100 · índice de inteligencia emocional</span></div>'+
+     '<div class="escalera">'+NIVELES.map(function(x){return '<div class="'+(x.id===nv.id?'on':'')+'">'+esc(x.corto)+'</div>'}).join('')+'</div></div>';
+
+  // lectura
+  h+='<div class="card"><div class="ceja">Tu lectura</div><h2>'+esc(nv.n)+'</h2>'+nv.desc.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+     '<div class="cita">Lo que probablemente vives: '+esc(nv.vives)+'</div>'+
+     '<p>Tu componente más fuerte es <b>'+top.n.toLowerCase()+'</b> ('+c.pct[c.top]+') y los que más te conviene trabajar hoy son <b>'+b1.n.toLowerCase()+'</b> ('+c.pct[c.bajas[0]]+') y <b>'+b2.n.toLowerCase()+'</b> ('+c.pct[c.bajas[1]]+'). Ahí está tu mayor oportunidad.</p></div>';
+
+  // mapa con lectura amplia por componente
+  h+='<div class="card"><div class="ceja">Tu mapa emocional</div><h2>Los 5 componentes de tu inteligencia emocional</h2><p class="suave" style="margin-bottom:1rem">De 0 a 100. Combina cómo te describes (70 %) con lo que elegiste en las situaciones reales (30 %). Por encima de 70 es una fortaleza; por debajo de 45, un área para trabajar ya.</p>';
+  ORDEN_DIM.forEach(function(id){var p=c.pct[id],b=banda(p),d=DIM[id];
+    h+='<div class="dim"><div class="cab"><b>'+d.ico+' '+d.n+'<span class="tag t-'+b.k+'">'+b.n+'</span></b><span>'+p+'</span></div><div class="riel"><span style="width:'+Math.max(3,p)+'%;background:'+d.c+'"></span></div>'+
+       '<p><b style="color:var(--tinta);font-weight:600">Qué mide:</b> '+esc(d.mide)+'</p><p>'+esc(d.niv[nivel3(p)])+'</p></div>'});
+  h+='</div>';
+
+  // fortalezas
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60});
+  h+='<div class="card"><div class="ceja">Tus fortalezas</div><h2>'+(fuertes.length?'Lo que ya juega a tu favor':'Tus fortalezas están en construcción')+'</h2>';
+  if(fuertes.length){h+=fuertes.map(function(id){var d=DIM[id];return '<div class="fuerte"><i>'+d.ico+'</i><div><b>'+esc(FUERTE[id])+'</b> · '+c.pct[id]+'<br><span class="suave">'+esc(d.fortaleza)+'</span></div></div>'}).join('')+
+    '<p class="suave" style="margin-top:.6rem">Apóyate en '+(fuertes.length>1?'estas fortalezas':'esta fortaleza')+' para trabajar lo demás: lo que ya te funciona en un área se puede llevar a otra.</p>'}
+  else{h+='<p>Hoy ningún componente llega a 60, y eso está bien: es una foto de este momento, no de quien eres. Tu componente más alto es <b>'+top.n.toLowerCase()+'</b> ('+c.pct[c.top]+'). Es la base más firme que tienes para empezar.</p><p class="suave">Haber respondido 45 preguntas con honestidad sobre tus emociones ya dice algo: te importa manejarlas mejor. Eso es lo que hace que los cambios funcionen.</p>'}
+  h+='</div>';
+
+  // patrones
+  var pat=patrones(c.pct);
+  if(pat.length){h+='<div class="card"><div class="ceja">Patrones que aparecen</div><h2>Lo que dicen tus combinaciones</h2>'+pat.map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'}
+
+  // contraste
+  var gap=c.iSit-c.iObs,parecido=Math.abs(gap)<12,br=DIM[c.brecha],dg=c.pSit[c.brecha]-c.pObs[c.brecha];
+  h+='<div class="card"><div class="ceja">Dos fuentes</div><h2>'+(parecido?'Cómo te describes y cómo respondes coinciden':(gap<0?'Cuando la situación aprieta, la emoción gana más':'Cuando la situación aprieta, respondes mejor de lo que crees'))+'</h2>'+
+     '<div class="contraste"><div><small>Cómo te describes</small><strong>'+c.iObs+' de 100</strong></div><div><small>Cómo respondes en situaciones reales</small><strong>'+c.iSit+' de 100</strong></div></div>';
+  if(parecido)h+='<p>Lo que contaste de ti y lo que elegiste ante situaciones concretas apuntan en la misma dirección. Eso habla de un buen autoconocimiento: puedes confiar en esta foto.</p>';
+  else if(gap<0)h+='<p>Te describes con más inteligencia emocional de la que aparece cuando la situación es concreta. Es muy común: en calma sabemos lo que es sano, pero con la emoción encima (un reclamo injusto, una crítica en público, alguien que llora) gana el impulso. Por eso tu plan se apoya en pausas y frases preparadas, no en exigirte más fuerza de voluntad.</p>';
+  else h+='<p>En las situaciones concretas elegiste respuestas más maduras que las que describes de tu día a día. Probablemente te juzgas con más dureza de la necesaria. Sabes qué hacer; lo que falta es que esas respuestas se vuelvan hábito y no dependan de que te acuerdes.</p>';
+  h+='<h3>Componente por componente</h3>';
+  ORDEN_DIM.forEach(function(d){
+    h+='<div class="dos"><div class="cab"><b>'+DIM[d].ico+' '+DIM[d].n+'</b></div>'+
+       '<div class="riel"><span style="width:'+Math.max(3,c.pObs[d])+'%;background:'+DIM[d].c+'"></span></div>'+
+       '<div class="riel"><span style="width:'+Math.max(3,c.pSit[d])+'%;background:'+DIM[d].c+';opacity:.45"></span></div>'+
+       '<small><span>Te describes: '+c.pObs[d]+'</span><span>Respondes: '+c.pSit[d]+'</span></small></div>'});
+  if(Math.abs(dg)>=20)h+='<p class="suave">La mayor diferencia está en <b>'+br.n.toLowerCase()+'</b>: '+(dg<0?'en el papel te ves bien, pero en la situación concreta te costó más. Es justo ahí donde vale la pena preparar respuestas antes de necesitarlas.':'en la situación concreta respondiste mejor de lo que describe tu rutina. Confía un poco más en ti en este punto.')+'</p>';
+  h+='</div>';
+
+  // según el ámbito elegido
+  var am=AMBITO[persona.ambito];
+  if(am){h+='<div class="card"><div class="ceja">Donde más la quieres usar</div><h2>'+esc(am.n)+': '+esc(am.clave.toLowerCase())+'</h2><p>'+esc(am.txt)+'</p><ul class="lista" style="margin-top:.6rem">'+am.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}
+
+  // guías
+  h+='<div class="card"><div class="ceja">Guía práctica</div><h2>Tus dos componentes para fortalecer</h2><p>Escogimos los dos componentes más bajos de tu mapa. No intentes todo a la vez: escoge una práctica de cada uno y empieza esta semana.</p>'+guiaDim(c.bajas[0],1)+guiaDim(c.bajas[1],2)+'</div>';
+
+  // frases para momentos difíciles (primero las de tus componentes más bajos)
+  var mom=MOMENTOS.slice().sort(function(a,b){return (c.bajas.indexOf(a.d)<0?1:0)-(c.bajas.indexOf(b.d)<0?1:0)});
+  h+='<div class="card"><div class="ceja">Para los momentos difíciles</div><h2>Frases que puedes usar</h2><p>En el momento de la emoción, la mente se nubla y cuesta encontrar las palabras. Por eso conviene tenerlas listas. Escoge las que suenen a ti, ajústalas a tu manera de hablar y guárdalas en el celular. Primero van las que más se relacionan con tus componentes por fortalecer.</p>'+
+     mom.map(function(m){return '<div class="momento"><h3>'+esc(m.n)+'</h3><small>Para decirte</small><div class="frase">'+esc(m.adentro)+'</div><small>Para decir</small>'+m.afuera.map(function(f){return '<div class="frase">'+esc(f)+'</div>'}).join('')+'</div>'}).join('')+'</div>';
+
+  // plan 21 días
+  function semana(ti,sub,retos,ini){return '<div class="semana"><h3>'+ti+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  var integra=['Escoge tus tres frases favoritas para momentos difíciles y guárdalas en el celular.','Usa una de esas frases en una situación real.','Repite el reto de la semana 1 que mejor te funcionó.','Repite el reto de la semana 2 que mejor te funcionó.','Pregúntale a alguien cercano si te ha notado distinto estas semanas.','Escribe una carta corta a tu yo de hace 21 días: ¿qué aprendiste?','Vuelve a hacer este test en un par de meses y compara tu mapa.'];
+  h+='<div class="card"><div class="ceja">Tu plan de 21 días</div><h2>Una acción pequeña cada día</h2><p>La inteligencia emocional no cambia con una gran decisión, sino con pequeñas prácticas repetidas. Imprime esta página o tómale foto y marca cada día. Ten a mano una libreta: varios retos son para escribir.</p>'+
+     semana('Semana 1 · '+b1.n,b1.mide,b1.retos,1)+semana('Semana 2 · '+b2.n,b2.mide,b2.retos,8)+semana('Semana 3 · Integrar','Juntar lo aprendido y volverlo tu manera de responder.',integra,15)+'</div>';
+
+  // biblioteca
+  var ids=c.bajas.map(function(d){return DIM[d].libro});
+  c.orden.slice().reverse().forEach(function(d){var l=DIM[d].libro;if(ids.indexOf(l)<0)ids.push(l)});
+  LIBROS_BASE.forEach(function(l){if(ids.indexOf(l)<0)ids.push(l)});
+  h+='<div class="card"><div class="ceja">Biblioteca recomendada</div><h2>Para seguir aprendiendo</h2><p class="suave">Ordenados según tu mapa: primero los de tus componentes más bajos.</p>'+ids.map(function(id){return libroHTML(id)}).join('')+'</div>';
+
+  // cierre
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>Las emociones se aprenden a manejar</h2>'+
+     '<p>Ningún resultado de este test te define. Es una foto de las últimas semanas, no una sentencia. La inteligencia emocional cambia con el cansancio, el estrés, la etapa de la vida y, sobre todo, con la práctica. A diferencia de otras capacidades, se sigue desarrollando toda la vida.</p>'+
+     '<div class="nota"><b>Importante:</b> este test no es una evaluación clínica ni psicológica, y no diagnostica ningún trastorno. Si sientes que tus emociones te desbordan con frecuencia, si hay tristeza, ansiedad o rabia que no ceden, si una relación te hace daño o si has pensado en hacerte daño, busca a un profesional de la salud mental. Pedir ayuda también es inteligencia emocional.</div>'+
+     '<div class="btns no-imprimir"><a class="btn sec" style="text-decoration:none" href="/tests/calidez-firmeza" target="_top">Descubre cómo te perciben los demás →</a></div></div>';
+
+  // compartir
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu nivel de inteligencia emocional y tus fortalezas. Solo muestra lo bueno; lo que estás trabajando se queda aquí.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn osc" onclick="window.print()">Guardar en PDF o imprimir</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>';
+
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true}))}catch(e){}
+  window.scrollTo(0,0);
+  return c;
+}
+
+function resumen(c){
+  return 'Mi inteligencia emocional (Hostify Tests): '+c.nivel.n+' · '+c.indice+' de 100.\n'+
+    ORDEN_DIM.map(function(id){return DIM[id].n+': '+c.pct[id]}).join(' · ')+'\n¿Y tú? Descúbrelo en '+SITIO;
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Zona segura: todo el contenido entre y=218 y y=H−400.
+   Solo muestra fortalezas reales (60 o más), máximo tres. */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',FS='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,serif){x.font=(peso||400)+' '+px+'px '+(serif?FS:F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(s,max){var pal=s.split(' '),out=[],l='';pal.forEach(function(w){var q=l?l+' '+w:w;if(x.measureText(q).width>max&&l){out.push(l);l=w}else l=q});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M,nv=c.nivel,ACENTO='#F4A36C';
+
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#120d20');g.addColorStop(.55,'#22183d');g.addColorStop(1,'#3a2768');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r=x.createRadialGradient(W-60,260,0,W-60,260,640);r.addColorStop(0,'rgba(106,75,196,.75)');r.addColorStop(1,'rgba(106,75,196,0)');
+  x.fillStyle=r;x.fillRect(0,0,W,H);
+
+  x.fillStyle=ACENTO;redondo(M,218,22,22,5);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#cfc8e2';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  // Se mide el bloque para centrarlo entre la marca y la invitación final.
+  espacio(-1);var tm=120;fuente(tm,700,1);var ls=lineas(nv.n,ancho);
+  while((ls.length>3||ls.some(function(l){return x.measureText(l).width>ancho}))&&tm>70){tm-=6;fuente(tm,700,1);ls=lineas(nv.n,ancho)}
+  espacio(0);fuente(44,400);var lm=lineas(nv.tarjeta,ancho).slice(0,2);
+  fuente(44,500);var vacio=lineas('21 días para entender y manejar mejor lo que siento.',ancho);
+  var fuertes=c.orden.filter(function(id){return c.pct[id]>=60}).slice(0,3);
+  var alto=160,by=H-400-alto;
+  var bloque=ls.length*(tm+6)+24+lm.length*60+56+86+(fuertes.length?fuertes.length*128:vacio.length*66);
+  var y=330+Math.max(0,Math.floor((by-90-330-bloque)/2));
+
+  fuente(36,800);espacio(6);x.fillStyle=ACENTO;
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI INTELIGENCIA EMOCIONAL').slice(0,42),M,y);
+
+  espacio(-1);fuente(tm,700,1);x.fillStyle='#fff';ls.forEach(function(l){y+=tm+6;x.fillText(l,M,y)});
+
+  espacio(0);fuente(44,400);x.fillStyle='#ddd7ee';y+=24;
+  lm.forEach(function(l){y+=60;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=86;fuente(34,800);espacio(6);x.fillStyle=ACENTO;x.fillText(fuertes.length?'MIS FORTALEZAS':'MI PRÓXIMO PASO',M,y);espacio(0);
+
+  if(fuertes.length){
+    fuertes.forEach(function(id){var p=c.pct[id];y+=76;
+      fuente(46,700);x.fillStyle='#fff';x.fillText(FUERTE[id],M,y);
+      fuente(46,300);x.textAlign='right';x.fillStyle='#ddd7ee';x.fillText(String(p),W-M,y);x.textAlign='left';
+      y+=28;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,16,8);x.fill();
+      x.fillStyle=DIM[id].c;redondo(M,y,Math.max(20,ancho*p/100),16,8);x.fill();y+=24;
+    });
+  }else{
+    fuente(44,500);x.fillStyle='#fff';
+    vacio.forEach(function(l){y+=66;x.fillText(l,M,y)});
+  }
+
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,36);x.fill();
+  fuente(42,700);x.fillStyle='#fff';x.fillText('¿Y tu inteligencia emocional?',M+48,by+70);
+  fuente(36,600);x.fillStyle=ACENTO;x.fillText('Descúbrela en '+SITIO,M+48,by+122);
+  dibujarTarjeta.fin={contenido:y,caja:by,cajaFin:by+alto};
+  return cv;
+}
+function nombreArchivo(){return 'mi-inteligencia-emocional.png'}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Esta es mi inteligencia emocional. ¿Y la tuya? '+SITIO}).catch(function(){})}
+    else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var s=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copia el resumen:',s)})}else{prompt('Copia el resumen:',s)}
+}
+function reiniciar(){
+  if(!confirm('¿Empezar de nuevo? Se borra este resultado de este dispositivo. Si quieres guardarlo, primero descárgalo en PDF.'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  persona={nombre:'',ambito:''};R={};paso=0;$('nombre').value='';
+  $('resultado').style.display='none';$('intro').style.display='block';pintarChips();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();pintarChips();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){if(g.fin){terminar()}else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}}
+})();
+</script>
+</body>
+</html>
