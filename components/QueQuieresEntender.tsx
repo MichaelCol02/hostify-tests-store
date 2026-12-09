@@ -13,7 +13,7 @@ const INTENCIONES = [
   { id: 'yo', label: 'Entenderme', frase: 'Quiero entenderme a mí', c: TONOS.autoconocimiento.c, tests: ['cinco-grandes', 'caracter-berger', 'fortalezas-caracter', 'inteligencia-emocional', 'asertividad', 'eneagrama', '5-heridas', 'calidez-firmeza', 'dones-motivacionales', '5-casas', 'disc'] },
   { id: 'pareja', label: 'Amar mejor', frase: 'Quiero amar mejor a mi pareja', c: TONOS.amor.c, tests: ['apego', 'salud-matrimonio', 'lenguajes-amor', 'lenguajes-amor-pareja', 'intimidad-matrimonio', 'listo-para-amar', 'eneagrama-pareja'] },
   { id: 'hijos', label: 'Criar mejor', frase: 'Quiero criar con más intención', c: TONOS.familia.c, tests: ['amor-de-tu-hijo', 'temperamento-hijo', 'mama-hoy', 'papa-presente', 'estilo-crianza', 'inteligencias-hijo'] },
-  { id: 'equipo', label: 'Liderar mejor', frase: 'Quiero liderar mejor a mi equipo', c: TONOS.liderazgo.c, tests: ['5-niveles-liderazgo', 'checkbox-5-niveles', 'disc', 'hii'] },
+  { id: 'equipo', label: 'Liderar mejor', frase: 'Quiero liderar mejor a mi equipo', c: TONOS.liderazgo.c, tests: ['vendedor-alto-nivel', '5-niveles-liderazgo', 'checkbox-5-niveles', 'disc', 'hii'] },
   { id: 'vida', label: 'Ordenar mi vida', frase: 'Quiero ordenar mi vida y mi dinero', c: TONOS.bienestar.c, tests: ['tiempo-procrastinacion', 'florecimiento', 'areas-vida', 'finanzas', 'nivel-enfoque', 'cronotipo'] },
 ] as const
 

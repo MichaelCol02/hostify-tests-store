@@ -52,6 +52,18 @@ export interface Marca {
 const ORO = '#E8B84A'
 
 export const MARCAS: Record<string, Marca> = {
+  'vendedor-alto-nivel': {
+    fondo: ['#0A1A3F', '#2F6FEB'],
+    tinta: '#F7F1E1',
+    acento: ORO,
+    motivo: 'diana',
+    profundo: '#06102A',
+    lineas: [
+      { t: 'test especializado', f: 'serif', s: 6, i: true, ls: 0.08 },
+      { t: 'VENDEDOR', f: 'anton', s: 13 },
+      { t: 'de alto nivel', f: 'script', s: 8 },
+    ],
+  },
   'caracter-berger': {
     fondo: ['#0B1330', '#24366E'],
     tinta: '#F7F1E1',

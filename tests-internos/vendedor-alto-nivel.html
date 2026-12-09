@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu nivel comercial: negociación e inteligencia emocional en ventas · Hostify Tests</title>
+<style>
+:root{--noche:#0d1b3a;--noche2:#142650;--noche3:#1f3a78;--azul:#2F6FEB;--azul2:#1f55c4;--azulsuave:#e8effd;
+ --oro:#b8924a;--oro2:#8a6a2c;--oroclaro:#e4c98f;--orosuave:#f6efe0;
+ --tinta:#141a26;--suave:#5b6273;--tenue:#8a909c;--fondo:#f5f4f0;--linea:#e3e0d6;--blanco:#fff;
+ --verde:#2f7a5a;--ambar:#b3873f;--rojo:#a9442f;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+ --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:var(--sans);line-height:1.62;-webkit-text-size-adjust:100%}
+button,select{font:inherit;cursor:pointer}
+h1,h2,h3,h4,.serif{font-family:var(--serif)}
+.hero{background:radial-gradient(ellipse at 85% 0%,rgba(47,111,235,.35) 0%,rgba(47,111,235,0) 55%),linear-gradient(160deg,#08122a 0%,#0d1b3a 55%,#1a3170 100%);color:#fff}
+.hero .in{max-width:860px;margin:0 auto;padding:2.4rem 1.2rem 2.2rem}
+.marca{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#c8cfdd;font-weight:600;display:flex;align-items:center;gap:.55rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.marca i{width:9px;height:9px;background:var(--oro);transform:rotate(45deg);display:inline-block}
+.sello{display:inline-block;border:1px solid var(--oro);color:var(--oroclaro);border-radius:99px;padding:.18rem .7rem;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.12;font-weight:600;letter-spacing:-.01em;margin-bottom:.8rem}
+.hero h1 em{font-style:italic;color:var(--oroclaro)}
+.hero p{color:#c8cfdd;max-width:620px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.5rem;border-top:1px solid rgba(228,201,143,.25);padding-top:1.2rem}
+.stats b{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.1;color:#fff;font-weight:600}
+.stats span{font-size:.8rem;color:#9ea8bd}
+.wrap{max-width:860px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:1.6rem 1.5rem;margin-bottom:1rem}
+.ceja{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--azul2);font-weight:700;margin-bottom:.45rem}
+h2{font-size:1.45rem;line-height:1.25;margin-bottom:.7rem;font-weight:600;color:var(--noche)}
+h3{font-size:1.12rem;margin:1.2rem 0 .4rem;font-weight:600;color:var(--noche)}
+h4{font-size:1rem;margin:1rem 0 .35rem;font-weight:600;color:var(--noche2)}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.lab span{font-weight:400;color:var(--suave)}
+input[type=text],select{width:100%;padding:.85rem 1rem;border:1px solid var(--linea);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)}
+input[type=text]:focus,select:focus{outline:2px solid var(--azul);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.campos2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--azul);color:#fff;border:0;border-radius:999px;padding:.85rem 1.55rem;font-weight:600;letter-spacing:.01em}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.oro{background:var(--oro);color:#1a1408}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.aviso{color:var(--rojo);font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+.barra{height:5px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--oro));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-family:var(--serif);font-size:1.22rem;font-weight:600;line-height:1.42;margin:.2rem 0 1.2rem;color:var(--noche)}
+.intro-parte{background:var(--azulsuave);border-radius:14px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.94rem}
+.opciones button{display:flex;gap:.9rem;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--linea);background:#fff;border-radius:14px;padding:.95rem 1.05rem;font-size:.98rem;line-height:1.5;color:var(--tinta);margin-bottom:.55rem;transition:border-color .15s,background .15s}
+.opciones button:hover{border-color:var(--azul)}
+.opciones button i{flex:0 0 1.8rem;height:1.8rem;border-radius:50%;border:1px solid var(--azul);color:var(--azul2);font-style:normal;font-family:var(--serif);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.9rem;margin-top:.05rem}
+.opciones button.on{background:var(--azulsuave);border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
+.opciones button.on i{background:var(--azul);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--noche);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.88}
+.lista{padding-left:1.15rem}
+.lista li{margin-bottom:.45rem}
+.lista li::marker{color:var(--oro)}
+/* ---------- informe ---------- */
+.portada{background:radial-gradient(ellipse at 90% 0%,rgba(47,111,235,.38) 0%,rgba(47,111,235,0) 55%),radial-gradient(ellipse at 0% 100%,rgba(184,146,74,.22) 0%,rgba(184,146,74,0) 50%),linear-gradient(165deg,#070f24 0%,#0d1b3a 50%,#18306a 100%);color:#fff;border-radius:22px;padding:2.4rem 1.7rem 2rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.portada .ceja{color:var(--oroclaro)}
+.portada .filete{width:64px;height:2px;background:var(--oro);margin:1.1rem 0}
+.portada h1{color:#fff;font-size:clamp(2.1rem,7vw,3rem);line-height:1.06;margin:.3rem 0 .5rem;font-weight:600}
+.portada .sub{font-family:var(--serif);font-style:italic;color:#d5dbe8;font-size:1.08rem;max-width:560px}
+.portada .para{color:#c8cfdd;font-size:.98rem;margin-top:1.4rem}
+.portada .para b{display:block;font-family:var(--serif);font-size:1.6rem;color:#fff;font-weight:600;line-height:1.2}
+.portada .gran{display:flex;align-items:flex-end;gap:1.4rem;flex-wrap:wrap;margin-top:1.4rem}
+.portada .gran .n{font-family:var(--serif);font-size:4.4rem;line-height:.9;color:#fff;font-weight:600}
+.portada .gran .n small{font-size:1.1rem;color:#aeb8cc;font-weight:400}
+.portada .gran .nv{font-family:var(--serif);font-size:1.4rem;color:var(--oroclaro);line-height:1.2}
+.portada .gran .nv small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#aeb8cc}
+.portada .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.6rem;border-top:1px solid rgba(228,201,143,.25);padding-top:1.1rem;font-size:.84rem;color:#aeb8cc}
+.portada .datos b{display:block;color:#fff;font-weight:600;font-size:.96rem}
+.portada .indice{margin-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);padding-top:1rem;columns:2;column-gap:1.6rem;font-size:.86rem;color:#c8cfdd;list-style:none}
+.portada .indice li{break-inside:avoid;margin-bottom:.25rem}
+.portada .indice span{color:var(--oroclaro);font-family:var(--serif);margin-right:.45rem}
+.kpi{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:1.4rem;align-items:center}
+.anillo{position:relative;width:170px;height:170px;margin:0 auto}
+.anillo b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--noche)}
+.anillo b small{font-family:var(--sans);font-size:.7rem;color:var(--tenue);letter-spacing:.1em;text-transform:uppercase;margin-top:.35rem}
+.niveles{display:flex;gap:3px;margin:.9rem 0 .3rem}
+.niveles div{flex:1;height:8px;border-radius:2px;background:var(--linea)}
+.niveles div.on{background:var(--azul)}
+.niveles-t{display:flex;justify-content:space-between;font-size:.7rem;color:var(--tenue);gap:.3rem}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.par div{background:var(--fondo);border-radius:14px;padding:.95rem 1rem}
+.par small{display:block;color:var(--tenue);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.par strong{display:block;font-family:var(--serif);font-size:1.08rem;line-height:1.3;margin:.2rem 0;color:var(--noche)}
+.par em{font-style:normal;font-size:.88rem;color:var(--suave)}
+.radar{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr;gap:1.2rem;align-items:center}
+.radar svg{width:100%;height:auto;display:block}
+.dim{margin-bottom:.85rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.93rem;margin-bottom:.25rem}
+.dim .cab b{font-weight:600}
+.riel{position:relative;height:10px;background:#ece8dd;border-radius:99px;overflow:hidden}
+.riel span{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;margin-left:.35rem;vertical-align:middle;letter-spacing:.03em;text-transform:uppercase}
+.tag.bajo{background:#f6e3de;color:var(--rojo)}.tag.medio{background:#f6ecd9;color:#8a6420}.tag.alto{background:#dcefe5;color:var(--verde)}
+.dcab{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.dcab h2{margin:0}
+.dcab .pts{font-family:var(--serif);font-size:2.4rem;color:var(--noche);font-weight:600;line-height:1}
+.dcab .pts small{font-size:.85rem;color:var(--tenue);font-family:var(--sans);font-weight:400}
+.sub2{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.82rem;color:var(--suave);margin:.5rem 0 .2rem}
+.sub2 b{color:var(--noche)}
+.def{background:var(--orosuave);border-radius:12px;padding:.8rem 1rem;margin:.9rem 0;font-size:.92rem}
+.def b{color:var(--oro2)}
+.nota{background:var(--azulsuave);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;font-size:.94rem}
+.nota b{color:var(--noche)}
+.guia{border:1px solid var(--linea);border-radius:16px;padding:1.1rem 1.1rem;margin-top:.9rem;background:#fff}
+.guia h3{margin-top:0;font-size:1.04rem}
+.guia h3 span{color:var(--oro2);margin-right:.35rem}
+.frase{background:var(--fondo);border-radius:10px;padding:.6rem .9rem;margin:.45rem 0 0;font-size:.95rem;font-family:var(--serif);font-style:italic}
+.ejercicio{border:1px dashed var(--azul);border-radius:14px;padding:.95rem 1.05rem;margin-top:1rem;background:#fbfcff}
+.ejercicio b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul2);margin-bottom:.2rem}
+.arq{background:var(--noche);color:#dfe4ee;border-radius:18px;padding:1.3rem 1.3rem;margin-top:.4rem}
+.arq h3{color:#fff;margin:0 0 .3rem;font-size:1.4rem}
+.arq .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oroclaro);font-weight:700}
+.arq p{font-size:.95rem}
+.arq3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-top:1rem}
+.arq3 div{background:rgba(255,255,255,.07);border-radius:12px;padding:.8rem .9rem;font-size:.9rem}
+.arq3 b{display:block;color:var(--oroclaro);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.2rem}
+.sit{border:1px solid var(--linea);border-radius:14px;padding:1rem 1.05rem;margin-top:.8rem}
+.sit .n{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);font-weight:700;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.sit .s{font-family:var(--serif);font-size:1.02rem;margin:.3rem 0 .6rem;line-height:1.4;color:var(--noche)}
+.sit .fila{display:grid;grid-template-columns:8.4rem 1fr;gap:.6rem;font-size:.92rem;padding:.35rem 0;border-top:1px dashed var(--linea)}
+.sit .fila>span:first-child{color:var(--tenue);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;padding-top:.15rem}
+.sit .frase{background:var(--orosuave)}
+.tabla{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.8rem}
+.tabla th,.tabla td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--linea)}
+.tabla th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+.tabla td.num{font-family:var(--serif);font-weight:600;text-align:right}
+.tabla th.num{text-align:right}
+.tabla tr.brecha td{background:#fdf6e9}
+.caja{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}
+.caja div{border:1px solid var(--linea);border-radius:14px;padding:.8rem .95rem;background:#fff}
+.caja small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--azul2);font-weight:700;margin-bottom:.25rem}
+.caja q{display:block;font-family:var(--serif);font-style:italic;font-size:.98rem;quotes:none}
+.caja span{display:block;font-size:.84rem;color:var(--suave);margin-top:.3rem}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.48rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--oro2);font-size:.85rem;padding-top:.1rem}
+.dia u{flex:0 0 14px;height:14px;border:1.5px solid var(--azul);border-radius:3px;margin-top:.35rem;text-decoration:none}
+.libro{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--linea);padding:.9rem 0}
+.libro:first-of-type{border-top:0}
+.libro i{flex:0 0 2.2rem;height:2.9rem;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,var(--noche) 0 22%,var(--noche3) 22%);box-shadow:inset -3px 0 0 var(--oro)}
+.libro b{font-family:var(--serif);font-size:1.03rem;color:var(--noche)}
+.aviso-final{border:1px solid var(--linea);background:var(--orosuave);border-radius:14px;padding:1rem 1.1rem;font-size:.92rem;margin-top:1rem}
+.compartir{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:16px;box-shadow:0 14px 40px rgba(13,27,58,.25);display:block}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+@media(max-width:640px){.campos2,.par,.radar,.kpi,.caja,.arq3,.compartir{grid-template-columns:1fr}.portada .indice{columns:1}.card{padding:1.3rem 1.1rem}.compartir img{max-width:270px;margin:0 auto}.portada{padding:2rem 1.25rem 1.6rem}.sit .fila{grid-template-columns:1fr;gap:.1rem}}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+ .hero,.no-imprimir,.guardado,#intro,#test{display:none!important}
+ html,body{background:#fff;font-size:10.5pt}
+ .wrap{max-width:none;padding:0}
+ .card{border:0;border-radius:0;padding:0;margin:0 0 6mm;background:#fff}
+ .portada{border-radius:0;min-height:255mm;display:flex;flex-direction:column;justify-content:center;padding:18mm 14mm;margin:0;break-after:page;page-break-after:always}
+ .portada,.arq,.riel span,.tag,.def,.nota,.frase,.par div,.niveles div,.libro i,.aviso-final,.tabla tr.brecha td,.dia u,.ejercicio{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .salto{break-before:page;page-break-before:always}
+ .guia,.sit,.libro,.dia,.nota,.def,.caja div,.ejercicio,.arq,.frase,.radar,.par{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ .pie{margin-top:8mm}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Liderazgo y equipos</div>
+    <div class="sello">Test especializado</div>
+    <h1>Tu nivel comercial: <em>negociación e inteligencia emocional en ventas</em></h1>
+    <p>Descubre cómo manejas tus emociones, el «no», las objeciones, la presión y el cierre cuando vendes. Recibes un informe completo y personal con tu índice comercial, tu arquetipo de vendedor, siete dimensiones analizadas, frases listas para usar y un plan de 21 días.</p>
+    <div class="stats">
+      <div><b>50</b><span>preguntas</span></div>
+      <div><b>20–25 min</b><span>de respuesta</span></div>
+      <div><b>7</b><span>dimensiones</span></div>
+      <div><b>Informe</b><span>especializado + PDF</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Test especializado · Antes de empezar</div>
+    <h2>Vender bien es, sobre todo, conversar bien cuando hay tensión.</h2>
+    <p>Este test mide <b>siete capacidades</b> que distinguen a los comerciales de alto nivel: el dominio de sí, la resiliencia ante el «no», la escucha, el descubrimiento de intereses, el manejo de objeciones, el cierre colaborativo y la negociación desde la serenidad. Está pensado para vendedores, asesores comerciales, ejecutivos de cuenta, líderes de ventas y emprendedores; muchas empresas lo usan para entrenar a sus equipos.</p>
+    <p>Tiene dos partes:</p>
+    <ul class="lista" style="margin-top:.5rem">
+      <li><b>Parte 1 · 35 afirmaciones.</b> Indicas con qué frecuencia haces cada cosa en tu día a día comercial, de «Nunca» a «Siempre».</li>
+      <li><b>Parte 2 · 15 situaciones de venta.</b> Situaciones reales con clientes de empresas y de personas. En cada una eliges lo que <b>de verdad</b> harías o dirías.</li>
+    </ul>
+    <div class="def" style="margin-top:1rem"><b>Cómo responder.</b> Piensa en tus últimas semanas de trabajo, no en lo que te gustaría hacer. No hay trampas: las respuestas honestas producen un informe útil, y las respuestas «ideales» producen un informe bonito que no te ayuda a crecer.</div>
+    <p class="suave" style="font-size:.9rem">Al terminar recibes un informe amplio, al estilo de un informe profesional, que puedes guardar en PDF y compartir con tu líder si quieres.</p>
+  </div>
+  <div class="card">
+    <div class="ceja">Tus datos</div>
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre <span>(aparece en la portada de tu informe)</span></label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que aparezca en el informe" autocomplete="name" maxlength="60">
+    </div>
+    <div class="campo">
+      <label class="lab" for="empresa">Empresa <span>(opcional)</span></label>
+      <input type="text" id="empresa" placeholder="Dónde trabajas o el nombre de tu negocio" autocomplete="organization" maxlength="70">
+    </div>
+    <div class="campos2">
+      <div class="campo">
+        <label class="lab" for="rol">Tu rol</label>
+        <select id="rol">
+          <option value="">Elige una opción</option>
+          <option value="vendedor">Vendedor / Asesor comercial</option>
+          <option value="ejecutivo">Ejecutivo de cuenta</option>
+          <option value="lider">Líder o gerente comercial</option>
+          <option value="emprendedor">Emprendedor que vende</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label class="lab" for="tipo">Tipo de venta</label>
+        <select id="tipo">
+          <option value="">Elige una opción</option>
+          <option value="b2b">B2B: vendo a empresas</option>
+          <option value="b2c">B2C: vendo a personas</option>
+          <option value="ambas">Ambas</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label class="lab" for="anos">Años en ventas</label>
+        <select id="anos">
+          <option value="">Elige una opción</option>
+          <option value="menos1">Menos de 1 año</option>
+          <option value="1a3">1–3 años</option>
+          <option value="4a7">4–7 años</option>
+          <option value="8mas">8 años o más</option>
+        </select>
+      </div>
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Puedes cerrar y seguir después: el avance se guarda.</p>
+    <p class="aviso" id="aviso"></p>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte">Parte 1</span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Tu nivel comercial: negociación e inteligencia emocional en ventas. Instrumento e informe originales de Hostify, inspirados en conceptos de negociación e inteligencia emocional. Es una herramienta de desarrollo, no un diagnóstico ni una prueba de selección por sí sola.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TU NIVEL COMERCIAL · Hostify Tests (test especializado)
+   Parte 1: 35 afirmaciones Likert 1–5 (5 por dimensión, algunas inversas).
+   Parte 2: 15 situaciones de venta, 4 opciones. Las opciones se guardan en
+   orden canónico: índice 0 = 3 puntos (alto nivel), 1 = 2 (aceptable),
+   2 = 1 (error común), 3 = 0 (daña la venta). Se muestran barajadas.
+   Puntaje por dimensión = 60 % Parte 1 + 40 % Parte 2 (ambas en 0–100).
+   Ítems, técnicas y textos: redacción original de Hostify, inspirada en
+   conceptos de W. Ury, C. Voss y D. Goleman (sin citas textuales).
+   ===================================================================== */
+
+var SITIO='hostifycol.netlify.app';
+var CLAVE='hostify_vendedor_alto_nivel_v1';
+var DIM_IDS=['dominio','resiliencia','escucha','intereses','objeciones','cierre','poder'];
+var ESCALA=['Nunca','Pocas veces','A veces','Casi siempre','Siempre'];
+
+/* ---------- las siete dimensiones ---------- */
+var DIMS={
+ dominio:{n:'Dominio de sí',corto:'Dominio de sí',
+  autor:'Inspirada en el autoconocimiento y la autorregulación que describe Daniel Goleman, y en la idea de «subir al balcón» de William Ury.',
+  que:'Es la capacidad de darte cuenta de lo que sientes mientras vendes y de elegir cómo responder, en lugar de reaccionar en automático. Imagina que, en medio de una conversación tensa, pudieras subir a un balcón y mirar la escena desde arriba: ves al cliente, te ves a ti y ves el juego completo. Quien se domina no deja de sentir rabia, miedo o afán; simplemente no les entrega el volante.',
+  lect:{bajo:'Hoy tus emociones suelen decidir antes que tú. Cuando un cliente te presiona, te provoca o te cuestiona, es probable que respondas rápido, que se te note la molestia o que concedas algo para salir de la incomodidad. No es falta de capacidad: es un hábito, y los hábitos se entrenan. La buena noticia es que esta dimensión mejora rápido con una sola práctica constante: la pausa.',
+   medio:'Tienes buen control en la mayoría de las conversaciones, pero hay situaciones específicas que todavía te sacan del centro: un cliente agresivo, la presión de tu jefe o un mal día. Identificarlas con nombre propio es tu siguiente paso, porque lo que se anticipa se maneja mejor.',
+   alto:'Mantienes la calma cuando la conversación se pone difícil, y eso es una ventaja comercial enorme: el cliente percibe seguridad, y la seguridad vende. Tu reto es usar esa serenidad para regular también al otro, con una voz tranquila y un ritmo pausado, sin confundir la calma con frialdad.'},
+  tec:[
+   {n:'Subir al balcón',como:'Cuando sientas que la conversación se calienta, haz una pausa breve: respira, toma nota o repite lo que dijo el cliente. Ese segundo te saca del impulso y te devuelve a tu objetivo.',ej:'«Déjeme anotar bien lo que me está diciendo, porque es importante.»'},
+   {n:'Nombrar tu emoción por dentro',como:'Ponle nombre a lo que sientes («esto es ansiedad», «esto es orgullo herido»). Nombrar una emoción le quita fuerza y te permite decidir qué hacer con ella.',ej:'Por dentro: «Estoy sintiendo afán por cerrar. No voy a negociar desde el afán.»'},
+   {n:'Ganar tiempo con elegancia',como:'No tienes que responder todo en el momento. Pedir tiempo para revisar es una señal de seriedad, no de debilidad.',ej:'«Es una propuesta importante y quiero darle una respuesta seria. ¿Le parece si se la confirmo mañana a las diez?»'}],
+  ejercicio:'Esta semana, lleva un registro de tus tres momentos de venta más tensos. Para cada uno anota qué pasó, qué sentiste, qué hiciste y qué harías distinto con una pausa de cinco segundos.',
+  retos:['Anota las tres situaciones de venta que más te sacan de casillas.','Antes de cada llamada difícil, haz tres respiraciones lentas.','En una conversación tensa, haz una pausa de cinco segundos antes de responder.','Usa la frase «déjeme anotar esto» para ganar tiempo al menos una vez.','Al final del día, nombra la emoción más fuerte que sentiste vendiendo y qué la provocó.','Pide tiempo para responder una solicitud que normalmente contestarías en caliente.','Repasa la semana: ¿en qué momento la pausa cambió el resultado?'],
+  coach:['Antes de una reunión difícil, haz con esta persona un ensayo de diez minutos: tú haces de cliente complicado y ella practica la pausa antes de responder.','Después de una conversación tensa, pregúntale qué sintió y en qué momento, sin juzgar; así aprende a reconocer lo que la saca de casillas.'],
+  equipo:'Abre cada reunión semanal con un caso real de una conversación tensa y pregunta: «¿en qué momento se pudo hacer una pausa?». Modela tú la calma: el equipo copia cómo reaccionas cuando las cifras no dan.',
+  fuerte:'mantienes la calma bajo presión',crecer:'hacer una pausa antes de reaccionar'},
+ resiliencia:{n:'Motivación y resiliencia ante el no',corto:'Resiliencia',
+  autor:'Inspirada en la motivación de logro y el optimismo que describe Daniel Goleman, y en la idea de William Ury de no depender del «sí» del otro para estar bien.',
+  que:'Es la capacidad de seguir adelante después de un rechazo sin perder la energía ni la autoestima. En ventas el «no» es parte del oficio: quien lo vive como un juicio sobre su valor personal se agota, se vuelve tímido o se desespera; quien lo vive como información sigue llamando, aprende y vuelve a intentar. Aquí también cuenta tu «alternativa interior»: tener tu bienestar bien parado, de manera que ningún cliente tenga el poder de arruinarte el día.',
+  lect:{bajo:'Los rechazos te pesan más de lo que deberían. Es posible que, después de un «no», te cueste volver a llamar, que evites a ciertos prospectos o que lleves la frustración de una reunión a la siguiente. Eso no habla de tu valor: habla de que todavía tomas el «no» como algo personal. Separar tu identidad de tus resultados es el trabajo central para ti.',
+   medio:'Te recuperas de los rechazos, aunque a veces te toma más tiempo del que quisieras o te afectan más en las rachas malas. Tu siguiente paso es convertir cada «no» en un dato útil y cuidar tu energía en las semanas difíciles, cuando es más fácil aflojar.',
+   alto:'Tienes una base emocional firme: el «no» no te define y sigues con disciplina aun en rachas malas. Eso te permite negociar con libertad, porque no necesitas desesperadamente el sí. Tu riesgo es la terquedad: distinguir cuándo insistir y cuándo soltar una oportunidad también es parte de la resiliencia.'},
+  tec:[
+   {n:'El «no» como punto de partida',como:'Recibe el «no» como el comienzo de la conversación, no como el final. Muchas personas dicen que no para sentirse seguras; cuando se sienten seguras, empiezan a hablar de verdad.',ej:'«Entiendo que por ahora es un no. ¿Qué es lo que no le convence?»'},
+   {n:'Tu alternativa interior',como:'Antes de una reunión importante, recuerda qué está bien en tu vida independientemente de este resultado: tu cartera, tus otros clientes, tu aprendizaje. Esa tranquilidad se nota y te hace más persuasivo.',ej:'Por dentro: «Este negocio me importa, pero no lo necesito para estar bien.»'},
+   {n:'Revisión de diez minutos',como:'Después de cada venta perdida, dedica diez minutos a escribir qué aprendiste y qué harías distinto. Luego cierra el tema. Lo que se procesa se suelta.',ej:'«¿Me ayuda a mejorar? ¿Qué fue lo que más pesó en su decisión de no avanzar con nosotros?»'}],
+  ejercicio:'Esta semana, por cada «no» que recibas, escribe una frase con lo que aprendiste. Al final de la semana, lee la lista: vas a ver que cada rechazo te dejó algo.',
+  retos:['Escribe tres cosas que están bien en tu vida comercial, pase lo que pase con tu próxima venta.','Por cada «no» de hoy, anota una lección en una línea.','Vuelve a contactar a un prospecto que te rechazó hace tiempo, con algo útil para él.','Haz tus llamadas de prospección a primera hora, antes de revisar resultados.','Pregúntale a un cliente que no te compró qué pesó en su decisión.','Cuéntale a un colega un rechazo reciente y lo que aprendiste de él.','Revisa tu semana y celebra la actividad que hiciste, no solo los cierres.'],
+  coach:['Reconoce el esfuerzo y la calidad de la actividad de esta persona, no solo sus cierres; en las rachas malas eso sostiene la motivación.','Después de una venta perdida, haz con ella una revisión corta y concreta, y luego ayúdale a pasar la página preguntando por la siguiente oportunidad.'],
+  equipo:'Normaliza el «no»: comparte en las reuniones tus propios rechazos y lo que aprendiste de ellos. Mide y reconoce la actividad (llamadas, visitas, propuestas), no solo los cierres, para que el ánimo del equipo no dependa de la suerte de la semana.',
+  fuerte:'te recuperas rápido del «no»',crecer:'separar tu valor personal de cada resultado'},
+ escucha:{n:'Escucha táctica y empatía',corto:'Escucha',
+  autor:'Inspirada en la escucha y la empatía táctica que propone Chris Voss, y en la orientación al cliente que describe Daniel Goleman.',
+  que:'Es escuchar para entender de verdad, no para responder. La escucha táctica usa tres herramientas sencillas: el silencio, repetir las últimas palabras importantes del cliente para que siga hablando y nombrar la emoción que percibes («parece que…»). Empatía no significa estar de acuerdo con todo: significa que el cliente sienta que entiendes su situación. Cuando eso pasa, baja la guardia y te cuenta lo que de verdad importa.',
+  lect:{bajo:'Es probable que hables más de lo que escuchas, que interrumpas cuando crees saber hacia dónde va el cliente o que pases muy rápido a tu propuesta. El cliente puede sentir que le estás vendiendo, no que lo estás atendiendo. La escucha táctica es una técnica concreta que se aprende rápido: empieza por hablar menos y preguntar más.',
+   medio:'Escuchas con interés, pero todavía no usas de forma intencional las herramientas de la escucha táctica. Cuando las incorpores (nombrar emociones, repetir, resumir y esperar confirmación), vas a notar que los clientes te cuentan más y que las objeciones aparecen antes, cuando todavía es fácil manejarlas.',
+   alto:'Haces que la gente se sienta comprendida, y esa es una de las ventajas más valiosas en ventas. Tu reto es usar esa información: convertir lo que escuchas en preguntas que revelen intereses y en propuestas hechas a la medida, sin quedarte solo en la buena conversación.'},
+  tec:[
+   {n:'Nombrar la emoción',como:'Di en voz alta lo que crees que siente el cliente, empezando por «parece que…» o «da la impresión de que…». Si aciertas, se siente comprendido; si te equivocas, te corrige y igual ganas información.',ej:'«Parece que ya ha tenido malas experiencias con proveedores que le prometieron mucho.»'},
+   {n:'Repetir las últimas palabras',como:'Repite, en tono de pregunta suave, las dos o tres últimas palabras importantes que dijo el cliente. Luego guarda silencio. Casi siempre amplía lo que dijo.',ej:'Cliente: «Lo que pasa es que el sistema actual nos frena.» Tú: «¿Los frena…?»'},
+   {n:'Resumir hasta escuchar «exacto»',como:'Antes de proponer, resume con tus palabras la situación del cliente, sus preocupaciones y lo que busca. Tu meta es que responda «exacto, eso es». Ese momento vale más que un «sí» de cortesía.',ej:'«Déjeme ver si entendí: necesitan bajar los tiempos de entrega, sin contratar más gente, y antes de diciembre. ¿Es así?»'}],
+  ejercicio:'Esta semana, en cada reunión, nombra al menos una emoción del cliente y haz al menos un resumen completo antes de presentar tu propuesta. Anota qué información nueva apareció gracias a eso.',
+  retos:['En tu próxima reunión, cuenta cuántas veces interrumpes. Solo cuéntalas.','Nombra en voz alta una emoción del cliente empezando por «parece que…».','Repite las últimas palabras de un cliente y guarda silencio hasta que siga.','Antes de proponer, haz un resumen completo y espera un «exacto».','Después de dar el precio, quédate en silencio al menos cinco segundos.','Haz una llamada en la que hables menos de la mitad del tiempo.','Escribe qué información nueva te dieron los clientes esta semana gracias a escuchar más.'],
+  coach:['Acompaña a esta persona a una reunión y lleva la cuenta de cuánto habla ella y cuánto habla el cliente; compártele el dato sin juicio.','Practiquen juntos las frases que empiezan por «parece que…» con casos reales de la semana, hasta que le salgan naturales.'],
+  equipo:'Haz ejercicios en parejas: una persona cuenta un problema real de un cliente y la otra solo puede responder nombrando emociones, repitiendo y resumiendo, sin proponer nada. Gana quien consiga un «exacto, eso es».',
+  fuerte:'haces que el cliente se sienta comprendido',crecer:'hablar menos y escuchar con intención'},
+ intereses:{n:'Descubrir intereses',corto:'Intereses',
+  autor:'Inspirada en las preguntas calibradas de Chris Voss y en la diferencia entre posiciones e intereses que trabaja William Ury.',
+  que:'Es la habilidad de descubrir qué hay detrás de lo que el cliente pide. La posición es lo que dice («quiero un 20 % de descuento»); el interés es lo que de verdad necesita («tengo que mostrarle a mi jefe que bajé costos»). Para llegar ahí se usan preguntas calibradas: preguntas abiertas que empiezan por «¿cómo…?» o «¿qué…?», que invitan a pensar y no se responden con sí o no. Quien diagnostica antes de proponer vende soluciones, no productos.',
+  lect:{bajo:'Tiendes a proponer antes de entender: presentas el producto, das el precio o respondes a lo que el cliente pide sin averiguar para qué lo pide. Eso te obliga a competir por precio, porque el cliente no ve la diferencia entre tu solución y otras. Tu gran oportunidad es cambiar el orden: primero preguntar, después proponer.',
+   medio:'Haces buenas preguntas, aunque a veces te quedas en lo que el cliente pide y no llegas a lo que necesita. Tu siguiente nivel es preguntar una capa más profundo («¿y eso qué tan importante es para ustedes?») y mapear a todas las personas que influyen en la decisión, no solo a quien tienes enfrente.',
+   alto:'Sabes diagnosticar: descubres el interés real del cliente y diseñas a partir de ahí. Eso te permite salir de la guerra de precios. Tu riesgo es alargar demasiado la etapa de preguntas; recuerda que el cliente también necesita ver avances y propuestas concretas.'},
+  tec:[
+   {n:'Preguntas que empiezan por «cómo» y «qué»',como:'Cambia las preguntas cerradas por preguntas abiertas que pongan al cliente a pensar en su problema. Evita el «¿por qué?» directo, porque suele sonar a reproche; prefiere «¿qué lo lleva a…?».',ej:'«¿Qué es lo más importante para ustedes al elegir un proveedor este año?»'},
+   {n:'De la posición al interés',como:'Cuando el cliente pida algo concreto (precio, plazo, condición), pregunta para qué lo necesita. Detrás de cada exigencia hay una necesidad que casi siempre tiene más de una forma de resolverse.',ej:'«Me dice que necesita pagar a 120 días. ¿Qué le resolvería eso en su flujo de caja?»'},
+   {n:'El mapa de la decisión',como:'Averigua quién más participa en la compra, qué le importa a cada persona y cómo se toman las decisiones en esa empresa o en esa familia.',ej:'«Además de usted, ¿quién más va a opinar sobre esta decisión, y qué le preocupa a esa persona?»'}],
+  ejercicio:'Esta semana, antes de cada propuesta, escribe en una línea la posición del cliente (lo que pide) y en otra su interés (lo que necesita). Si no puedes escribir el interés, todavía no estás listo para proponer.',
+  retos:['Escribe cinco preguntas que empiecen por «¿cómo…?» o «¿qué…?» para tu tipo de cliente.','En una reunión, no menciones tu producto en los primeros diez minutos.','Ante un pedido concreto, pregunta: «¿para qué le sirve eso a usted?».','Identifica a todas las personas que influyen en una decisión que tienes abierta.','Escribe la posición y el interés de tres clientes activos.','Cambia un «¿por qué?» por un «¿qué lo lleva a…?» en una conversación.','Rehaz una propuesta pendiente a partir del interés real del cliente.'],
+  coach:['Antes de que esta persona envíe una propuesta, pídele que te cuente en una frase el interés real del cliente; si no puede, devuélvela a preguntar.','Ayúdale a preparar cinco preguntas calibradas para su próxima reunión importante y revisen después qué descubrió con ellas.'],
+  equipo:'Crea un banco compartido de preguntas calibradas que han funcionado con clientes reales y revísalo cada mes. En la revisión de oportunidades, pregunta siempre «¿cuál es el interés del cliente?» antes de «¿cuándo cierra?».',
+  fuerte:'descubres lo que el cliente necesita de verdad',crecer:'preguntar antes de proponer'},
+ objeciones:{n:'Manejo de objeciones y tensión',corto:'Objeciones',
+  autor:'Inspirada en las ideas de William Ury sobre ponerse del lado del otro y reencuadrar, y en la «auditoría de acusaciones» de Chris Voss.',
+  que:'Es la habilidad de recibir una objeción, una crítica o un ataque sin ponerte a la defensiva. En lugar de discutir, te pones del lado del cliente frente al problema, reencuadras la conversación hacia lo que se puede resolver y, cuando anticipas algo negativo, lo dices tú primero para quitarle fuerza (eso se llama hacer una auditoría de acusaciones). Una objeción bien manejada no es un obstáculo: es una señal de interés.',
+  lect:{bajo:'Ante una objeción, tu primera reacción suele ser defender, justificar o ceder. Discutir con el cliente casi nunca funciona, aunque tengas la razón: él se atrinchera para no quedar mal. Ceder rápido tampoco: le enseña que presionar da resultado. Aprender a validar y a preguntar antes de responder va a cambiar tus conversaciones.',
+   medio:'Manejas bien las objeciones habituales, pero las más duras, las que vienen con emoción o frente a otras personas, todavía te mueven. Tu siguiente paso es anticiparte: identificar las objeciones que siempre aparecen y decirlas tú antes de que el cliente las use como arma.',
+   alto:'Recibes las objeciones con tranquilidad y sabes convertirlas en conversación. Eso transmite seguridad y confianza. Tu riesgo es volverte tan hábil para rebatir que el cliente sienta que le están ganando la discusión; asegúrate de que siempre salga con la sensación de haber sido escuchado.'},
+  tec:[
+   {n:'Auditoría de acusaciones',como:'Antes de una conversación difícil, haz la lista de lo peor que el cliente podría pensar de ti, de tu precio o de tu empresa, y dilo tú al principio. Al nombrarlo, pierde fuerza y el cliente suele suavizarse.',ej:'«Seguramente está pensando que somos caros y que, como todos, prometemos más de lo que cumplimos.»'},
+   {n:'Ponerse del mismo lado',como:'Cambia la escena: no son tú contra el cliente, son ustedes dos frente al problema. Valida lo que tiene de razón antes de agregar tu punto de vista, usando «y» en lugar de «pero».',ej:'«Tiene razón en que el precio es alto, y justamente por eso quiero que lo revisemos juntos.»'},
+   {n:'Reencuadrar',como:'Cuando llegue un ataque o una exigencia, no lo rechaces ni lo aceptes: conviértelo en una pregunta sobre cómo resolver el problema.',ej:'«¿Qué tendría que incluir esta propuesta para que a usted le parezca justa?»'}],
+  ejercicio:'Esta semana, escribe las cinco objeciones que más escuchas. Para cada una, prepara una auditoría de acusaciones y una pregunta de reencuadre. Úsalas en al menos dos reuniones.',
+  retos:['Escribe las cinco objeciones que más escuchas.','Prepara una auditoría de acusaciones para tu objeción más frecuente.','Ante una objeción, valida primero con «tiene sentido que…» antes de responder.','Cambia el «pero» por «y» en todas tus respuestas a objeciones del día.','Convierte una crítica en una pregunta: «¿qué tendría que pasar para…?».','Abre una conversación difícil nombrando tú lo negativo que el cliente puede estar pensando.','Revisa qué objeción manejaste mejor esta semana y por qué funcionó.'],
+  coach:['Hagan juntos un juego de roles con las tres objeciones que más le cuestan, alternando quién hace de cliente; el objetivo es validar antes de responder.','Cuando te cuente que «el cliente se puso difícil», pregúntale qué validó y qué preguntó antes de argumentar.'],
+  equipo:'Construyan en equipo la lista de las diez objeciones más frecuentes y, para cada una, una auditoría de acusaciones y una pregunta de reencuadre. Practíquenlas en juegos de roles de cinco minutos al inicio de las reuniones.',
+  fuerte:'conviertes las objeciones en conversación',crecer:'validar antes de argumentar'},
+ cierre:{n:'Cierre colaborativo',corto:'Cierre',
+  autor:'Inspirada en el «puente de oro» de William Ury y en la idea de Chris Voss de asegurar la ejecución, no solo el sí.',
+  que:'Es la habilidad de llegar al acuerdo de forma que el cliente lo sienta suyo y que el acuerdo se cumpla. Un buen cierre no se arranca: se construye. Le das opciones al cliente para que elija, le facilitas el camino para que diga que sí sin sentir que perdió (eso es tenderle un puente de oro) y confirmas con detalle quién hace qué y cuándo. Un sí que no se ejecuta no es una venta.',
+  lect:{bajo:'Es posible que te cueste pedir el cierre o que, cuando lo pides, el cliente sienta presión. También puede pasar que des la venta por hecha con un «sí» de palabra y luego el proceso se enfríe. Trabajar el cierre colaborativo te va a ayudar a cerrar más y a que tus cierres se sostengan.',
+   medio:'Cierras bien cuando el camino está claro, pero en las ventas con varias personas o en los «sí, pero…» todavía se te escapan oportunidades. Tu siguiente nivel es asegurar la ejecución: preguntar cómo se va a implementar, quién más debe aprobar y qué podría frenar el proceso.',
+   alto:'Sabes llevar la conversación hacia acuerdos concretos sin presionar, y tus clientes cumplen lo que acuerdan. Tu riesgo es la impaciencia: querer cerrar antes de que el cliente esté listo. El puente de oro funciona mejor cuando el cliente lo cruza a su propio ritmo.'},
+  tec:[
+   {n:'Tender un puente de oro',como:'Facilita que el cliente diga que sí sin sentir que cedió o que quedó mal ante su equipo. Incorpora sus ideas en la propuesta y dale crédito por ellas.',ej:'«Tomando lo que usted propuso sobre las entregas por etapas, armé esta versión. ¿Cómo la ve?»'},
+   {n:'Opciones en lugar de ultimátum',como:'Presenta dos o tres alternativas reales para que el cliente elija. Elegir entre opciones se siente como decidir; aceptar una sola se siente como ceder.',ej:'«Le propongo dos caminos: arrancar con la sede principal este mes o hacer las tres sedes en enero con mejor precio. ¿Cuál le funciona mejor?»'},
+   {n:'Asegurar la ejecución',como:'Después del sí, pregunta cómo se va a llevar a la práctica y qué podría frenarlo. Deja por escrito los compromisos de ambas partes, con fechas.',ej:'«Perfecto. ¿Cómo vamos a hacer para que el área de compras lo apruebe esta semana? ¿Qué podría frenarlo?»'}],
+  ejercicio:'Esta semana, por cada acuerdo que logres, envía ese mismo día un correo o mensaje con un resumen: qué se acordó, quién hace qué y para cuándo. Observa cuántos procesos avanzan más rápido.',
+  retos:['Convierte una propuesta de opción única en una con dos o tres alternativas.','Incluye en una propuesta una idea que haya dado el cliente y dale el crédito.','Después de un «sí», pregunta: «¿cómo lo vamos a poner en marcha?».','Envía un resumen escrito de compromisos el mismo día de una reunión.','Pregunta en un negocio abierto: «¿qué podría frenar esta decisión?».','Pide un siguiente paso concreto, con fecha, en cada reunión del día.','Revisa tus oportunidades «casi cerradas» y define el próximo paso de cada una.'],
+  coach:['Revisa con esta persona sus oportunidades «casi cerradas» y pregúntale, en cada una, cuál es el siguiente paso concreto del cliente y con qué fecha.','Ayúdale a convertir sus propuestas de una sola opción en propuestas con dos o tres alternativas.'],
+  equipo:'Establece una regla de equipo: ninguna oportunidad se marca como ganada sin compromisos escritos y fechas del lado del cliente. En las revisiones semanales, pregunta «¿qué puede frenar esta firma?» en cada negocio grande.',
+  fuerte:'construyes acuerdos que se cumplen',crecer:'asegurar compromisos concretos después del sí'},
+ poder:{n:'Poder sereno y alternativas',corto:'Poder sereno',
+  autor:'Inspirada en la idea de la mejor alternativa a un acuerdo negociado (MAAN) y en el uso del poder para educar, no para imponer, que plantea William Ury.',
+  que:'Es negociar desde la tranquilidad de saber qué harás si no hay acuerdo. Tu MAAN (mejor alternativa a un acuerdo negociado) es tu plan B real: otros clientes, otra propuesta, otra estrategia. Conocerla te da serenidad; conocer la del cliente te da perspectiva. Con poder sereno no regalas descuentos por miedo, puedes retirarte con respeto cuando el negocio no conviene y, si el cliente amenaza con irse, le ayudas a ver las consecuencias reales sin amenazarlo tú.',
+  lect:{bajo:'Es probable que negocies desde el miedo a perder: concedes rápido, das descuentos antes de que te los pidan o aceptas condiciones que después te pesan. No es falta de carácter; muchas veces es no tener claro tu plan B. Cuando sepas qué harías si este negocio no se da, vas a negociar con otra postura.',
+   medio:'Defiendes tus condiciones en la mayoría de los casos, pero con clientes grandes o en momentos de presión por la meta todavía cedes más de lo necesario. Tu siguiente paso es preparar tu MAAN por escrito antes de cada negociación importante y practicar la frase para retirarte con respeto.',
+   alto:'Negocias con serenidad: sabes lo que vales, conoces tus alternativas y puedes decir que no sin romper la relación. Eso hace que los clientes te respeten. Tu riesgo es que tanta firmeza se lea como arrogancia; usa tu poder para explicar y educar, no para ganar.'},
+  tec:[
+   {n:'Prepara tu MAAN',como:'Antes de cada negociación importante, escribe qué harás si no hay acuerdo y cuál es tu punto mínimo. Mejora tu alternativa todo lo que puedas: más prospectos en tu embudo significan más calma en cada mesa.',ej:'Por dentro: «Si no llegamos a un acuerdo por encima de este margen, tengo estas dos oportunidades para enfocar mi tiempo.»'},
+   {n:'Conceder solo a cambio de algo',como:'Nunca bajes el precio sin recibir algo a cambio: más volumen, pago anticipado, un contrato más largo o un referido. Así proteges tu valor y el cliente entiende que cada condición tiene un costo.',ej:'«Puedo revisar el precio si ampliamos el contrato a dos años. ¿Eso le funciona?»'},
+   {n:'Retirarte con respeto',como:'Si las condiciones no te convienen, dilo con calma y deja la puerta abierta. A veces retirarse es lo que hace que el cliente vuelva con una propuesta mejor; y si no vuelve, protegiste tu negocio.',ej:'«Valoro mucho que nos haya tenido en cuenta. En estas condiciones no puedo hacer el negocio bien, y prefiero decírselo con sinceridad. Si algo cambia, aquí estoy.»'}],
+  ejercicio:'Antes de tu próxima negociación importante, escribe en una hoja tu MAAN, la probable MAAN del cliente y tu punto mínimo. Llévala a la reunión y, después, revisa si la respetaste.',
+  retos:['Escribe tu MAAN y tu punto mínimo para la negociación más importante del mes.','Piensa en la alternativa real de un cliente si no te compra, y en lo que le cuesta.','Hoy no ofrezcas ningún descuento que no te hayan pedido.','Si te piden una concesión, pide algo a cambio.','Practica en voz alta tu frase para retirarte con respeto.','Agrega tres prospectos nuevos a tu embudo para fortalecer tu alternativa.','Revisa tus últimas tres concesiones: ¿fueron por estrategia o por miedo?'],
+  coach:['Antes de una negociación importante, pídele a esta persona que te cuente su MAAN y su punto mínimo; si no los tiene, prepárenlos juntos.','Define con ella un margen de descuento claro y un criterio de «a cambio de qué», para que no conceda por la presión del momento.'],
+  equipo:'Enséñale al equipo a preparar la MAAN propia y la del cliente antes de cada negociación grande, y cuida que el embudo esté sano: un vendedor con pocos prospectos negocia con miedo. Revisa también si tus metas de fin de mes empujan a descuentos innecesarios.',
+  fuerte:'negocias desde la serenidad, no desde el miedo',crecer:'conocer tu plan B y no regalar descuentos'}
+};
+
+/* ---------- Parte 1: banco de afirmaciones (5 por dimensión; inv = inversa) ---------- */
+var BANCO={
+ dominio:[
+  {t:'Antes de una reunión importante, identifico qué emociones traigo (ansiedad, afán, entusiasmo) y cómo pueden afectar la conversación.'},
+  {t:'Cuando un cliente me provoca o me trata mal, hago una pausa antes de responder, aunque sea de unos segundos.'},
+  {t:'Cuando me presionan en una negociación, respondo rápido y después me arrepiento de lo que dije o concedí.',inv:1},
+  {t:'Sé cuáles situaciones de venta me sacan de casillas y me preparo especialmente para ellas.'},
+  {t:'Si un cliente me cuestiona con dureza, se me nota la molestia en el tono o en la cara.',inv:1}],
+ resiliencia:[
+  {t:'Cuando un cliente me dice que no, siento que fracasé como persona.',inv:1},
+  {t:'Después de una semana sin cierres, sigo haciendo mis llamadas y visitas con la misma disciplina.'},
+  {t:'Mi tranquilidad no depende de que un cliente en particular me diga que sí.'},
+  {t:'Cuando pierdo una venta, reviso qué aprendí y la suelto en menos de un día.'},
+  {t:'Evito volver a contactar a un prospecto que ya me rechazó, aunque su situación haya cambiado.',inv:1}],
+ escucha:[
+  {t:'Cuando el cliente habla, me concentro en entenderlo en lugar de preparar mi respuesta.'},
+  {t:'Nombro en voz alta lo que percibo que siente el cliente, por ejemplo: «parece que esto le preocupa».'},
+  {t:'Repito las últimas palabras importantes del cliente para invitarlo a ampliar lo que dijo.'},
+  {t:'Interrumpo al cliente cuando ya sé hacia dónde va, para ahorrar tiempo.',inv:1},
+  {t:'Antes de presentar mi propuesta, resumo lo que entendí y espero a que el cliente me confirme que es así.'}],
+ intereses:[
+  {t:'Antes de hablar de precio o de producto, pregunto para qué necesita el cliente la solución y qué pasa si no la consigue.'},
+  {t:'Uso preguntas abiertas que empiezan por «¿cómo…?» o «¿qué…?» en lugar de preguntas que se responden con sí o no.'},
+  {t:'Presento mi catálogo o mi demostración completa antes de saber bien qué le importa al cliente.',inv:1},
+  {t:'Distingo entre lo que el cliente pide (por ejemplo, un descuento) y lo que de verdad busca (por ejemplo, quedar bien con su jefe).'},
+  {t:'Averiguo quién más participa en la decisión de compra y qué le importa a cada persona.'}],
+ objeciones:[
+  {t:'Cuando el cliente pone una objeción, primero la valido y después pregunto qué hay detrás.'},
+  {t:'Al inicio de una conversación difícil, menciono yo mismo lo negativo que el cliente probablemente piensa de mí o de mi empresa.'},
+  {t:'Cuando un cliente critica mi producto, lo defiendo con argumentos hasta demostrarle que está equivocado.',inv:1},
+  {t:'Convierto los ataques en preguntas sobre el problema, por ejemplo: «¿qué tendría que pasar para que esto le funcione?».'},
+  {t:'Ante un cliente molesto, me pongo de su lado frente al problema en vez de ponerme frente a él.'}],
+ cierre:[
+  {t:'Presento dos o tres opciones para que el cliente elija, en lugar de una sola propuesta de «tómelo o déjelo».'},
+  {t:'Busco que el cliente sienta que la solución final también es idea suya.'},
+  {t:'Cuando el cliente dice «sí», doy la venta por hecha y no confirmo los siguientes pasos.',inv:1},
+  {t:'Al cerrar, dejo por escrito quién hace qué y para cuándo, del lado del cliente y del mío.'},
+  {t:'Pregunto cómo va a poner en marcha el cliente la decisión y qué podría frenarla dentro de su empresa o su familia.'}],
+ poder:[
+  {t:'Antes de negociar, tengo claro qué haré si no llegamos a un acuerdo (mi mejor alternativa).'},
+  {t:'Ofrezco descuentos antes de que el cliente me los pida, por miedo a perder la venta.',inv:1},
+  {t:'Pienso en qué alternativas reales tiene el cliente si no me compra a mí, y qué le cuestan.'},
+  {t:'Puedo decir con respeto «en esas condiciones no puedo hacer el negocio» y retirarme sin cerrar la puerta.'},
+  {t:'Cuando el cliente amenaza con irse, le ayudo a ver las consecuencias de esa decisión sin amenazarlo yo.'}]
+};
+/* orden mezclado: cinco rondas, cada dimensión aparece una vez por ronda (índices de DIM_IDS) */
+var RONDAS=[[0,1,2,3,4,5,6],[2,4,6,0,5,1,3],[5,3,1,4,6,2,0],[6,0,4,2,1,3,5],[3,5,0,6,2,4,1]];
+var ITEMS=[];
+RONDAS.forEach(function(r,ri){r.forEach(function(di){var id=DIM_IDS[di],b=BANCO[id][ri];ITEMS.push({d:id,t:b.t,inv:!!b.inv})})});
+
+/* ---------- Parte 2: situaciones (opciones en orden canónico: 3, 2, 1, 0 puntos) ---------- */
+var SIT=[
+ {ctx:'B2B',d:['poder','objeciones'],
+  t:'Estás a punto de cerrar un contrato de suministro con una cadena de restaurantes. El jefe de compras te dice: «Si no me das un 20 % de descuento hoy mismo, firmo con otro proveedor».',
+  o:['«Entiendo que necesita mejorar sus números y quiero ayudarle. ¿Cómo llegó a ese 20 %? Si me cuenta qué tiene que lograr, revisamos juntos qué podemos mover: volumen, plazo de pago o condiciones de entrega.»',
+     '«Un 20 % no lo puedo dar, pero si firmamos hoy le puedo ofrecer un 7 %.»',
+     'Le das el 20 % para no perder el contrato y te prometes recuperar margen en el próximo pedido.',
+     '«Si lo que busca es precio, vaya con el otro proveedor. Nosotros no regalamos nuestro trabajo.»'],
+  alto:'Un comercial de alto nivel no negocia contra sí mismo ni responde a la presión con otra presión. Pregunta qué hay detrás de ese número, porque el interés real (mostrar ahorro, mejorar la caja, quedar bien con la gerencia) casi siempre se puede resolver de varias formas. Y si concede algo, lo hace a cambio de algo.',
+  frase:'«Parece que hoy tiene mucha presión por el costo. ¿Qué tendría que ver en esta propuesta para que le funcione, sin sacrificar la calidad que usted necesita?»'},
+ {ctx:'B2C',d:['dominio','escucha'],
+  t:'Una clienta llega a la tienda porque el sofá que compró llegó con diez días de retraso y rayado. Está muy molesta y habla en voz alta delante de otros clientes.',
+  o:['Respiras, la invitas a un lugar más tranquilo y le dices: «Parece que esto le dañó planes que tenía para su casa, y encima le llegó rayado. Tiene toda la razón en estar molesta. Cuénteme qué pasó desde el principio.»',
+     '«Le pido mil disculpas. Ya mismo le gestiono el cambio del sofá.»',
+     '«Señora, el retraso fue de la transportadora, no de nosotros. Pero vamos a ver qué se puede hacer.»',
+     '«Si me sigue hablando así, no la puedo atender. Cálmese primero.»'],
+  alto:'Primero te calmas tú, porque tu tono marca el tono de la conversación. Luego nombras lo que ella siente para que se sienta comprendida, y escuchas la historia completa antes de proponer. La solución llega mejor cuando la persona ya bajó la guardia.',
+  frase:'«Tiene toda la razón en estar molesta. Quiero entender bien lo que pasó para solucionarlo de verdad. ¿Me cuenta desde el principio?»'},
+ {ctx:'B2B',d:['intereses','cierre'],
+  t:'Después de una buena presentación, el gerente de una empresa de logística te dice: «Me gustó. Lo voy a pensar y le aviso».',
+  o:['«Me parece muy bien que lo piense. Para ayudarle a decidir, ¿qué es lo que todavía le genera dudas? ¿Qué tendría que pasar para que esto sea un sí claro para usted?»',
+     '«Perfecto. ¿Le parece si lo llamo el jueves para saber qué decidió?»',
+     '«Claro, quedo atento.» Y esperas a que te escriba.',
+     '«Esta promoción solo es válida hasta hoy; si no firma ahora, pierde el precio.»'],
+  alto:'«Lo voy a pensar» casi siempre esconde una duda que no se dijo. Un comercial de alto nivel respeta el tiempo del cliente, pero usa una pregunta abierta para sacar esa duda a la luz y acuerda un siguiente paso concreto. Inventar urgencia destruye la confianza.',
+  frase:'«Parece que todavía hay algo que no lo deja tranquilo. ¿Qué es lo que más le preocupa de dar este paso?»'},
+ {ctx:'B2C',d:['objeciones','poder'],
+  t:'Una clienta que quiere remodelar su cocina te dice: «Su competencia me cobra un 30 % menos por lo mismo».',
+  o:['«Tiene sentido que compare; es mucha plata. ¿Qué incluye exactamente esa otra propuesta? Revisémoslas lado a lado, y si al final la otra le conviene más, se lo voy a decir con sinceridad.»',
+     'Le explicas con detalle por qué tus materiales y tu garantía son mejores.',
+     '«Déjeme ver si le puedo igualar el precio.»',
+     '«Esa empresa tiene muy mala fama; después no se queje si le queda mal la obra.»'],
+  alto:'No se ataca a la competencia ni se iguala el precio por reflejo. Primero se valida la comparación, luego se revisa qué se está comparando realmente (muchas veces no es «lo mismo») y se deja que el valor hable. Ofrecer sinceridad, incluso si eso significa perder, genera mucha confianza.',
+  frase:'«Seguramente está pensando que le estoy cobrando de más. Es normal pensarlo. ¿Me deja mostrarle qué cambia entre una propuesta y otra, para que usted decida con toda la información?»'},
+ {ctx:'B2B',d:['resiliencia','cierre'],
+  t:'Enviaste una propuesta a una empresa de seguridad hace tres semanas. Te dijeron que la revisarían en una semana. Desde entonces no responden correos ni llamadas.',
+  o:['Envías un mensaje corto y respetuoso: «¿Ya decidieron no avanzar con este proyecto?». Si no hay respuesta, sigues con tu agenda sin quedarte esperando.',
+     'Sigues escribiendo cada dos o tres días para preguntar si ya revisaron la propuesta.',
+     'Dejas de insistir y concluyes que no les interesó, sin intentar un último contacto.',
+     '«Me parece poco profesional que no me respondan después de todo el trabajo que hice.»'],
+  alto:'Una pregunta clara que le permite al cliente decir que no suele destrabar el silencio, porque responder «no» se siente seguro. Al mismo tiempo, tu tranquilidad no depende de esa respuesta: haces el último contacto bien hecho y sigues con tu embudo.',
+  frase:'«Hola, Andrés. ¿Ya descartaron el proyecto por ahora? Si es así, no hay problema; me ayuda saberlo para organizarme.»'},
+ {ctx:'Interna',d:['dominio','poder'],
+  t:'Es 27 del mes. Tu gerente te exige cerrar un contrato grande antes del 30 para cumplir la meta. El cliente te dijo que su junta decide el 15 del próximo mes.',
+  o:['Hablas con tu gerente con calma, le muestras en qué etapa está el cliente y propones acciones concretas para asegurar la decisión del 15 sin quemar la relación.',
+     'Le preguntas al cliente si existe alguna forma de adelantar la decisión, sin presionarlo, y aceptas su respuesta.',
+     'Le ofreces al cliente un descuento especial si firma antes del 30.',
+     'Le dices al cliente que el precio sube el 1 del mes, aunque no sea cierto.'],
+  alto:'La presión interna no debe convertirse en presión sobre el cliente. Un comercial de alto nivel gestiona a su propio jefe con datos y con un plan, protege la relación con el cliente y no inventa fechas límite: una mentira pequeña puede costar el contrato completo.',
+  frase:'A tu gerente: «Sé que necesitamos el número este mes y lo tengo presente. Este cliente decide el 15; si lo presiono ahora, arriesgo el contrato. Te propongo este plan para asegurar esa fecha y, mientras tanto, empujar estas otras dos oportunidades.»'},
+ {ctx:'B2B',d:['cierre','intereses'],
+  t:'El gerente de una clínica dental te dijo hace dos semanas: «Sí, vamos con ustedes». Desde entonces el contrato sigue sin firmar, y él siempre tiene una razón distinta.',
+  o:['«Me alegra que hayamos decidido avanzar. Noto que la firma se ha demorado y quiero entender: ¿quién más tiene que estar de acuerdo para que esto se mueva? ¿Qué podría estar frenándolo?»',
+     'Le envías el contrato otra vez con un recordatorio amable.',
+     'Le reportas a tu jefe la venta como cerrada, porque ya te dijo que sí.',
+     '«Usted me dijo que sí y ya le separé el cupo, así que necesito que firme ya.»'],
+  alto:'Un sí sin ejecución no es una venta. Cuando la firma se demora, casi siempre hay una persona que no conoces o un temor que no se ha dicho. Las preguntas sobre el «cómo» destapan el obstáculo sin poner al cliente contra la pared.',
+  frase:'«¿Cómo vamos a hacer para que esto quede firmado sin que a usted le genere problemas internos?»'},
+ {ctx:'B2B',d:['objeciones','escucha'],
+  t:'Estás presentando tu software a una empresa de transporte. Hay cinco personas en la reunión. La directora financiera dice frente a todos: «Esto es demasiado caro para lo que hace».',
+  o:['«Entiendo; parece que le preocupa que la inversión no se recupere. ¿Qué tendría que ver para sentir que vale lo que cuesta?» Y luego invitas a los demás a contar cómo ven ese punto.',
+     'Le respondes con el cálculo de retorno de inversión que preparaste.',
+     '«Bueno, de pronto lo podemos dejar para después y seguimos con la demostración.»',
+     '«Con todo respeto, creo que no ha entendido todo lo que el sistema puede hacer.»'],
+  alto:'Frente a un grupo, nadie quiere quedar mal. Un comercial de alto nivel valida la preocupación, la convierte en pregunta y le da a la directora una salida digna para cambiar de opinión. Los números convencen más cuando llegan después de que la persona se sintió escuchada.',
+  frase:'«Seguro está pensando que esto es un gasto más. Es una duda válida. ¿Qué tendría que pasar en los primeros seis meses para que esta inversión tenga sentido para ustedes?»'},
+ {ctx:'B2C',d:['dominio','escucha'],
+  t:'Un cliente te llama y, sin saludar, te grita: «¡Ustedes son unos incumplidos! ¡Es la tercera vez que me pasa esto!».',
+  o:['Respiras, bajas el ritmo de tu voz y le dices: «Tres veces es demasiado. Parece que siente que no le hemos cumplido. Cuénteme qué pasó esta vez.»',
+     '«Lamento mucho lo que pasó. Deme su número de pedido y lo reviso ya.»',
+     '«Señor, yo lo entiendo, pero el problema no fue de mi área.»',
+     'Le subes el tono: «A mí no me tiene que gritar».'],
+  alto:'Una voz tranquila y pausada contagia calma. Nombrar la emoción y reconocer lo que tiene de razón le quita combustible al enojo. Cuando el cliente siente que lo entienden, deja de gritar, y entonces sí se puede resolver.',
+  frase:'«Tiene razón en estar molesto. Quiero entender bien qué pasó para solucionarlo de verdad. ¿Me cuenta desde el principio?»'},
+ {ctx:'B2B',d:['resiliencia'],
+  t:'Un prospecto que podría ser un gran cliente te ha dicho que no tres veces en el último año.',
+  o:['Respetas sus «no», le compartes algo útil cada cierto tiempo (un dato, un caso) y le preguntas qué tendría que cambiar en su negocio para que valga la pena hablar.',
+     'Lo vuelves a llamar cada trimestre con la misma propuesta.',
+     'Lo borras de tu lista: tres «no» son suficientes.',
+     'Le reclamas: «Le he dedicado mucho tiempo y nunca me da una oportunidad».'],
+  alto:'Un «no» es información sobre el momento del cliente, no un veredicto sobre ti. Un comercial de alto nivel se mantiene presente aportando valor, sin insistir con lo mismo, y pregunta qué tendría que cambiar. Muchas grandes cuentas se ganan en el quinto o sexto contacto.',
+  frase:'«Entiendo que hoy no es el momento. Para no llamarlo en vano, ¿qué tendría que pasar en su empresa para que esto empiece a tener sentido?»'},
+ {ctx:'Personal',d:['resiliencia','dominio'],
+  t:'Ayer perdiste la venta más grande del trimestre frente a la competencia. Hoy a las 9:00 a. m. tienes reunión con un cliente nuevo.',
+  o:['Antes de entrar te tomas unos minutos: reconoces la frustración, anotas una lección de lo de ayer y entras enfocado en este cliente, que no tiene nada que ver con la venta perdida.',
+     'Entras a la reunión tratando de no pensar en lo de ayer.',
+     'Llegas con afán de cerrar hoy, para compensar lo que perdiste.',
+     'Le comentas al cliente lo mal que te fue ayer y lo injusto que fue perder esa venta.'],
+  alto:'Las emociones no reconocidas se cuelan en la siguiente reunión, y el cliente percibe el afán. Un comercial de alto nivel procesa la pérdida en pocos minutos, rescata la lección y se queda en el presente: este cliente merece toda su atención.',
+  frase:'Por dentro: «Lo de ayer ya pasó. Lo que aprendí, lo anoto; lo que siento, lo reconozco. Esta reunión es nueva y este cliente merece toda mi atención.»'},
+ {ctx:'B2B',d:['objeciones','cierre'],
+  t:'Un cliente corporativo te pide que le entregues un pedido en tres días. Tu operación necesita mínimo diez y no lo puedes cambiar.',
+  o:['«Entiendo que lo necesita ya. Ayúdeme a entender qué pasa si llega en diez días. Le propongo dos opciones: una entrega parcial en tres días con lo más urgente y el resto en diez, o reorganizar el pedido para que lo crítico salga primero. ¿Cuál le sirve más?»',
+     '«En tres días no puedo; lo mínimo son diez. Si le sirve, lo programamos ya para que salga lo antes posible.»',
+     '«Listo, se lo prometo para tres días», aunque sabes que es muy difícil cumplir.',
+     '«Eso es imposible; si lo quería tan rápido, debió pedirlo antes.»'],
+  alto:'Nunca se promete lo que no se puede cumplir. Un comercial de alto nivel busca qué hay detrás del plazo (qué es lo realmente urgente) y construye opciones para que el cliente elija. Así el cliente sale con una solución que siente suya, aunque no sea la que pidió.',
+  frase:'«No quiero prometerle algo que no le pueda cumplir. ¿Qué es lo que más urge de este pedido? Con eso le armo dos opciones para que usted elija.»'},
+ {ctx:'B2B',d:['poder','intereses'],
+  t:'Tienes una empresa pequeña y este cliente sería el 60 % de tus ventas del año. Él lo sabe, y te pide condiciones de pago a 120 días.',
+  o:['Antes de responder, revisas qué harías si el negocio no se da. Luego le preguntas qué gana él con los 120 días y propones alternativas que protejan tu caja, como 60 días con descuento por pronto pago o pagos parciales.',
+     'Aceptas 90 días como punto medio, sin explorar más.',
+     'Aceptas los 120 días, porque no puedes darte el lujo de perderlo.',
+     'Le respondes que 120 días es un abuso y que así no negocias.'],
+  alto:'Cuando tienes pocas alternativas, el trabajo es construirlas (más prospectos, otras opciones de financiación) y entender el interés del otro. Detrás de «120 días» puede haber un problema de caja que se resuelve de otra forma. Negociar desde el miedo o desde la rabia te deja en peor posición.',
+  frase:'«Quiero que este negocio funcione para los dos. ¿Qué le resuelven los 120 días? Si es un tema de caja, tengo dos alternativas que le pueden servir igual o mejor.»'},
+ {ctx:'B2C',d:['escucha','intereses'],
+  t:'Le acabas de dar el precio a un cliente en una reunión presencial. Él se queda en silencio, mirando la propuesta.',
+  o:['Te quedas en silencio también, con calma. Si pasa un rato, le dices: «Parece que algo de esto lo puso a pensar».',
+     'Le preguntas: «¿Qué opina?».',
+     'Empiezas a explicar otra vez todos los beneficios para justificar el precio.',
+     '«Bueno, si le parece alto, le puedo hacer un descuento.»'],
+  alto:'El silencio es una herramienta poderosa: el cliente está procesando. Quien llena el silencio por nervios suele terminar justificándose o concediendo. Un comercial de alto nivel sostiene la pausa con calma y, si hace falta, nombra lo que percibe para invitar al cliente a hablar.',
+  frase:'(Después de unos segundos de silencio.) «Parece que algo de esto lo puso a pensar. ¿Qué es?»'},
+ {ctx:'B2B',d:['escucha','objeciones'],
+  t:'Te toca renovar el contrato anual de un cliente que estuvo insatisfecho con el soporte durante varios meses. Antes de la reunión ya sabes que está molesto.',
+  o:['Abres la reunión diciendo: «Antes de hablar de la renovación: sé que este año no le cumplimos con el soporte como esperaba. Seguramente siente que no lo tuvimos en cuenta. Quiero escucharlo.»',
+     'Le presentas el plan de mejora del soporte y luego la propuesta de renovación.',
+     'Te enfocas en los logros del año y evitas el tema del soporte.',
+     'Envías la renovación por correo con el ajuste anual de precio y evitas la reunión para no pasar un mal rato.'],
+  alto:'Cuando sabes que hay un tema negativo, nombrarlo tú primero le quita fuerza y muestra respeto. Un comercial de alto nivel escucha la molestia completa antes de proponer nada; el plan de mejora vale mucho más cuando el cliente ya se sintió escuchado.',
+  frase:'«Seguramente piensa que solo lo buscamos cuando toca renovar. Tiene razones para pensarlo. Antes de hablar de números, quiero escuchar cómo vivió este año.»'}
+];
+var PUNTOS_LBL=['Reacción que daña la venta','Error común','Aceptable','Alto nivel'];
+
+/* ---------- arquetipos (según las dos dimensiones más altas) ---------- */
+var ARQ={
+ inquebrantable:{n:'El comercial inquebrantable',
+  como:'Vendes desde una base emocional muy firme. Mantienes la calma, no te desarma un «no» y negocias sin desesperación. Los clientes perciben a alguien seguro, que no persigue la venta a cualquier precio.',
+  brilla:'En ventas largas, mercados difíciles, negociaciones con presión y rachas malas, donde otros se desaniman o conceden de más.',
+  riesgo:'Tanta firmeza puede leerse como distancia. Si descuidas la escucha, el cliente puede sentir que habla con alguien sólido pero poco cercano.'},
+ sereno:{n:'El negociador sereno',
+  como:'Combinas calma y criterio. En las conversaciones tensas eres quien baja la temperatura, y desde ahí conduces la negociación con claridad.',
+  brilla:'En reclamos, clientes molestos, negociaciones de precio y reuniones donde los ánimos se calientan.',
+  riesgo:'Puedes quedarte en manejar bien la tensión y no empujar lo suficiente hacia el cierre. Calma no es lo mismo que avance.'},
+ cerrador:{n:'El cerrador persistente',
+  como:'Tienes energía y foco en el resultado. Sigues las oportunidades hasta el final y sabes convertir conversaciones en acuerdos concretos.',
+  brilla:'En ventas de ciclo corto, metas exigentes y mercados competidos, donde la constancia hace la diferencia.',
+  riesgo:'Puedes presionar antes de que el cliente esté listo o insistir cuando lo sabio sería soltar. Cuida que tus cierres no dejen al cliente con la sensación de haber sido empujado.'},
+ constructor:{n:'El constructor de relaciones',
+  como:'Vendes a través del vínculo. Los clientes confían en ti porque los escuchas y porque sigues ahí aunque hoy no compren.',
+  brilla:'En cuentas de largo plazo, renovaciones, ventas por referidos y mercados donde la confianza pesa más que el precio.',
+  riesgo:'Puedes evitar las conversaciones incómodas (precio, condiciones, compromisos) para no dañar la relación. Una buena relación también aguanta una negociación firme.'},
+ consultor:{n:'El consultor empático',
+  como:'Entiendes antes de proponer. Escuchas con atención, haces buenas preguntas y diseñas soluciones a la medida de lo que el cliente necesita de verdad.',
+  brilla:'En ventas complejas, soluciones técnicas o de servicio, clientes exigentes y procesos donde el diagnóstico define la venta.',
+  riesgo:'Puedes quedarte en la etapa de entender y tardar en pedir el compromiso. El cliente valora tu análisis, pero también necesita que lo acompañes a decidir.'},
+ mediador:{n:'El mediador de confianza',
+  como:'Conviertes la tensión en acuerdos. Recibes las objeciones sin ponerte a la defensiva, te pones del lado del cliente y encuentras salidas en las que nadie pierde la cara.',
+  brilla:'En reuniones con varias personas, renovaciones difíciles, clientes molestos y negociaciones donde hay que reconstruir la confianza.',
+  riesgo:'Por buscar que todos queden bien, puedes conceder más de lo necesario. Recuerda que tu empresa también tiene que salir bien parada.'},
+ diagnosticador:{n:'El diagnosticador',
+  como:'Encuentras lo que hay detrás de cada pedido y de cada objeción. Para ti, una objeción es una pista sobre lo que el cliente necesita.',
+  brilla:'En ventas consultivas, clientes que dicen «lo voy a pensar» y negocios que parecen trabados.',
+  riesgo:'Puedes analizar tanto que la conversación se vuelve un interrogatorio. Mezcla las preguntas con empatía y con avances concretos.'},
+ estratega:{n:'El estratega',
+  como:'Piensas la negociación antes de sentarte a la mesa: conoces tus alternativas y las del cliente, entiendes sus intereses y diseñas el camino hacia el acuerdo.',
+  brilla:'En negociaciones grandes, licitaciones, cuentas corporativas y acuerdos con muchas variables.',
+  riesgo:'Puedes parecer calculador si la estrategia se nota más que el interés genuino por el cliente. Equilibra la cabeza con la escucha.'}
+};
+var PARES={
+ 'dominio|resiliencia':'inquebrantable','dominio|escucha':'sereno','dominio|intereses':'estratega','dominio|objeciones':'sereno','dominio|cierre':'cerrador','dominio|poder':'sereno',
+ 'resiliencia|escucha':'constructor','resiliencia|intereses':'cerrador','resiliencia|objeciones':'inquebrantable','resiliencia|cierre':'cerrador','resiliencia|poder':'inquebrantable',
+ 'escucha|intereses':'consultor','escucha|objeciones':'mediador','escucha|cierre':'constructor','escucha|poder':'mediador',
+ 'intereses|objeciones':'diagnosticador','intereses|cierre':'diagnosticador','intereses|poder':'estratega',
+ 'objeciones|cierre':'mediador','objeciones|poder':'estratega','cierre|poder':'estratega'
+};
+
+/* ---------- caja de herramientas ---------- */
+var CAJA=[
+ {k:'Nombrar una emoción',f:'«Parece que esto le preocupa más de lo que me ha dicho.»',u:'Cuando notas tensión, dudas o silencio.'},
+ {k:'Reflejar',f:'Cliente: «Necesitamos algo más flexible.» Tú: «¿Más flexible…?»',u:'Para que el cliente amplíe sin que tú hagas un interrogatorio.'},
+ {k:'Resumir para confirmar',f:'«Si entendí bien, lo que más le importa es esto, esto y esto. ¿Es así?»',u:'Antes de presentar cualquier propuesta.'},
+ {k:'Pregunta calibrada',f:'«¿Qué tendría que pasar para que esto sea un sí claro para usted?»',u:'Cuando el cliente duda o dice «lo voy a pensar».'},
+ {k:'Pregunta calibrada',f:'«¿Cómo le gustaría ver esto funcionando dentro de seis meses?»',u:'Para descubrir el interés y la visión de éxito del cliente.'},
+ {k:'Pregunta calibrada',f:'«¿Qué es lo que más le preocupa de dar este paso?»',u:'Para sacar a la luz la objeción que no se ha dicho.'},
+ {k:'Auditoría de acusaciones',f:'«Seguramente piensa que lo voy a presionar para cerrar hoy. No es así: quiero que decida tranquilo.»',u:'Al inicio de una reunión de cierre.'},
+ {k:'Auditoría de acusaciones',f:'«Puede que sienta que le estamos cobrando de más. Es normal pensarlo; revisemos juntos qué incluye cada propuesta.»',u:'Antes de presentar un precio alto o frente a la competencia.'},
+ {k:'Puente de oro',f:'«Con base en lo que usted planteó, armé esta versión. ¿Qué le ajustaría?»',u:'Para que el cliente sienta la solución como propia.'},
+ {k:'Puente de oro',f:'«Con esto puede mostrarle a su gerencia que consiguió mejores condiciones.»',u:'Cuando el cliente necesita quedar bien ante otros.'},
+ {k:'Retirarse con respeto',f:'«En estas condiciones no puedo hacerlo bien, y prefiero ser sincero. Si algo cambia, cuente conmigo.»',u:'Cuando el negocio no conviene y quieres dejar la puerta abierta.'},
+ {k:'Asegurar la ejecución',f:'«¿Quién más tiene que dar el visto bueno, y cómo lo logramos esta semana?»',u:'Justo después de un «sí».'}
+];
+
+/* ---------- lecturas ---------- */
+var LIBROS=[
+ {t:'Supere el no',a:'William Ury',d:'Para negociar con personas difíciles: hacer una pausa antes de reaccionar, ponerse del lado del otro y construir acuerdos que la otra parte pueda aceptar sin perder la cara.'},
+ {t:'Obtenga el sí consigo mismo',a:'William Ury',d:'Para el trabajo interior de quien negocia: entender tus propias reacciones y no depender del sí del otro para estar en paz.'},
+ {t:'Rompe la barrera del no',a:'Chris Voss (con Tahl Raz)',d:'Para la escucha táctica, las preguntas abiertas y el manejo de las emociones en negociaciones de alto riesgo.'},
+ {t:'La inteligencia emocional en la empresa',a:'Daniel Goleman',d:'Para entender las competencias emocionales que distinguen el desempeño sobresaliente en el trabajo, incluida la venta.'}
+];
+
+/* ---------- niveles ---------- */
+var NIVELES=[
+ {min:0,n:'En formación',d:'Tienes la base para crecer y muchas de las habilidades de este test todavía están en construcción. Con práctica deliberada, este nivel cambia rápido.'},
+ {min:50,n:'Vendedor sólido',d:'Manejas bien las situaciones habituales de venta. El salto está en las conversaciones difíciles: presión, objeciones duras y negociaciones de alto valor.'},
+ {min:65,n:'Negociador hábil',d:'Combinas técnica y manejo emocional en la mayoría de las situaciones. Tu crecimiento está en los detalles finos y en volver constantes tus mejores prácticas.'},
+ {min:80,n:'Comercial de alto nivel',d:'Negocias con calma, escuchas con intención y cierras acuerdos que se cumplen. Tu reto es sostener este nivel bajo presión y enseñarlo a otros.'}
+];
+var ROLES={vendedor:'Vendedor / Asesor comercial',ejecutivo:'Ejecutivo de cuenta',lider:'Líder o gerente comercial',emprendedor:'Emprendedor que vende',otro:'Otro'};
+var TIPOS={b2b:'B2B (empresas)',b2c:'B2C (personas)',ambas:'B2B y B2C'};
+var ANOS={menos1:'Menos de 1 año','1a3':'1–3 años','4a7':'4–7 años','8mas':'8 años o más'};
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:'',empresa:'',rol:'',tipo:'',anos:''};
+var R={};      // 'a0'..'a34' → 1–5 ; 's0'..'s14' → índice canónico de la opción (0–3)
+var orden=[];  // orden de presentación de las opciones de cada situación
+var paso=0,fecha=null;
+var N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function barajar(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function ordenValido(o){return o&&o.length===N2&&o.every(function(p){return p&&p.length===4&&p.slice().sort().join()==='0,1,2,3'})}
+function nuevoOrden(){var o=[];for(var j=0;j<N2;j++)o.push(barajar(4));return o}
+
+function guardar(fin){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,orden:orden,fecha:fecha,fin:!!fin}))}catch(e){}
+  if(fin)return;
+  var g=$('guardado');if(!g)return;g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');
+    if(g&&g.persona){persona=g.persona;R=g.R||{};paso=Math.max(0,Math.min(TOTAL-1,g.paso||0));fecha=g.fecha||null;orden=ordenValido(g.orden)?g.orden:nuevoOrden();return g}}catch(e){}
+  return null;
+}
+function empezar(){
+  var nom=$('nombre').value.trim().slice(0,60),av=$('aviso');
+  if(!nom){av.textContent='Escribe tu nombre para la portada de tu informe.';$('nombre').focus();return}
+  if(!$('rol').value||!$('tipo').value||!$('anos').value){av.textContent='Elige tu rol, tu tipo de venta y tus años en ventas: con eso adaptamos tu informe.';return}
+  av.textContent='';
+  persona={nombre:nom,empresa:$('empresa').value.trim().slice(0,70),rol:$('rol').value,tipo:$('tipo').value,anos:$('anos').value};
+  if(!ordenValido(orden))orden=nuevoOrden();
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'a'+p:'s'+(p-N1)}
+function pintar(){
+  var k=claveDe(paso),h='';
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi informe →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Afirmación '+(paso+1)+' de '+N1;
+    if(paso===0)h+='<div class="intro-parte"><b>Parte 1.</b> Indica con qué frecuencia haces o sientes lo siguiente en tu trabajo comercial. Piensa en tus últimas semanas, no en lo ideal.</div>';
+    h+='<div class="preg">'+esc(ITEMS[paso].t)+'</div><div class="opciones">';
+    ESCALA.forEach(function(e,i){var v=i+1;h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><i>'+v+'</i><span>'+esc(e)+'</span></button>'});
+  }else{
+    var j=paso-N1,s=SIT[j];
+    $('parte').textContent='Parte 2 · Situación '+(j+1)+' de '+N2;
+    if(j===0)h+='<div class="intro-parte"><b>Parte 2.</b> Ahora vas a leer situaciones de venta. Imagínate en cada una y elige lo que <b>de verdad</b> harías o dirías, no lo que crees que deberías hacer.</div>';
+    h+='<div class="preg">'+esc(s.t)+'</div><div class="opciones">';
+    orden[j].forEach(function(ci,pos){h+='<button type="button" class="'+(R[k]===ci?'on':'')+'" onclick="elegir(\''+k+'\','+ci+')"><i>'+'ABCD'.charAt(pos)+'</i><span>'+esc(s.o[ci])+'</span></button>'});
+  }
+  $('pregunta').innerHTML=h+'</div>';
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1){mover(1)}},260);
+}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();window.scrollTo(0,0);
+}
+
+/* =====================================================================
+   CÁLCULO (puro: no toca el DOM)
+   ===================================================================== */
+function banda(v){return v<50?'bajo':(v<75?'medio':'alto')}
+var BANDA_LBL={bajo:'Bajo',medio:'Medio',alto:'Alto'};
+function calcular(resp){
+  var acc={};DIM_IDS.forEach(function(id){acc[id]={s1:0,m1:0,s2:0,m2:0}});
+  ITEMS.forEach(function(it,i){
+    var v=resp['a'+i];
+    if(typeof v==='number'&&v>=1&&v<=5){var s=it.inv?6-v:v;acc[it.d].s1+=s-1;acc[it.d].m1+=4}
+  });
+  var sits=[];
+  SIT.forEach(function(s,j){
+    var o=resp['s'+j];
+    if(typeof o==='number'&&o>=0&&o<=3){var pts=3-o;s.d.forEach(function(id){acc[id].s2+=pts;acc[id].m2+=3});sits.push({j:j,o:o,pts:pts})}
+  });
+  var dims={};
+  DIM_IDS.forEach(function(id){
+    var a=acc[id],p1=a.m1?a.s1/a.m1*100:null,p2=a.m2?a.s2/a.m2*100:null,v;
+    if(p1!=null&&p2!=null)v=.6*p1+.4*p2;else if(p1!=null)v=p1;else if(p2!=null)v=p2;else v=0;
+    v=Math.round(Math.max(0,Math.min(100,v)));
+    dims[id]={id:id,v:v,p1:p1==null?0:Math.round(p1),p2:p2==null?0:Math.round(p2),banda:banda(v)};
+  });
+  var indice=Math.round(DIM_IDS.reduce(function(t,id){return t+dims[id].v},0)/DIM_IDS.length);
+  var nivel=NIVELES[0];NIVELES.forEach(function(n){if(indice>=n.min)nivel=n});
+  var ord=DIM_IDS.slice().sort(function(a,b){return dims[b].v-dims[a].v||DIM_IDS.indexOf(a)-DIM_IDS.indexOf(b)});
+  var debil=DIM_IDS.slice().sort(function(a,b){return dims[a].v-dims[b].v||DIM_IDS.indexOf(b)-DIM_IDS.indexOf(a)})
+    .filter(function(id){return id!==ord[0]&&id!==ord[1]});
+  var top2=[ord[0],ord[1]].sort(function(a,b){return DIM_IDS.indexOf(a)-DIM_IDS.indexOf(b)});
+  var arq=PARES[top2[0]+'|'+top2[1]]||'estratega';
+  var brechas=DIM_IDS.filter(function(id){return dims[id].p1-dims[id].p2>=25});
+  return {dims:dims,indice:indice,nivel:nivel,orden:ord,debil:debil,arq:arq,brechas:brechas,flag:brechas.length>=3,sits:sits,
+    respondidas:Object.keys(resp).length};
+}
+
+/* =====================================================================
+   INFORME (devuelve HTML; sin DOM)
+   ===================================================================== */
+function colorV(v){return v>=75?'#2f7a5a':(v>=50?'#b3873f':'#a9442f')}
+function anillo(v){
+  var r=70,C=2*Math.PI*r,l=Math.max(0,Math.min(100,v))/100*C;
+  return '<div class="anillo"><svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true"><circle cx="85" cy="85" r="'+r+'" fill="none" stroke="#ece8dd" stroke-width="12"/>'+
+   '<circle cx="85" cy="85" r="'+r+'" fill="none" stroke="#2F6FEB" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+l.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 85 85)"/></svg><b>'+v+'<small>de 100</small></b></div>';
+}
+function barraH(n,v,extra){
+  return '<div class="dim"><div class="cab"><b>'+n+'</b><span>'+v+' '+(extra||'')+'</span></div><div class="riel"><span style="width:'+Math.max(2,Math.min(100,v))+'%;background:'+colorV(v)+'"></span></div></div>';
+}
+function tagB(b){return '<span class="tag '+b+'">'+BANDA_LBL[b]+'</span>'}
+function radar(c){
+  var W=440,H=400,cx=220,cy=200,R0=130,n=DIM_IDS.length,s='';
+  function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  s+='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Radar de tus siete dimensiones comerciales">';
+  [25,50,75,100].forEach(function(g){
+    var p=DIM_IDS.map(function(_,i){return pt(i,R0*g/100).map(function(x){return x.toFixed(1)}).join(',')}).join(' ');
+    s+='<polygon points="'+p+'" fill="'+(g===100?'#fbfaf6':'none')+'" stroke="#e3e0d6" stroke-width="1"/>';
+  });
+  DIM_IDS.forEach(function(id,i){var e=pt(i,R0);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#e3e0d6" stroke-width="1"/>'});
+  var poly=DIM_IDS.map(function(id,i){return pt(i,R0*c.dims[id].v/100).map(function(x){return x.toFixed(1)}).join(',')}).join(' ');
+  s+='<polygon points="'+poly+'" fill="rgba(47,111,235,.18)" stroke="#2F6FEB" stroke-width="2.5" stroke-linejoin="round"/>';
+  DIM_IDS.forEach(function(id,i){var p=pt(i,R0*c.dims[id].v/100);s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" fill="#b8924a" stroke="#fff" stroke-width="1.5"/>'});
+  DIM_IDS.forEach(function(id,i){
+    var p=pt(i,R0+26),anc=Math.abs(p[0]-cx)<8?'middle':(p[0]>cx?'start':'end');
+    s+='<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="'+anc+'" font-family="system-ui,sans-serif" font-size="13" fill="#0d1b3a" font-weight="600">'+esc(DIMS[id].corto)+'</text>'+
+       '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+16).toFixed(1)+'" text-anchor="'+anc+'" font-family="Georgia,serif" font-size="13" fill="#8a6a2c">'+c.dims[id].v+'</text>';
+  });
+  return s+'</svg>';
+}
+function lista(a,sep){if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+' '+(sep||'y')+' '+a[a.length-1]}
+function minus(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function fraseAnos(a){
+  return {menos1:'Llevas poco tiempo en ventas: este informe es un mapa para construir buenos hábitos desde el inicio, antes de que se instalen los vicios del oficio.',
+   '1a3':'Ya tienes experiencia suficiente para reconocer estas situaciones en tu día a día; es el momento ideal para pulir la técnica y volverla tuya.',
+   '4a7':'Con varios años en ventas, tus resultados dependen más de los detalles finos que de la técnica básica. Este informe te ayuda a encontrarlos.',
+   '8mas':'Con tu trayectoria, el reto no es saber qué hacer, sino evitar el piloto automático: los hábitos de muchos años pueden esconder puntos ciegos.'}[a]||'';
+}
+function fraseTipo(t){
+  return {b2b:'Como vendes a empresas, ten presente que casi siempre hay varias personas detrás de cada decisión: las dimensiones de intereses y cierre pesan especialmente en tus resultados.',
+   b2c:'Como vendes a personas, las emociones del cliente se mueven rápido y frente a ti: el dominio de sí y la escucha marcan buena parte de tus resultados.',
+   ambas:'Como vendes tanto a empresas como a personas, te sirve ajustar el ritmo: más diagnóstico y mapa de decisión con empresas, más lectura emocional en el momento con personas.'}[t]||'';
+}
+function fraseRol(r){
+  return {lider:'Como líder comercial, este informe te sirve doble: para tu propio desarrollo y como modelo para entrenar a tu equipo (mira la sección 09).',
+   emprendedor:'Como emprendedor, cada negociación toca directamente tu caja y tu tranquilidad: el poder sereno y la resiliencia pesan de forma especial en tu caso.',
+   ejecutivo:'Como ejecutivo de cuenta, buena parte de tu valor está en sostener y hacer crecer relaciones: la escucha, las objeciones y el cierre colaborativo son tu terreno diario.',
+   vendedor:'Como asesor comercial, cada conversación es una oportunidad de practicar: elige una técnica por semana y llévala a tus reuniones reales.',
+   otro:'Aunque tu rol no sea exclusivamente comercial, estas habilidades te sirven en cualquier conversación donde tengas que influir, negociar o llegar a acuerdos.'}[r]||'';
+}
+
+function informe(c,P,fechaTxt){
+  var h='',nom=esc(P.nombre||''),A=ARQ[c.arq],o=c.orden,d=c.debil;
+  var f1=DIMS[o[0]],f2=DIMS[o[1]],a1=DIMS[d[0]],a2=DIMS[d[1]];
+  var esLider=P.rol==='lider';
+
+  /* 0. portada */
+  var idx=['Resumen ejecutivo','Tu mapa comercial','Tu arquetipo','Tus siete dimensiones','Tus situaciones de venta','Autoimagen y práctica','Tu caja de herramientas','Plan de 21 días','Para tu líder comercial','Lecturas que inspiran este informe'];
+  h+='<section class="portada"><div class="ceja">Hostify Tests · Test especializado · Liderazgo y equipos</div>'+
+     '<h1>Informe comercial</h1><p class="sub">Negociación e inteligencia emocional en ventas</p>'+
+     '<p class="para">Preparado para<b>'+nom+'</b>'+(P.empresa?'<span style="display:block;margin-top:.25rem">'+esc(P.empresa)+'</span>':'')+'</p>'+
+     '<div class="filete"></div>'+
+     '<div class="gran"><div class="n">'+c.indice+'<small> / 100</small></div><div class="nv"><small>Índice comercial</small>'+esc(c.nivel.n)+'<br><span style="font-size:1.02rem;color:#d5dbe8">'+esc(A.n)+'</span></div></div>'+
+     '<div class="datos"><div>Fecha<b>'+esc(fechaTxt)+'</b></div><div>Instrumento<b>35 afirmaciones + 15 situaciones</b></div><div>Rol<b>'+esc(ROLES[P.rol]||'No indicado')+'</b></div><div>Experiencia<b>'+esc(ANOS[P.anos]||'No indicada')+'</b></div></div>'+
+     '<ol class="indice">'+idx.map(function(t,i){return '<li><span>'+(i+1<10?'0':'')+(i+1)+'</span>'+t+'</li>'}).join('')+'</ol></section>';
+
+  /* 1. resumen ejecutivo */
+  var nivIdx=NIVELES.indexOf(c.nivel);
+  h+='<div class="card"><div class="ceja">01 · Resumen ejecutivo</div><div class="kpi">'+anillo(c.indice)+'<div><h2>'+esc(c.nivel.n)+'</h2><p>'+esc(c.nivel.d)+'</p>'+
+     '<div class="niveles">'+NIVELES.map(function(n,i){return '<div class="'+(i<=nivIdx?'on':'')+'"></div>'}).join('')+'</div>'+
+     '<div class="niveles-t">'+NIVELES.map(function(n){return '<span>'+esc(n.n)+'</span>'}).join('')+'</div></div></div>'+
+     '<div class="par"><div><small>Tus fortalezas</small><strong>'+esc(f1.n)+'</strong><em>'+c.dims[o[0]].v+' de 100 · '+esc(f1.fuerte.charAt(0).toUpperCase()+f1.fuerte.slice(1))+'.</em><strong style="margin-top:.6rem">'+esc(f2.n)+'</strong><em>'+c.dims[o[1]].v+' de 100 · '+esc(f2.fuerte.charAt(0).toUpperCase()+f2.fuerte.slice(1))+'.</em></div>'+
+     '<div><small>Tus áreas de crecimiento</small><strong>'+esc(a1.n)+'</strong><em>'+c.dims[d[0]].v+' de 100 · Foco: '+esc(a1.crecer)+'.</em><strong style="margin-top:.6rem">'+esc(a2.n)+'</strong><em>'+c.dims[d[1]].v+' de 100 · Foco: '+esc(a2.crecer)+'.</em></div></div>'+
+     '<p>'+nom+', tu índice comercial es <b>'+c.indice+' de 100</b>, que corresponde al nivel <b>«'+esc(c.nivel.n)+'»</b>, y tu forma de vender se parece a la del <b>'+esc(minus(A.n).replace(/^el /,''))+'</b>. '+
+     'Tus mayores fortalezas están en <b>'+esc(minus(f1.n))+'</b> y <b>'+esc(minus(f2.n))+'</b>: ahí ya tienes recursos de alto valor que puedes usar a propósito. '+
+     'Tus dos áreas de crecimiento son <b>'+esc(minus(a1.n))+'</b> y <b>'+esc(minus(a2.n))+'</b>; con ellas arranca tu plan de 21 días.</p>'+
+     '<p class="suave">'+esc(fraseAnos(P.anos))+' '+esc(fraseTipo(P.tipo))+' '+esc(fraseRol(P.rol))+'</p>'+
+     (c.flag?'<div class="nota"><b>Una nota importante:</b> en varias dimensiones te ves mejor de lo que actúas en las situaciones. Lo explicamos con cuidado en la sección 06.</div>':'')+
+     '</div>';
+
+  /* 2. mapa comercial */
+  h+='<div class="card salto"><div class="ceja">02 · Tu mapa comercial</div><h2>Tus siete dimensiones de un vistazo</h2>'+
+     '<p class="suave">Cada dimensión va de 0 a 100. Combina lo que dices que haces (60 %) con lo que elegiste en las situaciones de venta (40 %). Bandas: bajo, menos de 50; medio, de 50 a 74; alto, 75 o más.</p>'+
+     '<div class="radar"><div>'+radar(c)+'</div><div>'+o.map(function(id){var x=c.dims[id];return barraH(esc(DIMS[id].n),x.v,tagB(x.banda))}).join('')+'</div></div>'+
+     '<div class="def"><b>Cómo leer el mapa.</b> Un perfil equilibrado no es mejor ni peor que uno con picos: lo importante es saber dónde están tus picos para usarlos a propósito, y dónde están tus valles para entrenarlos. Los comerciales de alto nivel no son perfectos en todo; tienen pocas dimensiones por debajo de 50.</div></div>';
+
+  /* 3. arquetipo */
+  h+='<div class="card"><div class="ceja">03 · Tu arquetipo</div><h2>Tu forma de vender</h2>'+
+     '<p class="suave">Tu arquetipo sale de tus dos dimensiones más altas: <b>'+esc(minus(DIMS[o[0]].n))+'</b> y <b>'+esc(minus(DIMS[o[1]].n))+'</b>. Es un retrato de tu estilo, no una etiqueta fija: cambia a medida que entrenas otras dimensiones.</p>'+
+     '<div class="arq"><div class="k">Tu arquetipo</div><h3>'+esc(A.n)+'</h3><p>'+esc(A.como)+'</p>'+
+     '<div class="arq3"><div><b>Cómo vendes</b>'+esc(A.como.split('. ')[0])+'.</div><div><b>Dónde brillas</b>'+esc(A.brilla)+'</div><div><b>Tu riesgo</b>'+esc(A.riesgo)+'</div></div></div>'+
+     (esLider?'<p style="margin-top:1rem">Como líder, tu arquetipo también influye en cómo entrenas: tiendes a enseñar lo que mejor te sale. Asegúrate de que tu equipo también aprenda las dimensiones donde tú no eres tan fuerte, apoyándote en otras personas del equipo si hace falta.</p>':'')+
+     '</div>';
+
+  /* 4. dimensiones */
+  DIM_IDS.forEach(function(id,i){
+    var D=DIMS[id],x=c.dims[id];
+    h+='<div class="card salto"><div class="ceja">04 · Dimensión '+(i+1)+' de 7</div>'+
+       '<div class="dcab"><h2>'+esc(D.n)+'</h2><div class="pts">'+x.v+'<small> / 100</small>'+tagB(x.banda)+'</div></div>'+
+       '<div class="riel" style="margin-top:.7rem"><span style="width:'+Math.max(2,x.v)+'%;background:'+colorV(x.v)+'"></span></div>'+
+       '<div class="sub2"><span>Lo que dices que haces: <b>'+x.p1+'</b></span><span>Lo que elegiste en las situaciones: <b>'+x.p2+'</b></span></div>'+
+       '<div class="def"><b>De dónde viene esta idea.</b> '+esc(D.autor)+'</div>'+
+       '<h3>Qué es</h3><p>'+esc(D.que)+'</p>'+
+       '<h3>Tu lectura · banda '+BANDA_LBL[x.banda].toLowerCase()+'</h3><p>'+esc(D.lect[x.banda])+'</p>'+
+       (Math.abs(x.p1-x.p2)>=25?'<p class="suave" style="font-size:.92rem">'+(x.p1>x.p2?'Ojo: en esta dimensión te calificaste bastante mejor de lo que respondiste en las situaciones. Vale la pena observarte en la práctica.':'Curiosamente, en las situaciones respondiste mejor de lo que te calificaste. Puede que seas más hábil de lo que crees aquí.')+'</p>':'')+
+       '<h3>Tres técnicas para entrenar</h3>'+
+       D.tec.map(function(t,k){return '<div class="guia"><h3><span>'+(k+1)+'.</span>'+esc(t.n)+'</h3><p>'+esc(t.como)+'</p><div class="frase">'+esc(t.ej)+'</div></div>'}).join('')+
+       '<div class="ejercicio"><b>Tu ejercicio para esta semana</b>'+esc(D.ejercicio)+'</div>'+
+       '</div>';
+  });
+
+  /* 5. situaciones */
+  var malas=c.sits.filter(function(s){return s.pts<3});
+  h+='<div class="card salto"><div class="ceja">05 · Tus situaciones de venta</div><h2>'+(malas.length?'Lo que puedes hacer distinto en '+malas.length+' de 15 situaciones':'Elegiste la respuesta de alto nivel en las 15 situaciones')+'</h2>';
+  if(malas.length){
+    h+='<p class="suave">Para cada situación en la que no elegiste la respuesta de alto nivel: lo que elegiste, cómo la calificamos, lo que haría un comercial de alto nivel y una frase modelo para decirlo con tus palabras.</p>';
+    malas.forEach(function(r){var s=SIT[r.j];
+      h+='<div class="sit"><div class="n"><span>Situación '+(r.j+1)+' · '+esc(s.ctx)+' · '+s.d.map(function(id){return DIMS[id].corto}).join(' y ')+'</span><span>'+esc(PUNTOS_LBL[r.pts])+'</span></div>'+
+         '<div class="s">'+esc(s.t)+'</div>'+
+         '<div class="fila"><span>Elegiste</span><span>'+esc(s.o[r.o])+'</span></div>'+
+         '<div class="fila"><span>Alto nivel</span><span>'+esc(s.alto)+'<div class="frase">'+esc(s.frase)+'</div></span></div></div>';
+    });
+  }else{
+    h+='<p>En todas las situaciones elegiste lo que haría un comercial de alto nivel. Es un resultado poco común. Recuerda que el test mide lo que crees que harías: la prueba real está en los días de cansancio, presión por la meta o clientes muy difíciles.</p>';
+  }
+  h+='</div>';
+
+  /* 6. brecha */
+  h+='<div class="card"><div class="ceja">06 · Autoimagen y práctica</div><h2>'+(c.flag?'Te ves mejor de lo que actúas en las situaciones':'Tu autoimagen y tu práctica van de la mano')+'</h2>';
+  if(c.flag){
+    h+='<p>En '+c.brechas.length+' dimensiones, tu autoevaluación supera en 25 puntos o más a lo que elegiste en las situaciones de venta: <b>'+esc(lista(c.brechas.map(function(id){return minus(DIMS[id].n)})))+'</b>. Esto es muy humano y muy frecuente: todos tenemos una idea de cómo vendemos que no siempre coincide con lo que hacemos cuando hay presión.</p>'+
+       '<p>No significa que hayas mentido ni que seas mal comercial. Significa que en esas dimensiones hay un punto ciego: algo que sabes en teoría pero que todavía no aparece de forma natural en el momento difícil. La mejor manera de cerrarlo es observarte en la práctica: graba (con permiso) o reconstruye algunas conversaciones, o pídele a tu líder o a un colega que te acompañe y te dé retroalimentación concreta.</p>';
+  }else{
+    h+='<p>Lo que dices que haces y lo que elegiste en las situaciones de venta son bastante coherentes. Eso habla de una buena lectura de ti mismo, una de las bases de la inteligencia emocional: sabes dónde estás parado, y eso hace que tu plan de mejora sea más confiable.</p>';
+  }
+  h+='<table class="tabla"><thead><tr><th>Dimensión</th><th class="num">Lo que dices</th><th class="num">Situaciones</th><th class="num">Diferencia</th></tr></thead><tbody>'+
+     DIM_IDS.map(function(id){var x=c.dims[id],df=x.p1-x.p2;return '<tr class="'+(df>=25?'brecha':'')+'"><td>'+esc(DIMS[id].n)+'</td><td class="num">'+x.p1+'</td><td class="num">'+x.p2+'</td><td class="num">'+(df>0?'+':'')+df+'</td></tr>'}).join('')+
+     '</tbody></table><p class="suave" style="font-size:.85rem;margin-top:.6rem">Las filas resaltadas tienen una diferencia de 25 puntos o más a favor de la autoevaluación.</p></div>';
+
+  /* 7. caja de herramientas */
+  h+='<div class="card salto"><div class="ceja">07 · Tu caja de herramientas</div><h2>Doce frases listas para usar</h2><p class="suave">Adáptalas a tu forma de hablar y a tu cliente. Lo importante no son las palabras exactas, sino la intención: entender, reducir la tensión y construir el acuerdo juntos.</p>'+
+     '<div class="caja">'+CAJA.map(function(x){return '<div><small>'+esc(x.k)+'</small><q>'+esc(x.f)+'</q><span>'+esc(x.u)+'</span></div>'}).join('')+'</div></div>';
+
+  /* 8. plan */
+  var integra=['Elige la situación de este informe en la que peor te fue y escribe cómo la responderías hoy.','Usa en una reunión real tres frases de tu caja de herramientas.','Prepara tu próxima reunión importante con tu MAAN, tres preguntas abiertas y una auditoría de acusaciones.','Reconstruye por escrito una llamada reciente: ¿cuánto hablaste tú y cuánto el cliente?','Pide retroalimentación a tu líder o a un colega sobre tus dos dimensiones de trabajo.','Enséñale a un compañero una técnica que te haya funcionado estas semanas.','Relee tu informe o vuelve a hacer el test: ¿qué cambió?'];
+  function semana(t,sub,retos,ini){return '<div class="semana"><h3>'+esc(t)+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><u></u><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  h+='<div class="card salto"><div class="ceja">08 · Tu plan de 21 días</div><h2>Una micropráctica por día</h2><p>Las habilidades comerciales se entrenan como un músculo: repeticiones pequeñas, todos los días, en conversaciones reales. Empezamos por tus dos dimensiones más bajas. Imprime esta página y marca cada día.</p>'+
+     semana('Semana 1 · '+a1.n,'Foco: '+a1.crecer+'.',a1.retos,1)+
+     semana('Semana 2 · '+a2.n,'Foco: '+a2.crecer+'.',a2.retos,8)+
+     semana('Semana 3 · Integración','Unir lo aprendido y llevarlo a tus negociaciones reales.',integra,15)+'</div>';
+
+  /* 9. líder */
+  h+='<div class="card salto"><div class="ceja">09 · Para tu líder comercial</div><h2>Cómo acompañar a '+nom+'</h2>'+
+     '<p>Si compartes este informe con tu líder, esta página le sirve para acompañarte. '+nom+' tiene su mayor fortaleza en <b>'+esc(minus(f1.n))+'</b> y sus mayores oportunidades en <b>'+esc(minus(a1.n))+'</b> y <b>'+esc(minus(a2.n))+'</b>. El acompañamiento funciona mejor cuando es frecuente, corto y basado en casos reales: diez minutos después de una reunión valen más que un taller al año. Conviene empezar por reconocer la fortaleza antes de trabajar las oportunidades.</p>'+
+     '<ul class="lista" style="margin-top:.8rem">'+a1.coach.concat(a2.coach).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+     (c.flag?'<div class="nota"><b>Para tener en cuenta:</b> hay una diferencia importante entre cómo se ve esta persona y lo que eligió en las situaciones. Trátala como una oportunidad de conversación, no como un reproche: la observación directa y la retroalimentación concreta son las herramientas más útiles aquí.</div>':'')+
+     '</div>';
+  if(esLider){
+    h+='<div class="card"><div class="ceja">09 · Si lideras un equipo</div><h2>Cómo usar este test con tu equipo</h2><ul class="lista">'+
+       ['Úsalo como punto de partida para una conversación de desarrollo, no como una calificación. Pídele a cada persona que lea su informe y elija ella misma su primera dimensión de trabajo.',
+        'Haz tú el test primero y comparte tus resultados con el equipo: tu ejemplo baja la defensa de los demás.',
+        'Busca patrones: si varias personas comparten la misma dimensión baja, probablemente es un tema de formación o de cómo está diseñado el proceso comercial, no de cada persona.',
+        'Presta atención a la brecha entre autoimagen y práctica: es la mejor puerta para una conversación de acompañamiento.',
+        'Repite el test cada tres a seis meses para ver avances, y celebra las mejoras.',
+        'No lo uses por sí solo para decidir contrataciones, ascensos o despidos: es una herramienta de desarrollo.'].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+       '<h3>Cómo entrenar a tu equipo en '+esc(minus(a1.n))+'</h3><p>'+esc(a1.equipo)+'</p>'+
+       '<h3>Cómo entrenar a tu equipo en '+esc(minus(a2.n))+'</h3><p>'+esc(a2.equipo)+'</p>'+
+       '<p class="suave" style="font-size:.9rem">Elegimos estas dos porque son tus propias áreas de crecimiento: los equipos tienden a parecerse a su líder, y lo que tú entrenas en ti se vuelve más fácil de enseñar.</p></div>';
+  }
+
+  /* 10. lecturas */
+  h+='<div class="card salto"><div class="ceja">10 · Lecturas que inspiran este informe</div><h2>Para seguir aprendiendo</h2><p class="suave">Este test, sus preguntas, técnicas y frases son una creación original de Hostify Tests, inspirada en conceptos de estos libros. Si quieres profundizar, este es el para qué de cada uno.</p>'+
+     LIBROS.map(function(l){return '<div class="libro"><i></i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+
+     '<p class="suave" style="font-size:.88rem;margin-top:.6rem">Hostify Tests no está afiliado a los autores ni a las editoriales.</p>'+
+     '<div class="aviso-final"><b>Sobre este informe.</b> Es una herramienta de desarrollo profesional basada en tu autoevaluación y en tus elecciones ante situaciones hipotéticas. Muestra tendencias, no verdades absolutas, y puede cambiar a medida que practicas. No es una prueba de selección: no debe usarse por sí sola para decidir contrataciones, ascensos ni despidos.</div></div>';
+  return h;
+}
+
+function resumen(c,P){
+  var t='Mi informe comercial (Hostify Tests)'+(P.nombre?' · '+P.nombre:'')+'\n';
+  t+='Índice comercial: '+c.indice+' de 100 · Nivel: '+c.nivel.n+' · Arquetipo: '+ARQ[c.arq].n+'\n';
+  t+=DIM_IDS.map(function(id){return DIMS[id].corto+' '+c.dims[id].v}).join(' · ')+'\n';
+  t+='Fortalezas: '+DIMS[c.orden[0]].n+' y '+DIMS[c.orden[1]].n+'. Por crecer: '+DIMS[c.debil[0]].n+' y '+DIMS[c.debil[1]].n+'.';
+  return t;
+}
+function hoyTxt(){
+  var f=new Date(fecha||Date.now());
+  try{return f.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){return f.toDateString()}
+}
+function terminar(){
+  var c=calcular(R);
+  if(!fecha)fecha=new Date().toISOString();
+  var h=informe(c,persona,hoyTxt());
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu índice comercial, tu nivel, tu arquetipo y tus tres dimensiones más fuertes. Solo muestra lo bueno; el resto del informe se queda contigo.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn oro" onclick="window.print()">Guardar informe en PDF</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>'+
+     '<p class="suave no-imprimir" style="text-align:center;font-size:.82rem;margin-top:.6rem">Para el PDF, elige «Guardar como PDF» en el destino de impresión y activa «Gráficos de fondo» para conservar la portada.</p>';
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  var hero=document.querySelector('.hero');if(hero)hero.style.display='none';
+  window._resumen=resumen(c,persona);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){}
+  guardar(true);
+  window.scrollTo(0,0);
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ---------- */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,TOPE=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',SF='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,serif){x.font=(peso||400)+' '+px+'px '+(serif?SF:F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(t,max){var pal=t.split(' '),out=[],l='';pal.forEach(function(w){var p=l?l+' '+w:w;if(x.measureText(p).width>max&&l){out.push(l);l=w}else l=p});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M;
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#070f24');g.addColorStop(.55,'#0d1b3a');g.addColorStop(1,'#1a3170');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var rg=x.createRadialGradient(W-60,240,10,W-60,240,520);rg.addColorStop(0,'rgba(47,111,235,.45)');rg.addColorStop(1,'rgba(47,111,235,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(228,201,143,.28)';x.lineWidth=2;x.beginPath();x.arc(W-40,300,300,0,Math.PI*2);x.stroke();x.beginPath();x.arc(W-40,300,200,0,Math.PI*2);x.stroke();
+
+  x.save();x.translate(M+11,229);x.rotate(Math.PI/4);x.fillStyle='#b8924a';x.fillRect(-9,-9,18,18);x.restore();
+  fuente(30,600);espacio(6);x.fillStyle='#c8cfdd';x.fillText('HOSTIFY TESTS · TEST ESPECIALIZADO',M+42,240);
+
+  var y=360;fuente(34,700);espacio(6);x.fillStyle='#e4c98f';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI NIVEL COMERCIAL').slice(0,44),M,y);
+  espacio(0);
+  fuente(250,600,true);x.fillStyle='#fff';y+=250;x.fillText(String(c.indice),M,y);
+  var wn=x.measureText(String(c.indice)).width;fuente(56,400,true);x.fillStyle='#c8cfdd';x.fillText('/ 100',M+wn+24,y);
+  y+=40;x.fillStyle='rgba(255,255,255,.14)';redondo(M,y,ancho,18,9);x.fill();
+  x.fillStyle='#2F6FEB';redondo(M,y,Math.max(24,ancho*c.indice/100),18,9);x.fill();
+  y+=18;fuente(64,600,true);x.fillStyle='#fff';
+  lineas(c.nivel.n,ancho).slice(0,2).forEach(function(l){y+=84;x.fillText(l,M,y)});
+  fuente(44,400,true);x.fillStyle='#e4c98f';
+  lineas(ARQ[c.arq].n,ancho).slice(0,2).forEach(function(l){y+=62;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  y+=80;fuente(32,700);espacio(6);x.fillStyle='#e4c98f';x.fillText('MIS DIMENSIONES MÁS FUERTES',M,y);espacio(0);
+  c.orden.slice(0,3).forEach(function(id){var v=c.dims[id].v;y+=78;fuente(42,600);x.fillStyle='#fff';x.fillText(DIMS[id].corto,M,y);
+    fuente(40,600,true);x.fillStyle='#e4c98f';var tw=x.measureText(String(v)).width;x.fillText(String(v),M+ancho-tw,y);
+    y+=24;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,14,7);x.fill();x.fillStyle='#7fa6f5';redondo(M,y,Math.max(20,ancho*v/100),14,7);x.fill();y+=14});
+  var alto=160,by=Math.min(TOPE-alto,y+70);by=Math.max(by,y+30);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,30);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y tú, qué nivel comercial tienes?',M+48,by+70);
+  fuente(34,600);x.fillStyle='#e4c98f';x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.ultimoY=by+alto;
+  return cv;
+}
+function nombreArchivo(){return 'mi-nivel-comercial.png'}
+function descargar(){
+  if(!window._tarjeta)return;
+  var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],text:'Este es mi nivel comercial. ¿Y el tuyo? '+SITIO}).catch(function(){});
+    }else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  R={};paso=0;fecha=null;orden=nuevoOrden();$('resultado').style.display='none';$('intro').style.display='block';
+  var hero=document.querySelector('.hero');if(hero)hero.style.display='';window.scrollTo(0,0);
+}
+function llenarForm(){
+  $('nombre').value=persona.nombre||'';$('empresa').value=persona.empresa||'';
+  $('rol').value=persona.rol||'';$('tipo').value=persona.tipo||'';$('anos').value=persona.anos||'';
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  if(!ordenValido(orden))orden=nuevoOrden();
+  llenarForm();
+  if(g&&persona.nombre){
+    if(g.fin&&Object.keys(R).length===TOTAL){terminar()}
+    else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>

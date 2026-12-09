@@ -23,6 +23,7 @@ export const TONOS = {
 } satisfies Record<string, Tono>
 
 const POR_TEST: Record<string, keyof typeof TONOS> = {
+  'vendedor-alto-nivel': 'liderazgo',
   'caracter-berger': 'autoconocimiento',
   asertividad: 'autoconocimiento',
   'tiempo-procrastinacion': 'bienestar',

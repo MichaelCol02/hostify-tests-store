@@ -45,6 +45,24 @@ export const AUDIENCES: { id: Audience; label: string; blurb: string }[] = [
 
 export const CATALOG: CatalogTest[] = [
   {
+    id: 'vendedor-alto-nivel',
+    name: 'Tu nivel comercial: vendedor de alto nivel',
+    kicker: 'Test especializado',
+    description:
+      'Test especializado para comerciales y equipos de ventas: 35 afirmaciones y 15 situaciones reales de venta miden cómo negocias, escuchas, manejas el «no» y cierras. Recibes un informe profesional con tu índice comercial, tu perfil de vendedor y un plan de entrenamiento de 21 días.',
+    duration: '20–25 min',
+    questions: 50,
+    modules: ['Dominio de sí', 'Resiliencia ante el no', 'Escucha táctica', 'Descubrir intereses', 'Objeciones', 'Cierre colaborativo', 'Poder sereno'],
+    icon: 'spark',
+    measures: 'Tus siete competencias comerciales, inspiradas en los grandes libros de negociación y de inteligencia emocional en la empresa.',
+    idealFor: 'Vendedores, asesores y líderes comerciales que quieren vender a alto nivel, y empresas que quieren entrenar a su equipo de ventas.',
+    deliver: 'Un informe especializado en PDF: índice comercial, tu perfil de vendedor, lectura de cada competencia con técnicas y frases listas para usar, análisis de tus situaciones, plan de 21 días, guía para tu líder comercial e imagen para compartir.',
+    audience: ['colaborador', 'lider', 'gerente'],
+    credits: 3,
+    people: 1,
+    lanzamiento: '2026-12-09',
+  },
+  {
     id: 'caracter-berger',
     name: 'Tu carácter según Gaston Berger',
     kicker: 'Test especializado',
