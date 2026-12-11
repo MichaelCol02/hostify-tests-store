@@ -10,6 +10,7 @@ import listoParaAmar from '@/tests-internos/listo-para-amar.html'
 import cronotipo from '@/tests-internos/cronotipo.html'
 import nivelEnfoque from '@/tests-internos/nivel-enfoque.html'
 import calidezFirmeza from '@/tests-internos/calidez-firmeza.html'
+import areasVida from '@/tests-internos/areas-vida.html'
 import vendedorAltoNivel from '@/tests-internos/vendedor-alto-nivel.html'
 import caracterBerger from '@/tests-internos/caracter-berger.html'
 import asertividad from '@/tests-internos/asertividad.html'
@@ -42,6 +43,7 @@ const TESTS: Record<string, TestInterno> = {
   cronotipo: { html: cronotipo },
   'nivel-enfoque': { html: nivelEnfoque },
   'calidez-firmeza': { html: calidezFirmeza },
+  'areas-vida': { html: areasVida },
   'vendedor-alto-nivel': { html: vendedorAltoNivel },
   'caracter-berger': { html: caracterBerger },
   asertividad: { html: asertividad },

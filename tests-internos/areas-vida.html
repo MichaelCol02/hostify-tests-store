@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0C2818">
+<link rel="icon" href="data:,">
+<title>Las 12 áreas de tu vida · Hostify Tests</title>
+<meta name="description" content="Escaneo profundo de las 12 áreas de la vida, con mapa interactivo y ruta de autocoaching personal.">
+<style>
+:root{--bosque:#0C2818;--bosque2:#123a22;--bosque3:#1c5534;--verde:#2F9E5B;--verde2:#1f7a47;--menta:#9BE3B5;--mentasuave:#e8f6ed;
+ --oro:#E8B84A;--oro2:#9a6e12;--orosuave:#fbf3df;--crema:#FBF9F5;--papel:#fff;
+ --tinta:#11241a;--suave:#56655c;--tenue:#8a948d;--linea:#e4e0d5;--linea2:#efebe3;
+ --rojo:#b8432f;--ambar:#c0820f;--azul:#2f6f8f;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+ --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{background:var(--crema);color:var(--tinta);font-family:var(--sans);line-height:1.6}
+body{overflow-x:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:600}
+p{margin-bottom:.8rem}
+.suave{color:var(--suave);font-size:.93rem}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+ background:radial-gradient(ellipse at 88% 8%,rgba(155,227,181,.24) 0%,rgba(155,227,181,0) 52%),
+  radial-gradient(ellipse at 0% 100%,rgba(232,184,74,.16) 0%,rgba(232,184,74,0) 48%),
+  linear-gradient(160deg,#061710 0%,#0C2818 50%,#1a5230 100%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:60px;background:linear-gradient(180deg,rgba(251,249,245,0),rgba(251,249,245,.04))}
+.hero-in{max-width:1000px;margin:0 auto;padding:2.3rem 1.2rem 2.2rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:center;position:relative;z-index:1}
+.marca{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#bfd3c5;font-weight:600;display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.marca i{width:9px;height:9px;background:var(--oro);transform:rotate(45deg);display:inline-block;flex:none}
+.sello{display:inline-block;border:1px solid rgba(232,184,74,.7);color:#f3d68e;border-radius:99px;padding:.18rem .75rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.9rem}
+.hero h1{font-size:clamp(2.3rem,8.5vw,3.7rem);line-height:1.02;letter-spacing:-.015em;margin-bottom:.9rem;font-weight:600}
+.hero h1 em{display:block;font-style:italic;color:var(--menta);font-weight:500}
+.hero p{color:#cfdcd3;max-width:560px;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chips span{display:inline-flex;align-items:baseline;gap:.35rem;border:1px solid rgba(155,227,181,.3);background:rgba(255,255,255,.05);border-radius:99px;padding:.42rem .85rem;font-size:.82rem;color:#cfe0d4}
+.chips b{font-family:var(--serif);font-size:1.08rem;color:#fff;font-weight:600}
+.hero-arbol{max-width:380px;width:100%;margin:0 auto}
+.hero-arbol svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.25))}
+
+/* ---------- base ---------- */
+.wrap{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.lect{max-width:880px;margin:0 auto}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:1.7rem 1.6rem;margin-bottom:1.1rem;box-shadow:0 1px 0 rgba(12,40,24,.02),0 12px 32px -22px rgba(12,40,24,.25)}
+.eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.45rem;display:flex;align-items:center;gap:.5rem}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--oro);display:inline-block}
+h2{font-size:1.5rem;line-height:1.22;color:var(--bosque);margin-bottom:.6rem}
+.h-grande{font-size:clamp(1.6rem,5vw,2.15rem);letter-spacing:-.01em}
+.h3{font-size:1.15rem;color:var(--bosque2);margin:1.6rem 0 .55rem;line-height:1.3}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--bosque);color:#fff;border:0;border-radius:999px;padding:.9rem 1.6rem;font-weight:600;font-size:.98rem;min-height:48px;letter-spacing:.01em;transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 8px 20px -10px rgba(12,40,24,.6)}
+.btn:hover{background:var(--bosque3)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#cfd3cc;box-shadow:none;cursor:default;color:#fff}
+.btn.oro{background:var(--oro);color:#2a1d02}
+.btn.oro:hover{background:#f0c862}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea);box-shadow:none}
+.btn.sec:hover{border-color:var(--verde)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.9rem 1rem;border:1.5px solid var(--linea);border-radius:14px;background:#fdfcf9;font-size:1rem}
+input[type=text]:focus{outline:none;border-color:var(--verde);background:#fff;box-shadow:0 0 0 4px rgba(47,158,91,.12)}
+.campo{margin:1.3rem 0 .4rem}
+.aviso-campo{color:var(--rojo);font-size:.88rem;min-height:1.2em}
+.priv{font-size:.82rem;margin-top:.9rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bosque);color:#fff;font-size:.78rem;padding:.4rem .95rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.guardado.ver{opacity:.9}
+
+/* ---------- intro ---------- */
+.niveles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1.3rem 0 1.2rem}
+.nv{border-radius:18px;padding:.9rem .85rem 1rem;border:1px solid;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.nv svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto .5rem}
+.nv .nv-n{font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.1}
+.nv .nv-s{font-size:.8rem;font-weight:600;margin:.1rem 0 .5rem;opacity:.85}
+.nv ul{list-style:none;font-size:.8rem;color:#3b4a40;line-height:1.5}
+.nv li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;margin-right:.45rem;vertical-align:middle}
+.nv .nv-k{position:absolute;top:.7rem;right:.8rem;font-family:var(--serif);font-size:.8rem;opacity:.55}
+.como{background:var(--mentasuave);border-radius:16px;padding:1rem 1.1rem;margin:1rem 0;font-size:.93rem}
+.como ol{list-style:none;margin-top:.55rem;display:grid;gap:.45rem}
+.como li{display:flex;gap:.7rem;align-items:flex-start}
+.como li span{flex:none;min-width:2.1rem;height:1.6rem;border-radius:99px;background:var(--bosque);color:#fff;font-size:.74rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 .45rem;margin-top:.05rem}
+
+/* ---------- test ---------- */
+.t-marca{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tenue);font-weight:600;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.t-marca i{width:7px;height:7px;background:var(--oro);transform:rotate(45deg);display:inline-block}
+.t-grid{display:block}
+.lado{position:sticky;top:0;z-index:15;display:flex;gap:.8rem;align-items:center;background:rgba(251,249,245,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin:0 -1rem .9rem;padding:.45rem 1rem;border-bottom:1px solid var(--linea)}
+.lado-arbol{width:54px;flex:none}
+.lado-arbol svg{width:100%;height:auto;display:block}
+.lado-info{flex:1;min-width:0}
+.lado-paso{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.8rem;color:var(--suave);margin-bottom:.35rem}
+.lado-paso b{font-family:var(--serif);font-size:1rem;color:var(--bosque)}
+.lado-cap{display:none}
+.puntos{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.pt{width:14px;height:14px;border-radius:50%;border:1.5px solid #d6d0c3;background:#fff;padding:0;flex:none;transition:transform .2s,background .3s,border-color .3s}
+.pt.ok{background:var(--c);border-color:var(--c)}
+.pt.act{border-color:var(--c);box-shadow:0 0 0 3px rgba(12,40,24,.08);transform:scale(1.2)}
+.pt.ok.act{box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--c)}
+.pt:disabled{cursor:default}
+.pt.sep{margin-right:5px}
+.pt.star{border-radius:3px;transform:rotate(45deg) scale(.85);--c:var(--oro)}
+.pt.star.act{transform:rotate(45deg) scale(1.05)}
+.barra{height:3px;background:var(--linea2);border-radius:9px;overflow:hidden;margin-top:.45rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,#7a4f33,#94701a,#2F9E5B,#b3532f);background-size:100vw 100%;width:0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.q{padding:1.6rem 1.4rem 1.2rem;border-top:5px solid var(--gc,var(--verde))}
+.q-cab{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.3rem}
+.dim{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gc);display:flex;align-items:center;gap:.5rem}
+.dim-p{width:10px;height:10px;border-radius:50%;display:inline-block}
+.q-num{font-family:var(--serif);font-size:1.5rem;color:var(--gc);line-height:1;white-space:nowrap;flex:none}
+.q-num small{font-size:.85rem;color:var(--tenue)}
+.preg{font-size:clamp(2rem,7.5vw,2.7rem);line-height:1.05;color:var(--bosque);margin:.15rem 0 .7rem;letter-spacing:-.015em}
+.def{font-size:.93rem;color:#3d4a42;margin:.6rem 0 .5rem}
+.clave{font-family:var(--serif);font-style:italic;color:var(--gc,var(--verde2));font-size:1.08rem;line-height:1.4;margin:.4rem 0 .9rem;padding-left:.9rem;border-left:2px solid var(--gc,var(--oro))}
+.item{background:#fcfbf8;border:1px solid var(--linea2);border-radius:18px;padding:1rem 1rem .85rem;margin-top:.8rem;transition:border-color .3s,background .3s}
+.item.hecho{background:#fff;border-color:var(--linea)}
+.it-t{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--tenue);margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+.it-t i{width:20px;height:20px;border-radius:50%;border:1.5px solid #d5cfc2;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.66rem;color:var(--tenue);letter-spacing:0;transition:all .3s}
+.item.hecho .it-t i{background:var(--verde);border-color:var(--verde);color:#fff}
+.it-q{font-size:1.04rem;font-weight:600;line-height:1.42;margin-bottom:.2rem;color:var(--tinta)}
+.it-d{font-size:.86rem;color:var(--suave);margin-bottom:.55rem}
+.esc{display:grid;gap:5px;margin:.6rem 0 .25rem}
+.esc10{grid-template-columns:repeat(10,minmax(0,1fr))}
+.esc5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.o{min-height:50px;border:1.5px solid var(--linea);background:#fff;border-radius:12px;font-weight:700;font-size:1.02rem;color:#4b564f;padding:.2rem;line-height:1.15;transition:background .25s,border-color .25s,color .2s,transform .12s,box-shadow .25s;font-variant-numeric:tabular-nums}
+.o:hover{border-color:var(--c,var(--verde))}
+.o:active{transform:scale(.95)}
+.esc10 .o{position:relative;overflow:hidden}
+.esc10 .o::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);opacity:.55}
+.esc10 .o.lleno{background:var(--cf);border-color:var(--cf)}
+.esc10 .o.sel{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 8px 18px -8px var(--c);transform:translateY(-2px)}
+.esc10 .o.sel::after{opacity:0}
+.esc5 .o{font-size:.76rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.55rem .15rem;min-height:66px}
+.gota{display:block;width:calc(5px + var(--s)*2.6px);height:calc(5px + var(--s)*2.6px);border-radius:50%;background:#cfd8d1;transition:background .25s}
+.esc5 .o.sel{background:var(--bosque);border-color:var(--bosque);color:#fff;box-shadow:0 8px 18px -10px rgba(12,40,24,.8)}
+.esc5 .o.sel .gota{background:var(--menta)}
+.extremos{display:flex;justify-content:space-between;gap:1rem;font-size:.74rem;color:var(--tenue)}
+.extremos span:last-child{text-align:right}
+.nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1rem}
+.intu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.5rem;margin-top:1rem}
+.intu .o{font-size:.94rem;font-weight:600;text-align:left;padding:.7rem .9rem;border-left:4px solid var(--c);min-height:52px}
+.intu .o.sel{background:var(--bosque);border-color:var(--bosque);border-left-color:var(--c);color:#fff}
+.entra-d{animation:entraD .45s cubic-bezier(.2,.7,.2,1)}
+.entra-i{animation:entraI .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes entraD{from{opacity:0;transform:translateX(28px)}}
+@keyframes entraI{from{opacity:0;transform:translateX(-28px)}}
+
+/* ---------- árbol ---------- */
+.arbol-svg{width:100%;height:auto;display:block;overflow:visible}
+.pz{animation:brota .9s cubic-bezier(.2,.75,.25,1) backwards}
+.pzf{animation:aparece .7s ease backwards}
+@keyframes brota{from{transform:scale(.05);opacity:0}}
+@keyframes aparece{from{opacity:0}}
+.nodo{cursor:pointer;outline:none}
+.nodo .nodo-p{transition:r .2s,stroke-width .2s}
+.nodo:hover .nodo-p,.nodo:focus-visible .nodo-p{r:8;stroke-width:3}
+.nodo:focus-visible .nodo-h{stroke:var(--oro);stroke-width:2}
+
+/* ---------- resultado ---------- */
+.portada{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:1.9rem 1.5rem 1.5rem;margin-bottom:1rem;
+ background:radial-gradient(ellipse at 85% 0%,rgba(155,227,181,.22) 0%,rgba(155,227,181,0) 55%),
+  radial-gradient(ellipse at 0% 100%,rgba(232,184,74,.15) 0%,rgba(232,184,74,0) 50%),
+  linear-gradient(165deg,#06160d 0%,#0C2818 48%,#174a2c 100%)}
+.pt-marca{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#bfd3c5;font-weight:600;display:flex;align-items:center;gap:.55rem;margin-bottom:1rem}
+.pt-marca i{width:8px;height:8px;background:var(--oro);transform:rotate(45deg);display:inline-block}
+.pt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.4rem;align-items:center}
+.pt-fecha{font-size:.82rem;color:#a9c0b0;margin-bottom:.3rem}
+.portada h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.05;margin-bottom:.6rem;letter-spacing:-.015em}
+.portada h1 em{display:block;font-style:italic;color:var(--menta);font-weight:500}
+.pt-sub{color:#c3d4c8;font-size:.95rem;max-width:440px}
+.filete{width:56px;height:2px;background:var(--oro);margin:1rem 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:1rem}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:.8rem .9rem}
+.kpi .n{font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.kpi .n small{font-size:.95rem;color:#a9c0b0;font-weight:400}
+.kpi .l{font-size:.74rem;color:#a9c0b0;margin-top:.35rem;line-height:1.3;letter-spacing:.02em}
+.kpi .b{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.08rem .5rem;border-radius:99px;margin-top:.4rem}
+.pt-ruta{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.55rem}
+.pt-ruta div{border-radius:14px;padding:.65rem .85rem;border:1px solid}
+.pt-ruta small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
+.pt-ruta b{font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.2}
+.pt-ruta .f{border-color:rgba(155,227,181,.4);background:rgba(155,227,181,.08);color:var(--menta)}
+.pt-ruta .f b{color:#fff}
+.pt-ruta .d{border-color:rgba(240,138,93,.45);background:rgba(240,138,93,.09);color:#f5b294}
+.pt-ruta .d b{color:#fff}
+.pt-arbol{position:relative}
+.pt-arbol svg{max-width:460px;margin:0 auto}
+.pt-ley{text-align:center;font-size:.78rem;color:#a9c0b0;margin:.4rem 0 0}
+.pt-grupos{display:flex;justify-content:center;gap:.4rem .9rem;flex-wrap:wrap;font-size:.72rem;color:#bfd3c5;margin-top:.5rem}
+.pt-grupos span{display:inline-flex;align-items:center;gap:.35rem}
+.pt-grupos i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.lnav{position:sticky;top:0;z-index:20;margin:0 -1rem 1rem;padding:.55rem 1rem;background:rgba(251,249,245,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.lnav-in{display:flex;gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#ece8de;border-radius:99px;padding:3px;max-width:880px;margin:0 auto}
+.lnav-in::-webkit-scrollbar{display:none}
+.lnav a{flex:none;font-size:.84rem;font-weight:600;color:#4b564f;text-decoration:none;padding:.5rem .95rem;border-radius:99px;transition:background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.lnav a:hover{color:var(--bosque)}
+.lnav a.on{background:#fff;color:var(--bosque);box-shadow:0 2px 8px -2px rgba(12,40,24,.25)}
+section.card,section.portada,.ar{scroll-margin-top:72px}
+
+.radar-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.3rem;align-items:center;margin-top:1rem}
+.radar{width:100%;height:auto;display:block;max-width:480px;margin:0 auto}
+.ley{display:flex;gap:1.1rem;justify-content:center;font-size:.8rem;color:var(--suave);flex-wrap:wrap;margin-top:.2rem}
+.ley i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ley i.dash{background:repeating-linear-gradient(90deg,#c99a2e 0 5px,transparent 5px 8px)}
+.ley i.dash.gris{background:repeating-linear-gradient(90deg,#b9b0a4 0 4px,transparent 4px 8px)}
+.grupos{display:flex;flex-direction:column;gap:.55rem}
+.ab{border-radius:16px;padding:.75rem .9rem;border:1px solid}
+.ab-cab{display:flex;align-items:center;gap:.45rem;margin-bottom:.35rem;flex-wrap:wrap}
+.ab-cab b{font-family:var(--serif);font-size:1.05rem}
+.ab-cab span{font-size:.78rem;color:var(--suave)}
+.ab-cab em{margin-left:auto;font-style:normal;font-family:var(--serif);font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.tag{color:#fff!important;font-size:.6rem!important;font-weight:700;padding:.08rem .5rem;border-radius:9px;text-transform:uppercase;letter-spacing:.06em}
+.bm{display:flex;align-items:center;gap:.55rem;font-size:.8rem;margin:.22rem 0}
+.bm-l{width:112px;flex:none;color:#3f4a43}
+.bm-b{flex:1;height:8px;background:rgba(12,40,24,.08);border-radius:9px;overflow:hidden;min-width:40px}
+.bm-b i{display:block;height:100%;border-radius:9px}
+.bm-n{width:30px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bloque{border-left:3px solid var(--verde);background:#f2f8f4;border-radius:0 16px 16px 0;padding:1rem 1.15rem;margin:1rem 0}
+.bloque h3{font-size:1.08rem;color:var(--bosque2);margin-bottom:.35rem;line-height:1.3}
+.bloque p{margin-bottom:0;font-size:.95rem}
+.bloque.paso2{border-left-color:var(--oro);background:var(--orosuave)}
+.bloque.bl-azul{border-left-color:var(--azul);background:#edf4f8}
+.bloque.bl-arbol{border:0;border-radius:18px;background:linear-gradient(135deg,#eef7f1,#f7f3e6);padding:1.15rem 1.25rem}
+.bloque.bl-arbol h3{font-size:1.2rem}
+.aviso{background:#fdf6e3;border-left:3px solid var(--ambar);padding:.8rem 1rem;border-radius:0 12px 12px 0;font-size:.9rem;color:#6e5226;margin:.7rem 0}
+.cuad-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.disp-svg{width:100%;height:auto;display:block}
+.cuads{display:grid;grid-template-columns:1fr;gap:.55rem}
+.cq{border:1px solid;border-radius:14px;padding:.7rem .85rem}
+.cq-n{font-family:var(--serif);font-weight:600;font-size:1.02rem}
+.cq-d{font-size:.8rem;color:#4f5a52;margin:.15rem 0 .4rem;line-height:1.45}
+.chip{display:inline-block;font-size:.76rem;font-weight:600;padding:.14rem .6rem;border-radius:99px;border:1px solid;margin:.12rem .18rem .12rem 0;white-space:nowrap}
+.pill{display:inline-block;padding:.12rem .6rem;border-radius:99px;font-size:.66rem;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+.ruta{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.rc{border-radius:18px;padding:1.1rem 1.2rem;border:1px solid;position:relative;overflow:hidden}
+.rc p{font-size:.92rem;margin:.5rem 0 0}
+.rc-f{background:linear-gradient(160deg,#eaf6ee,#f6fbf7);border-color:#2F9E5B44}
+.rc-d{background:linear-gradient(160deg,#fbece6,#fdf7f4);border-color:#b3532f44}
+.rc-et{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.rc-f .rc-et,.rc-f .rc-n{color:#1f7a47} .rc-d .rc-et,.rc-d .rc-n{color:#a8442a}
+.rc-n{font-family:var(--serif);font-size:1.55rem;font-weight:600;line-height:1.12;margin:.25rem 0 .15rem}
+.rc-m{font-size:.8rem;color:var(--suave)}
+.nota-r{font-style:italic;color:#8a3a2f}
+.cadena{display:flex;align-items:stretch;gap:.3rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.nd{border-radius:14px;padding:.65rem .95rem;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:108px}
+.nd b{font-size:.92rem} .nd span{font-family:var(--serif);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.nd-f{background:var(--verde2);color:#fff} .nd-d{background:#b3532f;color:#fff} .nd-m{background:#efebe2;color:#3f4a43}
+.flecha{flex:1;min-width:150px;display:flex;flex-direction:column;justify-content:center;padding:0 .5rem;position:relative}
+.flecha span{color:var(--oro);font-size:.62rem;letter-spacing:.1em}
+.flecha span::after{content:" ⟶";font-size:1rem;color:#9a9f95;letter-spacing:0}
+.flecha small{font-size:.78rem;color:var(--suave);line-height:1.38}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.efx{list-style:none;margin:0;padding:0}
+.efx li{padding:.5rem 0;border-bottom:1px solid var(--linea2)}
+.efx small{display:block;color:var(--suave);font-size:.79rem;line-height:1.4;margin-top:.15rem}
+.w{color:var(--oro);font-size:.6rem;letter-spacing:.05em}
+.est{font-size:.76rem;font-weight:700}
+.pat{border-left:3px solid;background:#fbfaf7;border-radius:0 16px 16px 0;padding:1rem 1.15rem;margin:.85rem 0}
+.pat-cab{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+.pat-cab b{font-family:var(--serif);font-size:1.15rem;color:var(--tinta);font-weight:600}
+.pat p{font-size:.93rem;margin-bottom:.5rem}
+.pat-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pat-2 small{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--suave)}
+.pat ul{margin:.25rem 0 0 1.1rem;font-size:.87rem}
+.pat-2 p{font-size:.88rem;margin:.25rem 0 0}
+
+/* simulador */
+.sim-ctl{margin:1rem 0 .6rem}
+.sim-lab{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--tenue);margin:.6rem 0 .35rem}
+.sim-areas{display:flex;flex-wrap:wrap;gap:.35rem}
+.sa{border:1px solid var(--linea);background:#fff;border-radius:99px;padding:.45rem .8rem;font-size:.82rem;font-weight:600;color:#3f4a43;min-height:40px;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s}
+.sa i{width:8px;height:8px;border-radius:50%;background:var(--gc);display:inline-block}
+.sa.on{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.sim-btns{display:inline-grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:#ece8de;border-radius:14px;padding:3px;width:100%;max-width:420px}
+.sb{min-height:44px;border:0;background:transparent;border-radius:11px;font-weight:700;font-size:.98rem;color:#4b564f;font-variant-numeric:tabular-nums;transition:all .2s}
+.sb.on{background:#fff;color:var(--bosque);box-shadow:0 2px 8px -2px rgba(12,40,24,.3)}
+.sb.on.neg{color:var(--rojo)}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:center;margin-top:.6rem}
+.sim-red{background:radial-gradient(circle at 50% 50%,#f3f8f4 0%,#fff 70%);border-radius:20px;border:1px solid var(--linea2)}
+.sim-red svg{width:100%;height:auto;display:block}
+.rn{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.rn circle.rn-c{transition:fill .5s,stroke .5s}
+.flujo{stroke-dasharray:5 7;animation:flujo 1.1s linear infinite}
+@keyframes flujo{to{stroke-dashoffset:-24}}
+.lz{animation:aparece .5s ease backwards}
+.lz.flujo{animation:flujo 1.1s linear infinite,aparece .5s ease backwards}
+.sbar{display:grid;grid-template-columns:104px minmax(0,1fr) 44px;align-items:center;gap:.5rem;font-size:.8rem;padding:.2rem .3rem;border-radius:9px;transition:background .3s}
+.sbar.sel{background:var(--orosuave)}
+.sbar.mov .sb-n{color:var(--tinta);font-weight:600}
+.sb-n{color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-t{position:relative;height:10px;background:rgba(12,40,24,.07);border-radius:9px}
+.sb-f{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .7s cubic-bezier(.2,.8,.2,1),background .4s}
+.sb-a{position:absolute;top:-3px;bottom:-3px;width:2px;background:#11241a;opacity:.35;border-radius:2px;transition:left .3s}
+.sb-d{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;transition:color .3s}
+.sim-tit{font-size:1rem;margin:1rem 0 .4rem}
+.sim-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+.sim-lista li{display:grid;grid-template-columns:1fr auto;gap:0 .6rem;padding:.45rem 0;border-bottom:1px solid var(--linea2)}
+.sim-n{font-weight:600;font-size:.9rem} .sim-v{font-weight:700;font-variant-numeric:tabular-nums}
+.sim-lista small{grid-column:1 / -1;font-size:.78rem;color:var(--suave);line-height:1.38}
+.sim-res{background:linear-gradient(135deg,#eef7f1,#f7f3e6);border-radius:14px;padding:.8rem 1rem;font-size:.93rem;margin-top:.9rem}
+.sim-print{display:none}
+
+/* 12 áreas */
+.ar{border:1px solid var(--linea);border-radius:18px;margin:.55rem 0;background:#fff;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.ar.abierta{border-color:#cfc8b8;box-shadow:0 10px 28px -20px rgba(12,40,24,.45)}
+.ar.destello{box-shadow:0 0 0 3px var(--oro),0 10px 28px -20px rgba(12,40,24,.45)}
+.ar-cab{display:flex;align-items:center;gap:.75rem;padding:.8rem .95rem;width:100%;background:none;border:0;text-align:left;min-height:60px;flex-wrap:wrap}
+.ar-dot{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;font-variant-numeric:tabular-nums}
+.ar-n{flex:1;min-width:130px;display:flex;flex-direction:column;line-height:1.25}
+.ar-n b{font-family:var(--serif);font-size:1.08rem;font-weight:600}
+.ar-n small{font-size:.74rem;font-weight:600}
+.ar-q{font-size:.8rem;font-weight:700}
+.ar-fl{width:22px;height:22px;flex:none;border-radius:50%;background:#f1eee6;display:flex;align-items:center;justify-content:center;transition:transform .3s;font-size:.7rem;color:var(--suave)}
+.ar.abierta .ar-fl{transform:rotate(180deg)}
+.ar-body{padding:.2rem 1.15rem 1.15rem;border-top:1px solid var(--linea2)}
+.ar:not(.abierta) .ar-body{display:none}
+.ar-body h4,.mp h4{font-size:.98rem;color:var(--bosque2);margin:1rem 0 .35rem}
+.ar-body ul{margin:0 0 0 1.15rem;font-size:.9rem}
+.ar-body li{margin:.15rem 0}
+.ar-bars{margin:.7rem 0 .3rem;max-width:540px}
+.ar-bars .bm-l{width:150px}
+ul.pregs{list-style:none;margin:.3rem 0 .6rem!important;padding:0}
+ul.pregs li{background:#f6f4ee;border-radius:10px;padding:.55rem .8rem;margin:.3rem 0;font-size:.92rem;font-family:var(--serif);font-style:italic}
+.mas .ar-n small{color:var(--suave);font-weight:400}
+
+/* autocoaching */
+.diario{background:linear-gradient(180deg,#fffdf8,#fbf8f0);border:1px solid #ece5d4;border-radius:20px;padding:1.1rem 1.1rem .4rem;margin-top:.8rem}
+.coach-sel{margin:.8rem 0 1rem;max-width:420px}
+select{width:100%;font-size:.96rem;padding:.75rem .9rem;border:1.5px solid var(--linea);border-radius:14px;background:#fff;color:var(--tinta);min-height:48px}
+.mapa{display:flex;flex-direction:column;gap:.4rem}
+.mp{display:flex;gap:.95rem;align-items:flex-start}
+.mp-l{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bosque);color:var(--menta);font-family:var(--serif);font-weight:600;font-size:1.35rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -8px rgba(12,40,24,.7)}
+.mp-c{flex:1;min-width:0;border-bottom:1px dashed #e2dacb;padding-bottom:1rem}
+.mp:last-child .mp-c{border-bottom:0}
+.mp-c h4{margin-top:.45rem;font-size:1.1rem}
+.mp-c p{font-size:.93rem;margin-bottom:.5rem}
+.cta{width:100%;font-size:.96rem;padding:.7rem .85rem;border:1px solid #e6dfcf;border-radius:12px;resize:vertical;margin-top:.35rem;line-height:28px;
+ background:#fffefb repeating-linear-gradient(180deg,transparent 0 27px,#efe8d8 27px 28px);background-attachment:local;font-family:var(--serif)}
+.cta:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 4px rgba(47,158,91,.1)}
+.checks{display:flex;flex-direction:column;gap:.15rem;margin:.3rem 0 .7rem}
+.ck{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;padding:.35rem 0;cursor:pointer;line-height:1.4}
+.ck input{width:20px;height:20px;flex:none;margin-top:.05rem;accent-color:var(--verde2)}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.acc label{font-size:.82rem;font-weight:600;color:#3f4a43}
+.coach-imp{display:none}
+.ci{border-left:3px solid var(--oro);padding:.2rem 0 .2rem .9rem;margin:.7rem 0}
+.ci p{font-size:.9rem;margin-bottom:.3rem}
+
+/* compartir y cierre */
+.compartir{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:16px;box-shadow:0 18px 40px -16px rgba(12,40,24,.55);display:block;background:#0C2818;aspect-ratio:1080/1350}
+.acciones{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:1.2rem 0 .4rem}
+.nota-pdf{text-align:center;font-size:.8rem}
+.pie{font-size:.8rem;color:var(--suave);line-height:1.6;margin:1.4rem .3rem}
+.pie-marca{text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tenue);margin-top:1.2rem}
+
+@media(min-width:900px){
+ .t-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:1.5rem;align-items:start}
+ .lado{top:1rem;flex-direction:column;align-items:stretch;margin:0;padding:1.1rem 1rem 1rem;border:1px solid var(--linea);border-radius:22px;background:#fff}
+ .lado-arbol{width:100%;max-width:200px;margin:0 auto}
+ .lado-cap{display:block;font-size:.78rem;color:var(--tenue);text-align:center;margin:.1rem 0 .7rem;line-height:1.4}
+ .puntos{justify-content:center}
+}
+@media(max-width:760px){
+ .hero-in{grid-template-columns:1fr;padding:1.9rem 1.15rem 1.4rem}
+ .hero-arbol{max-width:250px;margin-top:-.2rem}
+ .niveles4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-grid,.radar-wrap,.cuad-wrap,.ruta,.dos,.pat-2,.sim-grid,.acc,.compartir,.sim-lista{grid-template-columns:1fr}
+ .flecha{min-width:100%;padding:.3rem .2rem}
+ .bm-l{width:96px} .ar-bars .bm-l{width:124px}
+ .compartir img{max-width:250px;margin:0 auto}
+ .portada{padding:1.6rem 1.15rem 1.2rem;border-radius:22px}
+}
+@media(max-width:480px){
+ .wrap{padding:1rem .75rem 3rem}
+ .lado,.lnav{margin-left:-.75rem;margin-right:-.75rem;padding-left:.75rem;padding-right:.75rem}
+ .card{padding:1.25rem 1.05rem;border-radius:20px}
+ .q{padding:1.25rem 1rem 1rem}
+ .item{padding:.9rem .8rem .75rem}
+ .esc10{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .esc5{gap:4px}
+ .esc5 .o{font-size:.64rem;padding:.5rem .05rem;letter-spacing:-.01em}
+ .sbar{grid-template-columns:86px minmax(0,1fr) 40px}
+ .kpi .n{font-size:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- impresión ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@page:first{margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+ html,body{background:#fff!important;font-size:10pt}
+ .hero,#intro,#test,.lnav,.no-imp,.guardado{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .lect{max-width:none}
+ .portada{height:296mm;margin:0;border-radius:0;padding:15mm 14mm 12mm;break-after:page;page-break-after:always;display:flex;flex-direction:column;justify-content:flex-start}
+ .portada .pt-grid{grid-template-columns:1fr;gap:4mm}
+ .portada .pt-arbol svg{max-width:none;width:auto;height:150mm;margin:0 auto}
+ .portada .kpis{grid-template-columns:repeat(4,1fr)}
+ .card{border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 6mm}
+ .sec{break-before:page;page-break-before:always}
+ .bloque,.pat,.rc,.ab,.cq,.ar,.mp,.efx li,.sim-lista li,.nd,.ci,.radar-box,.disp,.sbar{break-inside:avoid}
+ h2,h3,h4,.eyebrow{break-after:avoid}
+ .ar{border-color:#ddd}
+ .ar-body{display:block!important}
+ .ar-fl{display:none}
+ .sim-print{display:block}
+ .cta,.acc,.coach-sel{display:none!important}
+ .diario{border:0;background:none;padding:0}
+ .coach-imp{display:block}
+ .radar-wrap,.cuad-wrap{grid-template-columns:1fr 1fr}
+ .ruta,.dos{grid-template-columns:1fr 1fr}
+ .sim-lista{grid-template-columns:1fr 1fr}
+ .pie{margin-top:6mm}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <div class="marca"><i></i>Hostify Tests · Desarrollo personal</div>
+      <div class="sello">Nueva versión</div>
+      <h1>Las 12 áreas <em>de tu vida</em></h1>
+      <p>Un escaneo profundo y honesto de tu vida, leída como un árbol: lo que te sostiene por dentro, lo que te mantiene en pie, las personas con las que caminas y lo que produces y disfrutas. Al final recibes un mapa interactivo y una ruta de autocoaching.</p>
+      <div class="chips">
+        <span><b>12</b>áreas</span>
+        <span><b>49</b>preguntas</span>
+        <span><b>12–15</b>min</span>
+        <span><b>Mapa</b>interactivo</span>
+      </div>
+    </div>
+    <div class="hero-arbol" id="hero-arbol" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <section class="card">
+    <div class="eyebrow">Antes de empezar</div>
+    <h2 class="h-grande">Un escaneo honesto de tu vida</h2>
+    <p>Vas a recorrer doce áreas agrupadas como un árbol: lo que te sostiene por dentro, lo que te mantiene en pie, las personas con las que caminas y lo que produces y disfrutas.</p>
+    <div class="niveles4" id="intro-grid"></div>
+    <div class="como">
+      <b>En cada área responderás cuatro cosas:</b>
+      <ol>
+        <li><span>1</span><div>Cuánto estás <b>invirtiendo hoy</b>, de 1 a 10.</div></li>
+        <li><span>2 · 3</span><div>Dos afirmaciones sobre tus <b>hábitos concretos</b> de las últimas 4 semanas.</div></li>
+        <li><span>4</span><div>Cuánto <b>deseas invertir</b> para mejorarla, de 1 a 10.</div></li>
+      </ol>
+    </div>
+    <p class="suave">Al final no recibes un puntaje, sino un mapa: qué área está sosteniendo tus problemas, qué fortaleza puede empujarla, qué patrones aparecen y una ruta de autocoaching. Responde con lo que es cierto hoy, no con lo que te gustaría que fuera.</p>
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Nombre y apellido" autocomplete="name" maxlength="60" onkeydown="if(event.key==='Enter')empezar()">
+    </div>
+    <div class="aviso-campo" id="aviso" role="alert"></div>
+    <div class="btns"><button class="btn" onclick="empezar()">Empezar mi escaneo →</button></div>
+    <p class="suave priv">Tus respuestas se guardan solo en este dispositivo, así que puedes cerrar y continuar después.</p>
+  </section>
+</div>
+
+<div id="test" style="display:none;">
+  <div class="t-marca"><i></i>Las 12 áreas de tu vida</div>
+  <div class="t-grid">
+    <aside class="lado" id="lado" aria-label="Tu avance">
+      <div class="lado-arbol" id="t-arbol"></div>
+      <div class="lado-info">
+        <p class="lado-cap">Tu árbol crece con cada área que completas: primero las raíces, luego el tronco, las ramas y el fruto.</p>
+        <div class="lado-paso" id="paso"></div>
+        <div class="puntos" id="puntos"></div>
+        <div class="barra"><span id="barra"></span></div>
+      </div>
+    </aside>
+    <div class="t-main">
+      <div class="card q" id="pregunta"></div>
+      <div class="nav">
+        <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+        <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resultado" class="lect" style="display:none;"></div>
+
+</main>
+<div class="guardado" id="guardado">Guardado</div>
+
+<script>
+/* =====================================================================
+   MOTOR · LAS 12 ÁREAS DE LA VIDA
+   Contenido, cálculo y lectura (igual al motor de la versión en vivo).
+   ===================================================================== */
+
+var UMBRAL_ALTO = 6.5;   // desde aquí un área cuenta como fuerte
+var UMBRAL_BAJO = 4.5;   // por debajo, en atención
+var DESEO_ALTO  = 7;     // desde aquí el deseo cuenta como prioridad
+var K_EFECTO    = 0.35;  // cuánto se transmite un cambio por cada conexión (simulador)
+
+var ESCALA_EV = ['', 'Nada cierto', 'Poco', 'A medias', 'Bastante', 'Totalmente'];
+
+/* ---------- el árbol: cuatro niveles ---------- */
+var GRUPOS = {
+  raiz:   {n:'Raíz',   sub:'Quién soy',               c:'#7a4f33', f:'#f6efe8',
+           recurso:'tienes convicciones y dirección; úsalas para ordenar lo demás.'},
+  tronco: {n:'Tronco', sub:'Cómo me sostengo',        c:'#94701a', f:'#f8f1df',
+           recurso:'tienes energía y capacidad de gestionarte; eso sostiene cualquier proceso de cambio.'},
+  ramas:  {n:'Ramas',  sub:'Con quién camino',        c:'#25774a', f:'#e7f3eb',
+           recurso:'tienes personas; nadie cambia solo, y tú no tienes que hacerlo.'},
+  fruto:  {n:'Fruto',  sub:'Qué produzco y disfruto', c:'#b3532f', f:'#f9ebe4',
+           recurso:'sabes producir resultados; aplica ese mismo método a lo que falta.'}
+};
+var ORDEN_GRUPOS = ['raiz','tronco','ramas','fruto'];
+
+var LECTURA_GRUPO_BAJO = {
+  raiz:   'Las raíces están cortas. Lo que se ve puede estar bien, pero hay poco que lo sostenga cuando llegue la presión. El trabajo profundo empieza abajo: fe, propósito y carácter.',
+  tronco: 'El tronco está cediendo. Tu cuerpo, tus emociones o tu crecimiento no están soportando el peso de lo que cargas. Si el tronco se quiebra, caen las ramas y el fruto.',
+  ramas:  'Las ramas están secas. Tus relaciones están recibiendo lo que sobra, y son justamente las que dan sombra y compañía en las temporadas duras.',
+  fruto:  'El fruto no está llegando. Hay base, pero no se está traduciendo en trabajo, finanzas o disfrute. Casi siempre es un tema de método, no de convicción.'
+};
+
+/* ---------- las 12 áreas ---------- */
+var AREAS = [
+{ id:'esp', g:'raiz', n:'Espiritualidad', c:'Espiritualidad',
+  def:'Tu relación con Dios, con el Creador: el área intangible que energiza el cuerpo y el alma. La religión se hereda —rituales, tradiciones, creencias de tus ancestros—; la espiritualidad no se hereda, se construye, porque es una relación. Es el puente con el sentido de tu existencia y lo que mantiene viva la esperanza, el amor y la fe.',
+  clave:'¿Tu fe es una relación viva o una costumbre heredada?',
+  ev1:'En las últimas 4 semanas tuve espacios reales de conexión con Dios (oración, lectura, silencio, adoración) que no fueron por obligación.',
+  ev2:'Mi vida espiritual se ha vuelto sobre todo rutina, o un recuerdo de otra época.',
+  bajo:['Buscas en logros, personas o cosas una plenitud que no te están dando.',
+        'Tomas decisiones importantes por presión o por miedo, sin un norte interno.',
+        'Te cuesta sostener la esperanza cuando algo sale mal; el desánimo llega rápido.',
+        'Cumples con lo religioso por fuera, pero por dentro hay distancia o sequedad.',
+        'La culpa o la vergüenza pesan más que la gracia.'],
+  alto:['Usa tu fe como ancla en decisiones difíciles: antes de decidir, ora y escribe qué te da paz y qué te da ansiedad.',
+        'Convierte tu espiritualidad en servicio concreto: una persona a la que puedas acompañar.',
+        'Deja que tu fe ordene tu agenda: lo que dices que es sagrado debería tener tiempo protegido.',
+        'Tu paz es contagiosa: es un recurso para tu familia en temporadas de crisis.'],
+  preguntas:['Si tu relación con Dios fuera una amistad, ¿cómo describirías la última conversación?',
+             '¿Qué parte de tu fe es tuya y qué parte es heredada sin revisar?',
+             '¿Qué decisión estás tomando hoy sin haberla puesto delante de Dios?'],
+  practica:'Siete días, diez minutos a la misma hora: lee un pasaje corto, escribe una frase de lo que te habla y una decisión pequeña que sale de ahí.',
+  palanca:'Tu vida espiritual te da un ancla y una fuente de sentido. Llévala al área débil: ora específicamente por ella, pide sabiduría concreta y trata ese cambio como un acto de fe, no solo de fuerza de voluntad.'
+},
+{ id:'pro', g:'raiz', n:'Propósito de vida', c:'Propósito',
+  def:'Darle sentido, significado y destino a tu vida. Es el norte de todas las áreas: te ayuda a priorizar en qué invertir la mayor parte de tu tiempo, recursos y esfuerzo. Busca que descubras la razón de tu existencia, el legado que dejarás a tu familia y a quienes te rodean, y una visión de vida que impacte la de otros.',
+  clave:'¿Sabes para qué existes, o solo sabes lo que tienes que hacer mañana?',
+  ev1:'Puedo explicar en una o dos frases para qué estoy en este mundo, y eso influyó en decisiones que tomé este mes.',
+  ev2:'Siento que voy apagando incendios y reaccionando a lo urgente, sin un rumbo claro.',
+  bajo:['Dices que sí a todo porque no tienes un criterio para decir que no.',
+        'Cambias de proyecto, trabajo o meta con frecuencia, sin terminar.',
+        'Comparas tu vida con la de otros y siempre sales perdiendo.',
+        'Sientes vacío incluso cuando las cosas van bien.',
+        'Tu agenda la deciden otros: jefes, urgencias, redes.'],
+  alto:['Usa tu propósito como filtro: cada compromiso nuevo debe acercarte a él o se queda por fuera.',
+        'Escribe tu visión a 5 años por áreas y revisa cada trimestre si tu agenda la refleja.',
+        'Forma a otros en lo que te apasiona: el propósito crece cuando se multiplica.',
+        'Alinea tu trabajo y tus finanzas con tu propósito; es la mayor fuente de energía sostenida.'],
+  preguntas:['Si tu vida fuera un libro, ¿qué título tendría y qué capítulo estás escribiendo ahora?',
+             '¿Qué haces que te hace perder la noción del tiempo y además le sirve a otros?',
+             '¿Qué quieres que digan de ti las personas que más amas cuando ya no estés?'],
+  practica:'Escribe tu declaración de propósito en máximo 25 palabras. Durante 7 días léela en la mañana, y en la noche anota una decisión del día que la honró y una que no.',
+  palanca:'Tener claro para qué vives es la palanca más fuerte que existe. Conecta el área débil con tu propósito: escribe cómo mejorarla te hace más capaz de cumplir aquello para lo que estás aquí. Cuando el cambio tiene un para qué, deja de ser un esfuerzo aislado.'
+},
+{ id:'car', g:'raiz', n:'Carácter', c:'Carácter',
+  def:'La suma de tu personalidad, tu temperamento y tus creencias. Es lo que hace que tu sí sea sí y tu no sea no. Muchas veces es el área que termina arruinando lo que planeamos, o la que sostiene todo plan. Sin carácter eres un barco sin ancla: la vida te lleva por sus vientos y te quedas sin rumbo.',
+  clave:'¿Cumples lo que te prometes a ti mismo cuando nadie te está viendo?',
+  ev1:'Este mes cumplí los compromisos que hice, incluso los que me costaron o que nadie me iba a reclamar.',
+  ev2:'Empiezo cosas con mucha energía y las abandono cuando se vuelven difíciles o aburridas.',
+  bajo:['Prometes y no cumples, y la gente deja de contar contigo.',
+        'Te dejas llevar por el ánimo del día: si no tienes ganas, no lo haces.',
+        'Cambias de opinión según quién tengas al frente.',
+        'Explicas tus fallas con excusas en lugar de hacerte responsable.',
+        'Te cuesta poner límites y después resientes a los demás.'],
+  alto:['Tu disciplina es transferible: usa el mismo sistema con el que cumples en un área para construir hábitos en otra.',
+        'Asume responsabilidades de liderazgo: la gente sigue a quien es confiable.',
+        'Toma las decisiones difíciles que otros postergan; tu firmeza es un regalo para tu entorno.',
+        'Cuida que la firmeza no se vuelva rigidez: combina carácter con escucha.'],
+  preguntas:['¿Qué promesa te has hecho tantas veces que ya no te la crees?',
+             '¿En qué situaciones tu sí termina siendo un tal vez?',
+             '¿Qué creencia sobre ti está dirigiendo tus decisiones sin que la hayas elegido?'],
+  practica:'Elige un solo compromiso pequeño y verificable (por ejemplo, levantarte a la misma hora). Cúmplelo 7 días y márcalo en un papel visible. Si fallas un día no reinicias: continúas.',
+  palanca:'Tu carácter es tu sistema operativo. Úsalo en el área débil con una regla simple y no negociable: un compromiso pequeño, diario y verificable. Ya sabes sostener compromisos; aquí solo cambias el terreno.'
+},
+{ id:'emo', g:'tronco', n:'Vida emocional', c:'Emocional',
+  def:'Tu inteligencia emocional: que tus emociones funcionen a tu favor y no te conviertan en alguien reactivo. Consiste en saber qué estados emocionales te han incapacitado y sacan lo peor de ti, y cuáles terminan siempre sacando tu mejor versión.',
+  clave:'¿Tú manejas tus emociones, o ellas manejan tus decisiones?',
+  ev1:'Este mes, en momentos de tensión, pude detenerme, nombrar lo que sentía y responder en lugar de reaccionar.',
+  ev2:'Hay emociones (rabia, ansiedad, tristeza, miedo) que me dominan, y después me arrepiento de lo que dije o hice.',
+  bajo:['Reaccionas con palabras o tonos que luego lamentas, sobre todo con los más cercanos.',
+        'Guardas lo que sientes hasta que explota.',
+        'Buscas alivio rápido: comida, pantallas, compras o trabajo en exceso.',
+        'Te cuesta dormir o descansar porque la mente no se apaga.',
+        'Evitas conversaciones difíciles y las relaciones se enfrían.'],
+  alto:['Sé el regulador de tu entorno: en conflictos familiares o de equipo, tu calma es un recurso.',
+        'Usa tu autoconocimiento para decidir en tus mejores estados, no en los peores.',
+        'Acompaña a otros: quien sabe gestionar sus emociones puede enseñar a hacerlo.',
+        'Invierte esa estabilidad en las conversaciones pendientes que otros no pueden sostener.'],
+  preguntas:['¿Qué emoción aparece justo antes de tus peores decisiones?',
+             '¿En qué situaciones sale tu mejor versión, y qué tienen en común?',
+             '¿Qué dolor viejo sigue respondiendo por ti en situaciones nuevas?'],
+  practica:'Tres veces al día durante 7 días (mañana, mediodía y noche) escribe en una palabra lo que sientes y, del 1 al 10, qué tan intenso es. Al final de la semana busca el patrón: cuándo sube y qué lo dispara.',
+  palanca:'Tu estabilidad emocional te da algo que muchos no tienen: la capacidad de sostener un proceso cuando se pone incómodo. Úsala en el área débil para no abandonar a la primera frustración y para tener las conversaciones que ese cambio necesita.'
+},
+{ id:'sal', g:'tronco', n:'Salud física', c:'Salud',
+  def:'Un estado íntegro en el que tu cuerpo goza de hábitos que te permiten estar en óptima condición: hacer ejercicio, tener balance en la alimentación y descansar bien.',
+  clave:'¿Tu cuerpo te está acompañando o te está pasando la cuenta?',
+  ev1:'En las últimas 4 semanas hice ejercicio al menos 3 veces por semana y cuidé mi alimentación y mi sueño la mayoría de los días.',
+  ev2:'Vivo cansado(a), duermo mal o he aplazado un tema de salud que sé que debo atender.',
+  bajo:['Te falta energía para lo que sí quieres hacer al final del día.',
+        'Tu ánimo depende mucho del cansancio; te irritas con más facilidad.',
+        'Postergas chequeos médicos o síntomas «para cuando haya tiempo».',
+        'Comes por ansiedad, por apuro o por costumbre, no por hambre.',
+        'Usas cafeína, azúcar o pantallas para sostener el día.'],
+  alto:['Tu energía es capital: úsala en los proyectos que requieren constancia.',
+        'Invita a otros a moverse contigo: la salud compartida fortalece relaciones.',
+        'Aplica la lógica del entrenamiento a otras áreas: meta, registro y progresión.',
+        'Protege el sueño: es lo que mantiene en pie todo lo demás.'],
+  preguntas:['Si tu cuerpo pudiera hablarte hoy, ¿qué te reclamaría?',
+             '¿Qué hábito físico, si lo mantuvieras un año, cambiaría tu energía?',
+             '¿A qué le estás entregando tu descanso?'],
+  practica:'Siete días: camina o entrena 30 minutos, toma agua al despertar y apaga pantallas 30 minutos antes de dormir. Cada noche anota tu energía del 1 al 10.',
+  palanca:'Tu cuerpo en forma te da energía y una prueba viva de que sabes sostener hábitos. Úsalo en el área débil: la misma lógica del entrenamiento —poco, constante, medible y progresivo— sirve para construir cualquier cambio.'
+},
+{ id:'int', g:'tronco', n:'Vida intelectual', c:'Intelectual',
+  def:'Tu crecimiento personal: el desarrollo constante de tus facultades, el uso máximo de tus talentos y el aprendizaje de nuevas destrezas. Son los hábitos que te hacen avanzar a través de libros, cursos, mentores y recursos que te aportan.',
+  clave:'¿Qué aprendiste este mes que te hizo mejor en algo?',
+  ev1:'En las últimas 4 semanas dediqué tiempo intencional a aprender algo (leer, estudiar, un curso, un mentor) y lo apliqué.',
+  ev2:'La mayoría de lo que consumo (redes, videos, series) me entretiene, pero no me hace crecer.',
+  bajo:['Repites las mismas soluciones frente a problemas nuevos.',
+        'Sientes que te estás quedando atrás en tu trabajo o en tu entorno.',
+        'Consumes mucho contenido y aplicas poco.',
+        'Te cuesta concentrarte más de unos minutos.',
+        'Opinas desde lo que ya crees, sin buscar otras perspectivas.'],
+  alto:['Enseña lo que aprendes: es la forma más rápida de consolidarlo y de abrir oportunidades.',
+        'Convierte conocimiento en ingresos: una habilidad que dominas puede ser un servicio.',
+        'Estudia a propósito tu área más débil: tu curiosidad es el primer paso para mejorarla.',
+        'Busca un mentor que ya esté donde tú quieres llegar.'],
+  preguntas:['¿Cuál fue el último libro o aprendizaje que cambió una decisión tuya?',
+             '¿Qué habilidad, si la dominaras en un año, cambiaría tu situación?',
+             '¿Cuánto de lo que consumes a diario te acerca a quien quieres ser?'],
+  practica:'Elige un solo tema ligado a tu área más débil. 20 minutos diarios durante 7 días (libro, curso o podcast), y cada día escribe una idea y cómo la vas a aplicar.',
+  palanca:'Tu hábito de aprender es una palanca directa: estudia el área débil como si fuera un proyecto. Lee, busca a alguien que la tenga fuerte, pregunta. Muchas áreas no están bajas por falta de ganas sino por falta de herramientas.'
+},
+{ id:'fam', g:'ramas', n:'Vida familiar', c:'Familia',
+  def:'Tu núcleo familiar. Casi siempre es la última área en la que pensamos invertir, porque como un paisaje se vuelve parte del entorno. Allí están los tesoros más grandes de tu vida, tu ADN y tu espejo, para no repetir los mismos errores. Todo cambio inicia en casa, y los asuntos sin resolver con padres y hermanos te acompañan por lejos que te vayas.',
+  clave:'¿Hay algo pendiente en casa que te sigue acompañando a todas partes?',
+  ev1:'Este mes compartí tiempo de calidad con mi familia (conversar, comer juntos, escuchar) sin estar pendiente del celular.',
+  ev2:'Hay conflictos, distancias o perdones pendientes con alguien de mi familia que evito tocar.',
+  bajo:['Llegas a casa con la energía que te sobra, y se nota.',
+        'Repites con los tuyos patrones que juraste no repetir.',
+        'Hay temas que nadie toca y la convivencia es tensa o fría.',
+        'Te es más fácil ser amable con extraños que con tu familia.',
+        'Guardas resentimientos que terminan afectando tus otras relaciones.'],
+  alto:['Tu familia es tu red de apoyo: involúcrala en tus metas y decisiones.',
+        'Construye rituales familiares que se vuelvan legado: comidas, celebraciones, conversaciones.',
+        'Sé puente de reconciliación con los familiares que están distantes.',
+        'Lo que funciona en casa es tu mejor credencial para liderar afuera.'],
+  preguntas:['¿Qué patrón de tu familia de origen ves repetirse en ti?',
+             '¿A quién de tu familia necesitas perdonar, o pedirle perdón?',
+             'Si los tuyos describieran el ambiente de tu casa en tres palabras, ¿cuáles serían?'],
+  practica:'Siete días: una conversación diaria de 15 minutos sin celular con alguien de tu familia, preguntando algo que no sepas de su vida. Si hay un perdón pendiente, escribe la carta, aunque todavía no la entregues.',
+  palanca:'Una familia sana es un respaldo enorme. Úsala en el área débil: cuéntales qué quieres cambiar y pídeles un apoyo concreto. Los cambios que se hacen acompañados en casa duran más que los que se hacen solos.'
+},
+{ id:'amo', g:'ramas', n:'Vida amorosa', c:'Amor',
+  def:'El área donde experimentas el amor y el compañerismo. Fuiste diseñado para estar acompañado de alguien a quien aportarle lo mejor de ti, y comienza por ti: la medida de tu amor propio es la medida del amor que darás a tu compañero(a) de viaje. En vez de ir rápido intentando adivinar quién es la persona, se trata de gastar tiempo en estar listo para esa persona.',
+  clave:'¿Cuánto te amas a ti mismo(a), y cómo se nota en tus relaciones?',
+  ev1:'Este mes invertí intencionalmente en mi relación de pareja (o, si no la tengo, en sanar y prepararme para una) con tiempo, detalles o conversaciones honestas.',
+  ev2:'Me descubro buscando en otra persona el valor o la seguridad que no encuentro en mí.',
+  bajo:['Buscas afirmación afuera y dependes de la aprobación del otro.',
+        'En pareja: conviven como compañeros de casa, con poca intimidad y conversaciones solo logísticas.',
+        'Sin pareja: saltas de relación en relación, o te cierras por miedo a salir herido(a).',
+        'Toleras tratos que no mereces por miedo a quedarte solo(a).',
+        'Los conflictos se acumulan sin resolverse.'],
+  alto:['Tu relación es una base segura: arriésgate a crecer en otras áreas con ese respaldo.',
+        'Planeen juntos: finanzas, propósito y familia dentro de una misma visión.',
+        'Acompañen a otras parejas; lo que funciona se multiplica.',
+        'Si no tienes pareja y estás estable, tu amor propio te permite elegir desde la plenitud y no desde la necesidad.'],
+  preguntas:['¿Qué crees que mereces en el amor, y de dónde viene esa creencia?',
+             'En pareja: ¿cuándo fue la última vez que hablaron de sueños y no de pendientes?',
+             'Sin pareja: ¿qué tendrías que sanar o construir para ser la persona que quieres encontrar?'],
+  practica:'En pareja: siete días con un gesto intencional diario y una conversación de 20 minutos, sin pantallas, sobre algo que no sea logística. Sin pareja: siete noches escribiendo algo que valoras de ti y un límite que sostuviste.',
+  palanca:'Una vida amorosa sana te da seguridad y compañía. Úsala en el área débil: haz que el cambio sea un proyecto de dos, o apóyate en el amor propio que ya construiste para sostenerlo. El amor que tienes es combustible.'
+},
+{ id:'soc', g:'ramas', n:'Vida social', c:'Social',
+  def:'Tus entornos y las personas de las que te rodeas, que determinan en gran medida el avance del resto de tus áreas. Nada crece en un ambiente tóxico y árido: si tus relaciones cercanas no aportan, drenan lo mejor de ti. Si tu entorno está lleno de personas que crecen, positivas, con creencias sanas y buenos hábitos, eso se contagia.',
+  clave:'¿Tus entornos sacan lo mejor de ti?',
+  ev1:'Este mes pasé tiempo con personas que me inspiran, me confrontan con amor y me ayudan a crecer.',
+  ev2:'Hay relaciones en mi vida que me drenan o me empujan a hábitos que no quiero, y sigo alimentándolas.',
+  bajo:['Te sientes solo(a) aunque estés rodeado(a) de gente.',
+        'Tu círculo normaliza hábitos que te frenan: quejas, excesos, chismes.',
+        'No tienes a quién llamar cuando necesitas consejo.',
+        'Evitas grupos o comunidades por miedo, cansancio o desconfianza.',
+        'Das mucho y recibes poco en tus amistades.'],
+  alto:['Tu red es una puerta: pide mentoría, oportunidades y consejo en tus áreas débiles.',
+        'Crea comunidad: reúne a otros alrededor de un propósito.',
+        'Acércate a propósito a alguien fuerte en tu área más débil.',
+        'Cuida tu círculo con límites: no todos los que están deben quedarse igual de cerca.'],
+  preguntas:['¿Quién en tu vida te dice la verdad aunque no te guste?',
+             '¿Qué relación sabes que debes soltar o poner a más distancia?',
+             '¿Qué tipo de persona necesitas cerca para crecer en tu área más débil, y dónde está?'],
+  practica:'Siete días: haz la lista de las 10 personas con las que más interactúas y marca si suman, restan o son neutras. Agenda un café con una persona que sume en tu área más débil.',
+  palanca:'Tu red social es tu atajo. En el área débil, busca a alguien que la tenga fuerte y pídele que te acompañe o te pida cuentas. Pocas cosas aceleran tanto un cambio como un buen entorno.'
+},
+{ id:'prf', g:'fruto', n:'Carrera profesional', c:'Profesión',
+  def:'Lo que vas a hacer con tu vida en los próximos 5 años y lo que inviertes en ti para lograrlo. En ese tiempo haces una buena inversión que da resultados, o pierdes 5 años. La profesión no es un logro: es la herramienta para una vida productiva, y debe ir ligada a tus habilidades, gustos, pasiones, dones y talentos.',
+  clave:'¿Tu trabajo usa tus dones, o solo tu tiempo?',
+  ev1:'Tengo claro hacia dónde voy profesionalmente en los próximos años, y este mes di pasos concretos hacia eso.',
+  ev2:'Siento que mi trabajo actual no tiene que ver con mis talentos y lo sostengo solo por necesidad.',
+  bajo:['El domingo en la tarde te cae encima el peso de la semana.',
+        'Trabajas en piloto automático contando los días para el fin de semana.',
+        'No tienes un plan a 5 años; tomas la oportunidad que aparece.',
+        'Sientes que tu potencial está desperdiciado.',
+        'Tu identidad depende demasiado del cargo, o te avergüenza.'],
+  alto:['Usa tu posición para abrir puertas a otros y formar sucesores.',
+        'Diversifica: convierte tu experiencia en consultoría, docencia o emprendimiento.',
+        'Negocia tu tiempo: el éxito profesional debe financiar tus demás áreas, no devorarlas.',
+        'Conecta explícitamente tu trabajo con tu propósito.'],
+  preguntas:['Si el dinero no fuera problema, ¿seguirías haciendo lo que haces? ¿Qué cambiarías?',
+             '¿Dónde quieres estar profesionalmente en 5 años, y qué haces hoy que te lleve allí?',
+             '¿Qué talento tuyo no conoce nadie en tu trabajo?'],
+  practica:'Escribe en una hoja dónde quieres estar profesionalmente en 5 años, qué te falta (habilidad, título, contacto) y un paso para esta semana. Da ese paso antes del domingo.',
+  palanca:'Tu vida profesional te da estructura, metas y la costumbre de producir resultados. Aplícalo al área débil: trátala como un proyecto con objetivo, indicador y fecha de revisión. Lo que ya haces bien en el trabajo también sirve en la vida.'
+},
+{ id:'fin', g:'fruto', n:'Vida financiera', c:'Finanzas',
+  def:'Productividad y administración: dedicarte a producir con lo que más disfrutas hacer. Que el oro que hay dentro de ti atraiga más oro, poniéndolo a trabajar en vez de enterrarlo. Administrar es hacer productivo lo que ya tienes —tiempo, talentos, recursos, fuerza, ideas, conocimiento, salud—, y eso te vuelve productivo en todo.',
+  clave:'¿Estás administrando lo que tienes, o esperando tener más para empezar a administrar?',
+  ev1:'Sé con precisión cuánto gané y cuánto gasté este mes, y separé una parte para ahorrar, invertir o dar.',
+  ev2:'El dinero es una fuente de ansiedad, deudas o discusiones en mi vida.',
+  bajo:['Llegas justo (o sin nada) a fin de mes, aunque ganes más que antes.',
+        'Evitas mirar tus cuentas o tus extractos.',
+        'Tomas decisiones de trabajo o de vida solo por dinero.',
+        'Las deudas limitan tus opciones y tu paz.',
+        'Compras para compensar emociones.'],
+  alto:['Pon tu dinero a trabajar: inversión, activos y fuentes de ingreso adicionales.',
+        'Financia tu crecimiento: cursos, salud y experiencias que multiplican.',
+        'Sé generoso(a) con intención: dar ordena el corazón y abre puertas.',
+        'Enseña a administrar en tu familia; la libertad financiera también se hereda.'],
+  preguntas:['¿Qué talento tuyo está enterrado y podría estar produciendo?',
+             'Si tuvieras que vivir 6 meses sin ingresos, ¿qué pasaría?',
+             '¿Qué dice tu extracto bancario sobre tus prioridades reales?'],
+  practica:'Siete días: anota cada gasto, por pequeño que sea. Al final de la semana clasifícalos en necesario, útil y evitable, y decide un gasto evitable que eliminas este mes.',
+  palanca:'Tu orden financiero te da margen y libertad para decidir. Úsalo en el área débil: invierte con intención en ella (un curso, un chequeo, una experiencia, tiempo liberado). Poner recursos donde está la necesidad es exactamente lo que significa administrar.'
+},
+{ id:'cal', g:'fruto', n:'Calidad de vida', c:'Calidad de vida',
+  def:'Poder disfrutar de la vida, de lo que amas y de quienes amas. Es el resultado de tu esfuerzo en el resto de áreas, y muchas veces la dinámica diaria te la roba. Aquí eliges las experiencias que quieres vivir, los entornos de los que deseas rodearte y las cosas materiales que quieres tener.',
+  clave:'¿Estás disfrutando la vida que estás construyendo?',
+  ev1:'Este mes disfruté intencionalmente de experiencias, espacios o momentos que me recargan (descanso, paseos, pasatiempos, naturaleza).',
+  ev2:'Siento que vivo para trabajar y cumplir, y el disfrute siempre queda para después.',
+  bajo:['Llevas mucho tiempo sin vacaciones o sin un día libre de verdad.',
+        'No recuerdas la última vez que hiciste algo solo porque te gusta.',
+        'Tus espacios (casa, trabajo) no te dan descanso ni orden.',
+        'Sientes culpa cuando descansas.',
+        'Esperas un logro futuro para empezar a disfrutar.'],
+  alto:['Protege tu disfrute: es lo que evita que te agotes mientras creces.',
+        'Comparte tu calidad de vida con los tuyos en experiencias juntos.',
+        'Usa tu bienestar para enfrentar desde la calma el área más difícil.',
+        'Revisa que tu calidad de vida sea sostenible y no dependa de deudas.'],
+  preguntas:['¿Qué experiencias quieres haber vivido dentro de 10 años?',
+             '¿Qué te roba el disfrute en una semana normal?',
+             '¿Qué pequeño placer podrías incluir cada día desde hoy?'],
+  practica:'Siete días: agenda 30 minutos diarios de algo que disfrutes y trátalo como una cita. El fin de semana planea una experiencia sencilla para este mes.',
+  palanca:'Tu capacidad de disfrutar es un seguro contra el agotamiento. Úsala en el área débil: haz que el proceso de mejorar tenga algo agradable (un lugar, una compañía, una recompensa). Lo que se disfruta se sostiene.'
+}
+];
+var AREA = {}; AREAS.forEach(function(a){ AREA[a.id] = a; });
+
+/* ---------- las conexiones ----------
+   [de, hacia, peso 1-3, por qué]. El peso dice cuánto sostiene un área a otra.
+   Es un modelo de coaching construido desde la experiencia, no una medición:
+   sirve para conversar, no para predecir. */
+var LAZOS = [
+ ['esp','pro',3,'La fe responde la pregunta del para qué; sin ella, el propósito se reduce a metas personales.'],
+ ['esp','car',3,'Las convicciones espirituales son el ancla de tus decisiones: definen lo que no negocias.'],
+ ['esp','emo',3,'La paz interior y la esperanza regulan el miedo, la culpa y la ansiedad.'],
+ ['esp','fam',2,'El perdón y la gracia que vives con Dios son los mismos que hacen falta en casa.'],
+ ['esp','amo',2,'Saberte amado(a) por Dios es la base del amor propio desde el que amas a otro.'],
+ ['esp','cal',1,'La gratitud cambia la forma de disfrutar lo que ya tienes.'],
+ ['esp','soc',1,'Una comunidad de fe es un entorno que sostiene.'],
+
+ ['pro','prf',3,'El propósito dice qué trabajo merece tus años; sin él, la carrera la decide la oportunidad.'],
+ ['pro','fin',2,'Cuando sabes para qué, sabes en qué gastar y en qué no.'],
+ ['pro','car',2,'Un para qué claro vuelve más fácil sostener un sí y decir un no.'],
+ ['pro','int',2,'El propósito le da dirección al aprendizaje: estudias lo que te acerca.'],
+ ['pro','cal',2,'Sin sentido ni el disfrute llena; con sentido, hasta lo sencillo pesa distinto.'],
+ ['pro','esp',1,'Buscar el para qué de la vida suele llevar a preguntas espirituales.'],
+ ['pro','soc',1,'El propósito atrae a personas que van en la misma dirección.'],
+
+ ['car','fin',3,'Las finanzas son carácter en números: decir no a un gasto hoy por algo mejor mañana.'],
+ ['car','prf',3,'La constancia y la palabra cumplida pesan más que el talento en cualquier carrera.'],
+ ['car','sal',2,'La salud no depende de saber qué hacer, sino de hacerlo cuando no hay ganas.'],
+ ['car','amo',2,'Una relación se sostiene con compromisos cumplidos, no con el sentimiento del día.'],
+ ['car','fam',2,'La confianza en casa se construye con coherencia: que tu sí sea sí.'],
+ ['car','soc',2,'Los límites sanos con tu entorno son una expresión de carácter.'],
+ ['car','emo',1,'Tener principios firmes reduce la ansiedad de decidir cada vez desde cero.'],
+
+ ['emo','amo',3,'Las heridas y reacciones sin gestionar se viven, sobre todo, con la persona más cercana.'],
+ ['emo','fam',3,'En casa sale lo que realmente eres emocionalmente; allí no hay filtro.'],
+ ['emo','soc',2,'La reactividad o el aislamiento emocional enfrían las amistades.'],
+ ['emo','car',2,'Cuando la emoción manda, el compromiso depende del ánimo del día.'],
+ ['emo','sal',2,'La ansiedad y el estrés se vuelven sueño pobre, comida emocional y tensión en el cuerpo.'],
+ ['emo','cal',2,'Sin paz interior, ni el mejor plan se disfruta.'],
+ ['emo','prf',1,'La inteligencia emocional pesa en el trabajo en equipo y en el liderazgo.'],
+
+ ['sal','emo',3,'El cuerpo es el primer regulador del ánimo: sueño, movimiento y comida cambian tu umbral de reacción.'],
+ ['sal','cal',3,'No se disfruta la vida en un cuerpo que duele o no aguanta.'],
+ ['sal','prf',2,'Sin energía física no hay rendimiento sostenido.'],
+ ['sal','int',1,'Dormir bien y moverte mejoran la concentración y la memoria.'],
+ ['sal','amo',1,'La energía y la forma en que te sientes en tu cuerpo influyen en la intimidad.'],
+
+ ['int','prf',3,'Lo que aprendes hoy es la carrera que podrás tener mañana.'],
+ ['int','fin',2,'La educación financiera y las habilidades nuevas amplían tus ingresos.'],
+ ['int','pro',1,'Aprender abre preguntas y posibilidades que revelan el propósito.'],
+ ['int','emo',1,'Entender cómo funcionas te ayuda a gestionarte mejor.'],
+ ['int','car',1,'Las creencias revisadas con buena información se vuelven convicciones.'],
+
+ ['fam','emo',3,'Lo no resuelto con tu familia de origen sigue activando tus reacciones.'],
+ ['fam','amo',2,'Tu pareja recibe los patrones que aprendiste en casa.'],
+ ['fam','car',2,'Las creencias y los límites que viste en casa formaron tu carácter.'],
+ ['fam','cal',2,'Una casa en paz es el mayor lujo; una casa en guerra arruina cualquier comodidad.'],
+ ['fam','soc',1,'Cómo te relacionas en casa se repite con amigos y compañeros.'],
+
+ ['amo','emo',3,'La relación amorosa es la que más sube o baja tu estado emocional.'],
+ ['amo','cal',2,'Compartir la vida con alguien multiplica el disfrute; el conflicto constante lo apaga.'],
+ ['amo','fam',2,'La pareja es el centro de la familia que se construye.'],
+ ['amo','sal',1,'El estrés en la relación se siente en el cuerpo.'],
+ ['amo','fin',1,'Las decisiones de dinero en pareja pueden ser alianza o conflicto.'],
+
+ ['soc','emo',2,'Un entorno que suma levanta el ánimo; uno tóxico lo drena.'],
+ ['soc','prf',2,'Las oportunidades profesionales llegan, sobre todo, a través de personas.'],
+ ['soc','car',2,'Te pareces a las personas con las que pasas tiempo: sus hábitos se contagian.'],
+ ['soc','int',1,'Rodearte de gente que aprende te empuja a aprender.'],
+ ['soc','esp',1,'La fe se fortalece en comunidad.'],
+ ['soc','fin',1,'Tu círculo influye en tu forma de gastar y de invertir.'],
+
+ ['prf','fin',3,'Tu carrera es, para la mayoría, la principal fuente de ingresos.'],
+ ['prf','cal',2,'Un trabajo que te consume sin dejar espacio se come tu calidad de vida.'],
+ ['prf','int',1,'Un buen reto profesional obliga a aprender.'],
+ ['prf','soc',1,'El trabajo construye buena parte de tu red.'],
+ ['prf','pro',1,'Un trabajo alineado con tus dones te acerca a tu propósito.'],
+
+ ['fin','cal',3,'El orden financiero da margen para descansar, viajar y elegir.'],
+ ['fin','emo',2,'Las deudas y la escasez son de las mayores fuentes de ansiedad.'],
+ ['fin','fam',2,'El dinero mal administrado es causa frecuente de conflicto en casa.'],
+ ['fin','amo',1,'La tensión por dinero se cuela en la pareja.'],
+ ['fin','sal',1,'La estrechez limita la comida, los chequeos y el descanso.'],
+ ['fin','prf',1,'Tener margen permite tomar decisiones profesionales sin desesperación.'],
+
+ ['cal','emo',2,'El descanso y el disfrute recargan la energía emocional.'],
+ ['cal','sal',2,'Descansar de verdad también es salud.'],
+ ['cal','fam',1,'Las experiencias compartidas fortalecen los lazos.'],
+ ['cal','amo',1,'Los momentos de disfrute en pareja renuevan la relación.'],
+ ['cal','soc',1,'Los espacios de disfrute suelen ser espacios de amistad.']
+];
+var LAZO = {};
+AREAS.forEach(function(a){ LAZO[a.id] = {}; });
+LAZOS.forEach(function(l){ LAZO[l[0]][l[1]] = {w:l[2], t:l[3]}; });
+function peso(a,b){ return (LAZO[a] && LAZO[a][b]) ? LAZO[a][b].w : 0; }
+function influencia(a){ var s=0; for(var b in LAZO[a]) s+=LAZO[a][b].w; return s; }
+
+/* ---------- cuadrantes: inversión real frente a deseo ---------- */
+var CUAD = {
+  motor:   {n:'Motor',   c:'#1e8449', f:'#eaf5ee',
+            d:'Está fuerte y quieres más. Aquí hay energía disponible para empujar otras áreas.'},
+  crucero: {n:'Crucero', c:'#2f6f8f', f:'#e8f1f6',
+            d:'Está bien y no te pide más. Es estabilidad; el riesgo es darla por sentada.'},
+  anhelo:  {n:'Anhelo',  c:'#c47f0a', f:'#fdf6e3',
+            d:'La quieres mejor, pero hoy no le estás invirtiendo lo suficiente. Aquí vive la frustración, y también la motivación.'},
+  dormida: {n:'Dormida', c:'#7d746a', f:'#f1eeea',
+            d:'Está baja y tampoco la estás pidiendo. Puede ser una decisión consciente de temporada, un punto ciego o una renuncia silenciosa.'}
+};
+var ORDEN_CUAD = ['motor','crucero','anhelo','dormida'];
+
+function banda(v){
+  if(v < UMBRAL_BAJO) return {n:'Atención',   c:'#c0392b', f:'#fdecea'};
+  if(v < UMBRAL_ALTO) return {n:'En proceso', c:'#c47f0a', f:'#fdf6e3'};
+  return                     {n:'Saludable',  c:'#1e8449', f:'#eaf5ee'};
+}
+
+/* ---------- utilidades ---------- */
+function r1(x){ return Math.round(x*10)/10; }
+function fmt(x){ return (Math.round(x*10)/10).toFixed(1).replace('.0',''); }
+function media(arr){ return arr.length ? arr.reduce(function(a,b){return a+b;},0)/arr.length : 0; }
+function desv(arr){ var m=media(arr); return Math.sqrt(media(arr.map(function(x){return (x-m)*(x-m);}))); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function clamp(v){ return Math.max(1, Math.min(10, v)); }
+
+/* Nombres de las respuestas */
+function columnas(){
+  var c = [];
+  AREAS.forEach(function(a){ c.push('inv_'+a.id, 'e1_'+a.id, 'e2_'+a.id, 'des_'+a.id); });
+  return c;
+}
+
+function faltantes(resp){
+  return columnas().filter(function(k){ var v=Number(resp[k]); return !(v>=1); });
+}
+
+/* ---------- cálculo ----------
+   Nivel real = mitad lo que declaras invertir, mitad lo que muestran tus hábitos.
+   Los hábitos salen de dos afirmaciones: una a favor y una invertida,
+   para que quien marca "totalmente" en todo no infle el resultado. */
+function base(resp){
+  var B = {};
+  AREAS.forEach(function(a){
+    var inv=Number(resp['inv_'+a.id]), des=Number(resp['des_'+a.id]);
+    var e1=Number(resp['e1_'+a.id]), e2=Number(resp['e2_'+a.id]);
+    var ev = 1 + ((e1-1) + (5-e2)) / 8 * 9;
+    B[a.id] = {inv:inv, des:des, e1:e1, e2:e2, ev:r1(ev), niv:r1((inv+ev)/2)};
+  });
+  return B;
+}
+
+function analizar(B, extra){
+  extra = extra || {};
+  var P = {A:{}, G:{}, extra:extra};
+
+  AREAS.forEach(function(a){
+    var x = B[a.id], o = {};
+    for(var k in x) o[k] = x[k];
+    o.brecha = r1(o.des - o.niv);
+    var alto = o.niv >= UMBRAL_ALTO, quiere = o.des >= DESEO_ALTO;
+    o.cuad = alto ? (quiere?'motor':'crucero') : (quiere?'anhelo':'dormida');
+    var dif = o.inv - o.ev;
+    o.coh = dif > 2.5 ? 'sobre' : (dif < -2.5 ? 'sub' : 'ok');
+    P.A[a.id] = o;
+  });
+
+  ORDEN_GRUPOS.forEach(function(g){
+    var ids = AREAS.filter(function(a){ return a.g===g; }).map(function(a){ return a.id; });
+    P.G[g] = r1(media(ids.map(function(id){ return P.A[id].niv; })));
+  });
+
+  var niveles = AREAS.map(function(a){ return P.A[a.id].niv; });
+  var deseos  = AREAS.map(function(a){ return P.A[a.id].des; });
+  P.nivProm = r1(media(niveles));
+  P.desProm = r1(media(deseos));
+  P.brechaProm = r1(P.desProm - P.nivProm);
+  P.desv = r1(desv(niveles));
+  var ord = niveles.slice().sort(function(a,b){return a-b;});
+  var mediana = (ord[5] + ord[6]) / 2;
+
+  /* Área raíz (la debilidad a trabajar): no siempre la más baja, sino la baja
+     que más sostiene a otras que también están bajas. Ahí está la causa. */
+  var mejorR = null, sR = -1;
+  AREAS.forEach(function(a){
+    var n = P.A[a.id].niv;
+    if(n > mediana) return;
+    var arrastre = 0;
+    for(var b in LAZO[a.id]) arrastre += LAZO[a.id][b].w * (10 - P.A[b].niv) / 10;
+    var s = Math.pow(10 - n, 1.5) * (1 + arrastre/5);
+    if(s > sR){ sR = s; mejorR = a.id; }
+  });
+  P.raiz = mejorR;
+
+  var masBaja = AREAS.slice().sort(function(a,b){ return P.A[a.id].niv - P.A[b.id].niv; })[0].id;
+  P.masBaja = masBaja;
+
+  /* Área palanca (la fortaleza a usar): la fuerte que más empuja a las débiles,
+     con bono si alimenta directamente al área raíz. */
+  var mejorP = null, sP = -1;
+  AREAS.forEach(function(a){
+    var n = P.A[a.id].niv;
+    // Un 3 no es una fortaleza aunque sea de lo mejor de la rueda: sin
+    // un área de verdad fuerte, la palanca tiene que venir de afuera.
+    if(n < mediana || n < 5.5 || a.id === P.raiz) return;
+    var empuje = 0;
+    for(var b in LAZO[a.id]) empuje += LAZO[a.id][b].w * (10 - P.A[b].niv) / 10;
+    var s = Math.pow(n/10, 1.5) * (1 + empuje + 1.5*peso(a.id, P.raiz));
+    if(s > sP){ sP = s; mejorP = a.id; }
+  });
+  P.palanca = mejorP;
+
+  /* Camino de la palanca a la raíz: directo, o a través de un área intermedia */
+  P.camino = null;
+  if(P.palanca && P.raiz){
+    if(peso(P.palanca, P.raiz)) P.camino = [P.palanca, P.raiz];
+    else{
+      var mejorM = null, sM = 0;
+      AREAS.forEach(function(m){
+        var s = peso(P.palanca, m.id) && peso(m.id, P.raiz) ? peso(P.palanca, m.id) + peso(m.id, P.raiz) : 0;
+        if(s > sM){ sM = s; mejorM = m.id; }
+      });
+      if(mejorM) P.camino = [P.palanca, mejorM, P.raiz];
+    }
+  }
+
+  function estado(id){ var n=P.A[id].niv; return n<UMBRAL_BAJO?'nota':(n<UMBRAL_ALTO?'riesgo':'resiste'); }
+  P.domino = Object.keys(LAZO[P.raiz]).map(function(b){ return {id:b, w:peso(P.raiz,b), t:LAZO[P.raiz][b].t, est:estado(b)}; })
+               .sort(function(x,y){ return y.w - x.w; });
+  P.subida = P.palanca ? Object.keys(LAZO[P.palanca]).map(function(b){ return {id:b, w:peso(P.palanca,b), t:LAZO[P.palanca][b].t, est:estado(b)}; })
+               .sort(function(x,y){ return y.w - x.w || P.A[x.id].niv - P.A[y.id].niv; }) : [];
+  P.causas = AREAS.filter(function(a){ return peso(a.id, P.raiz) >= 2 && P.A[a.id].niv < UMBRAL_ALTO; })
+               .map(function(a){ return {id:a.id, w:peso(a.id,P.raiz), t:LAZO[a.id][P.raiz].t}; });
+
+  /* Prioridad para ordenar las áreas en la lectura */
+  AREAS.forEach(function(a){
+    var o = P.A[a.id];
+    o.prioridad = Math.max(0, o.brecha) + (10 - o.niv)*0.6 + (a.id===P.raiz ? 50 : 0) + (a.id===P.palanca ? 25 : 0);
+  });
+
+  /* Lo que el instrumento no puede ver bien: decirlo en vez de ocultarlo */
+  P.flags = [];
+  var sobre = AREAS.filter(function(a){ return P.A[a.id].coh==='sobre'; });
+  var sub   = AREAS.filter(function(a){ return P.A[a.id].coh==='sub'; });
+  if(sobre.length >= 3) P.flags.push({t:'Tu intención va por delante de tus hábitos',
+    p:'En '+sobre.length+' áreas ('+sobre.map(function(a){return a.c;}).join(', ')+') declaras más inversión de la que muestran tus hábitos concretos. No es mentira: suele ser un deseo sincero que todavía no se volvió rutina. Tus niveles reales pueden estar un poco más abajo de lo que sientes.'});
+  if(sub.length >= 3) P.flags.push({t:'Haces más de lo que te reconoces',
+    p:'En '+sub.length+' áreas ('+sub.map(function(a){return a.c;}).join(', ')+') tus hábitos muestran más de lo que tú mismo(a) calificas. Vale la pena preguntarte por qué te cuesta darte crédito.'});
+  if(extra.individual !== false){
+    var contrad = AREAS.filter(function(a){ return P.A[a.id].e1>=4 && P.A[a.id].e2>=4; });
+    if(contrad.length >= 4) P.flags.push({t:'Algunas respuestas se contradicen',
+      p:'En '+contrad.length+' áreas marcaste como muy cierta tanto la afirmación del hábito como la del descuido. Puede ser una temporada ambivalente, o cansancio al responder. Toma esas áreas con cautela.'});
+  }
+  if(niveles.filter(function(n){return n>=8.5;}).length >= 9) P.flags.push({t:'Casi todo está muy alto',
+    p:'Cuando casi todas las áreas quedan por encima de 8.5, el test pierde capacidad para mostrar diferencias. La ruta sigue siendo útil, pero conviene responder otra vez pensando en las últimas 4 semanas, no en tu mejor versión.'});
+
+  P.arbol = lecturaArbol(P);
+  P.patrones = detectarPatrones(P);
+  return P;
+}
+
+function lecturaArbol(P){
+  var gs = ORDEN_GRUPOS.slice().sort(function(a,b){ return P.G[a]-P.G[b]; });
+  var bajo = gs[0], alto = gs[3];
+  if(P.G[alto] - P.G[bajo] < 1.2){
+    return {bajo:null, alto:null, t:'Tu árbol está parejo',
+      p: P.nivProm >= UMBRAL_ALTO
+        ? 'Raíz, tronco, ramas y fruto están en niveles parecidos y sanos. El reto no es equilibrar sino crecer sin descuidar ninguna parte.'
+        : (P.nivProm < UMBRAL_BAJO
+          ? 'Las cuatro partes están bajas al mismo tiempo. Más que un problema de un área, suele ser una temporada de desgaste. Empieza por lo que sostiene: descanso, una persona de apoyo y un hábito espiritual o emocional.'
+          : 'Las cuatro partes están en un nivel parecido. No hay un desequilibrio fuerte entre ellas: la ruta está en las áreas individuales, no en los grupos.')};
+  }
+  return {bajo:bajo, alto:alto, t:'Lo más débil de tu árbol: '+GRUPOS[bajo].n.toLowerCase(),
+    p: LECTURA_GRUPO_BAJO[bajo]+' Tu parte más fuerte es '+GRUPOS[alto].n.toLowerCase()+' ('+GRUPOS[alto].sub.toLowerCase()+'): '+GRUPOS[alto].recurso};
+}
+
+/* ---------- patrones ----------
+   Combinaciones entre áreas que suelen producir conductas reconocibles. */
+var PATRONES = [
+ {id:'temporada', areas:[], n:'Temporada de desgaste', tipo:'riesgo', oculta:['deseo'],
+  si:function(P,A,Bj){ return P.nivProm <= UMBRAL_BAJO; },
+  lectura:'Casi todas las áreas están bajas al mismo tiempo. Más que un problema de un área, suele ser una temporada: una pérdida, una crisis o un cansancio acumulado.',
+  conductas:['Todo cuesta el doble.','Te sientes culpable por no poder con todo.','Postergas pedir ayuda.'],
+  ruta:'No es momento de metas grandes sino de recuperación: sueño, una persona de apoyo y un solo hábito espiritual o emocional. Si llevas semanas así, busca acompañamiento pastoral o profesional.'},
+ {id:'exito', areas:['prf','fin','pro','esp'], n:'Éxito sin raíz', tipo:'riesgo', oculta:['frutoSinRaiz'],
+  si:function(P,A,Bj){ return (A('prf')||A('fin')) && (Bj('pro')||Bj('esp')); },
+  lectura:'Lo visible funciona —trabajo, ingresos—, pero lo que le da sentido está bajo. Es la combinación que mejor se ve desde afuera y peor se siente por dentro.',
+  conductas:['Más logros no traen más paz.','Llenas la agenda para no pensar en el para qué.','Te cuesta explicar por qué haces lo que haces más allá de «hay que hacerlo».'],
+  ruta:'No bajes el ritmo de golpe: dedica una hora a la semana a responder para qué trabajas y a quién sirve tu éxito. Deja que esa respuesta filtre tu próxima decisión profesional.'},
+ {id:'cuidador', areas:['fam','soc','amo','sal','emo','cal'], n:'El cuidador agotado', tipo:'riesgo',
+  si:function(P,A,Bj){ return (A('fam')||A('soc')||A('amo')) && (Bj('sal')||Bj('emo')) && !A('cal'); },
+  lectura:'Inviertes en los demás más de lo que te inviertes a ti. Se sostiene un tiempo, pero el cuerpo y las emociones terminan cobrando, y lo primero que pierden los tuyos es tu mejor versión.',
+  conductas:['Dices que sí aunque estés agotado(a).','Sientes culpa cuando descansas.','Te irritas con las mismas personas por las que te sacrificas.'],
+  ruta:'Cuidarte no es egoísmo, es mantenimiento. Agenda un espacio semanal solo para tu salud o tu descanso y trátalo con la misma seriedad que un compromiso con otra persona.'},
+ {id:'vision', areas:['pro','esp','car','fin'], n:'Visión sin estructura', tipo:'riesgo',
+  si:function(P,A,Bj){ return (A('pro')||A('esp')) && (Bj('car')||Bj('fin')); },
+  lectura:'Sabes hacia dónde quieres ir y crees en ello, pero la disciplina diaria o el orden financiero no acompañan. Los sueños se quedan en declaraciones.',
+  conductas:['Arrancas proyectos con mucha fe y pocos números.','Esperas que una oportunidad resuelva lo que la constancia no ha resuelto.','Te frustra que otros con menos visión avancen más rápido.'],
+  ruta:'Traduce la visión a un solo hábito diario y a un presupuesto mensual. La visión es el destino; el carácter y las finanzas son el vehículo.'},
+ {id:'productivo', areas:['prf','fin','cal'], n:'Productivo sin disfrute', tipo:'riesgo',
+  si:function(P,A,Bj){ return (A('prf')||A('fin')) && Bj('cal'); },
+  lectura:'Produces, pero no disfrutas lo que produces. Es la puerta de entrada al agotamiento: el esfuerzo sin recompensa se vuelve pesado aunque los resultados sean buenos.',
+  conductas:['El descanso queda «para cuando termine esto», y nunca termina.','Las vacaciones te generan ansiedad.','Tu familia recibe tu cansancio y no tus logros.'],
+  ruta:'Programa el disfrute como programas el trabajo: una experiencia al mes y un espacio sin trabajo cada semana, escritos en el calendario.'},
+ {id:'cuerpo', areas:['sal','prf','fin','fam'], n:'El cuerpo paga la cuenta', tipo:'riesgo',
+  si:function(P,A,Bj){ return Bj('sal') && (A('prf')||A('fin')||A('fam')); },
+  lectura:'Estás sosteniendo mucho con un cuerpo que no estás cuidando. Funciona hasta que el cuerpo obliga a parar, y suele hacerlo en el peor momento.',
+  conductas:['Duermes poco «porque no alcanza el tiempo».','Comes rápido y mal.','Aplazas chequeos médicos.'],
+  ruta:'Empieza por el sueño: una hora fija para acostarte durante 21 días. Es el cambio pequeño con más efecto en la energía y el ánimo.'},
+ {id:'isla', areas:['emo','soc'], n:'Isla emocional', tipo:'riesgo',
+  si:function(P,A,Bj){ return Bj('emo') && Bj('soc'); },
+  lectura:'Emociones difíciles y pocas relaciones que sostengan: es la combinación en la que los problemas se agrandan, porque no hay con quién procesarlos.',
+  conductas:['Te guardas lo que sientes «para no molestar».','Te aíslas justo cuando más necesitas compañía.','Las redes reemplazan conversaciones reales.'],
+  ruta:'Elige una sola persona de confianza y cuéntale esta semana cómo estás de verdad. Si el peso es grande, busca acompañamiento: pedir ayuda también es carácter.'},
+ {id:'vinculos', areas:['emo','amo','fam'], n:'Vínculos sin base interna', tipo:'riesgo',
+  si:function(P,A,Bj){ return Bj('emo') && (Bj('amo')||Bj('fam')); },
+  lectura:'Tus relaciones más cercanas están recibiendo lo que no has resuelto por dentro. Casi nunca se arregla trabajando solo la relación: primero hay que trabajar la emoción que la afecta.',
+  conductas:['Los mismos conflictos se repiten con distintas personas.','Esperas que el otro cambie para estar bien.','Reaccionas con los tuyos de formas que no usas con nadie más.'],
+  ruta:'Antes de la próxima conversación difícil, escribe qué sientes y qué necesitas. Habla desde la necesidad, no desde la acusación.'},
+ {id:'saber', areas:['int','prf','fin'], n:'Conocimiento sin aplicación', tipo:'riesgo',
+  si:function(P,A,Bj){ return A('int') && (Bj('prf')||Bj('fin')); },
+  lectura:'Aprendes mucho, pero lo aprendido todavía no se convierte en carrera ni en ingresos. El conocimiento que no se aplica termina siendo entretenimiento.',
+  conductas:['Empiezas un curso nuevo antes de aplicar el anterior.','Esperas saber «suficiente» para arrancar.','Das buenos consejos que no aplicas.'],
+  ruta:'Congela el contenido nuevo durante 30 días y aplica una sola cosa que ya sabes a tu trabajo o a tus finanzas.'},
+ {id:'fe', areas:['esp','car','sal','fin'], n:'Fe que todavía no aterriza', tipo:'riesgo',
+  si:function(P,A,Bj){ return A('esp') && (Bj('car')||Bj('sal')||Bj('fin')); },
+  lectura:'Tu vida espiritual es fuerte, pero todavía no se refleja en disciplina, en el cuidado del cuerpo o en la administración. La fe también se expresa en cómo cuidas lo que se te dio.',
+  conductas:['Oras por cambios que requieren una decisión tuya.','Separas lo espiritual de lo práctico.','Esperas provisión sin revisar la administración.'],
+  ruta:'Toma una virtud de tu fe —constancia, mayordomía, templanza— y aplícala esta semana a tu área más débil como un acto concreto de obediencia.'},
+ {id:'afuera', areas:['soc','prf','fam'], n:'Afuera sí, en casa no', tipo:'riesgo',
+  si:function(P,A,Bj){ return (A('soc')||A('prf')) && Bj('fam'); },
+  lectura:'Das lo mejor de ti afuera —trabajo, amigos, servicio— y la familia recibe lo que queda. Es de las brechas que más tarde se notan y más caro cuestan.',
+  conductas:['Eres más paciente con otros que con los tuyos.','Llegas a casa agotado(a) de dar.','Tu familia conoce tu cansancio, no tu mejor versión.'],
+  ruta:'Esta semana bloquea un espacio fijo con tu familia antes que cualquier otro compromiso, y llega a él con energía, no con lo que sobre.'},
+ {id:'dinero', areas:['fin','emo'], n:'El dinero pesa en el alma', tipo:'riesgo',
+  si:function(P,A,Bj){ return Bj('fin') && Bj('emo'); },
+  lectura:'La presión financiera y la carga emocional se están alimentando: la ansiedad lleva a malas decisiones con el dinero, y esas decisiones aumentan la ansiedad.',
+  conductas:['Evitas mirar tus cuentas.','Compras para sentirte mejor.','Discutes por dinero con quien más quieres.'],
+  ruta:'Rompe el círculo con claridad, no con más esfuerzo: siéntate una hora a escribir todo lo que debes y todo lo que entra. El número exacto asusta menos que la niebla.'},
+ {id:'frutoSinRaiz', areas:['esp','pro','car'], n:'Fruto sin raíz', tipo:'riesgo',
+  si:function(P){ return P.G.fruto - P.G.raiz >= 1.5; },
+  lectura:'Lo visible va por delante de lo que lo sostiene. Un árbol así se ve bien hasta la primera tormenta: una crisis de salud, familia o trabajo encuentra poco de dónde agarrarse.',
+  conductas:['Tus decisiones las dirige la oportunidad, no la convicción.','Cuando algo falla, se tambalea todo.'],
+  ruta:'Invierte en raíz sin descuidar el fruto: 20 minutos diarios para tu vida espiritual, tu propósito o un compromiso de carácter.'},
+ {id:'raizSinFruto', areas:['prf','fin','cal'], n:'Raíz sin fruto', tipo:'oportunidad',
+  si:function(P){ return P.G.raiz - P.G.fruto >= 1.5; },
+  lectura:'Tienes base: fe, propósito y carácter. Falta traducirla a resultados en trabajo, finanzas y disfrute. No es un problema de convicción, sino de método.',
+  conductas:['Sabes para qué, pero no tienes un plan con fechas.','Te conformas con lo espiritual y descuidas lo práctico.'],
+  ruta:'Elige una meta de fruto (profesional o financiera) a 90 días y aplícale la misma disciplina con la que cuidas tu raíz.'},
+ {id:'deseo', areas:[], n:'Deseo sin movimiento', tipo:'riesgo',
+  si:function(P){ return P.brechaProm >= 2.5; },
+  lectura:'Quieres mucho más de lo que estás invirtiendo, en casi todas las áreas. Desear no es el problema; el riesgo es que la distancia se vuelva frustración o culpa permanente.',
+  conductas:['Haces listas de metas que no arrancan.','Te frustras contigo mismo(a) con frecuencia.','Quieres cambiar todo a la vez.'],
+  ruta:'No trabajes doce áreas. Trabaja una —tu área raíz— durante 30 días. Lo demás espera.'},
+ {id:'piloto', areas:[], n:'Piloto automático', tipo:'riesgo',
+  si:function(P){ return AREAS.filter(function(a){ return P.A[a.id].inv>=7 && P.A[a.id].des<=5; }).length >= 3; },
+  lectura:'Inviertes en varias áreas sin muchas ganas de hacerlo. Puede ser disciplina madura, o puede ser obligación que perdió el sentido. La diferencia la hace el para qué.',
+  conductas:['Cumples por costumbre.','Sientes que tu vida está bien, pero no te entusiasma.'],
+  ruta:'Revisa esas áreas una por una y pregúntate: ¿esto lo sigo haciendo porque lo elijo, o porque ya no sé cómo parar?'},
+ {id:'raices', areas:['esp','pro','car'], n:'Raíces firmes', tipo:'fortaleza',
+  si:function(P,A){ return A('esp') && A('pro') && A('car'); },
+  lectura:'Tu base —fe, propósito y carácter— está fuerte. Es lo más difícil de construir, y lo que permite reconstruir todo lo demás.',
+  conductas:['Te recuperas más rápido de las crisis.','La gente confía en tu palabra.'],
+  ruta:'Úsala para atacar sin miedo tu área más baja: tienes de dónde sostenerte.'},
+ {id:'firme', areas:[], n:'Rueda firme', tipo:'fortaleza',
+  si:function(P){ return P.desv <= 1.3 && P.nivProm >= 7; },
+  lectura:'Tus áreas están altas y parejas. Es una vida que avanza sin sacrificar una parte por otra.',
+  conductas:['Tus logros no le cobran a tu familia ni a tu salud.','Tienes margen para servir a otros.'],
+  ruta:'Tu siguiente nivel no es equilibrar sino multiplicar: acompaña a alguien en su propia rueda.'}
+];
+
+function detectarPatrones(P){
+  var A  = function(id){ return P.A[id].niv >= 7; };
+  var Bj = function(id){ return P.A[id].niv <= 5; };
+  var hits = PATRONES.filter(function(p){ try{ return p.si(P, A, Bj); }catch(e){ return false; } });
+  var ocultos = {};
+  hits.forEach(function(p){ (p.oculta||[]).forEach(function(o){ ocultos[o]=true; }); });
+  /* Orden por relevancia: primero lo que toca el área raíz y lo más bajo.
+     Las fortalezas van al final para que no tapen los riesgos. */
+  function relevancia(p){
+    if(p.id==='temporada') return 100;
+    if(p.tipo==='fortaleza') return 1;
+    if(p.tipo==='oportunidad') return 2;
+    if(!p.areas.length) return 3;
+    var peor = Math.max.apply(null, p.areas.map(function(id){ return Math.max(0, 6 - P.A[id].niv); }));
+    return (p.areas.indexOf(P.raiz)>-1 ? 10 : 0) + peor;
+  }
+  return hits.filter(function(p){ return !ocultos[p.id]; })
+             .sort(function(a,b){ return relevancia(b) - relevancia(a); })
+             .map(function(p){ return p.id; });
+}
+var PATRONES_VISIBLES = 4;
+var PATRON = {}; PATRONES.forEach(function(p){ PATRON[p.id] = p; });
+
+/* ---------- simulador ----------
+   Si un área cambia, cada conexión transmite una parte del cambio (dos saltos).
+   Es una ilustración para conversar, no una predicción. */
+function propagar(P, id, d){
+  var antes = {}, delta = {};
+  AREAS.forEach(function(a){ antes[a.id] = P.A[a.id].niv; delta[a.id] = 0; });
+  var real = clamp(antes[id] + d) - antes[id];
+  delta[id] = real;
+  var salto1 = {};
+  for(var b in LAZO[id]) salto1[b] = LAZO[id][b].w/3 * real * K_EFECTO;
+  Object.keys(salto1).forEach(function(b){
+    delta[b] += salto1[b];
+    for(var c in LAZO[b]){ if(c !== id) delta[c] += LAZO[b][c].w/3 * salto1[b] * K_EFECTO; }
+  });
+  var despues = {};
+  AREAS.forEach(function(a){ despues[a.id] = r1(clamp(antes[a.id] + delta[a.id])); });
+  return {antes:antes, despues:despues, delta:delta};
+}
+
+function textoCoh(o){
+  if(o.coh==='sobre') return 'Declaras una inversión de '+o.inv+', pero tus hábitos concretos marcan '+fmt(o.ev)+'. Puede ser intención genuina que todavía no se volvió rutina.';
+  if(o.coh==='sub')   return 'Te calificas con '+o.inv+', pero tus hábitos marcan '+fmt(o.ev)+'. Estás invirtiendo más de lo que te reconoces.';
+  return 'Lo que declaras ('+o.inv+') y lo que muestran tus hábitos ('+fmt(o.ev)+') coinciden.';
+}
+
+var EST_TXT = {nota:['Ya se nota','#c0392b'], riesgo:['En riesgo','#c47f0a'], resiste:['Resiste por ahora','#1e8449']};
+var EST_SUB = {nota:['Aquí puede empujar','#c0392b'], riesgo:['Aquí puede empujar','#c47f0a'], resiste:['Ya la sostiene','#1e8449']};
+
+function claveCoach(id){ return 'areasvida_coach_'+String(CUR.nombre||'anon').replace(/\W/g,'').slice(0,24)+'_'+id; }
+function coachLeer(id){ try{ return JSON.parse(localStorage.getItem(claveCoach(id))||'{}'); }catch(e){ return {}; } }
+function coachGuardar(id, k, v){
+  var d = coachLeer(id); d[k] = v;
+  try{ localStorage.setItem(claveCoach(id), JSON.stringify(d)); }catch(e){}
+}
+
+/* =====================================================================
+   PRESENTACIÓN · Hostify Tests (test interno: sin red, todo en el equipo)
+   ===================================================================== */
+var SITIO = 'hostifycol.netlify.app';
+var CLAVE = 'hostify_areas_vida_v1';
+var paso = 0, R = {}, persona = {nombre:''}, fecha = null, dirPaso = 1;
+var TOTAL = AREAS.length + 1;   // 12 áreas + la pregunta de intuición
+var PERFIL = null, CUR = null, SIM_D = 3, SIM_ID = null;
+var REDUCIR = false;
+try{ REDUCIR = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+function $(id){ return document.getElementById(id); }
+
+/* ---------- color ---------- */
+function hx(h){ h = h.replace('#',''); return [0,2,4].map(function(i){ return parseInt(h.substr(i,2),16); }); }
+function mezcla(a, b, t){
+  t = Math.max(0, Math.min(1, t)); var A = hx(a), B = hx(b);
+  return '#'+A.map(function(x,i){ return ('0'+Math.round(x+(B[i]-x)*t).toString(16)).slice(-2); }).join('');
+}
+function azar(sem){
+  var s = sem>>>0;
+  return function(){ s = (s + 0x6D2B79F5)>>>0; var t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14)>>>0)/4294967296; };
+}
+
+/* =====================================================================
+   EL ÁRBOL VIVO
+   Se dibuja como una lista de primitivas (trazos, círculos, elipses,
+   textos) para poder pintarlo igual en SVG y en el lienzo de la imagen.
+   ===================================================================== */
+var ARB_W = 420, ARB_H = 512, ARB_DY = 32;
+var COL_ARBOL = {
+  raiz:   {cl:'#8a5a3a', os:'#cf9a6c'},
+  tronco: {cl:'#a8822a', os:'#e0b75a'},
+  ramas:  {cl:'#2f8f58', os:'#6fd197'},
+  fruto:  {cl:'#c4572f', os:'#f08a5d'}
+};
+var GEO = {
+  esp:{c:[[203,318],[184,348],[130,354],[86,404]], w:[15,2.4], lab:'abajo'},
+  pro:{c:[[210,320],[214,358],[203,394],[210,446]], w:[16,2.4], lab:'abajo'},
+  car:{c:[[217,318],[236,348],[290,354],[334,404]], w:[15,2.4], lab:'abajo'},
+  emo:{c:[[196,324],[215,272],[192,222],[203,164]], w:[17,9], tn:.45, lab:'izq'},
+  sal:{c:[[210,327],[202,274],[220,222],[210,162]], w:[17,9], tn:.17, lab:'izq'},
+  int:{c:[[224,324],[205,272],[228,222],[217,164]], w:[17,9], tn:.56, lab:'der'},
+  fam:{c:[[206,178],[178,152],[128,146],[78,108]], w:[14,2.2], lab:'arriba'},
+  amo:{c:[[210,174],[214,132],[202,100],[210,52]], w:[14,2.2], lab:'arriba'},
+  soc:{c:[[214,178],[242,152],[292,146],[342,108]], w:[14,2.2], lab:'arriba'},
+  prf:{de:'fam', t:.52, dx:-4, dy:24, lab:'abajo'},
+  fin:{de:'soc', t:.52, dx:4, dy:24, lab:'abajo'},
+  cal:{de:'amo', t:.46, dx:34, dy:10, lab:'der'}
+};
+var GD = {raiz:0, tronco:.35, ramas:.7, fruto:1.3};
+
+function bez(c, t){
+  var u = 1-t;
+  return [u*u*u*c[0][0]+3*u*u*t*c[1][0]+3*u*t*t*c[2][0]+t*t*t*c[3][0],
+          u*u*u*c[0][1]+3*u*u*t*c[1][1]+3*u*t*t*c[2][1]+t*t*t*c[3][1]];
+}
+function tangente(c, t){
+  var a = bez(c, Math.max(0,t-.02)), b = bez(c, Math.min(1,t+.02));
+  return Math.atan2(b[1]-a[1], b[0]-a[0]);
+}
+/* Trazo cónico: una curva que se adelgaza de w0 a w1 */
+function rama(c, w0, w1, n){
+  n = n || 20; var A = [], B = [];
+  for(var i=0; i<=n; i++){
+    var t = i/n, p = bez(c,t), q = bez(c,Math.min(1,t+.02)), r = bez(c,Math.max(0,t-.02));
+    var dx = q[0]-r[0], dy = q[1]-r[1], m = Math.sqrt(dx*dx+dy*dy)||1, w = (w0+(w1-w0)*Math.pow(t,.8))/2;
+    A.push([p[0]-dy/m*w, p[1]+dx/m*w]); B.push([p[0]+dy/m*w, p[1]-dx/m*w]);
+  }
+  var pts = A.concat(B.reverse());
+  return 'M'+pts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join('L')+'Z';
+}
+function ramita(p, ang, L, curva){
+  var e = [p[0]+Math.cos(ang)*L, p[1]+Math.sin(ang)*L];
+  return [p, [p[0]+Math.cos(ang)*L*.35, p[1]+Math.sin(ang)*L*.35],
+          [p[0]+Math.cos(ang+curva)*L*.72, p[1]+Math.sin(ang+curva)*L*.72], e];
+}
+function nodoPos(id){
+  var g = GEO[id];
+  if(g.c && g.tn != null) return bez(g.c, g.tn);
+  if(g.c) return g.c[3];
+  var p0 = bez(GEO[g.de].c, g.t);
+  return [p0[0]+g.dx, p0[1]+g.dy+9];
+}
+
+/* o = {v:{id:valor 1-10 o null}, oscuro, etiquetas, anim, nace:{id:true}} */
+function arbolPrims(o){
+  var P = [], os = !!o.oscuro;
+  var seco = os ? '#857f6c' : '#d3c7b1', secoHoja = os ? '#a8966a' : '#d8c38f';
+  var fantasma = os ? 'rgba(255,255,255,.11)' : '#e8e2d6', fantasmaHoja = os ? 'rgba(255,255,255,.08)' : '#ede8de';
+  var brillo = os ? '#d4f5df' : '#9BE3B5';
+  function tOf(id){ var v = o.v ? o.v[id] : null; return v == null ? null : Math.max(0, Math.min(1, (v-1)/9)); }
+  function base(id){ return COL_ARBOL[AREA[id].g][os?'os':'cl']; }
+  function col(id, t){ return mezcla(seco, base(id), Math.pow(t, .75)); }
+  function borde(c){ return c.charAt(0)==='#' ? mezcla(c, os?'#06160d':'#2a1c10', .28) : null; }
+
+  /* suelo y copa */
+  P.push({k:'e', x:210, y:322, rx:170, ry:10, rot:0, f:os?'#000000':'#5b4a36', o:os?.25:.08});
+  var tr = ['fam','amo','soc'].map(tOf).filter(function(x){ return x != null; });
+  if(tr.length){
+    var tm = media(tr), cc = mezcla(seco, COL_ARBOL.ramas[os?'os':'cl'], tm);
+    [[210,100,96],[132,124,64],[288,124,64],[166,72,58],[254,72,58]].forEach(function(c){
+      P.push({k:'c', x:c[0], y:c[1], r:c[2]*(.72+.28*tm), f:cc, o:(os?.015:.025)+.09*tm, g:'ramas'});
+    });
+  }
+
+  /* raíces */
+  ['esp','pro','car'].forEach(function(id, k){
+    var g = GEO[id], t = tOf(id), tt = t==null ? .55 : t, c = t==null ? fantasma : col(id,t);
+    var w0 = g.w[0]*(.42+.58*tt);
+    P.push({k:'p', d:rama(g.c, w0, g.w[1]), f:c, s:t==null?null:borde(c), sw:.6, id:id, org:g.c[0]});
+    var rnd = azar(7+k*13);
+    [.38,.62,.8].forEach(function(s, j){
+      var p = bez(g.c, s), a = tangente(g.c, s), lado = (j%2 ? 1 : -1);
+      var L = (t==null ? 10 : 9 + 30*tt) * (1 - s*.35) * (.85 + .3*rnd());
+      P.push({k:'p', d:rama(ramita(p, a + lado*.75, L, -lado*.4), w0*(.42-.18*s), .9, 12), f:c, id:id, org:p, dl:.15+j*.06});
+    });
+  });
+
+  /* tronco: tres hebras trenzadas */
+  ['emo','sal','int'].forEach(function(id){
+    var g = GEO[id], t = tOf(id), tt = t==null ? .55 : t, c = t==null ? fantasma : col(id,t);
+    P.push({k:'p', d:rama(g.c, g.w[0]*(.5+.5*tt), g.w[1]*(.5+.5*tt), 24), f:c, s:t==null?null:borde(c), sw:.7, o:t==null?1:.94, id:id, org:g.c[0]});
+  });
+
+  /* ramas y ramitas */
+  var hojas = [];
+  ['fam','amo','soc'].forEach(function(id, k){
+    var g = GEO[id], t = tOf(id), tt = t==null ? .5 : t;
+    var c = t==null ? fantasma : mezcla(col(id,t), os?'#20402c':'#4a3520', .22);
+    var w0 = g.w[0]*(.45+.55*tt);
+    P.push({k:'p', d:rama(g.c, w0, g.w[1]), f:c, s:t==null?null:borde(c), sw:.6, id:id, org:g.c[0]});
+    var rnd = azar(101+k*17);
+    [[.45,-1],[.72,1]].forEach(function(r, j){
+      var p = bez(g.c, r[0]), a = tangente(g.c, r[0]) + r[1]*.8;
+      var L = (t==null ? 10 : 10 + 20*tt);
+      P.push({k:'p', d:rama(ramita(p, a, L, -r[1]*.3), w0*.32, .9, 12), f:c, id:id, org:p, dl:.1+j*.08});
+    });
+    /* hojas: cuántas, de qué tamaño y qué tan verdes dependen del nivel */
+    var hb = t==null ? null : mezcla(secoHoja, base(id), Math.pow(tt, .7));
+    var n = t==null ? 7 : Math.round(5 + 19*tt), sp = 13 + 25*tt, tip = g.c[3];
+    for(var i=0; i<n; i++){
+      var a = rnd()*Math.PI*2, d = Math.sqrt(rnd())*sp, x = tip[0]+Math.cos(a)*d, y = tip[1]+Math.sin(a)*d*.8 - 3;
+      var rx = (5 + 3.8*tt)*(.78 + .44*rnd()), fc;
+      if(t==null) fc = fantasmaHoja;
+      else{ fc = mezcla(hb, brillo, rnd()*.42*tt); if(tt < .45 && rnd() < .45) fc = mezcla(secoHoja, fc, .35); }
+      hojas.push({k:'e', x:x, y:y, rx:rx, ry:rx*.46, rot:rnd()*180, f:fc, o:t==null?1:(.8+.2*rnd()), id:id, org:[x,y], dl:.25+i*.015});
+    }
+    var m = t==null ? 2 : Math.round(2 + 6*tt);
+    for(i=0; i<m; i++){
+      var s = .32 + .58*(i/m), p = bez(g.c, s), an = tangente(g.c, s) + (i%2 ? 1 : -1)*Math.PI/2, off = 5 + 4*rnd();
+      var hx0 = p[0]+Math.cos(an)*off, hy0 = p[1]+Math.sin(an)*off, rr = (4.5 + 3*tt)*(.85+.3*rnd());
+      hojas.push({k:'e', x:hx0, y:hy0, rx:rr, ry:rr*.45, rot:(an*180/Math.PI)+20, f:t==null?fantasmaHoja:mezcla(hb, brillo, rnd()*.3*tt), o:t==null?1:.9, id:id, org:[hx0,hy0], dl:.2+i*.03});
+    }
+  });
+  hojas.forEach(function(h){ P.push(h); });
+
+  /* frutos */
+  ['prf','fin','cal'].forEach(function(id){
+    var g = GEO[id], p0 = bez(GEO[g.de].c, g.t), p1 = [p0[0]+g.dx, p0[1]+g.dy], t = tOf(id), tt = t==null ? .4 : t;
+    var tallo = t==null ? fantasma : (os ? '#9fbf8c' : '#6b5a3a');
+    P.push({k:'p', d:rama([p0,[p0[0]+g.dx*.2,p0[1]+g.dy*.45],[p1[0]-g.dx*.15,p1[1]-g.dy*.4],p1], 2.4, 1.3, 10), f:tallo, id:id, org:p0});
+    var r = t==null ? 8 : 5.5 + 8.5*tt, cy = p1[1] + r*.85, c = t==null ? fantasma : col(id,t);
+    P.push({k:'e', x:p1[0]+4, y:p1[1]-1, rx:6.5, ry:2.8, rot:-28, f:t==null?fantasmaHoja:mezcla(secoHoja, COL_ARBOL.ramas[os?'os':'cl'], .4+.6*tt), id:id, org:p1});
+    P.push({k:'c', x:p1[0], y:cy, r:r, f:c, s:t==null?null:borde(c), sw:.8, id:id, org:[p1[0],p1[1]], fruta:true});
+    if(t != null) P.push({k:'c', x:p1[0]-r*.36, y:cy-r*.36, r:r*.3, f:'#ffffff', o:.32, id:id, org:[p1[0],p1[1]]});
+  });
+
+  /* nodos y etiquetas */
+  if(o.etiquetas){
+    var tx = os ? '#e8f1ea' : '#24352b', halo = os ? '#0b2416' : '#fbf9f5';
+    AREAS.forEach(function(a){
+      var id = a.id, g = GEO[id], v = o.v[id], p = nodoPos(id), t = tOf(id);
+      var esFruta = !g.c, rF = t==null ? 8 : 5.5 + 8.5*t;
+      var cy = esFruta ? p[1] - 9 + rF*.85 : p[1];
+      var vcol = os ? '#E8B84A' : GRUPOS[a.g].c;
+      var lx, ly, anc = 'middle', linea = null;
+      if(g.lab==='abajo'){ lx = p[0]; ly = esFruta ? cy + rF + 14 : p[1] + 22; }
+      else if(g.lab==='arriba'){ lx = p[0]; ly = p[1] - 38; }
+      else if(g.lab==='izq'){ lx = p[0] - 40; ly = p[1] + 4; anc = 'end'; linea = [p[0]-7, p[1], p[0]-36, p[1]]; }
+      else { lx = esFruta ? p[0] + rF + 7 : p[0] + 40; ly = (esFruta ? cy : p[1]) + 4; anc = 'start'; if(!esFruta) linea = [p[0]+7, p[1], p[0]+36, p[1]]; }
+      if(linea) P.push({k:'l', x1:linea[0], y1:linea[1], x2:linea[2], y2:linea[3], s:tx, sw:.8, o:.45, etq:true});
+      if(!esFruta) P.push({k:'n', id:id, x:p[0], y:p[1], f:t==null?'#fff':col(id,t), s:os?'#0C2818':'#fff'});
+      else P.push({k:'n', id:id, x:p[0], y:cy, r:rF, oculto:true});
+      P.push({k:'t', x:lx, y:ly, a:anc, n:a.c, v:v==null?'':fmt(v), f:tx, vf:vcol, h:halo, etq:true});
+    });
+  }
+  return P;
+}
+
+function arbolSVG(o){
+  var prims = arbolPrims(o), h = '';
+  var anima = function(p){ return !REDUCIR && p.id && (o.anim || (o.nace && o.nace[p.id])); };
+  prims.forEach(function(p){
+    var extra = '';
+    if(anima(p) && p.k !== 'n'){
+      var dl = (o.nace && o.nace[p.id] ? 0 : GD[AREA[p.id].g]) + (p.dl||0);
+      var org = p.org ? p.org[0].toFixed(1)+'px '+p.org[1].toFixed(1)+'px' : 'center';
+      extra = ' class="pz" style="transform-origin:'+org+';animation-delay:'+dl.toFixed(2)+'s"';
+    } else if(o.anim && !REDUCIR && (p.etq || p.g)){
+      extra = ' class="pzf" style="animation-delay:'+(p.etq?1.7:.6)+'s"';
+    }
+    var op = p.o != null && p.o !== 1 ? ' opacity="'+p.o+'"' : '';
+    if(p.k==='p') h += '<path d="'+p.d+'" fill="'+p.f+'"'+(p.s?' stroke="'+p.s+'" stroke-width="'+p.sw+'"':'')+op+extra+'/>';
+    else if(p.k==='c') h += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="'+p.f+'"'+(p.s?' stroke="'+p.s+'" stroke-width="'+p.sw+'"':'')+op+extra+'/>';
+    else if(p.k==='e'){
+      var el = '<ellipse cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" rx="'+p.rx.toFixed(1)+'" ry="'+p.ry.toFixed(1)+'" transform="rotate('+p.rot.toFixed(0)+' '+p.x.toFixed(1)+' '+p.y.toFixed(1)+')" fill="'+p.f+'"'+op+'/>';
+      h += extra ? '<g'+extra+'>'+el+'</g>' : el;   // la animación va en el grupo para no pisar la rotación
+    }
+    else if(p.k==='l') h += '<line x1="'+p.x1.toFixed(1)+'" y1="'+p.y1.toFixed(1)+'" x2="'+p.x2.toFixed(1)+'" y2="'+p.y2.toFixed(1)+'" stroke="'+p.s+'" stroke-width="'+p.sw+'"'+op+extra+'/>';
+    else if(p.k==='t') h += '<text x="'+p.x.toFixed(1)+'" y="'+p.y.toFixed(1)+'" text-anchor="'+p.a+'" font-size="12.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="'+p.f+'" stroke="'+p.h+'" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"'+extra+' pointer-events="none"><tspan font-weight="600">'+esc(p.n)+'</tspan>'+(p.v?' <tspan font-family="Georgia,serif" font-weight="700" fill="'+p.vf+'">'+p.v+'</tspan>':'')+'</text>';
+    else if(p.k==='n'){
+      var a = AREA[p.id], v = o.v[p.id];
+      h += '<g class="nodo" data-id="'+p.id+'" tabindex="0" role="button" aria-label="Abrir '+esc(a.n)+(v!=null?', nivel real '+fmt(v):'')+'">'+
+           '<title>'+esc(a.n)+(v!=null?' · '+fmt(v):'')+'</title>'+
+           '<circle class="nodo-h" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(p.oculto?Math.max(16,p.r+6):18)+'" fill="transparent"/>'+
+           (p.oculto?'':'<circle class="nodo-p" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5.5" fill="'+p.f+'" stroke="'+p.s+'" stroke-width="2"/>')+'</g>';
+    }
+  });
+  return '<svg viewBox="0 '+(-ARB_DY)+' '+ARB_W+' '+ARB_H+'" class="arbol-svg'+(o.cls?' '+o.cls:'')+'" role="img" aria-label="'+esc(o.aria||'Árbol de las 12 áreas')+'">'+h+'</svg>';
+}
+
+function arbolCanvas(x, o, ox, oy, s){
+  x.save(); x.translate(ox, oy); x.scale(s, s); x.translate(0, ARB_DY);
+  arbolPrims(o).forEach(function(p){
+    x.globalAlpha = p.o == null ? 1 : p.o;
+    if(p.k==='p'){ var pa = new Path2D(p.d); x.fillStyle = p.f; x.fill(pa); if(p.s){ x.strokeStyle = p.s; x.lineWidth = p.sw; x.stroke(pa); } }
+    else if(p.k==='c'){ x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2); x.fillStyle = p.f; x.fill(); if(p.s){ x.strokeStyle = p.s; x.lineWidth = p.sw; x.stroke(); } }
+    else if(p.k==='e'){ x.beginPath(); x.ellipse(p.x, p.y, p.rx, p.ry, p.rot*Math.PI/180, 0, Math.PI*2); x.fillStyle = p.f; x.fill(); }
+    else if(p.k==='l'){ x.beginPath(); x.moveTo(p.x1,p.y1); x.lineTo(p.x2,p.y2); x.strokeStyle = p.s; x.lineWidth = p.sw; x.stroke(); }
+    else if(p.k==='n' && !p.oculto){ x.beginPath(); x.arc(p.x, p.y, 5, 0, Math.PI*2); x.fillStyle = p.f; x.fill(); x.lineWidth = 2; x.strokeStyle = p.s; x.stroke(); }
+    else if(p.k==='t'){
+      x.textBaseline = 'alphabetic';
+      var f1 = '600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', f2 = '700 13.5px Georgia,serif';
+      x.font = f1; var w1 = x.measureText(p.n + (p.v?' ':'')).width; x.font = f2; var w2 = p.v ? x.measureText(p.v).width : 0;
+      var x0 = p.a==='middle' ? p.x - (w1+w2)/2 : (p.a==='end' ? p.x - w1 - w2 : p.x);
+      x.textAlign = 'left'; x.lineJoin = 'round'; x.lineWidth = 3.4; x.strokeStyle = p.h;
+      x.font = f1; x.strokeText(p.n, x0, p.y); x.fillStyle = p.f; x.fillText(p.n, x0, p.y);
+      if(p.v){ x.font = f2; x.strokeText(p.v, x0+w1, p.y); x.fillStyle = p.vf; x.fillText(p.v, x0+w1, p.y); }
+    }
+  });
+  x.restore();
+}
+
+/* =====================================================================
+   INTRO
+   ===================================================================== */
+function pintarIntro(){
+  var todo = {}; AREAS.forEach(function(a){ todo[a.id] = 8.7; });
+  $('hero-arbol').innerHTML = arbolSVG({v:todo, oscuro:true, anim:true, aria:'Árbol de las 12 áreas'});
+  var h = '', num = ['I','II','III','IV'];
+  ORDEN_GRUPOS.forEach(function(g, k){
+    var G = GRUPOS[g], v = {};
+    AREAS.forEach(function(a){ v[a.id] = a.g===g ? 8.7 : null; });
+    h += '<div class="nv" style="border-color:'+G.c+'33;background:'+G.f+';color:'+G.c+'"><span class="nv-k">'+num[k]+'</span>'+
+         arbolSVG({v:v, aria:G.n})+
+         '<div class="nv-n">'+G.n+'</div><div class="nv-s">'+G.sub+'</div><ul>'+
+         AREAS.filter(function(a){ return a.g===g; }).map(function(a){ return '<li>'+esc(a.n)+'</li>'; }).join('')+'</ul></div>';
+  });
+  $('intro-grid').innerHTML = h;
+}
+
+/* =====================================================================
+   GUARDADO
+   ===================================================================== */
+function guardar(fin){
+  try{ localStorage.setItem(CLAVE, JSON.stringify({nombre:persona.nombre, R:R, paso:paso, fecha:fecha, fin:!!fin})); }catch(e){}
+  if(fin) return;
+  var g = $('guardado'); if(!g) return;
+  g.classList.add('ver'); clearTimeout(guardar.t);
+  guardar.t = setTimeout(function(){ g.classList.remove('ver'); }, 1000);
+}
+function cargar(){
+  try{
+    var g = JSON.parse(localStorage.getItem(CLAVE)||'null');
+    if(g && g.nombre){ persona.nombre = String(g.nombre); R = g.R || {}; paso = Math.max(0, Math.min(TOTAL-1, Number(g.paso)||0)); fecha = g.fecha || null; return g; }
+  }catch(e){}
+  return null;
+}
+
+/* =====================================================================
+   TEST
+   ===================================================================== */
+function empezar(){
+  var nom = ($('nombre').value||'').trim().slice(0,60);
+  if(!nom){ $('aviso').textContent = 'Escribe tu nombre para continuar.'; $('nombre').focus(); return; }
+  $('aviso').textContent = '';
+  if(nom !== persona.nombre){ R = {}; paso = 0; }   // sin este reset, la siguiente persona hereda respuestas
+  persona.nombre = nom; fecha = null;
+  mostrarTest();
+}
+function mostrarTest(){
+  $('hero').style.display = 'none'; $('intro').style.display = 'none'; $('resultado').style.display = 'none';
+  $('test').style.display = 'block';
+  pintarLado.clave = null; dirPaso = 1;
+  pintar(); guardar();
+}
+
+/* Un fallo aquí dejaba la tarjeta vacía sin explicación. Mejor decirlo. */
+function pintar(){
+  try{ pintarPregunta(); }
+  catch(e){
+    $('pregunta').innerHTML =
+      '<h2>No pude cargar la pregunta</h2><p>Recarga la página. Si sigue igual, avísale a quien te compartió el enlace.</p>'+
+      '<p class="suave" style="font-size:.82rem;">Detalle: '+esc(e.message)+'</p>';
+    console.error(e);
+  }
+}
+
+function claves(i){
+  if(i >= AREAS.length) return ['intuicion'];
+  var id = AREAS[i].id;
+  return ['inv_'+id, 'e1_'+id, 'e2_'+id, 'des_'+id];
+}
+function completo(i){ return claves(i).every(function(k){ return R[k] != null && R[k] !== ''; }); }
+function primeraIncompleta(){ for(var i=0; i<TOTAL; i++) if(!completo(i)) return i; return TOTAL-1; }
+
+function colEscala(v, deseo){
+  var t = (v-1)/9, c = deseo ? mezcla('#dccfae', '#b4800f', t) : mezcla('#d3c9ad', '#1f7a47', t);
+  return [c, mezcla('#ffffff', c, .3)];
+}
+function escala(k, max, extremos){
+  var sel = R[k], deseo = k.indexOf('des_')===0;
+  var h = '<div class="esc esc'+max+'" data-k="'+k+'" role="group">';
+  for(var v=1; v<=max; v++){
+    var on = sel===v, st = '', cls = 'o'+(on?' sel':'');
+    if(max===10){ var c = colEscala(v, deseo); st = ' style="--c:'+c[0]+';--cf:'+c[1]+'"'; if(sel!=null && v<=sel) cls += ' lleno'; }
+    var txt = max===5 ? '<i class="gota" style="--s:'+v+'"></i><span>'+ESCALA_EV[v]+'</span>' : v;
+    h += '<button type="button" class="'+cls+'" data-v="'+v+'"'+st+' aria-pressed="'+on+'" onclick="elegir(\''+k+'\','+v+')">'+txt+'</button>';
+  }
+  h += '</div>';
+  if(extremos) h += '<div class="extremos"><span>'+extremos[0]+'</span><span>'+extremos[1]+'</span></div>';
+  return h;
+}
+function item(k, num, titulo, pregunta, ayuda, cuerpo){
+  return '<div class="item'+(R[k]!=null?' hecho':'')+'" id="it-'+k+'"><div class="it-t"><i>'+(R[k]!=null?'✓':num)+'</i>'+titulo+'</div>'+
+         '<div class="it-q">'+pregunta+'</div>'+(ayuda?'<div class="it-d">'+ayuda+'</div>':'')+cuerpo+'</div>';
+}
+
+function pintarPregunta(){
+  var box = $('pregunta'), h;
+  if(paso < AREAS.length){
+    var a = AREAS[paso], G = GRUPOS[a.g];
+    box.style.setProperty('--gc', G.c);
+    h = '<div class="q-cab"><div class="dim"><span class="dim-p" style="background:'+G.c+'"></span>'+G.n+' · '+G.sub+'</div>'+
+        '<div class="q-num">'+(paso+1)+'<small> / '+AREAS.length+'</small></div></div>'+
+        '<h2 class="preg">'+esc(a.n)+'</h2><p class="def">'+esc(a.def)+'</p><p class="clave">'+esc(a.clave)+'</p>';
+    h += item('inv_'+a.id, 1, 'Tu inversión hoy', '¿Cuánto estás invirtiendo hoy en esta área?', 'Tiempo, energía, atención y recursos.',
+              escala('inv_'+a.id, 10, ['1 · la tengo abandonada','10 · constante e intencional']));
+    h += item('e1_'+a.id, 2, '¿Qué tan cierto es para ti?', esc(a.ev1), '', escala('e1_'+a.id, 5));
+    h += item('e2_'+a.id, 3, '¿Qué tan cierto es para ti?', esc(a.ev2), '', escala('e2_'+a.id, 5));
+    h += item('des_'+a.id, 4, 'Tu deseo', '¿Cuánto deseas invertir en esta área para mejorarla?', 'No lo que deberías, sino lo que de verdad quieres en esta temporada.',
+              escala('des_'+a.id, 10, ['1 · no es prioridad ahora','10 · quiero invertir mucho más']));
+  } else {
+    box.style.setProperty('--gc', '#b4800f');
+    h = '<div class="q-cab"><div class="dim"><span class="dim-p" style="background:var(--oro)"></span>Última pregunta</div></div>'+
+        '<h2 class="preg">Tu intuición</h2>'+
+        '<p>Antes de ver el resultado: <b>¿qué área sientes que hoy está afectando más a las demás?</b></p>'+
+        '<p class="suave">No hay respuesta correcta. El resultado va a comparar lo que tú sientes con lo que muestran tus respuestas.</p>'+
+        '<div class="intu esc" data-k="intuicion">';
+    AREAS.forEach(function(a){
+      h += '<button type="button" class="o'+(R.intuicion===a.id?' sel':'')+'" style="--c:'+GRUPOS[a.g].c+'" data-v="'+a.id+'" aria-pressed="'+(R.intuicion===a.id)+'" onclick="elegir(\'intuicion\',\''+a.id+'\')">'+esc(a.n)+'</button>';
+    });
+    h += '<button type="button" class="o'+(R.intuicion==='ns'?' sel':'')+'" style="--c:#b9b0a4" data-v="ns" aria-pressed="'+(R.intuicion==='ns')+'" onclick="elegir(\'intuicion\',\'ns\')">No sabría decir</button></div>';
+  }
+  box.innerHTML = h;
+  if(!REDUCIR){ box.classList.remove('entra-d','entra-i'); void box.offsetWidth; box.classList.add(dirPaso < 0 ? 'entra-i' : 'entra-d'); }
+  $('atras').style.visibility = paso===0 ? 'hidden' : 'visible';
+  pintarLado();
+  actualizarBotones();
+  window.scrollTo(0,0);
+}
+
+/* El árbol pequeño del encabezado: crece a medida que completas áreas */
+function pintarLado(){
+  var v = {}, n = 0, firma = '';
+  AREAS.forEach(function(a, i){ var ok = completo(i); v[a.id] = ok ? 7.9 : null; if(ok){ n++; firma += a.id; } });
+  if(pintarLado.clave !== firma){
+    var nace = null;
+    if(pintarLado.clave != null){ nace = {}; AREAS.forEach(function(a){ if(v[a.id]!=null && pintarLado.clave.indexOf(a.id) < 0) nace[a.id] = true; }); }
+    $('t-arbol').innerHTML = arbolSVG({v:v, nace:nace, aria:'Tu árbol: '+n+' de 12 áreas completas'});
+    pintarLado.clave = firma;
+  }
+  var tope = primeraIncompleta(), h = '';
+  for(var i=0; i<TOTAL; i++){
+    var ok = completo(i), act = i===paso, puede = i <= tope, a = AREAS[i];
+    var nom = a ? a.n : 'Tu intuición';
+    h += '<button type="button" class="pt'+(a?'':' star')+(ok?' ok':'')+(act?' act':'')+(i===2||i===5||i===8||i===11?' sep':'')+'"'+
+         (a?' style="--c:'+GRUPOS[a.g].c+'"':'')+' aria-label="'+esc(nom)+(ok?' · completa':'')+'" title="'+esc(nom)+'"'+
+         (puede && !act ? ' onclick="irA('+i+')"' : ' disabled')+'></button>';
+  }
+  $('puntos').innerHTML = h;
+  $('paso').innerHTML = paso < AREAS.length
+    ? '<b>Área '+(paso+1)+' de '+AREAS.length+'</b><span>'+n+' completas</span>'
+    : '<b>Casi terminas</b><span>12 completas</span>';
+  $('barra').style.width = Math.round((n + (completo(TOTAL-1)?1:0))/TOTAL*100)+'%';
+}
+function irA(i){
+  if(i > primeraIncompleta()) return;
+  dirPaso = i > paso ? 1 : -1; paso = i; guardar(); pintar();
+}
+
+function actualizarBotones(){
+  var s = $('sig');
+  s.disabled = !completo(paso);
+  s.textContent = paso===TOTAL-1 ? 'Ver mi resultado →' : 'Siguiente →';
+}
+
+/* Se actualiza la selección sin volver a pintar la tarjeta: repintar
+   devolvía el scroll arriba en el teléfono a mitad de un área. */
+function elegir(k, v){
+  var antes = completo(paso);
+  R[k] = v; guardar();
+  var grupo = document.querySelector('[data-k="'+k+'"]');
+  if(grupo){
+    var diez = grupo.classList.contains('esc10');
+    grupo.querySelectorAll('.o').forEach(function(b){
+      var bv = b.getAttribute('data-v'), on = bv===String(v);
+      b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on);
+      if(diez) b.classList.toggle('lleno', Number(bv) <= v);
+    });
+    var it = grupo.closest('.item');
+    if(it && !it.classList.contains('hecho')){ it.classList.add('hecho'); var ic = it.querySelector('.it-t i'); if(ic) ic.textContent = '✓'; }
+  }
+  actualizarBotones();
+  if(paso >= AREAS.length){ pintarLado(); return; }
+  if(!antes && completo(paso)){
+    pintarLado();
+    var p0 = paso;
+    setTimeout(function(){ if(paso===p0) mover(1); }, 550);
+  } else {
+    var sig = claves(paso).filter(function(x){ return R[x]==null; })[0];
+    var el = sig && $('it-'+sig);
+    if(el){
+      var r = el.getBoundingClientRect();
+      if(r.top > window.innerHeight*0.72) setTimeout(function(){ el.scrollIntoView({behavior:REDUCIR?'auto':'smooth', block:'center'}); }, 180);
+    }
+  }
+}
+
+function mover(d){
+  if(d>0 && !completo(paso)) return;
+  if(d>0 && paso===TOTAL-1){ terminar(); return; }
+  dirPaso = d;
+  paso = Math.max(0, Math.min(TOTAL-1, paso+d));
+  guardar(); pintar();
+}
+
+function terminar(desdeCarga){
+  var falta = faltantes(R);
+  if(falta.length){
+    var idx = AREAS.findIndex(function(a){ return falta[0].indexOf('_'+a.id) > -1; });
+    if(desdeCarga){ paso = idx; mostrarTest(); return; }
+    alert('Falta responder algo en '+AREAS[idx].n+'.'); paso = idx; pintar(); return;
+  }
+  var r = $('resultado');
+  try{
+    if(!fecha) fecha = new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+    PERFIL = analizar(base(R), {intuicion: R.intuicion, fecha: fecha});
+    r.innerHTML = renderLectura(PERFIL, persona.nombre, 'test');
+    $('hero').style.display = 'none'; $('intro').style.display = 'none'; $('test').style.display = 'none';
+    r.style.display = 'block';
+    montarLectura();
+  }catch(e){
+    r.innerHTML = '<div class="card"><h2>No pude calcular tu resultado</h2><p>Tus respuestas siguen guardadas en este dispositivo. Recarga la página e inténtalo de nuevo.</p><p class="suave">Detalle: '+esc(e.message)+'</p></div>';
+    r.style.display = 'block'; console.error(e); return;
+  }
+  guardar(true);
+  window.scrollTo(0,0);
+}
+
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo? Tus notas de autocoaching se conservan en este dispositivo.')) return;
+  try{ localStorage.removeItem(CLAVE); }catch(e){}
+  R = {}; paso = 0; fecha = null; PERFIL = null; CUR = null;
+  $('resultado').style.display = 'none'; $('resultado').innerHTML = '';
+  $('test').style.display = 'none'; $('intro').style.display = 'block'; $('hero').style.display = '';
+  $('nombre').value = persona.nombre || '';
+  window.scrollTo(0,0);
+}
+
+/* =====================================================================
+   LECTURA
+   ===================================================================== */
+function chipArea(id, extra){
+  var a = AREA[id], g = GRUPOS[a.g];
+  return '<span class="chip" style="background:'+g.f+';color:'+g.c+';border-color:'+g.c+'33">'+esc(a.c)+(extra?' '+extra:'')+'</span>';
+}
+function pill(txt, c){ return '<span class="pill" style="background:'+c+'">'+txt+'</span>'; }
+function barraMini(lab, v, color, max){
+  max = max || 10;
+  return '<div class="bm"><span class="bm-l">'+lab+'</span><span class="bm-b"><i style="width:'+(v/max*100)+'%;background:'+color+'"></i></span><span class="bm-n" style="color:'+color+'">'+fmt(v)+'</span></div>';
+}
+
+function radarSVG(series, opts){
+  opts = opts || {};
+  var cx = 240, cy = 236, R = 158, n = AREAS.length;
+  function pt(i, v){ var ang = (-90 + i*360/n) * Math.PI/180; return [cx + Math.cos(ang)*R*v/10, cy + Math.sin(ang)*R*v/10]; }
+  var h = '<svg viewBox="-34 0 548 476" class="radar" role="img" aria-label="Rueda de las 12 áreas: nivel real y deseo">';
+  ORDEN_GRUPOS.forEach(function(g){
+    var idx = AREAS.map(function(a,i){ return a.g===g ? i : -1; }).filter(function(i){ return i>-1; });
+    var i0 = idx[0] - 0.5, i1 = idx[idx.length-1] + 0.5;
+    var a0 = (-90 + i0*360/n)*Math.PI/180, a1 = (-90 + i1*360/n)*Math.PI/180;
+    var x0 = cx + Math.cos(a0)*R, y0 = cy + Math.sin(a0)*R, x1 = cx + Math.cos(a1)*R, y1 = cy + Math.sin(a1)*R;
+    h += '<path d="M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+R+','+R+' 0 0 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z" fill="'+GRUPOS[g].c+'" fill-opacity=".06"/>';
+    var ax = cx + Math.cos(a1)*(R+6), ay = cy + Math.sin(a1)*(R+6);
+    h += '<path d="M'+(cx+Math.cos(a0)*(R+5)).toFixed(1)+','+(cy+Math.sin(a0)*(R+5)).toFixed(1)+' A'+(R+5)+','+(R+5)+' 0 0 1 '+ax.toFixed(1)+','+ay.toFixed(1)+'" fill="none" stroke="'+GRUPOS[g].c+'" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
+  });
+  [2,4,6,8,10].forEach(function(v){
+    var p = AREAS.map(function(a,i){ return pt(i,v).map(function(z){return z.toFixed(1);}).join(','); }).join(' ');
+    h += '<polygon points="'+p+'" fill="none" stroke="#e3ddd0" stroke-width="'+(v===10?1.1:.7)+'"/>';
+  });
+  AREAS.forEach(function(a,i){ var e = pt(i,10); h += '<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#e9e4d9" stroke-width=".7"/>'; });
+  [5,10].forEach(function(v){ var q = pt(0,v); h += '<text x="'+(q[0]+5)+'" y="'+(q[1]+3)+'" font-size="9.5" fill="#a39b8f">'+v+'</text>'; });
+  series.forEach(function(s){
+    var p = AREAS.map(function(a,i){ return pt(i, s.v[a.id]||0).map(function(z){return z.toFixed(1);}).join(','); }).join(' ');
+    h += '<polygon points="'+p+'" fill="'+(s.fill||'none')+'" fill-opacity="'+(s.fo||0)+'" stroke="'+s.color+'" stroke-width="'+(s.sw||2.2)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+' stroke-linejoin="round"/>';
+    if(s.puntos) AREAS.forEach(function(a,i){ var q = pt(i, s.v[a.id]||0); h += '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.6" fill="#fff" stroke="'+s.color+'" stroke-width="2"/>'; });
+  });
+  AREAS.forEach(function(a,i){
+    var ang = (-90 + i*360/n) * Math.PI/180, lx = cx + Math.cos(ang)*(R+22), ly = cy + Math.sin(ang)*(R+22);
+    var cos = Math.cos(ang), anchor = Math.abs(cos) < .2 ? 'middle' : (cos > 0 ? 'start' : 'end');
+    var dy = Math.sin(ang) > .8 ? 12 : (Math.sin(ang) < -.8 ? -6 : 4);
+    h += '<text x="'+lx.toFixed(1)+'" y="'+(ly+dy).toFixed(1)+'" text-anchor="'+anchor+'" font-size="13" font-weight="600" fill="'+GRUPOS[a.g].c+'">'+esc(a.c)+'</text>';
+    if(opts.valores){
+      h += '<text x="'+lx.toFixed(1)+'" y="'+(ly+dy+15).toFixed(1)+'" text-anchor="'+anchor+'" font-size="13" font-family="Georgia,serif" font-weight="700" fill="#3f4a43">'+fmt(opts.valores[a.id])+
+           (opts.deseos?'<tspan font-size="11" font-weight="400" fill="#a17a1c"> · '+fmt(opts.deseos[a.id])+'</tspan>':'')+'</text>';
+    }
+  });
+  return h + '</svg>';
+}
+
+/* Inversión real frente a deseo como un plano de verdad */
+function dispersionSVG(P){
+  var W = 420, H = 404, x0 = 44, x1 = 408, y0 = 14, y1 = 360;
+  function X(v){ return x0 + (v-1)/9*(x1-x0); } function Y(v){ return y1 - (v-1)/9*(y1-y0); }
+  var xu = X(UMBRAL_ALTO), yu = Y(DESEO_ALTO);
+  var h = '<svg viewBox="0 0 '+W+' '+H+'" class="disp-svg" role="img" aria-label="Las 12 áreas según nivel real y deseo">';
+  var zonas = [['anhelo',x0,y0,xu-x0,yu-y0,'start',x0+8,y0+18],['motor',xu,y0,x1-xu,yu-y0,'end',x1-8,y0+18],
+               ['dormida',x0,yu,xu-x0,y1-yu,'start',x0+8,y1-9],['crucero',xu,yu,x1-xu,y1-yu,'end',x1-8,y1-9]];
+  zonas.forEach(function(z){
+    var q = CUAD[z[0]];
+    h += '<rect x="'+z[1].toFixed(1)+'" y="'+z[2].toFixed(1)+'" width="'+z[3].toFixed(1)+'" height="'+z[4].toFixed(1)+'" fill="'+q.f+'"/>';
+    h += '<text x="'+z[6].toFixed(1)+'" y="'+z[7].toFixed(1)+'" text-anchor="'+z[5]+'" font-size="11" font-weight="700" letter-spacing="1.6" fill="'+q.c+'" opacity=".9">'+q.n.toUpperCase()+'</text>';
+  });
+  for(var v=1; v<=10; v++){
+    h += '<line x1="'+X(v).toFixed(1)+'" y1="'+y0+'" x2="'+X(v).toFixed(1)+'" y2="'+y1+'" stroke="#fff" stroke-width=".8" opacity=".9"/>';
+    h += '<line x1="'+x0+'" y1="'+Y(v).toFixed(1)+'" x2="'+x1+'" y2="'+Y(v).toFixed(1)+'" stroke="#fff" stroke-width=".8" opacity=".9"/>';
+    h += '<text x="'+X(v).toFixed(1)+'" y="'+(y1+15)+'" text-anchor="middle" font-size="10" fill="#8a948d">'+v+'</text>';
+    h += '<text x="'+(x0-7)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#8a948d">'+v+'</text>';
+  }
+  h += '<line x1="'+xu.toFixed(1)+'" y1="'+y0+'" x2="'+xu.toFixed(1)+'" y2="'+y1+'" stroke="#11241a" stroke-width="1" stroke-dasharray="3 4" opacity=".35"/>';
+  h += '<line x1="'+x0+'" y1="'+yu.toFixed(1)+'" x2="'+x1+'" y2="'+yu.toFixed(1)+'" stroke="#11241a" stroke-width="1" stroke-dasharray="3 4" opacity=".35"/>';
+  h += '<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="none" stroke="#d9d3c6"/>';
+  h += '<text x="'+((x0+x1)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56655c">Nivel real →</text>';
+  h += '<text transform="translate(12,'+((y0+y1)/2)+') rotate(-90)" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56655c">Deseo →</text>';
+  /* puntos: los que caen en el mismo lugar se separan un poco */
+  var grupos = {}, pts = [];
+  AREAS.forEach(function(a){ var o = P.A[a.id], k = fmt(o.niv)+'|'+o.des; (grupos[k] = grupos[k] || []).push(a.id); });
+  AREAS.forEach(function(a){
+    var o = P.A[a.id], k = fmt(o.niv)+'|'+o.des, gr = grupos[k], j = gr.indexOf(a.id), x = X(o.niv), y = Y(o.des);
+    if(gr.length > 1){ var an = j/gr.length*Math.PI*2 - Math.PI/2; x += Math.cos(an)*8; y += Math.sin(an)*8; }
+    pts.push({id:a.id, x:x, y:y});
+  });
+  var cajas = pts.map(function(p){ return [p.x-7, p.y-7, p.x+7, p.y+7]; });
+  function choca(b){ return b[0] < x0+1 || b[2] > x1-1 || b[1] < y0+1 || b[3] > y1-1 || cajas.some(function(c){ return !(b[2] < c[0] || b[0] > c[2] || b[3] < c[1] || b[1] > c[3]); }); }
+  var etiquetas = '';
+  pts.slice().sort(function(a,b){ return a.y-b.y; }).forEach(function(p){
+    var t = AREA[p.id].c, w = t.length*6.1 + 2, opciones = [
+      [p.x+10, p.y+4, 'start', [p.x+9, p.y-7, p.x+10+w, p.y+6]],
+      [p.x-10, p.y+4, 'end',   [p.x-10-w, p.y-7, p.x-9, p.y+6]],
+      [p.x, p.y-11, 'middle',  [p.x-w/2, p.y-21, p.x+w/2, p.y-8]],
+      [p.x, p.y+19, 'middle',  [p.x-w/2, p.y+9, p.x+w/2, p.y+22]]];
+    var el = opciones.filter(function(o){ return !choca(o[3]); })[0] || opciones[p.x > (x0+x1)/2 ? 1 : 0];
+    cajas.push(el[3]);
+    etiquetas += '<text x="'+el[0].toFixed(1)+'" y="'+el[1].toFixed(1)+'" text-anchor="'+el[2]+'" font-size="11" font-weight="600" fill="#24352b" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+esc(t)+'</text>';
+  });
+  pts.forEach(function(p){
+    var a = AREA[p.id], o = P.A[p.id];
+    h += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="6.5" fill="'+GRUPOS[a.g].c+'" stroke="#fff" stroke-width="2"><title>'+esc(a.n)+' · nivel '+fmt(o.niv)+' · deseo '+o.des+'</title></circle>';
+  });
+  return h + etiquetas + '</svg>';
+}
+
+function kpiL(final, l, extra, pre, suf, dec){
+  return '<div class="kpi"><div class="n"><span data-cuenta="'+final+'" data-final="'+esc(pre+fmtK(final,dec))+'" data-pre="'+esc(pre)+'" data-dec="'+(dec?1:0)+'">'+esc(pre+fmtK(final,dec))+'</span>'+(suf?'<small>'+suf+'</small>':'')+'</div>'+
+         '<div class="l">'+l+'</div>'+(extra||'')+'</div>';
+}
+function fmtK(v, dec){ return dec ? fmt(v) : String(Math.round(v)); }
+
+var SECCIONES = [['l-arbol','Tu árbol'],['l-resumen','Resumen'],['l-ruta','Tu ruta'],['l-patrones','Patrones'],['l-sim','Efecto dominó'],['l-areas','Las 12 áreas'],['l-coach','Autocoaching']];
+
+function renderLectura(P, nombre, modo){
+  CUR = {P:P, nombre:nombre, modo:modo};
+  var R = P.raiz, PL = P.palanca, h = '';
+  var nomCorto = String(nombre||'').split(' ')[0];
+  var niv = {}, des = {};
+  AREAS.forEach(function(a){ niv[a.id] = P.A[a.id].niv; des[a.id] = P.A[a.id].des; });
+  var fuertes = AREAS.filter(function(a){ return P.A[a.id].niv >= UMBRAL_ALTO; }).length;
+  var bN = banda(P.nivProm);
+
+  /* ---- portada ---- */
+  h += '<section id="l-arbol" class="portada">'+
+       '<div class="pt-marca"><i></i>Hostify Tests · Mapa de las 12 áreas</div>'+
+       '<div class="pt-grid"><div class="pt-txt">'+
+       (P.extra.fecha ? '<div class="pt-fecha">'+esc(P.extra.fecha)+'</div>' : '')+
+       '<h1>'+esc(nombre)+(modo==='panel'?'':', <em>este es tu mapa</em>')+'</h1>'+
+       '<p class="pt-sub">Tu árbol está dibujado con tus respuestas: el grosor, el follaje y el color de cada parte muestran tu nivel real en esa área.</p>'+
+       '<div class="kpis">'+
+         kpiL(P.nivProm, 'nivel real promedio', '<span class="b" style="background:'+bN.c+';color:#fff">'+bN.n+'</span>', '', '/10', true)+
+         kpiL(P.desProm, 'deseo promedio', '', '', '/10', true)+
+         kpiL(P.brechaProm, 'brecha promedio', '', P.brechaProm>0?'+':'', '', true)+
+         kpiL(fuertes, 'áreas fuertes', '', '', ' de 12', false)+
+       '</div>'+
+       '<div class="pt-ruta"><div class="f"><small>Tu palanca</small><b>'+(PL?esc(AREA[PL].n):'Está afuera')+'</b></div>'+
+       '<div class="d"><small>Tu área raíz</small><b>'+esc(AREA[R].n)+'</b></div></div>'+
+       '</div><div class="pt-arbol" id="pt-arbol">'+arbolSVG({v:niv, oscuro:true, etiquetas:true, anim:true, aria:'Tu árbol de las 12 áreas'})+
+       '<div class="pt-grupos">'+ORDEN_GRUPOS.map(function(g){ return '<span><i style="background:'+COL_ARBOL[g].os+'"></i>'+GRUPOS[g].n+' · '+fmt(P.G[g])+'</span>'; }).join('')+'</div>'+
+       '<p class="pt-ley no-imp">Toca una raíz, una hebra del tronco, una rama o un fruto para abrir esa área.</p></div></div></section>';
+
+  h += '<nav class="lnav no-imp" id="lnav" aria-label="Secciones del informe"><div class="lnav-in">'+
+       SECCIONES.map(function(s, i){ return '<a href="#'+s[0]+'" data-sec="'+s[0]+'"'+(i===0?' class="on"':'')+'>'+s[1]+'</a>'; }).join('')+'</div></nav>';
+
+  /* ---- resumen ---- */
+  h += '<section id="l-resumen" class="card sec"><div class="eyebrow">Resumen</div>'+
+       '<h2 class="h-grande">Cómo está tu árbol hoy</h2>'+
+       '<p class="suave">'+(P.extra.fecha?esc(P.extra.fecha)+' · ':'')+'El <b>nivel real</b> combina lo que declaras invertir con lo que muestran tus hábitos. El <b>deseo</b> es cuánto quieres invertir. La distancia entre los dos es la <b>brecha</b>.</p>';
+  h += '<div class="bloque bl-arbol"><h3>'+esc(P.arbol.t)+'</h3><p>'+esc(P.arbol.p)+'</p></div>';
+  h += '<div class="radar-wrap"><div class="radar-box">'+
+       radarSVG([{v:des,color:'#c99a2e',fill:'#E8B84A',fo:.10,dash:'5 4',sw:1.8},{v:niv,color:'#1f7a47',fill:'#2F9E5B',fo:.2,puntos:true,sw:2.4}],{valores:niv, deseos:des})+
+       '<div class="ley"><span><i style="background:#1f7a47"></i>Nivel real</span><span><i class="dash"></i>Deseo</span></div></div>';
+  h += '<div class="grupos">';
+  ['fruto','ramas','tronco','raiz'].forEach(function(g){
+    var G = GRUPOS[g], v = P.G[g];
+    var marca = P.arbol.bajo===g ? '<span class="tag" style="background:#b8432f">más débil</span>' : (P.arbol.alto===g ? '<span class="tag" style="background:#1f7a47">más fuerte</span>' : '');
+    h += '<div class="ab" style="border-color:'+G.c+'33;background:'+G.f+'"><div class="ab-cab"><b style="color:'+G.c+'">'+G.n+'</b> <span>'+G.sub+'</span>'+marca+'<em style="color:'+banda(v).c+'">'+fmt(v)+'</em></div>';
+    AREAS.filter(function(a){ return a.g===g; }).forEach(function(a){ h += barraMini(a.c, P.A[a.id].niv, banda(P.A[a.id].niv).c); });
+    h += '</div>';
+  });
+  h += '</div></div>';
+  P.flags.forEach(function(f){ h += '<div class="aviso"><b>'+esc(f.t)+'.</b> '+esc(f.p)+'</div>'; });
+  h += '<h3 class="h3">Cómo estás invirtiendo</h3><p class="suave">Cada punto es un área: más a la derecha, más nivel real; más arriba, más deseo. Las líneas punteadas marcan dónde un área cuenta como fuerte (6.5) y dónde el deseo es prioridad (7).</p>'+
+       '<div class="cuad-wrap"><div class="disp">'+dispersionSVG(P)+'</div><div class="cuads">';
+  ORDEN_CUAD.forEach(function(q){
+    var ids = AREAS.filter(function(a){ return P.A[a.id].cuad===q; });
+    h += '<div class="cq" style="border-color:'+CUAD[q].c+'40;background:'+CUAD[q].f+'"><div class="cq-n" style="color:'+CUAD[q].c+'">'+CUAD[q].n+' · '+ids.length+'</div>'+
+         '<div class="cq-d">'+CUAD[q].d+'</div><div>'+(ids.length?ids.map(function(a){ return chipArea(a.id); }).join(''):'<span class="suave">Ninguna</span>')+'</div></div>';
+  });
+  h += '</div></div></section>';
+
+  /* ---- ruta ---- */
+  var aR = AREA[R], oR = P.A[R];
+  h += '<section id="l-ruta" class="card sec"><div class="eyebrow">Tu ruta</div><h2 class="h-grande">Una fortaleza para usar y una debilidad para trabajar</h2>'+
+       '<p class="suave">No se trabajan doce áreas a la vez. Se elige la que más está sosteniendo el problema y la fortaleza que mejor puede empujarla.</p><div class="ruta">';
+  if(PL){
+    var aP = AREA[PL], oP = P.A[PL];
+    h += '<div class="rc rc-f"><div class="rc-et">Tu palanca · fortaleza</div><div class="rc-n">'+esc(aP.n)+'</div>'+
+         '<div class="rc-m">Nivel real '+fmt(oP.niv)+' · deseo '+oP.des+' · '+CUAD[oP.cuad].n+'</div><p>'+esc(aP.palanca)+'</p></div>';
+  } else {
+    h += '<div class="rc rc-f"><div class="rc-et">Tu palanca · fortaleza</div><div class="rc-n">Está afuera</div>'+
+         '<div class="rc-m">Hoy ninguna área llega a 5.5</div><p>No es un fracaso: es una temporada. Cuando no hay un área fuerte propia, la palanca es una persona, una comunidad o un mentor que te acompañe. Busca a alguien que tenga fuerte tu área raíz y pídele que camine contigo 30 días.</p></div>';
+  }
+  h += '<div class="rc rc-d"><div class="rc-et">Tu área raíz · debilidad</div><div class="rc-n">'+esc(aR.n)+'</div>'+
+       '<div class="rc-m">Nivel real '+fmt(oR.niv)+' · deseo '+oR.des+' · '+CUAD[oR.cuad].n+'</div><p>'+esc(aR.def.split('. ')[0].replace(/\.+$/,''))+'.</p>'+
+       (oR.cuad==='dormida'?'<p class="nota-r">No la estás pidiendo (deseo '+oR.des+'), y justamente por eso puede estar pasando desapercibida.</p>':'')+
+       (oR.niv>=UMBRAL_ALTO?'<p class="nota-r">No está baja: es simplemente la que menos margen tiene frente a las demás. Tómala como la siguiente área para crecer, no como un problema.</p>':'')+'</div>';
+  h += '</div>';
+
+  if(P.camino){
+    h += '<h3 class="h3">Cómo se concatenan</h3><div class="cadena">';
+    P.camino.forEach(function(id, i){
+      if(i>0){ var l = LAZO[P.camino[i-1]][id]; h += '<div class="flecha"><span>'+'●'.repeat(l.w)+'</span><small>'+esc(l.t)+'</small></div>'; }
+      var cls = id===PL ? 'nd-f' : (id===R ? 'nd-d' : 'nd-m');
+      h += '<div class="nd '+cls+'"><b>'+esc(AREA[id].c)+'</b><span>'+fmt(P.A[id].niv)+'</span></div>';
+    });
+    h += '</div>';
+  } else if(PL){
+    h += '<p class="suave">'+esc(AREA[PL].c)+' no alimenta directamente a '+esc(AREA[R].c)+' en el modelo; úsala como recurso personal, no como causa.</p>';
+  }
+  if(P.masBaja !== R && P.A[P.masBaja].niv < oR.niv - 0.05){
+    h += '<div class="bloque"><h3>¿Por qué no empezar por '+esc(AREA[P.masBaja].c)+', que es la más baja?</h3><p>'+
+         esc(AREA[P.masBaja].c)+' tiene el número más bajo ('+fmt(P.A[P.masBaja].niv)+'), pero '+esc(aR.c)+' ('+fmt(oR.niv)+') sostiene más áreas que también están bajas. '+
+         (peso(R,P.masBaja)?'Además la alimenta directamente: '+esc(LAZO[R][P.masBaja].t.charAt(0).toLowerCase()+LAZO[R][P.masBaja].t.slice(1))+' ':'')+
+         'Trabajar la causa suele mover el síntoma; trabajar el síntoma casi nunca mueve la causa.</p></div>';
+  }
+  h += '<div class="dos"><div><h3 class="h3">Si '+esc(aR.c)+' sigue baja</h3><p class="suave">Estas áreas dependen de ella:</p><ul class="efx">';
+  P.domino.forEach(function(d){
+    var e = EST_TXT[d.est];
+    h += '<li><div>'+chipArea(d.id)+' <span class="w">'+'●'.repeat(d.w)+'</span> <span class="est" style="color:'+e[1]+'">'+e[0]+' · '+fmt(P.A[d.id].niv)+'</span></div><small>'+esc(d.t)+'</small></li>';
+  });
+  h += '</ul></div>';
+  if(PL){
+    h += '<div><h3 class="h3">Si usas '+esc(AREA[PL].c)+'</h3><p class="suave">Esto es lo que puede empujar:</p><ul class="efx">';
+    P.subida.forEach(function(d){
+      var e = EST_SUB[d.est];
+      h += '<li><div>'+chipArea(d.id)+' <span class="w">'+'●'.repeat(d.w)+'</span> <span class="est" style="color:'+e[1]+'">'+e[0]+' · '+fmt(P.A[d.id].niv)+'</span></div><small>'+esc(d.t)+'</small></li>';
+    });
+    h += '</ul></div>';
+  }
+  h += '</div>';
+  if(P.causas.length){
+    h += '<div class="bloque"><h3>Lo que puede estar debilitando '+esc(aR.c)+'</h3><p>'+
+         P.causas.map(function(c){ return '<b>'+esc(AREA[c.id].c)+'</b> ('+fmt(P.A[c.id].niv)+'): '+esc(c.t); }).join('<br>')+'</p></div>';
+  }
+  var intu = P.extra.intuicion;
+  if(intu && AREA[intu]){
+    var txt;
+    if(intu===R) txt = 'Tú señalaste '+AREA[intu].c+' como el área que más arrastra a las demás, y el modelo llega a la misma conclusión. Cuando la intuición y los números coinciden, la señal es fuerte.';
+    else if(peso(intu,R) || peso(R,intu)) txt = 'Tú señalaste '+AREA[intu].c+' y el modelo apunta a '+aR.c+'. Están conectadas: '+(peso(R,intu)?'es probable que estés viendo el síntoma y el modelo la causa.':'es probable que tu intuición esté viendo una causa que las respuestas no alcanzan a mostrar.')+' Vale la pena mirar las dos.';
+    else txt = 'Tú señalaste '+AREA[intu].c+' y el modelo apunta a '+aR.c+'. No coinciden, y eso también es información: tú conoces tu vida mejor que cualquier cálculo. Conversa las dos opciones antes de elegir.';
+    h += '<div class="bloque bl-azul"><h3>Tu intuición frente al modelo</h3><p>'+esc(txt)+'</p></div>';
+  }
+  h += '<div class="bloque paso2"><h3>Tu paso para esta semana</h3><p><b>'+esc(aR.practica)+'</b></p>'+
+       (PL?'<p style="margin-top:.6rem">Apóyate en <b>'+esc(AREA[PL].c.toLowerCase())+'</b>: '+esc((function(t){ return t.charAt(0).toLowerCase()+t.slice(1); })(AREA[PL].palanca.split('. ').slice(1).join('. ')))+'</p>'
+          :'<p style="margin-top:.6rem">Y no lo hagas solo(a): cuéntale a una persona de confianza que empezaste, y pídele que te pregunte cómo vas al final de la semana.</p>')+'</div>';
+  h += '</section>';
+
+  /* ---- patrones ---- */
+  h += '<section id="l-patrones" class="card sec"><div class="eyebrow">Patrones</div><h2 class="h-grande">Lo que aparece al leer las áreas juntas</h2>'+
+       '<p class="suave">Una sola área no dice mucho. Ciertas combinaciones suelen producir conductas reconocibles.</p>';
+  if(!P.patrones.length) h += '<p>No aparece ninguna de las combinaciones de riesgo que el modelo busca. Tu ruta está en las áreas individuales.</p>';
+  function tarjetaPatron(id){
+    var p = PATRON[id], col = p.tipo==='fortaleza' ? '#1f7a47' : (p.tipo==='oportunidad' ? '#2f6f8f' : '#b5541f');
+    return '<div class="pat" style="border-left-color:'+col+'"><div class="pat-cab"><b>'+esc(p.n)+'</b>'+pill(p.tipo==='riesgo'?'A vigilar':(p.tipo==='fortaleza'?'Fortaleza':'Oportunidad'), col)+'</div>'+
+           '<p>'+esc(p.lectura)+'</p><div class="pat-2"><div><small>Conductas que suelen aparecer</small><ul>'+
+           p.conductas.map(function(c){ return '<li>'+esc(c)+'</li>'; }).join('')+'</ul></div>'+
+           '<div><small>Ruta</small><p>'+esc(p.ruta)+'</p></div></div></div>';
+  }
+  P.patrones.slice(0, PATRONES_VISIBLES).forEach(function(id){ h += tarjetaPatron(id); });
+  var resto = P.patrones.slice(PATRONES_VISIBLES);
+  if(resto.length){
+    h += '<div class="ar mas"><button type="button" class="ar-cab" aria-expanded="false" onclick="alternar(this)"><span class="ar-n"><b>'+resto.length+(resto.length>1?' patrones':' patrón')+' más</b>'+
+         '<small>'+esc(resto.map(function(id){ return PATRON[id].n; }).join(' · '))+'</small></span><span class="ar-fl">▼</span></button><div class="ar-body">'+
+         resto.map(tarjetaPatron).join('')+'</div></div>';
+  }
+  h += '</section>';
+
+  /* ---- simulador ---- */
+  SIM_ID = R; SIM_D = 3;
+  h += '<section id="l-sim" class="card sec"><div class="eyebrow">Efecto dominó</div><h2 class="h-grande">¿Qué pasa con las demás si un área cambia?</h2>'+
+       '<p class="suave">Elige un área y muévela. El modelo muestra cómo el cambio se transmite a las áreas que dependen de ella, y a las que dependen de esas. Es una ilustración para conversar, no una predicción.</p>'+
+       '<div class="sim-live no-imp"><div class="sim-ctl"><div class="sim-lab">Área que cambia</div><div class="sim-areas" role="group" aria-label="Área que cambia">'+
+       AREAS.map(function(a){ return '<button type="button" class="sa'+(a.id===R?' on':'')+'" data-id="'+a.id+'" style="--gc:'+GRUPOS[a.g].c+'" aria-pressed="'+(a.id===R)+'" onclick="simArea(\''+a.id+'\')"><i></i>'+esc(a.c)+'</button>'; }).join('')+
+       '</div><div class="sim-lab">Cuánto cambia</div><div class="sim-btns" role="group" aria-label="Cuánto cambia">'+
+       [-3,-2,-1,1,2,3].map(function(d){ return '<button type="button" class="sb'+(d<0?' neg':'')+(d===3?' on':'')+'" data-d="'+d+'" onclick="simDelta('+d+')">'+(d>0?'+':'−')+Math.abs(d)+'</button>'; }).join('')+
+       '</div></div><div class="sim-grid"><div class="sim-red">'+redSVG(P)+'</div><div class="sim-barras">'+
+       AREAS.map(function(a){ return '<div class="sbar" id="sbar-'+a.id+'"><span class="sb-n">'+esc(a.c)+'</span><span class="sb-t"><i class="sb-f"></i><i class="sb-a"></i></span><span class="sb-d"></span></div>'; }).join('')+
+       '</div></div><div class="sim-out" id="sim-out" aria-live="polite"></div></div>'+
+       '<div class="sim-print">'+simEstatico(P)+'</div></section>';
+
+  /* ---- 12 áreas ---- */
+  h += '<section id="l-areas" class="card sec"><div class="eyebrow">En profundidad</div><h2 class="h-grande">Las 12 áreas, una por una</h2>'+
+       '<p class="suave">Ordenadas por prioridad. Abre cada una para ver su lectura, sus conexiones y cómo trabajarla.</p>';
+  AREAS.slice().sort(function(a,b){ return P.A[b.id].prioridad - P.A[a.id].prioridad; }).forEach(function(a){ h += detalleArea(P, a); });
+  h += '</section>';
+
+  /* ---- autocoaching ---- */
+  h += '<section id="l-coach" class="card sec"><div class="eyebrow">Ruta MAPA</div><h2 class="h-grande">'+(modo==='panel'?'Guía de conversación':'Autocoaching')+'</h2>'+
+       '<p class="suave">'+(modo==='panel'
+         ? 'Los cuatro pasos para acompañar a '+esc(nomCorto)+' en un área: <b>M</b>irar, <b>A</b>nhelar, <b>P</b>alanca y <b>A</b>cción.'
+         : 'Cuatro pasos para trabajar un área: <b>M</b>irar la realidad, <b>A</b>nhelar con claridad, encontrar la <b>P</b>alanca y decidir la <b>A</b>cción. Lo que escribas se queda guardado solo en este dispositivo.')+'</p>'+
+       '<div class="coach-sel"><label class="lab" for="coach-area">Área</label><select id="coach-area" onchange="coachPintar()">'+
+       AREAS.map(function(a){ return '<option value="'+a.id+'"'+(a.id===R?' selected':'')+'>'+esc(a.n)+(a.id===R?' · tu área raíz':'')+'</option>'; }).join('')+
+       '</select></div><div class="diario"><div id="coach-cuerpo"></div></div><div class="coach-imp" id="coach-imp"></div></section>';
+
+  /* ---- compartir y cierre ---- */
+  if(modo!=='panel'){
+    h += '<section class="card no-imp"><div class="eyebrow">Comparte</div><h2>Tu árbol, en una imagen</h2><div class="compartir">'+
+         '<img id="tarjeta" alt="Imagen para compartir con tu árbol y tus números clave">'+
+         '<div><p>Una imagen vertical con tu árbol, tu nivel real, tu deseo y tu brecha, lista para tus historias o para enviarla a quien te acompaña.</p>'+
+         '<div class="btns"><button class="btn oro" onclick="descargar()">Descargar imagen para compartir</button></div></div></div></section>';
+    h += '<div class="acciones no-imp"><button class="btn" onclick="imprimir()">Guardar informe en PDF</button>'+
+         '<button class="btn sec" onclick="copiarResumen(this)">Copiar resumen</button>'+
+         '<button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>'+
+         '<p class="suave no-imp nota-pdf">Para el PDF, elige «Guardar como PDF» como destino y activa «Gráficos de fondo» para conservar la portada.</p>';
+  }
+  h += '<p class="pie">Esto no es un diagnóstico psicológico ni reemplaza el acompañamiento pastoral o profesional. Es un mapa para una conversación honesta. '+
+       'Las conexiones entre áreas y los umbrales son un modelo de coaching construido desde la experiencia, no una medición científica: por eso el resultado combina lo que declaras con tus hábitos concretos, y avisa cuando las dos cosas no coinciden.</p>'+
+       '<div class="pie-marca">Hostify Tests · Las 12 áreas de tu vida</div>';
+  return h;
+}
+
+function detalleArea(P, a){
+  var o = P.A[a.id], b = banda(o.niv), q = CUAD[o.cuad], G = GRUPOS[a.g];
+  var etiqueta = a.id===P.raiz ? pill('Área raíz','#b8432f') : (a.id===P.palanca ? pill('Palanca','#1f7a47') : '');
+  var h = '<div class="ar" data-area="'+a.id+'"><button type="button" class="ar-cab" aria-expanded="false" onclick="alternar(this)">'+
+          '<span class="ar-dot" style="background:'+b.c+'">'+fmt(o.niv)+'</span>'+
+          '<span class="ar-n"><b>'+esc(a.n)+'</b><small style="color:'+G.c+'">'+G.n+' · '+G.sub+'</small></span>'+
+          '<span class="ar-q" style="color:'+q.c+'">'+q.n+'</span>'+etiqueta+'<span class="ar-fl">▼</span></button><div class="ar-body">';
+  h += '<p class="def">'+esc(a.def)+'</p><p class="clave" style="--gc:'+G.c+'">'+esc(a.clave)+'</p>';
+  h += '<div class="ar-bars">'+barraMini('Inversión declarada', o.inv, '#1f7a47')+barraMini('Hábitos concretos', o.ev, '#5f9a7a')+
+       barraMini('Nivel real', o.niv, b.c)+barraMini('Deseo', o.des, '#b4800f')+'</div>';
+  h += '<p class="suave" style="margin:.4rem 0 .2rem"><b style="color:'+q.c+'">'+q.n+'.</b> '+q.d+' Brecha: '+(o.brecha>0?'+':'')+fmt(o.brecha)+'.</p>';
+  h += '<p class="suave">'+textoCoh(o)+'</p>';
+  if(o.niv < UMBRAL_ALTO){
+    h += '<h4>Conductas que suelen aparecer con esta área baja</h4><ul>'+a.bajo.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+  } else {
+    h += '<h4>Rutas y decisiones que te abre esta fortaleza</h4><ul>'+a.alto.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+  }
+  var sost = Object.keys(LAZO[a.id]).filter(function(x){ return peso(a.id,x)>=2; });
+  var dep  = AREAS.filter(function(x){ return peso(x.id,a.id)>=2; }).map(function(x){ return x.id; });
+  h += '<div class="dos"><div><h4>Sostiene a</h4>'+(sost.length?sost.map(function(x){ return chipArea(x, fmt(P.A[x].niv)); }).join(''):'<span class="suave">—</span>')+'</div>'+
+       '<div><h4>Depende de</h4>'+(dep.length?dep.map(function(x){ return chipArea(x, fmt(P.A[x].niv)); }).join(''):'<span class="suave">—</span>')+'</div></div>';
+  h += '<h4>Preguntas para trabajarla</h4><ul class="pregs">'+a.preguntas.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+  h += '<div class="bloque paso2" style="margin-bottom:0"><h3>Reto de 7 días</h3><p>'+esc(a.practica)+'</p></div>';
+  return h + '</div></div>';
+}
+
+function alternar(btn, abrir){
+  var ar = btn.closest('.ar'), on = abrir != null ? abrir : !ar.classList.contains('abierta');
+  ar.classList.toggle('abierta', on); btn.setAttribute('aria-expanded', on);
+}
+function abrirArea(id){
+  var el = document.querySelector('#l-areas .ar[data-area="'+id+'"]'); if(!el) return;
+  alternar(el.querySelector('.ar-cab'), true);
+  el.scrollIntoView({behavior:REDUCIR?'auto':'smooth', block:'start'});
+  el.classList.add('destello'); clearTimeout(abrirArea.t);
+  abrirArea.t = setTimeout(function(){ el.classList.remove('destello'); }, 1800);
+}
+
+/* =====================================================================
+   EFECTO DOMINÓ
+   ===================================================================== */
+var RED = {cx:230, cy:205, r:138};
+function redPos(i){ var a = (-90 + i*30)*Math.PI/180; return [RED.cx + Math.cos(a)*RED.r, RED.cy + Math.sin(a)*RED.r, a]; }
+function redSVG(P){
+  var h = '<svg viewBox="0 0 460 410" role="img" aria-label="Red de influencias entre las 12 áreas">';
+  h += '<circle cx="'+RED.cx+'" cy="'+RED.cy+'" r="'+RED.r+'" fill="none" stroke="#e4ded1" stroke-dasharray="2 5"/>';
+  h += '<g id="red-lazos"></g>';
+  AREAS.forEach(function(a, i){
+    var p = redPos(i), la = [RED.cx + Math.cos(p[2])*(RED.r+30), RED.cy + Math.sin(p[2])*(RED.r+30)];
+    var cos = Math.cos(p[2]), anc = Math.abs(cos) < .2 ? 'middle' : (cos > 0 ? 'start' : 'end'), dy = Math.sin(p[2]) > .8 ? 10 : (Math.sin(p[2]) < -.8 ? -2 : 4);
+    h += '<text x="'+la[0].toFixed(1)+'" y="'+(la[1]+dy).toFixed(1)+'" text-anchor="'+anc+'" font-size="12" font-weight="600" fill="'+GRUPOS[a.g].c+'">'+esc(a.c)+'</text>';
+    h += '<g class="rn" id="rn-'+a.id+'" style="transform:translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)" onclick="simArea(\''+a.id+'\')" cursor="pointer">'+
+         '<circle class="rn-h" r="21" fill="none" stroke="#E8B84A" stroke-width="3" opacity="0"/>'+
+         '<circle class="rn-c" r="16" fill="#f2efe8" stroke="'+GRUPOS[a.g].c+'" stroke-width="2"/>'+
+         '<text class="rn-v" text-anchor="middle" dy="4.5" font-size="11.5" font-weight="700" font-family="Georgia,serif" fill="#24352b">'+fmt(P.A[a.id].niv)+'</text></g>';
+  });
+  return h + '</svg>';
+}
+function simArea(id){
+  SIM_ID = id;
+  document.querySelectorAll('.sa').forEach(function(b){ var on = b.getAttribute('data-id')===id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  simPintar();
+}
+function simDelta(d){
+  SIM_D = d;
+  document.querySelectorAll('.sb').forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-d'))===d); });
+  simPintar();
+}
+function colDelta(d){
+  if(Math.abs(d) < .05) return '#b9b2a5';
+  return d > 0 ? mezcla('#a8dcb9', '#1f7a47', Math.min(1, Math.abs(d)/1.2)) : mezcla('#f0b9a9', '#b8432f', Math.min(1, Math.abs(d)/1.2));
+}
+function simTexto(P, r, id, D){
+  var mov = AREAS.filter(function(a){ return a.id!==id && Math.abs(r.despues[a.id]-r.antes[a.id]) >= 0.1; })
+                 .sort(function(a,b){ return Math.abs(r.delta[b.id]) - Math.abs(r.delta[a.id]); });
+  var sube = D > 0, realD = r.despues[id]-r.antes[id];
+  var h = '<p class="sim-tit">Si <b>'+esc(AREA[id].n)+'</b> '+(sube?'sube':'baja')+' de '+fmt(r.antes[id])+' a '+fmt(r.despues[id])+':</p>';
+  if(Math.abs(realD) < 0.05) return h + '<p class="suave">Ya está en el '+(sube?'máximo':'mínimo')+'; prueba en la otra dirección.</p>';
+  if(!mov.length) return h + '<p class="suave">El efecto sobre las demás es muy pequeño.</p>';
+  var total = mov.reduce(function(s,a){ return s + (r.despues[a.id]-r.antes[a.id]); }, 0);
+  h += '<p class="sim-res">'+(sube
+    ? 'Mover '+esc(AREA[id].c)+' levanta en total <b>'+fmt(Math.abs(total))+' puntos</b> repartidos en '+mov.length+' áreas más. '+(influencia(id)>=13?'Es de las áreas con más influencia en la rueda.':'')
+    : 'Si '+esc(AREA[id].c)+' cae, arrastra <b>'+fmt(Math.abs(total))+' puntos</b> en '+mov.length+' áreas más. Por eso cuidarla es prevención, no solo mejora.')+'</p>';
+  h += '<ul class="sim-lista">';
+  mov.forEach(function(a){
+    var d = r.despues[a.id]-r.antes[a.id], directo = peso(id,a.id);
+    h += '<li><span class="sim-n">'+esc(a.c)+'</span><span class="sim-v" style="color:'+(d>0?'#1f7a47':'#b8432f')+'">'+(d>0?'+':'')+fmt(d)+'</span>'+
+         '<small>'+(directo?esc(LAZO[id][a.id].t):'Efecto indirecto, a través de otra área.')+'</small></li>';
+  });
+  return h + '</ul>';
+}
+function simPintar(){
+  var box = $('sim-out'); if(!box || !CUR) return;
+  var P = CUR.P, id = SIM_ID || P.raiz, r = propagar(P, id, SIM_D);
+  /* red: lazos directos que fluyen y lazos de segundo salto más tenues */
+  var lz = '', ia = AREAS.findIndex(function(a){ return a.id===id; }), pa = redPos(ia);
+  function curva(p, q, w, c, op, cls, dl){
+    var mx = (p[0]+q[0])/2, my = (p[1]+q[1])/2, kx = mx + (RED.cx-mx)*.35, ky = my + (RED.cy-my)*.35;
+    return '<path d="M'+p[0].toFixed(1)+','+p[1].toFixed(1)+' Q'+kx.toFixed(1)+','+ky.toFixed(1)+' '+q[0].toFixed(1)+','+q[1].toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" opacity="'+op+'" class="'+cls+'"'+(dl?' style="animation-delay:'+dl+'s"':'')+'/>';
+  }
+  Object.keys(LAZO[id]).forEach(function(b){
+    var pb = redPos(AREAS.findIndex(function(a){ return a.id===b; }));
+    Object.keys(LAZO[b]).forEach(function(c){
+      if(c===id || Math.abs(r.delta[c]) < .05) return;
+      var pc = redPos(AREAS.findIndex(function(a){ return a.id===c; }));
+      lz += curva(pb, pc, .9, colDelta(r.delta[c]), .28, 'lz', .25);
+    });
+  });
+  Object.keys(LAZO[id]).forEach(function(b){
+    var pb = redPos(AREAS.findIndex(function(a){ return a.id===b; }));
+    lz += curva(pa, pb, 1 + LAZO[id][b].w*1.3, SIM_D>0?'#2F9E5B':'#b8432f', .75, 'lz flujo', 0);
+  });
+  var g = $('red-lazos'); if(g) g.innerHTML = lz;
+  AREAS.forEach(function(a, i){
+    var d = r.despues[a.id]-r.antes[a.id], p = redPos(i), n = $('rn-'+a.id); if(!n) return;
+    var s = a.id===id ? 1.28 : 1 + Math.min(Math.abs(d), 1.5)*.32;
+    n.style.transform = 'translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px) scale('+s.toFixed(2)+')';
+    var cc = n.querySelector('.rn-c'), tv = n.querySelector('.rn-v'), hh = n.querySelector('.rn-h');
+    var c = a.id===id ? (d>0?'#1f7a47':(d<0?'#b8432f':'#8a948d')) : (Math.abs(d)>=.05 ? colDelta(d) : '#f2efe8');
+    cc.setAttribute('fill', c);
+    var oscuro = a.id===id || Math.abs(d) >= .5;
+    tv.setAttribute('fill', oscuro ? '#fff' : '#24352b');
+    tv.textContent = fmt(r.despues[a.id]);
+    hh.setAttribute('opacity', a.id===id ? '1' : '0');
+    var fila = $('sbar-'+a.id);
+    if(fila){
+      fila.classList.toggle('sel', a.id===id); fila.classList.toggle('mov', Math.abs(d) >= .1);
+      var f = fila.querySelector('.sb-f'), an = fila.querySelector('.sb-a'), dd = fila.querySelector('.sb-d');
+      f.style.width = (r.despues[a.id]*10)+'%'; f.style.background = Math.abs(d) >= .05 ? colDelta(d) : '#cfd6cf';
+      an.style.left = 'calc('+(r.antes[a.id]*10)+'% - 1px)';
+      dd.textContent = Math.abs(d) >= .05 ? (d>0?'+':'')+fmt(d) : '·';
+      dd.style.color = d > 0 ? '#1f7a47' : (d < 0 ? '#b8432f' : '#b9b2a5');
+    }
+  });
+  box.innerHTML = simTexto(P, r, id, SIM_D);
+}
+function simEstatico(P){
+  var id = P.palanca || P.raiz, r = propagar(P, id, 3);
+  var h = '<h3 class="h3">'+(P.palanca ? 'Si usas tu palanca: '+esc(AREA[id].n)+' sube 3 puntos' : 'Si tu área raíz, '+esc(AREA[id].n)+', sube 3 puntos')+'</h3>';
+  h += '<div class="sim-barras">'+AREAS.map(function(a){
+    var d = r.despues[a.id]-r.antes[a.id];
+    return '<div class="sbar'+(a.id===id?' sel':'')+(Math.abs(d)>=.1?' mov':'')+'"><span class="sb-n">'+esc(a.c)+'</span><span class="sb-t"><i class="sb-f" style="width:'+(r.despues[a.id]*10)+'%;background:'+(Math.abs(d)>=.05?colDelta(d):'#cfd6cf')+'"></i><i class="sb-a" style="left:calc('+(r.antes[a.id]*10)+'% - 1px)"></i></span>'+
+           '<span class="sb-d" style="color:'+(d>0?'#1f7a47':'#b9b2a5')+'">'+(Math.abs(d)>=.05?(d>0?'+':'')+fmt(d):'·')+'</span></div>';
+  }).join('')+'</div>';
+  return h + simTexto(P, r, id, 3);
+}
+
+/* =====================================================================
+   AUTOCOACHING
+   ===================================================================== */
+function coachPintar(){
+  var box = $('coach-cuerpo'); if(!box || !CUR) return;
+  var id = $('coach-area').value, a = AREA[id], P = CUR.P, o = P.A[id];
+  var edit = CUR.modo !== 'panel', d = edit ? coachLeer(id) : {};
+  function campo(k, ph, alto){
+    if(!edit) return '';
+    return '<textarea class="cta" rows="'+(alto||3)+'" placeholder="'+esc(ph)+'" oninput="coachGuardar(\''+id+'\',\''+k+'\',this.value)">'+esc(d[k]||'')+'</textarea>';
+  }
+  var palancas = AREAS.filter(function(x){ return peso(x.id,id) && P.A[x.id].niv >= UMBRAL_ALTO; })
+                      .sort(function(x,y){ return peso(y.id,id)-peso(x.id,id) || P.A[y.id].niv-P.A[x.id].niv; });
+  var frenos = AREAS.filter(function(x){ return peso(x.id,id)>=2 && P.A[x.id].niv < UMBRAL_ALTO; });
+
+  var h = '<div class="mapa">';
+  h += '<div class="mp"><div class="mp-l">M</div><div class="mp-c"><h4>Mirar · la realidad sin adornos</h4>'+
+       '<p>Tu nivel real en <b>'+esc(a.n)+'</b> es <b>'+fmt(o.niv)+'</b>. '+esc(textoCoh(o))+'</p>'+
+       '<p class="clave" style="--gc:'+GRUPOS[a.g].c+'">'+esc(a.clave)+'</p>'+campo('mirar','¿Qué ves cuando miras esta área con total honestidad?')+'</div></div>';
+  h += '<div class="mp"><div class="mp-l">A</div><div class="mp-c"><h4>Anhelar · qué quieres de verdad</h4>'+
+       '<p>Tu deseo es <b>'+o.des+'</b>; la brecha es <b>'+(o.brecha>0?'+':'')+fmt(o.brecha)+'</b>. '+esc(CUAD[o.cuad].d)+'</p>'+
+       '<ul class="pregs">'+a.preguntas.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
+       campo('anhelar','Describe cómo se vería esta área en un 9, dentro de un año. Concreto: qué harías, cómo te sentirías, qué notarían los demás.',4)+'</div></div>';
+  h += '<div class="mp"><div class="mp-l">P</div><div class="mp-c"><h4>Palanca · qué la frena y qué la puede empujar</h4>'+
+       '<p class="suave">'+(edit?'Marca las conductas que reconoces en ti:':'Conductas a explorar en la conversación:')+'</p><div class="checks">'+
+       a.bajo.map(function(x,i){
+         var k = 'c'+i;
+         return edit ? '<label class="ck"><input type="checkbox"'+(d[k]?' checked':'')+' onchange="coachGuardar(\''+id+'\',\''+k+'\',this.checked)"> '+esc(x)+'</label>'
+                     : '<div class="ck">· '+esc(x)+'</div>';
+       }).join('')+'</div>';
+  if(frenos.length) h += '<p><b>Lo que la puede estar frenando:</b> '+frenos.map(function(x){ return esc(x.c)+' ('+fmt(P.A[x.id].niv)+')'; }).join(', ')+'.</p>';
+  if(palancas.length) h += '<p><b>Fortalezas tuyas que la alimentan:</b> '+palancas.map(function(x){ return esc(x.c)+' ('+fmt(P.A[x.id].niv)+')'; }).join(', ')+'. '+esc(AREA[palancas[0].id].palanca)+'</p>';
+  else {
+    // Sin conexión directa puede haberla en dos saltos; si tampoco, la palanca es externa
+    var indirectas = AREAS.filter(function(x){
+      return x.id!==id && P.A[x.id].niv >= UMBRAL_ALTO && AREAS.some(function(m){ return peso(x.id,m.id) && peso(m.id,id); });
+    }).sort(function(x,y){ return (y.id===P.palanca) - (x.id===P.palanca) || P.A[y.id].niv - P.A[x.id].niv; });
+    if(indirectas.length){
+      var x0 = indirectas[0];
+      var m0 = AREAS.filter(function(m){ return peso(x0.id,m.id) && peso(m.id,id); })
+                    .sort(function(a,b){ return (peso(x0.id,b.id)+peso(b.id,id)) - (peso(x0.id,a.id)+peso(a.id,id)); })[0];
+      h += '<p><b>Ninguna de tus áreas fuertes la alimenta directamente, pero '+esc(x0.c)+' ('+fmt(P.A[x0.id].niv)+') llega a ella a través de '+esc(m0.c)+'.</b> '+
+           esc(LAZO[x0.id][m0.id].t)+' '+esc(LAZO[m0.id][id].t)+'</p>';
+    } else {
+      h += '<p><b>Ninguna de tus áreas fuertes la alimenta.</b> Busca la palanca afuera: una persona, una comunidad o un mentor que la tenga fuerte.</p>';
+    }
+  }
+  h += campo('palanca','¿Qué recurso tuyo vas a usar: una persona, una fortaleza, un hábito que ya tienes?')+'</div></div>';
+  h += '<div class="mp"><div class="mp-l">A</div><div class="mp-c"><h4>Acción · un solo paso, con fecha</h4>'+
+       '<p><b>Reto sugerido:</b> '+esc(a.practica)+'</p>';
+  if(edit){
+    h += '<div class="acc">'+
+         '<label>Mi paso concreto'+campo('paso','Qué voy a hacer exactamente',2)+'</label>'+
+         '<label>Cuándo'+campo('cuando','Día y hora',1)+'</label>'+
+         '<label>Quién me pedirá cuentas'+campo('quien','Nombre',1)+'</label>'+
+         '<label>Cómo sabré que lo hice'+campo('medida','La señal verificable',1)+'</label></div>';
+  } else {
+    h += '<p class="suave">Cierra la conversación con cuatro respuestas: qué hará exactamente, cuándo, quién le pedirá cuentas y cómo sabrá que lo hizo.</p>';
+  }
+  h += '</div></div></div>';
+  box.innerHTML = h;
+}
+
+/* Lo que se imprime del autocoaching: las notas de todas las áreas */
+var COACH_CAMPOS = [['mirar','Mirar'],['anhelar','Anhelar'],['palanca','Palanca'],['paso','Mi paso concreto'],['cuando','Cuándo'],['quien','Quién me pedirá cuentas'],['medida','Cómo sabré que lo hice']];
+function coachImp(){
+  var box = $('coach-imp'); if(!box || !CUR) return;
+  var h = '';
+  AREAS.forEach(function(a){
+    var d = coachLeer(a.id), filas = [];
+    COACH_CAMPOS.forEach(function(c){ if(d[c[0]] && String(d[c[0]]).trim()) filas.push('<p><b>'+c[1]+':</b> '+esc(d[c[0]])+'</p>'); });
+    var marcadas = a.bajo.filter(function(x,i){ return d['c'+i]; });
+    if(marcadas.length) filas.push('<p><b>Conductas que reconozco:</b> '+marcadas.map(esc).join(' · ')+'</p>');
+    if(filas.length) h += '<div class="ci"><h4>'+esc(a.n)+'</h4>'+filas.join('')+'</div>';
+  });
+  box.innerHTML = h ? '<h3 class="h3">Tus notas de autocoaching</h3>'+h
+                    : '<p class="suave">Todavía no has escrito notas de autocoaching. Puedes hacerlo en la versión digital de este informe: se guardan en tu dispositivo.</p>';
+}
+var _coachGuardarBase = coachGuardar;
+coachGuardar = function(id, k, v){ _coachGuardarBase(id, k, v); clearTimeout(coachImp.t); coachImp.t = setTimeout(coachImp, 400); };
+
+/* =====================================================================
+   MONTAJE DE LA LECTURA
+   ===================================================================== */
+function montarLectura(){
+  simPintar();
+  coachPintar();
+  coachImp();
+  contadores();
+  var nav = $('lnav');
+  if(nav) nav.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if(!a) return;
+    e.preventDefault();
+    var el = $(a.getAttribute('data-sec')); if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - (el.id==='l-arbol' ? 12 : nav.offsetHeight + 4);
+    window.scrollTo({top:Math.max(0,y), behavior:REDUCIR?'auto':'smooth'});
+  });
+  espiar.act = null; espiar();
+  try{ window._tarjeta = dibujarTarjeta(CUR.P); $('tarjeta').src = window._tarjeta.toDataURL('image/png'); }catch(err){ console.error(err); }
+}
+function espiar(){
+  var nav = $('lnav'); if(!nav || $('resultado').style.display==='none') return;
+  var act = SECCIONES[0][0], lim = nav.offsetHeight + 40;
+  SECCIONES.forEach(function(s){ var el = $(s[0]); if(el && el.getBoundingClientRect().top < lim) act = s[0]; });
+  if(act === espiar.act) return;
+  espiar.act = act;
+  var inn = nav.querySelector('.lnav-in');
+  nav.querySelectorAll('a').forEach(function(a){
+    var on = a.getAttribute('data-sec')===act; a.classList.toggle('on', on);
+    if(on && inn.scrollWidth > inn.clientWidth){
+      var l = a.offsetLeft - inn.clientWidth/2 + a.offsetWidth/2;
+      try{ inn.scrollTo({left:l, behavior:REDUCIR?'auto':'smooth'}); }catch(e){ inn.scrollLeft = l; }
+    }
+  });
+}
+window.addEventListener('scroll', function(){
+  if(espiar.raf) return;
+  espiar.raf = requestAnimationFrame(function(){ espiar.raf = 0; espiar(); });
+}, {passive:true});
+
+function contadores(){
+  if(REDUCIR || !window.requestAnimationFrame) return;
+  document.querySelectorAll('[data-cuenta]').forEach(function(el){
+    var fin = parseFloat(el.getAttribute('data-cuenta')), dec = el.getAttribute('data-dec')==='1', pre = el.getAttribute('data-pre')||'', t0 = null, dur = 1300;
+    if(!isFinite(fin)) return;
+    function paso(ts){
+      if(t0 == null) t0 = ts;
+      var k = Math.min(1, (ts-t0)/dur), e = 1 - Math.pow(1-k, 3);
+      if(k < 1){ el.textContent = pre + fmtK(fin*e, dec); requestAnimationFrame(paso); }
+      else el.textContent = el.getAttribute('data-final');
+    }
+    requestAnimationFrame(paso);
+  });
+}
+function finalizarContadores(){ document.querySelectorAll('[data-cuenta]').forEach(function(el){ el.textContent = el.getAttribute('data-final'); }); }
+function imprimir(){ finalizarContadores(); coachImp(); window.print(); }
+window.addEventListener('beforeprint', function(){ finalizarContadores(); coachImp(); });
+
+/* Nodos del árbol: clic o teclado abren el detalle del área */
+document.addEventListener('click', function(e){
+  var n = e.target.closest && e.target.closest('.nodo');
+  if(n) abrirArea(n.getAttribute('data-id'));
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var n = e.target.closest && e.target.closest('.nodo');
+  if(n){ e.preventDefault(); abrirArea(n.getAttribute('data-id')); }
+});
+
+/* =====================================================================
+   IMAGEN PARA COMPARTIR (1080 × 1350)
+   ===================================================================== */
+function dibujarTarjeta(P){
+  var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), F = '-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif', SF = '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px, peso, serif){ x.font = (peso||400)+' '+px+'px '+(serif?SF:F); }
+  function espacio(v){ if('letterSpacing' in x) x.letterSpacing = v+'px'; }
+  function redondo(x0,y0,w,h,r){ x.beginPath(); x.moveTo(x0+r,y0); x.arcTo(x0+w,y0,x0+w,y0+h,r); x.arcTo(x0+w,y0+h,x0,y0+h,r); x.arcTo(x0,y0+h,x0,y0,r); x.arcTo(x0,y0,x0+w,y0,r); x.closePath(); }
+  var g = x.createLinearGradient(0, 0, W*.5, H); g.addColorStop(0,'#06160d'); g.addColorStop(.5,'#0C2818'); g.addColorStop(1,'#174a2c');
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  var rg = x.createRadialGradient(W-120, 200, 10, W-120, 200, 620); rg.addColorStop(0,'rgba(155,227,181,.24)'); rg.addColorStop(1,'rgba(155,227,181,0)'); x.fillStyle = rg; x.fillRect(0,0,W,H);
+  var rg2 = x.createRadialGradient(80, H-120, 10, 80, H-120, 560); rg2.addColorStop(0,'rgba(232,184,74,.16)'); rg2.addColorStop(1,'rgba(232,184,74,0)'); x.fillStyle = rg2; x.fillRect(0,0,W,H);
+  x.strokeStyle = 'rgba(155,227,181,.12)'; x.lineWidth = 2; x.beginPath(); x.arc(W-60, 220, 330, 0, Math.PI*2); x.stroke(); x.beginPath(); x.arc(W-60, 220, 220, 0, Math.PI*2); x.stroke();
+  var M = 80;
+  x.save(); x.translate(M+10, 104); x.rotate(Math.PI/4); x.fillStyle = '#E8B84A'; x.fillRect(-9,-9,18,18); x.restore();
+  fuente(26, 600); espacio(6); x.fillStyle = '#c9d8cd'; x.fillText('HOSTIFY TESTS · LAS 12 ÁREAS DE TU VIDA', M+38, 114);
+  fuente(28, 700); espacio(5); x.fillStyle = '#E8B84A';
+  x.fillText(((persona.nombre ? persona.nombre.toUpperCase()+' · ' : '')+'MI MAPA DE VIDA').slice(0, 46), M, 184);
+  espacio(0); fuente(66, 600, true); x.fillStyle = '#ffffff'; x.fillText('Así está mi árbol hoy', M, 262);
+  var niv = {}; AREAS.forEach(function(a){ niv[a.id] = P.A[a.id].niv; });
+  var s = 1.42, tw = ARB_W*s;
+  arbolCanvas(x, {v:niv, oscuro:true, etiquetas:true}, (W-tw)/2, 268, s);
+  var kp = [[fmt(P.nivProm), 'nivel real'], [fmt(P.desProm), 'deseo'], [(P.brechaProm>0?'+':'')+fmt(P.brechaProm), 'brecha']];
+  var bw = (W-2*M-2*24)/3, by = 1040;
+  kp.forEach(function(k, i){
+    var bx = M + i*(bw+24);
+    x.fillStyle = 'rgba(255,255,255,.07)'; redondo(bx, by, bw, 132, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1.5; x.stroke();
+    fuente(64, 600, true); x.fillStyle = i===0 ? '#ffffff' : (i===1 ? '#E8B84A' : '#9BE3B5'); x.fillText(k[0], bx+30, by+76);
+    fuente(23, 600); espacio(3); x.fillStyle = '#b9cbbf'; x.fillText(k[1].toUpperCase(), bx+30, by+112); espacio(0);
+  });
+  fuente(28, 600); x.fillStyle = '#e8f1ea';
+  var linea = (P.palanca ? 'Mi palanca: '+AREA[P.palanca].c+'   ·   ' : '')+'Mi área raíz: '+AREA[P.raiz].c;
+  x.fillText(linea, M, 1236);
+  fuente(26, 500); x.fillStyle = '#9fb8a8'; x.fillText('¿Y tú? Descubre tu mapa en '+SITIO, M, 1290);
+  return cv;
+}
+function descargar(){
+  if(!window._tarjeta) return;
+  var a = document.createElement('a'); a.download = 'mi-arbol-de-vida.png'; a.href = window._tarjeta.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- resumen para copiar ---------- */
+function texto(){
+  var P = PERFIL, s = 'Mis 12 áreas · '+persona.nombre+'\n\n';
+  AREAS.forEach(function(a){ var o = P.A[a.id]; s += a.n+': nivel '+fmt(o.niv)+' · deseo '+o.des+' ('+CUAD[o.cuad].n+')\n'; });
+  s += '\nÁrea raíz: '+AREA[P.raiz].n+(P.palanca?'\nPalanca: '+AREA[P.palanca].n:'')+'\n';
+  if(P.patrones.length) s += 'Patrones: '+P.patrones.map(function(id){ return PATRON[id].n; }).join(', ')+'\n';
+  s += '\nMi paso: '+AREA[P.raiz].practica;
+  return s;
+}
+function copiarResumen(btn){
+  var t = texto(), o = btn.textContent;
+  var ok = function(){ btn.textContent = 'Copiado ✓'; setTimeout(function(){ btn.textContent = o; }, 1600); };
+  var falla = function(){ try{ prompt('Copia el resumen:', t); }catch(e){} };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, falla); else falla();
+}
+
+/* =====================================================================
+   ARRANQUE
+   ===================================================================== */
+(function(){
+  pintarIntro();
+  var g = cargar();
+  if(g && persona.nombre){
+    $('nombre').value = persona.nombre;
+    if(g.fin && !faltantes(R).length && R.intuicion){ terminar(true); }
+    else if(Object.keys(R).length){ mostrarTest(); }
+  }
+})();
+</script>
+</body>
+</html>
