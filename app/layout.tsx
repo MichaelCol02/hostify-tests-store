@@ -5,6 +5,7 @@ import { AuthProvider } from '@/components/AuthProvider'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import BarraCampana from '@/components/BarraCampana'
 import Medicion from '@/components/Medicion'
+import Asesor from '@/components/Asesor'
 import { CREDIT_PACKS, textosPrecio } from '@/lib/pricing'
 
 // Inter Tight stands in for Neue Montreal (brand display face, not freely licensed); Manrope is the brand body face.
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <BarraCampana />
           <div className="flex min-h-screen flex-col">{children}</div>
           <WhatsAppButton />
+          <Asesor />
         </AuthProvider>
         <Medicion />
       </body>
