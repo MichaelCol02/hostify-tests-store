@@ -1,7 +1,27 @@
 import { CAMPANA, PASE, campanaActiva } from './campana'
 import { getProducto } from './productos'
+import { estaPublicado, getCatalogTest } from './catalog'
 
-export type PackId = 'single' | 'trio' | 'team' | 'pareja' | 'pase'
+export type PackId = 'single' | 'trio' | 'team' | 'pareja' | 'pase' | `solo-${string}`
+
+/** Un test especializado (3 créditos, una persona) también se vende solo, sin
+ *  paquete: no entrega créditos, abre ese test directamente al confirmar el pago. */
+export const PRECIO_SOLO = { cop: 25000, usd: 7 }
+export const PREFIJO_SOLO = 'solo-'
+
+/** El test que abre una compra «solo este test», o nada si el id no es de ese tipo. */
+export function testDeCompraSolo(id: unknown): string | undefined {
+  if (typeof id !== 'string' || !id.startsWith(PREFIJO_SOLO)) return undefined
+  const test = getCatalogTest(id.slice(PREFIJO_SOLO.length))
+  if (!test || test.credits < 3 || test.people > 1 || !estaPublicado(test)) return undefined
+  return test.id
+}
+
+export function packSolo(testId: string): CreditPack | undefined {
+  const id = `${PREFIJO_SOLO}${testId}` as PackId
+  if (!testDeCompraSolo(id)) return undefined
+  return { id, credits: 1, priceCop: PRECIO_SOLO.cop, priceUsd: PRECIO_SOLO.usd, name: 'Solo este test', tagline: 'Para hacerlo tú, sin comprar paquete.', badge: 'Para ti' }
+}
 
 export interface CreditPack {
   id: PackId
@@ -112,6 +132,9 @@ export function getPack(id: unknown, ahora?: number): CreditPack | undefined {
   const base = BASE_PACKS.find((p) => p.id === id)
   if (base) return conCampana(base, ahora)
 
+  const solo = testDeCompraSolo(id)
+  if (solo) return packSolo(solo)
+
   // Los recursos se cobran igual que un paquete, pero no entregan créditos:
   // lo que entregan es acceso, y eso lo resuelve quien abona la compra.
   const producto = getProducto(id)
@@ -137,11 +160,14 @@ export function pricePerTest(pack: CreditPack) {
 /** Lo que cuesta abrir un test: el paquete más barato que alcanza para sus créditos.
  *  El de pareja son 2 créditos, y el paquete Pareja los cubre más barato que dos sueltos. */
 export function getTestPrice(credits: number, ahora?: number) {
-  return Math.min(
+  const conPaquete = Math.min(
     ...packsVigentes(ALL_PACKS, ahora)
       .filter((p) => p.credits >= credits)
       .map((p) => precioPack(p))
   )
+  // Los especializados (3 créditos) también se venden solos.
+  if (credits >= 3) return Math.min(conPaquete, COBRO_EN_PESOS ? PRECIO_SOLO.cop : PRECIO_SOLO.usd)
+  return conPaquete
 }
 
 /** El precio por test más bajo del catálogo de paquetes, para el "desde". */

@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { useAuth } from './AuthProvider'
 import PricingCards from './PricingCards'
 import CouponForm from './CouponForm'
-import { CREDIT_PACKS, CONTEXTUAL_PACKS } from '@/lib/pricing'
+import { CREDIT_PACKS, CONTEXTUAL_PACKS, packSolo } from '@/lib/pricing'
 import type { CatalogTest } from '@/lib/catalog'
 
 interface Attempt {
@@ -81,7 +81,9 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
   // que no alcance para abrirlo: un paquete de 1 crédito en un test de 2 es una
   // compra que deja a la persona igual de bloqueada que antes.
   const sugerido = CONTEXTUAL_PACKS.filter((p) => p.id === test.suggestedPack)
-  const packs = [...sugerido, ...CREDIT_PACKS.filter((p) => p.credits >= cost)]
+  // Un especializado se puede comprar solo, sin paquete: va primero y destacado.
+  const solo = packSolo(testId)
+  const packs = [...(solo ? [solo] : []), ...sugerido, ...CREDIT_PACKS.filter((p) => p.credits >= cost)]
 
   if (authLoading || (user && checking)) {
     return <div className="h-72 animate-pulse rounded-4xl bg-white shadow-soft ring-1 ring-black/[0.05]" />
@@ -164,7 +166,9 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
         <p className="mt-3 text-[15px] text-ink-500">
           {cost === 1
             ? 'Cada crédito es un test completo. Vuelves aquí justo después de pagar.'
-            : `Este test cuesta ${cost} créditos: uno por persona. Vuelves aquí justo después de pagar.`}
+            : solo
+              ? `Cómpralo solo, o con un paquete de créditos que también te sirve para otros tests (este usa ${cost}). Vuelves aquí justo después de pagar.`
+              : `Este test cuesta ${cost} créditos: uno por persona. Vuelves aquí justo después de pagar.`}
         </p>
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
       </div>

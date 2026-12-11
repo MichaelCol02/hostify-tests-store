@@ -101,7 +101,7 @@ export default function PricingCards({
                   <Check highlight={highlight} />
                   <span>
                     <strong className="font-semibold">{pack.credits}</strong>{' '}
-                    {pack.id === 'pareja' ? 'personas, una lectura conjunta' : unidad}
+                    {pack.id === 'pareja' ? 'personas, una lectura conjunta' : pack.id.startsWith('solo-') ? 'test completo, solo para ti' : unidad}
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
@@ -131,6 +131,8 @@ export default function PricingCards({
                     ? `Llévate ${pack.credits} por ${pack.credits - pack.regalo}`
                     : pack.id === 'pareja'
                       ? 'Comprar para dos'
+                      : pack.id.startsWith('solo-')
+                        ? 'Comprar este test'
                       : `Comprar ${pack.credits} ${pack.credits === 1 ? 'test' : 'tests'}`}
               </button>
             </div>

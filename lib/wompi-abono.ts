@@ -1,5 +1,5 @@
 import { supabaseAdmin } from './supabase-admin'
-import { getPack } from './pricing'
+import { getPack, testDeCompraSolo } from './pricing'
 import { findOrCreateUser } from './account'
 import { getProducto } from './productos'
 import { PASE } from './campana'
@@ -49,16 +49,19 @@ export async function abonarCompra(trx: TransaccionWompi): Promise<ResultadoAbon
 
   const destinatario = pedido.user_id || (await findOrCreateUser(correo!))
 
-  // Un recurso no entrega créditos: entrega acceso. Se abre un pase largo,
-  // porque es material de consulta y se vuelve a él muchas veces.
+  // Un recurso, o un test especializado comprado solo, no entrega créditos:
+  // entrega acceso. El recurso abre un pase largo, porque es material de
+  // consulta; el test queda abierto 24 horas, como si se hubiera empezado con créditos.
   const producto = getProducto(pedido.pack_id)
-  if (producto) {
+  const testSolo = testDeCompraSolo(pedido.pack_id)
+  if (producto || testSolo) {
     const hasta = new Date()
-    hasta.setMonth(hasta.getMonth() + producto.meses)
+    if (producto) hasta.setMonth(hasta.getMonth() + producto.meses)
+    else hasta.setHours(hasta.getHours() + 24)
 
     const { error: errorPase } = await supabaseAdmin
       .from('test_attempts')
-      .insert({ user_id: destinatario, test_id: producto.recurso, expires_at: hasta.toISOString() })
+      .insert({ user_id: destinatario, test_id: producto ? producto.recurso : testSolo, expires_at: hasta.toISOString() })
     if (errorPase) throw new Error(errorPase.message)
 
     // Queda en el libro de cuentas sin mover el saldo: es una compra, no un crédito.
@@ -67,7 +70,7 @@ export async function abonarCompra(trx: TransaccionWompi): Promise<ResultadoAbon
         user_id: destinatario,
         delta: 0,
         reason: 'purchase',
-        pack_id: producto.id,
+        pack_id: pedido.pack_id,
         amount: pedido.amount_cop,
         currency: 'COP',
         provider: 'wompi',

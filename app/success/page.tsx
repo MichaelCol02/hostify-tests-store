@@ -145,6 +145,8 @@ function SuccessContent() {
         <p className="mx-auto mt-4 max-w-md text-lg text-ink-500">
           {confirmed && esPase
             ? 'Aquí están tus códigos, uno por cada test. También quedan guardados en tu panel.'
+            : confirmed && added === 0
+            ? 'Tu compra quedó lista. Ya puedes entrar y empezar.'
             : confirmed
             ? `Sumamos ${added} ${added === 1 ? 'crédito' : 'créditos'} a tu cuenta. Tienes ${credits ?? '…'} disponibles.`
             : timedOut
