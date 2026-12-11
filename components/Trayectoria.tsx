@@ -42,28 +42,55 @@ export default function Trayectoria() {
   return (
     <section className="border-b border-black/[0.06] bg-white py-16 sm:py-20">
       <div className="container-x">
-        <div className="grid items-center gap-8 lg:grid-cols-[auto,1fr] lg:gap-14">
-          <div className="flex items-center gap-5 rounded-[2rem] bg-ink-900 px-7 py-6 text-white shadow-lift sm:px-9 sm:py-7">
-            <p className="font-display text-7xl font-bold leading-none tracking-tightest sm:text-8xl">
-              <span className="align-top text-5xl font-medium text-[#C9A45C] sm:text-6xl">+</span>10
-            </p>
-            <div>
-              <p className="text-3xl font-bold tracking-wide text-[#C9A45C] sm:text-4xl">AÑOS</p>
-              <p className="mt-1 max-w-[15rem] text-[15px] leading-snug text-white/75 sm:text-base">
-                trabajando con empresas y su personal
+        {/* Quién está detrás */}
+        <div className="overflow-hidden rounded-[2.5rem] bg-ink-900 text-white shadow-lift">
+          <div className="grid lg:grid-cols-[0.9fr,1.1fr]">
+            <div className="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[560px]">
+              <Image
+                src="/michael-colmenares.jpg"
+                alt="Michael Colmenares dando una conferencia con micrófono en mano"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover object-[50%_25%]"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-ink-900/40" />
+            </div>
+            <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
+              <p className="eyebrow">Quién está detrás</p>
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">Michael Colmenares</h2>
+              <p className="mt-3 text-lg text-white/70">Comunicador social · Life coach de Unilead · Miembro del John Maxwell Team</p>
+              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base">
+                Llevo más de 10 años dedicado al desarrollo de empresas y de su personal. Trabajo de cerca con directivos y
+                equipos en hospitalidad, en el área comercial y en desarrollo humano, con foco en las habilidades blandas que
+                más mueven resultados: comunicación, oratoria y liderazgo. Cada test de esta tienda nace de ese trabajo.
               </p>
+              <ul className="mt-7 flex flex-wrap gap-2">
+                {['Hospitalidad', 'Ventas y equipos comerciales', 'Desarrollo humano', 'Comunicación', 'Oratoria', 'Liderazgo'].map((t) => (
+                  <li key={t} className="rounded-full bg-white/[0.08] px-3.5 py-1.5 text-sm text-white/80 ring-1 ring-white/10">{t}</li>
+                ))}
+              </ul>
+              <div className="mt-9 flex items-center gap-5 border-t border-white/10 pt-8">
+                <p className="font-display text-7xl font-bold leading-none tracking-tightest sm:text-8xl">
+                  <span className="align-top text-5xl font-medium text-[#C9A45C] sm:text-6xl">+</span>10
+                </p>
+                <div>
+                  <p className="text-3xl font-bold tracking-wide text-[#C9A45C] sm:text-4xl">AÑOS</p>
+                  <p className="mt-1 max-w-[15rem] text-[15px] leading-snug text-white/75 sm:text-base">
+                    trabajando con empresas y su personal
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <p className="eyebrow">Nuestra trayectoria</p>
-            <h2 className="mt-3 text-3xl font-semibold leading-[1.1] sm:text-4xl">
-              Empresas que han confiado en nuestro trabajo.
-            </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-500 sm:text-base">
-              Hoteles, restaurantes, clínicas, colegios, firmas de abogados y aseguradoras: llevamos más de una década
-              ayudando a directivos y a sus equipos a crecer.
-            </p>
-          </div>
+        </div>
+
+        <div className="mt-16 text-center">
+          <p className="eyebrow">Nuestra trayectoria</p>
+          <h2 className="mt-3 text-3xl font-semibold leading-[1.1] sm:text-4xl">Empresas que han confiado en nuestro trabajo.</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-500 sm:text-base">
+            Hoteles, restaurantes, clínicas, colegios, firmas de abogados y aseguradoras: más de una década ayudando a
+            directivos y a sus equipos a crecer.
+          </p>
         </div>
 
         <ul className="mt-12 grid grid-cols-3 items-center gap-x-4 gap-y-8 sm:grid-cols-6 lg:grid-cols-11">
