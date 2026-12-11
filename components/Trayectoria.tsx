@@ -93,9 +93,9 @@ export default function Trayectoria() {
           </p>
         </div>
 
-        <ul className="mt-12 grid grid-cols-3 items-center gap-x-4 gap-y-8 sm:grid-cols-6 lg:grid-cols-11">
+        <ul className="mt-12 grid grid-cols-4 items-center gap-x-3 gap-y-5 sm:grid-cols-6 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-11">
           {CLIENTES.map((c) => (
-            <li key={c.n} className="flex h-16 items-center justify-center">
+            <li key={c.n} className="flex h-12 items-center justify-center sm:h-16">
               <Image
                 src={c.src}
                 alt={c.n}
@@ -103,7 +103,7 @@ export default function Trayectoria() {
                 width={c.w}
                 height={c.h}
                 className="max-h-full max-w-full object-contain mix-blend-multiply"
-                style={{ width: c.w, height: 'auto' }}
+                style={{ width: `${Math.round((c.w / 96) * 100)}%`, maxWidth: c.w, height: 'auto' }}
               />
             </li>
           ))}
