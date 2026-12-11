@@ -49,9 +49,9 @@ export const CATALOG: CatalogTest[] = [
     name: 'Tu nivel de oratoria: el arte de hablar en público',
     kicker: 'Test insignia',
     description:
-      'El test insignia de Michael Colmenares, con más de 10 años hablando en público: 40 afirmaciones y 16 situaciones reales de escenario miden tus ocho habilidades de orador, desde el miedo escénico hasta la persuasión. Recibes tu escenario interactivo, tu triángulo de Aristóteles, tu estilo de orador, un constructor para tu próxima charla y un plan de 21 días.',
-    duration: '20–25 min',
-    questions: 56,
+      'El test insignia de Michael Colmenares, con más de 10 años hablando en público: 40 afirmaciones y 16 situaciones reales de escenario miden tus ocho habilidades de orador, y preguntas abiertas descubren tu estilo único. Recibes tu escenario interactivo, tu ADN de comunicación, tus oradores espejo entre 16 grandes de la historia, un análisis con IA de tus respuestas, tus rutas de crecimiento y un plan de 21 días.',
+    duration: '25–35 min',
+    questions: 73,
     modules: ['Seguridad escénica', 'Presencia y voz', 'Claridad y estructura', 'Storytelling', 'Persuasión', 'Conexión con la audiencia', 'Credibilidad', 'Preparación y palabra'],
     icon: 'voice',
     measures: 'Tus ocho habilidades de orador, sobre la base clásica de la retórica (ethos, pathos y logos) y lo que enseñan los grandes libros de oratoria, storytelling y predicación.',

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0F1E">
 <link rel="icon" href="data:,">
 <title>Tu escenario: test insignia de oratoria · Hostify Tests</title>
-<meta name="description" content="Test insignia de oratoria y hablar en público: ocho dimensiones, triángulo de Aristóteles, cinco cánones de la retórica, escenario interactivo y plan de 21 días.">
+<meta name="description" content="Test insignia de oratoria y hablar en público: ocho dimensiones, tu ADN de comunicación, triángulo de Aristóteles, cinco cánones de la retórica, 16 grandes oradores, escenario interactivo, plan de 21 días y análisis opcional con IA.">
 <style>
 :root{--noche:#0B0F1E;--noche2:#121833;--noche3:#1c2550;--oro:#F2B84B;--oro2:#9a6a14;--oroclaro:#f8d58a;--orosuave:#fbf1dc;
  --crema:#F7F1E1;--papel:#fff;--fondo:#f6f1e6;--tinta:#15182a;--suave:#585c6e;--tenue:#8b8e9b;--linea:#e6ddcb;--linea2:#efe9dc;
@@ -393,6 +393,143 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .firma span{font-size:.86rem;line-height:1.45;display:block}
 .pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:1.6rem}
 
+/* ---------- preguntas abiertas (test) ---------- */
+.ab-ayuda{color:var(--suave);font-size:.95rem;margin:-.7rem 0 .9rem}
+.ab textarea{min-height:150px;line-height:1.55}
+.ab-pie{display:flex;justify-content:space-between;gap:.6rem;font-size:.78rem;color:var(--tenue);margin-top:.45rem}
+.ab-pie .ok{color:var(--verde);font-weight:600}
+.ab-salir{margin-top:1rem;text-align:right}
+.lnk{background:none;border:0;color:var(--oro2);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:.86rem;padding:.2rem}
+
+/* ---------- ADN de comunicación ---------- */
+.adn-lead{font-family:var(--serif);font-size:1.2rem;line-height:1.5;color:var(--noche);margin:.5rem 0 1.1rem}
+.adn-lead b{color:var(--oro2);font-weight:600}
+.adn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.adn{border:1px solid var(--linea);border-radius:18px;padding:1rem 1.1rem;background:#fdfbf6}
+.adn:last-child:nth-child(odd){grid-column:1/-1}
+.adn small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro2);font-weight:700}
+.adn h3{font-size:1.25rem;color:var(--noche);line-height:1.2;margin:.1rem 0 .35rem}
+.adn p{font-size:.92rem;margin-bottom:.4rem}
+.adn .rz,.adn .pr{font-size:.86rem;border-radius:12px;padding:.5rem .7rem;margin-top:.35rem;line-height:1.45}
+.adn .rz{background:#fbefeb}.adn .rz b{color:var(--rojo)}
+.adn .pr{background:#eaf5ef}.adn .pr b{color:var(--verde)}
+.tono{margin-top:1.2rem;border-radius:24px;padding:1.9rem 1.7rem 1.6rem;color:#e3dfd3;position:relative;overflow:hidden;background:linear-gradient(160deg,#070a15,#121833 60%,#1c2550)}
+.tono::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:var(--tc);opacity:.2;filter:blur(46px)}
+.tono>*{position:relative}
+.tono .k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tc);font-weight:700}
+.tono h3{font-size:clamp(1.65rem,4.8vw,2.35rem);color:#fff;line-height:1.12;margin:.35rem 0 .9rem;letter-spacing:-.01em}
+.tono h3 em{font-style:italic;color:var(--oro);font-weight:500}
+.tono p{font-size:1rem;line-height:1.7;color:#ddd8ca}
+.tono .sub{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);font-weight:700;margin:1.1rem 0 .1rem}
+.herr{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.6rem;margin:.6rem 0 1rem}
+.herr div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:.85rem .95rem;font-size:.88rem;line-height:1.5;color:#e3dfd3}
+.herr b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--oro);margin-bottom:.15rem;font-weight:600}
+.tono .cierre{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--oroclaro);border-top:1px solid rgba(242,184,75,.25);padding-top:.9rem;margin:.4rem 0 0}
+.maestros{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.maestros span{display:inline-flex;align-items:center;gap:.45rem;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:.22rem .8rem .22rem .25rem;font-size:.82rem;color:#efe9da}
+.tono2{font-size:.92rem;margin-top:.9rem}
+
+/* ---------- galería de oradores ---------- */
+.ava{flex:none;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#28326a,#0B0F1E 72%);box-shadow:inset 0 0 0 2px var(--tc),0 0 0 4px rgba(242,184,75,.08);color:var(--tc);font-family:var(--serif);font-weight:700;font-size:1.12rem;letter-spacing:.03em;line-height:1}
+.ava.mini{width:28px;height:28px;font-size:.56rem;letter-spacing:0;box-shadow:inset 0 0 0 1.5px var(--tc)}
+.espejos-cab{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;margin:1.1rem 0 .55rem}
+.espejos-cab b{font-family:var(--serif);font-size:1.25rem;color:var(--noche)}
+.espejos-cab span{font-size:.78rem;color:var(--tenue)}
+.espejos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.esp{border-radius:20px;padding:1.15rem 1.1rem 1rem;background:radial-gradient(ellipse at 100% 0%,rgba(242,184,75,.16),rgba(242,184,75,0) 55%),linear-gradient(165deg,#0B0F1E,#1a2148);color:#ddd8ca;position:relative;overflow:hidden}
+.esp-top{display:flex;gap:.75rem;align-items:center;margin-bottom:.55rem}
+.esp h3{font-size:1.1rem;color:#fff;line-height:1.2}
+.esp .est{font-size:.8rem;color:var(--tc);line-height:1.35;margin-top:.15rem}
+.esp .num{position:absolute;top:.75rem;right:.95rem;font-family:var(--serif);font-size:.72rem;color:var(--oro);letter-spacing:.14em}
+.esp p{font-size:.87rem;line-height:1.5;margin:.5rem 0 0}
+.esp p b{display:block;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--oro);margin-bottom:.1rem}
+.ora-filtros{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.4rem 0 .7rem}
+.ora-filtros button{border:1.5px solid var(--linea);background:#fff;border-radius:99px;padding:.42rem .85rem;font-size:.82rem;font-weight:600;color:#4a4e5e;display:inline-flex;align-items:center;gap:.4rem}
+.ora-filtros button i{width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.ora-filtros button.on{background:var(--noche);color:var(--oro);border-color:var(--noche)}
+.ora-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.ora{border:1px solid var(--linea);border-radius:18px;padding:1rem 1.05rem;background:#fff;display:flex;flex-direction:column;gap:.45rem}
+.ora[hidden]{display:none}
+.ora.espejo{border-color:var(--oro);background:#fffaf0;box-shadow:inset 0 0 0 1px var(--oro)}
+.ora-top{display:flex;gap:.75rem;align-items:center}
+.ora h3{font-size:1.08rem;color:var(--noche);line-height:1.2}
+.ora .est{font-size:.82rem;color:var(--oro2);font-weight:600;line-height:1.35;margin-top:.1rem}
+.ora p{font-size:.9rem;margin:0;line-height:1.5}
+.ora .apr{font-size:.86rem;background:var(--orosuave);border-radius:12px;padding:.5rem .7rem}
+.ora .apr b{color:var(--noche)}
+.ora-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.15rem}
+.ora-tags span{font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:.12rem .55rem;background:#f1ece0;color:#5c5f6e}
+.ora-tags span.t{background:var(--noche);color:var(--tc)}
+.ora-lista{columns:2;column-gap:1.4rem;font-size:.86rem;margin-top:.9rem}
+.ora-lista div{break-inside:avoid;margin-bottom:.3rem}
+.ora-lista b{color:var(--noche)}
+
+/* ---------- análisis con IA ---------- */
+.ia-cta{border-radius:22px;padding:1.5rem 1.4rem;background:radial-gradient(ellipse at 100% 0%,rgba(242,184,75,.22),rgba(242,184,75,0) 55%),linear-gradient(165deg,#0B0F1E,#18204a);color:#ddd8ca;margin-top:1rem}
+.ia-cta h3{color:#fff;font-size:1.3rem;margin-bottom:.35rem}
+.ia-cta p{font-size:.95rem}
+.ia-cta ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem;margin:.7rem 0 1.1rem;font-size:.9rem}
+.ia-cta li::before{content:"✦";color:var(--oro);margin-right:.45rem}
+.ia-nota{font-size:.82rem;color:#b9b6c4;margin:.85rem 0 0;display:flex;gap:.55rem;align-items:flex-start;line-height:1.5}
+.ia-nota svg{flex:none;width:16px;height:16px;margin-top:.15rem}
+.ia-nota small{display:block;color:#8f8e9c;font-size:.78rem}
+.ia-error{margin-top:1rem;border-radius:16px;padding:.9rem 1rem;background:#fbefeb;border:1px solid #b04a3533;color:#5a2a1e;font-size:.92rem}
+.ia-error small{display:block;color:#8a5a4e;font-size:.78rem;margin-top:.2rem}
+.ia-carga{text-align:center;padding:1.5rem 1rem 1.3rem;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(242,184,75,.16),rgba(242,184,75,0) 60%),linear-gradient(170deg,#070a15,#141b3c);color:#ddd8ca;margin-top:1rem}
+.ia-carga svg{width:min(340px,100%);height:auto;display:block;margin:0 auto .7rem}
+.ia-haz{animation:iahaz 2.6s ease-in-out infinite}
+@keyframes iahaz{0%,100%{opacity:.16}50%{opacity:1}}
+.ia-carga p{font-family:var(--serif);font-size:1.18rem;color:#fff;margin:.2rem 0 .35rem;min-height:1.6em;transition:opacity .35s}
+.ia-carga small{color:#9a99a8;font-size:.8rem}
+.ia-firma{border-radius:24px;padding:1.8rem 1.5rem 1.6rem;background:radial-gradient(ellipse at 50% -20%,rgba(242,184,75,.3),rgba(242,184,75,0) 60%),linear-gradient(170deg,#070a15,#141b3c);color:#ddd8ca;text-align:center;margin-top:.8rem}
+.ia-firma small{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#a9a8b6;font-weight:700}
+.ia-firma h3{font-size:clamp(1.9rem,6.4vw,2.9rem);color:var(--oro);line-height:1.08;margin:.45rem 0 .8rem;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.ia-firma p{max-width:640px;margin:0 auto;font-size:1.02rem;color:#e3dfd3}
+.rc p{font-size:.95rem;margin:.45rem 0 0;line-height:1.55}
+.ad{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6rem;align-items:stretch;margin:.4rem 0 .6rem}
+.ad>div{border-radius:16px;padding:.95rem 1.05rem}
+.ad small{display:block;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+.ad-a{background:#f1ece0;color:#5c5f6e}
+.ad-a p{font-family:var(--serif);font-style:italic;font-size:1rem;margin:0;line-height:1.45}
+.ad-f{display:flex;align-items:center;justify-content:center;color:var(--oro2);font-size:1.5rem;padding:0 .1rem!important}
+.ad-d{background:var(--noche);color:#fff}
+.ad-d small{color:var(--oro)}
+.ad-d p{font-family:var(--serif);font-size:1.14rem;margin:0;line-height:1.45}
+.lect-ia{border-left:3px solid var(--oro);padding:.25rem 0 .25rem .95rem;margin:.75rem 0}
+.lect-ia small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro2);font-weight:700}
+.lect-ia p{margin:.15rem 0 0;font-size:.95rem}
+.ia-pie{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.3rem;padding-top:.9rem;border-top:1px solid var(--linea);font-size:.8rem;color:var(--tenue)}
+.rutas{margin:1rem 0 .4rem}
+.ruta{display:grid;grid-template-columns:100px minmax(0,1fr);gap:1rem;position:relative;padding-bottom:1rem}
+.ruta::before{content:"";position:absolute;left:49px;top:46px;bottom:0;width:2px;background:linear-gradient(var(--oro),rgba(242,184,75,.12))}
+.ruta:last-child::before{display:none}
+.ruta-h{align-self:start;width:100px;height:46px;border-radius:99px;background:var(--noche);color:var(--oro);font-family:var(--serif);font-weight:600;font-size:1rem;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;box-shadow:0 0 0 4px var(--orosuave)}
+.ruta-c{border:1px solid var(--linea);border-radius:18px;padding:1rem 1.15rem;background:#fdfbf6}
+.ruta-c h3{font-size:1.18rem;color:var(--noche);margin-bottom:.25rem;line-height:1.25}
+.ruta-p{font-size:.92rem;color:var(--suave);margin-bottom:.45rem}
+.ruta-c ol{padding-left:1.25rem;font-size:.93rem}
+.ruta-c li{margin-bottom:.3rem}
+.ruta-c li::marker{color:var(--oro2);font-weight:700}
+.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.proc-i{border:1px solid var(--linea);border-radius:16px;padding:.9rem 1rem;background:#fff;font-size:.9rem}
+.proc-i small{display:block;font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.2rem}
+.proc-i p{margin:0}
+.proc-i .proc-p{background:#eaf5ef;border-radius:10px;padding:.45rem .65rem;margin:.45rem 0 0;font-size:.86rem}
+.proc-p b{color:var(--verde)}
+.ejercicio h4{font-size:1.05rem;color:var(--noche);margin:.1rem 0 .3rem}
+.ejercicio ol{padding-left:1.2rem;margin-top:.3rem}
+.ia-cierre{margin-top:1.3rem;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.6;color:var(--noche);text-align:center;padding:1.2rem 1rem;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+@media(max-width:760px){
+ .adn-grid,.espejos,.ora-grid,.proc,.ia-cta ul{grid-template-columns:1fr}
+ .ad{grid-template-columns:1fr}
+ .ad-f{transform:rotate(90deg);padding:.1rem 0!important}
+ .ruta{grid-template-columns:1fr;gap:.45rem}
+ .ruta::before{display:none}
+ .ruta-h{width:auto;height:auto;padding:.4rem 1rem;justify-self:start}
+ .ora-lista{columns:1}
+ .tono{padding:1.4rem 1.1rem 1.2rem;border-radius:20px}
+}
+
 @media(min-width:900px){.lado{margin:0 0 1rem;border-radius:16px;border:1px solid var(--linea);top:.6rem}}
 @media(max-width:760px){
  .hero-in{grid-template-columns:1fr;padding:1.9rem 1.15rem 1.5rem}
@@ -468,6 +605,20 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
  #l-sim .eyebrow{color:var(--oro2)}
  .dm-cab,.dm-meta{break-after:avoid}
  .pie{margin-top:6mm}
+ /* secciones nuevas: ADN, oradores e IA */
+ .adn-grid{grid-template-columns:1fr 1fr}
+ .espejos{grid-template-columns:repeat(3,1fr)}
+ .proc{grid-template-columns:repeat(3,1fr)}
+ .ad{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .ad-f{transform:none}
+ .ruta{grid-template-columns:100px minmax(0,1fr)}
+ .ora-lista{columns:2}
+ .adn,.esp,.herr div,.ruta,.proc-i,.ad,.lect-ia,.ia-firma,.ia-cierre,.maestros{break-inside:avoid}
+ .tono,.ia-firma,.esp,.ruta-h{box-shadow:none!important}
+ .tono::before{display:none}
+ .tono{break-inside:avoid;padding:6mm 6mm 5mm}
+ .ia-cierre{margin-top:4mm;padding:3mm 0}
+ .ava{box-shadow:none!important;border:2px solid var(--tc)}
 }
 </style>
 </head>
@@ -479,12 +630,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <div class="marca"><i></i>Hostify Tests · Comunicación e influencia</div>
       <div class="sello">Test insignia</div>
       <h1>Tu escenario<em>el test insignia de oratoria</em></h1>
-      <p>Descubre cómo hablas en público de verdad: tu seguridad, tu voz, tus historias, tu poder para persuadir y conectar. Recibes un escenario interactivo encendido con tus resultados, tu arquetipo de orador, el triángulo de Aristóteles, los cinco cánones de la retórica y un plan de 21 días.</p>
+      <p>Descubre cómo hablas en público de verdad: tu seguridad, tu voz, tus historias, tu poder para persuadir y conectar, y el ADN de tu estilo. Recibes un escenario interactivo encendido con tus resultados, tu arquetipo de orador, el triángulo de Aristóteles, los cinco cánones de la retórica, 16 grandes oradores para aprender desde tu propio estilo, un plan de 21 días y, si quieres, un análisis profundo con IA de tus respuestas abiertas.</p>
       <div class="chips">
-        <span><b>56</b> preguntas</span>
-        <span><b>25–30</b> min</span>
+        <span><b>73</b> preguntas</span>
+        <span><b>25–35</b> min</span>
         <span><b>8</b> dimensiones</span>
         <span><b>Informe</b> + PDF</span>
+        <span><b>IA</b> opcional</span>
       </div>
     </div>
     <div class="hero-esc" id="hero-esc" aria-hidden="true"></div>
@@ -510,7 +662,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <ol>
         <li><span>40</span><div><b>Afirmaciones sobre tu forma de hablar.</b> Respondes con qué frecuencia te pasa cada cosa. Piensa en tus últimas charlas, no en lo ideal.</div></li>
         <li><span>16</span><div><b>Situaciones reales de escenario.</b> Se apaga el proyector, te contradicen, te quedas en blanco… Eliges lo que de verdad harías.</div></li>
-        <li><span>✦</span><div><b>Tu escenario se enciende.</b> Cada reflector se ilumina según tu puntaje y el público llena la sala según tu índice. Todo es interactivo.</div></li>
+        <li><span>9</span><div><b>Tu ADN de comunicación.</b> Cómo preparas tus charlas, cómo se mueve tu cuerpo, cómo suena tu voz y cuál es tu tono natural. No suman ni restan: describen tu estilo.</div></li>
+        <li><span>8</span><div><b>Tu voz, en tus palabras.</b> Preguntas abiertas y opcionales: tu mejor momento, tu tropiezo, tu estilo, tu meta. Son la base del análisis profundo con IA, si decides pedirlo.</div></li>
+        <li><span>✦</span><div><b>Tu escenario se enciende.</b> Cada reflector se ilumina según tu puntaje y el público llena la sala según tu índice. Además descubres tu ADN de comunicación y los 3 oradores, entre 16 que cambiaron el mundo con su estilo, que más se parecen a ti.</div></li>
       </ol>
     </div>
   </div>
@@ -543,7 +697,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     </div>
     <p class="aviso-campo" id="aviso"></p>
     <div class="btns"><button class="btn oro" type="button" onclick="empezar()">Encender mi escenario →</button></div>
-    <p class="suave priv">Tus respuestas se guardan solo en este dispositivo, para que puedas pausar y retomar. No se envían a ningún servidor.</p>
+    <p class="suave priv">Tus respuestas se guardan solo en este dispositivo, para que puedas pausar y retomar. Tus respuestas cerradas se quedan aquí. Solo si al final eliges el análisis con IA se envían tus respuestas abiertas, junto con tus puntajes, para generar esa lectura; no se guardan en ningún servidor.</p>
   </div>
 </div>
 
@@ -997,10 +1151,222 @@ var EJ_DIA={
  prep:'Toma tu próxima charla y córtale el 20 % de las palabras. Ensáyala dos veces con cronómetro y anota la diferencia de tiempo.'
 };
 
+/* ---------- ADN de comunicación: 9 preguntas que CLASIFICAN (no suman al índice).
+   Se guardan en R como p0…p8 con el índice de la opción elegida. ---------- */
+var ADN_RASGOS=['preparacion','delivery','voz','tono','imitacion'];
+var ADN_Q=[
+ {k:'preparacion',t:'Te confirman una charla importante dentro de dos semanas. ¿Qué haces primero?',o:[
+  {v:'escritor',t:'Abro un documento y empiezo a escribirla completa, frase por frase.'},
+  {v:'bosquejador',t:'Hago un esquema: idea central, puntos e historias. El resto lo diré con mis palabras.'},
+  {v:'memorizador',t:'Escribo el texto y lo voy aprendiendo de memoria hasta sabérmelo casi entero.'},
+  {v:'improvisador',t:'Le doy vueltas al tema en la cabeza unos días y lo armo casi todo en el momento.'}]},
+ {k:'preparacion',t:'El día de la charla, ¿qué te llevas al escenario?',o:[
+  {v:'escritor',t:'El texto completo, por si acaso, y a veces lo voy leyendo.'},
+  {v:'bosquejador',t:'Una tarjeta o una nota con palabras clave.'},
+  {v:'memorizador',t:'Nada: me la sé de memoria, casi palabra por palabra.'},
+  {v:'improvisador',t:'Nada, o solo las diapositivas: confío en lo que salga en el momento.'}]},
+ {k:'delivery',t:'Si te vieras en video, sin sonido, hablando frente a un público, ¿qué verías?',o:[
+  {v:'contenido',t:'A alguien bastante quieto: pocas expresiones, manos quietas o pegadas al cuerpo.'},
+  {v:'equilibrado',t:'Gestos que acompañan lo que digo, más amplios cuando la idea lo pide.'},
+  {v:'exagerado',t:'Mucho movimiento: gestos grandes, caminar constante y expresiones marcadas todo el tiempo.'}]},
+ {k:'delivery',t:'Después de hablar, lo que más te suelen decir es que…',o:[
+  {v:'contenido',t:'Fuiste muy claro, pero te vieron tenso, rígido o demasiado serio.'},
+  {v:'equilibrado',t:'Se te vio natural, como si estuvieras conversando con ellos.'},
+  {v:'exagerado',t:'Tienes muchísima energía, aunque a veces sientes que fue demasiado para el lugar.'}]},
+ {k:'voz',t:'Si escucharas solo el audio de tu última charla, ¿cómo sonaría tu voz?',o:[
+  {v:'plana',t:'Pareja: mismo volumen y mismo ritmo de principio a fin.'},
+  {v:'variable',t:'Con subidas y bajadas: rápida en unas partes, lenta y con silencios en otras.'},
+  {v:'intensa',t:'Fuerte y rápida casi todo el tiempo, con pocos silencios.'}]},
+ {k:'voz',t:'Cuando llegas a la idea más importante de tu charla, tu voz…',o:[
+  {v:'plana',t:'Sigue igual: confío en que el contenido hable por sí solo.'},
+  {v:'variable',t:'Se hace más lenta, baja un poco y dejo un silencio antes o después.'},
+  {v:'intensa',t:'Sube de volumen y de velocidad para que se sienta la fuerza.'}]},
+ {k:'tono',t:'Sin forzarte, ¿qué sale de ti con más naturalidad frente a un público?',o:[
+  {v:'serio',t:'Profundidad: reflexiones con peso, silencios y frases que dejan pensando.'},
+  {v:'humor',t:'Humor: la gente se ríe conmigo y eso le abre la puerta al mensaje.'},
+  {v:'inspirador',t:'Pasión: subo la energía y la gente sale con ganas de actuar.'},
+  {v:'didactico',t:'Explicación: ordeno, ejemplifico y hago que el tema se entienda.'},
+  {v:'conversacional',t:'Cercanía: hablo como en la sala de mi casa, pregunto y escucho.'}]},
+ {k:'tono',t:'Cuando alguien te recuerda tiempo después de escucharte, casi siempre es por…',o:[
+  {v:'serio',t:'Una idea o una frase que lo dejó pensando por días.'},
+  {v:'humor',t:'Lo mucho que se rió y lo bien que la pasó.'},
+  {v:'inspirador',t:'La energía que le contagiaste y lo que decidió hacer después.'},
+  {v:'didactico',t:'Algo que por fin entendió y pudo aplicar.'},
+  {v:'conversacional',t:'Que se sintió escuchado, como si le hablaras solo a esa persona.'}]},
+ {k:'imitacion',t:'¿Alguna vez intentaste hablar con un estilo que no era el tuyo (ser gracioso a la fuerza, gritar más, imitar a un orador que admiras)?',o:[
+  {v:'propio',t:'No, siempre he hablado a mi manera.'},
+  {v:'integrado',t:'Sí, y me sirvió: descubrí algo nuevo que ahora es mío.'},
+  {v:'fallido',t:'Sí, y no funcionó: me sentí falso o el público no conectó.'},
+  {v:'atrapado',t:'Sí, y todavía lo hago: siento que mi estilo natural no alcanza.'}]}
+];
+var ADN_TXT={
+ preparacion:{t:'Cómo preparas',vals:{
+  escritor:{n:'Escritor',f:'preparas escribiendo tu charla completa',d:'Necesitas ver tu charla escrita de principio a fin para sentir que existe. Escribir te da precisión, buenas frases y control del tiempo.',r:'Que el texto te ate: leer, sonar a documento o perder la mirada del público cada vez que vuelves al papel.',p:'Escribe todo, pero sube solo con una tarjeta de palabras clave. Ensaya tres veces mirando la tarjeta, no el texto: las frases buenas se quedan solas.'},
+  bosquejador:{n:'Bosquejador',f:'preparas con un bosquejo y hablas con tus palabras',d:'Piensas en estructura: idea central, puntos e historias, y el resto lo dices en el momento. Es el método de muchos grandes predicadores y conferencistas.',r:'Que el esquema quede flojo en las transiciones y en el cierre, que es justo donde más se improvisa de más y la charla se alarga.',p:'Escribe palabra por palabra solo tres frases: la primera, la central y la última. Todo lo demás, en bosquejo. Ensaya en voz alta los puentes entre un punto y otro.'},
+  memorizador:{n:'Memorizador',f:'preparas aprendiéndote la charla de memoria',d:'Te aprendes el texto para sentir seguridad. Eso te da dominio del contenido y del tiempo.',r:'Sonar recitado y quedarte en blanco: si se cae una palabra, se cae la cadena completa.',p:'Memoriza ideas, no palabras: arma una secuencia de imágenes (una por bloque) y cuéntala tres veces con palabras distintas. Solo la apertura y el cierre van de memoria.'},
+  improvisador:{n:'Improvisador',f:'confías en el momento más que en la preparación',d:'Confías en tu fluidez y en la energía del instante. Puedes ser fresco, espontáneo y muy cercano.',r:'Que la charla dependa del día: dar vueltas, alargarte y quedarte sin un cierre claro.',p:'Antes de cada charla, escribe en una tarjeta tu idea central, tres puntos y tu última frase. Diez minutos de estructura multiplican tu espontaneidad.'}}},
+ delivery:{t:'Cómo te mueves',vals:{
+  contenido:{n:'Entrega contenida',f:'en la tarima eres sobrio y quieto',d:'Sobre el escenario eres sobrio: poco gesto, poco desplazamiento, rostro sereno. Transmites control.',r:'Que la sobriedad se lea como rigidez o distancia, y que el público no vea en tu cuerpo lo que sientes por tu tema.',p:'No necesitas moverte más: necesitas moverte a propósito. Elige tres momentos de la charla para un gesto amplio y uno para dar dos pasos hacia el público.'},
+  equilibrado:{n:'Entrega equilibrada',f:'tu cuerpo acompaña con naturalidad',d:'Tu cuerpo acompaña lo que dices: gestos naturales que crecen cuando la idea lo pide.',r:'Quedarte en lo correcto y no arriesgar un momento de quietud total o de máxima intensidad cuando la charla lo necesita.',p:'Diseña un contraste: un minuto de quietud absoluta antes de tu idea central y un momento de máxima energía cerca del cierre.'},
+  exagerado:{n:'Entrega desbordada',f:'en la tarima te desbordas de energía',d:'Tienes energía de sobra: gestos grandes, desplazamiento y expresiones marcadas. El público no se aburre contigo.',r:'Que todo pese lo mismo: si todo es intenso, nada destaca, y en salas pequeñas o temas delicados puede sentirse actuado.',p:'Practica la quietud: di tu idea más importante sin moverte, con las manos en reposo y la voz más baja. La contención es lo que hará brillar tu energía.'}}},
+ voz:{t:'Cómo suenas',vals:{
+  plana:{n:'Voz pareja',f:'tu voz es pareja',d:'Tu voz es tranquila y constante: mismo volumen, mismo ritmo. Transmite calma.',r:'La monotonía adormece: aunque el contenido sea excelente, la atención del público se cae a los pocos minutos.',p:'Marca tu guion con tres señales: ↓ (más lento y grave), ↑ (más energía) y ‖ (silencio de tres segundos). Lee un párrafo al día respetándolas y grábate.'},
+  variable:{n:'Voz con matices',f:'tu voz tiene matices y silencios',d:'Cambias velocidad, volumen y tono, y usas el silencio. Tu voz ya subraya lo importante.',r:'Que los cambios se vuelvan un patrón predecible, como subir siempre al final de cada frase.',p:'Escucha una grabación tuya y busca tu melodía repetida. Cambia dónde pones el énfasis y prueba bajar la voz, en lugar de subirla, en el clímax.'},
+  intensa:{n:'Voz intensa sin pausas',f:'tu voz es intensa y con pocas pausas',d:'Hablas con fuerza y velocidad: tu voz transmite urgencia y pasión.',r:'Sin silencios, el público no alcanza a procesar y se cansa; la intensidad constante termina sonando a ruido.',p:'Regla del punto final: en cada punto, respira completo antes de seguir. En tu idea central, baja el volumen a la mitad. Verás cómo la sala se inclina hacia ti.'}}},
+ tono:{t:'Desde dónde hablas',vals:{
+  serio:{n:'Serio-reflexivo',f:'tu tono natural es serio y reflexivo',d:'Hablas desde la profundidad: ideas con peso, silencios y frases que dejan pensando.',r:'Que la seriedad se vuelva distancia si nunca muestras algo humano de ti.',p:'Incluye en cada charla un momento personal: un recuerdo, una duda, algo que te costó. La calidez no le quita nada a tu seriedad.'},
+  humor:{n:'Con humor',f:'tu tono natural es el humor',d:'La risa es tu forma natural de abrir puertas: el público se relaja contigo y escucha mejor.',r:'Que el humor tape el mensaje, o sentir que tienes que hacer reír todo el tiempo.',p:'Después de tu mejor risa, sostén un momento serio. Ahí es donde entra el mensaje.'},
+  inspirador:{n:'Inspirador-apasionado',f:'tu tono natural es inspirador y apasionado',d:'Hablas con fuego: tu energía y tu convicción mueven a la gente a actuar.',r:'Que la emoción se evapore si no viene con un paso concreto, o que la intensidad constante canse.',p:'Cierra siempre con una acción pequeña y con fecha, y deja al menos un momento sereno para que el fuego tenga contraste.'},
+  didactico:{n:'Didáctico',f:'tu tono natural es didáctico',d:'Tu fuerza es hacer que se entienda: ordenas, explicas y ejemplificas.',r:'Sonar a clase cuando el momento pide emoción.',p:'Por cada concepto, una escena humana; por cada charla, al menos una historia que se pueda ver.'},
+  conversacional:{n:'Conversacional',f:'tu tono natural es conversacional',d:'Hablas como en la sala de tu casa: preguntas, escuchas y cada persona se siente vista.',r:'Perder el hilo por seguir la conversación, o diluir el mensaje para agradar.',p:'Ten tu idea central escrita y vuelve a ella después de cada intercambio con el público.'}}},
+ imitacion:{t:'Tu relación con tu estilo',vals:{
+  propio:{n:'Fiel a tu estilo',f:'siempre has hablado a tu manera',d:'Siempre has hablado a tu manera. Eso te da coherencia: lo que el público ve es lo que eres.',r:'Quedarte en tu zona cómoda y no explorar recursos que podrías hacer tuyos.',p:'Toma prestado un recurso técnico, no un personaje, de un orador que admires: su forma de pausar, de abrir o de cerrar. Pruébalo con tu propia voz.'},
+  integrado:{n:'Imitación que se volvió tuya',f:'aprendes de otros sin perderte',d:'Probaste algo nuevo y lo integraste. Es el camino sano: aprender de otros sin dejar de ser tú.',r:'Que con los años se acumulen recursos prestados y se diluya tu firma.',p:'Haz una lista de tus recursos y marca cuáles nacieron de ti y cuáles tomaste. Quédate con los que se sienten naturales en tu boca.'},
+  fallido:{n:'Imitación que no funcionó',f:'ya probaste un estilo ajeno y no funcionó',d:'Intentaste un estilo que no era el tuyo y no conectó. No fue un fracaso: fue información valiosa sobre quién eres.',r:'Concluir que tu estilo natural no sirve, cuando lo que necesitaba era afinarse, no reemplazarse.',p:'Escribe qué intentaste y qué sentiste. Luego escribe qué haces bien cuando hablas sin esfuerzo. Ese segundo párrafo es tu punto de partida.'},
+  atrapado:{n:'Estilo prestado',f:'todavía hablas con un estilo que no sientes tuyo',d:'Todavía hablas, al menos en parte, con un estilo que no sientes tuyo, porque crees que el tuyo no alcanza.',r:'El público percibe la distancia aunque no sepa nombrarla, y tú te desgastas el doble en cada charla.',p:'En tu próxima charla, deja un bloque de cinco minutos en tu tono natural, sin adornos. Observa la reacción y pide retroalimentación sobre ese momento.'}}}
+};
+var TONO_C={serio:'#9DB4FF',humor:'#FF8A5B',inspirador:'#F2B84B',didactico:'#7FC8F8',conversacional:'#5ED3A5'};
+var TONO_IDS=['serio','humor','inspirador','didactico','conversacional'];
+/* bloques de identidad por tono: el de los serios va primero y es el más largo a propósito */
+var TONOS={
+ serio:{k:'Para quienes hablan con seriedad',h:'Tu seriedad es un poder, <em>no un defecto</em>',
+  p:['Quizás has sentido la presión de hacer reír. Has visto oradores que llenan la sala de carcajadas y te has preguntado si a ti te falta algo. No te falta nada: tienes otra cosa. Tu tono serio le dice al público que lo que vas a decir importa, y que tú lo pensaste a fondo antes de subir.',
+   'Cuando un orador serio fuerza el humor, el público lo nota en segundos: el chiste llega tarde, la risa no sale y, lo más grave, se rompe la credibilidad que tu seriedad había construido. Tu estilo es justamente lo que te hace único. Cambiarlo para encajar es cambiar tu mayor activo por una imitación.',
+   'Los grandes oradores serios no sostienen la sala con chistes. La sostienen con cinco herramientas:'],
+  herr:[['La pausa','Un silencio antes de tu idea central pesa más que cualquier remate. Deja que la frase aterrice antes de seguir.'],
+   ['El peso','Pocas palabras, bien elegidas y dichas despacio. Lo que se dice lento suena a verdad.'],
+   ['La convicción','Habla solo de lo que de verdad crees. La seriedad con convicción no aburre: atrapa.'],
+   ['Las imágenes','Un lugar, un objeto, un rostro. Una imagen concreta hace sentir lo que un concepto solo explica.'],
+   ['Las preguntas','Una pregunta bien puesta, seguida de silencio, involucra a la sala más que cualquier broma.']],
+  p2:'La calidez no es lo mismo que el humor. Puedes sonreír, contar algo humano de ti y mirar a la gente con afecto sin dejar de ser quien eres. Y si alguna vez la sala se ríe contigo, que sea porque algo verdadero resultó gracioso, no porque lo forzaste.',
+  cierre:'El público no necesita que seas otro. Necesita que seas tú, con oficio.',
+  m:['mandela','obama','keller','sagan','churchill','spurgeon']},
+ humor:{k:'Para quienes hablan con humor',h:'Tu humor es una puerta, <em>no un adorno</em>',
+  p:['Haces reír con naturalidad, y eso es un don: la risa baja las defensas y deja al público listo para escuchar. Tu reto no es tener más chistes, sino que cada risa lleve a algún lugar.',
+   'El humor que funciona nace de observar tu propia vida; el que se nota prestado se apaga rápido. Y el mejor humor sabe cuándo callar: después de una carcajada, un momento serio pega el doble.'],
+  herr:[['El contraste','Reír y luego conmover. La risa abre; la pausa seria entrega el mensaje.'],['La observación','Tu humor sale de tu vida, tu familia, tus errores, no de chistes ajenos.'],['El momento serio','Al menos una vez por charla, sostén un silencio sin remate. Que vean tu fondo.']],
+  p2:'Nadie te pide que dejes de ser gracioso para ser profundo. Los grandes humoristas del escenario son, casi siempre, personas muy serias con su mensaje.',
+  cierre:'Que se rían contigo, y que se lleven algo más que la risa.',
+  m:['gebel','robinson','brene']},
+ inspirador:{k:'Para quienes hablan con pasión',h:'Tu pasión enciende; <em>tu reto es dirigir el fuego</em>',
+  p:['Tienes la capacidad de poner a la gente de pie. Tu energía y tu convicción contagian, y eso no se enseña en ningún curso.',
+   'El riesgo del fuego es que todo arda igual. Los grandes inspiradores construyen la intensidad: empiezan serenos, suben poco a poco y guardan su punto más alto para el final, cuando el público ya está listo para moverse.'],
+  herr:[['El crescendo','Empieza sereno y termina en lo alto. La intensidad necesita un camino.'],['La historia de origen','Tu propia historia, contada con verdad, es el combustible que nadie puede copiar.'],['El paso concreto','Cierra con una acción pequeña y con fecha. La inspiración sin acción se evapora.']],
+  p2:'No apagues tu energía para parecer más serio. Solo dale dirección: el mismo fuego, apuntado a un solo lugar.',
+  cierre:'Encender es tu don. Dirigir el fuego es tu oficio.',
+  m:['mlk','lesbrown','robbins']},
+ didactico:{k:'Para quienes hablan para explicar',h:'Tu claridad es una forma <em>de generosidad</em>',
+  p:['Haces que lo difícil se entienda, y eso es un regalo para cualquier público: le ahorras trabajo y le devuelves tiempo.',
+   'Tu reto no es volverte más emotivo a la fuerza, sino dejar que la emoción entre por la puerta que mejor conoces: el ejemplo concreto, la imagen precisa, el momento en que alguien por fin entiende.'],
+  herr:[['Tu propio esquema','Un modelo simple, que se pueda dibujar en una servilleta y repetir al salir.'],['El ejemplo cotidiano','Cada concepto, aterrizado en la vida de quien escucha.'],['La pregunta que activa','Antes de explicar, pregunta. La curiosidad prepara la mente para entender.']],
+  p2:'No necesitas convertirte en showman para ser memorable. Necesitas que tu claridad tenga rostro humano.',
+  cierre:'Explicar bien también es una forma de amar al público.',
+  m:['sinek','jobs','sagan']},
+ conversacional:{k:'Para quienes hablan con cercanía',h:'Tu cercanía hace que cada uno <em>se sienta visto</em>',
+  p:['Aun frente a cientos de personas, logras que cada una sienta que le hablas a ella. Esa es una de las habilidades más difíciles del escenario, y a ti te sale natural.',
+   'Tu reto es que la cercanía tenga un norte: que la conversación no se pierda y que, al final, todos sepan exactamente qué querías decirles.'],
+  herr:[['Una persona a la vez','Termina cada idea mirando a alguien concreto. La sala entera lo siente.'],['Tu historia y la suya','Conecta lo que te pasó con lo que les pasa a ellos.'],['El norte','Tu idea central escrita, para volver a ella después de cada intercambio.']],
+  p2:'No necesitas subir la voz ni hacer un show para tener autoridad. Tu forma de escuchar ya es una forma de liderar.',
+  cierre:'La gente olvida lo que dijiste; no olvida cómo la hiciste sentir.',
+  m:['oprah','michelle','brene']}
+};
+
+/* ---------- Parte 3: preguntas abiertas (opcionales) ---------- */
+var ABIERTAS=[
+ {id:'prep',c:'Cómo te preparas',t:'¿Cómo preparas una charla desde que te la piden hasta que subes al escenario?',a:'¿Escribes todo, haces un bosquejo, memorizas o improvisas? ¿Cuánto tiempo le dedicas?'},
+ {id:'mejor',c:'Tu mejor momento',t:'Cuéntanos tu mejor momento hablando en público.',a:'¿Qué pasó, cómo reaccionó la gente y qué hiciste distinto ese día?'},
+ {id:'falla',c:'Cuando sentiste que fallaste',t:'Recuerda un momento en que sentiste que fallaste en el escenario.',a:'¿Qué pasó y qué crees que lo causó? Aquí nadie juzga: es materia prima para crecer.'},
+ {id:'estilo',c:'Tu estilo',t:'¿Cómo describirían tu estilo quienes te escuchan?',a:'¿Alguna vez intentaste hablar con un estilo que no era el tuyo (por ejemplo, ser gracioso)? ¿Qué pasó?'},
+ {id:'cuerpo',c:'Tu voz y tu cuerpo',t:'¿Qué te han dicho de tu voz y de tu cuerpo en la tarima?',a:'Que te quedas quieto, que exageras, que hablas rápido, que suenas monótono, que se te quiebra la voz…'},
+ {id:'admira',c:'A quién admiras',t:'¿Qué oradores admiras y qué es exactamente lo que te atrapa de ellos?',a:'Pueden ser famosos o cercanos: un pastor, una profesora, un líder de tu empresa.'},
+ {id:'apertura',c:'Tu frase de apertura',t:'Escribe la primera frase con la que abrirías tu próxima charla.',a:'Y cuéntanos en pocas palabras de qué se trata esa charla.'},
+ {id:'meta',c:'Tu meta a 12 meses',t:'¿Qué quieres lograr con tu oratoria en los próximos 12 meses?',a:'Algo concreto: un escenario, un tamaño de público, un tipo de charla, una habilidad.'}
+];
+var AB_MAX=800;
+
+/* ---------- 16 oradores que cambiaron el mundo con su estilo.
+   Descripciones propias de Hostify; sin citas textuales ni imágenes. ---------- */
+var ORADORES=[
+ {id:'mlk',n:'Martin Luther King Jr.',ini:'MLK',tono:'inspirador',estilo:'La cadencia del predicador al servicio de una causa',
+  d:'Construía sus discursos como una marea: volvía una y otra vez a una idea ancla, la cargaba cada vez de más imágenes y subía la intensidad sin perder el ritmo. Su autoridad venía de la Escritura, de la historia de su país y de haber puesto el cuerpo en la lucha.',
+  aprender:'La repetición intencional de una idea ancla y el crescendo: empezar sereno y terminar en lo alto, con imágenes que el público puede ver.',
+  tags:['inspirador','voz','imagenes','repeticion','conviccion','escritor']},
+ {id:'gebel',n:'Dante Gebel',ini:'DG',tono:'humor',estilo:'Humor, teatro y fe en la misma tarima',
+  d:'Mezcla la comedia, la actuación y la narración con un mensaje de esperanza. Arma sus charlas como un espectáculo con personajes y giros, donde la risa de pronto se convierte en silencio y emoción. Su humor nace de su propia historia, por eso no suena prestado.',
+  aprender:'El contraste: hacer reír y luego conmover. Y que el humor funciona cuando sale de tu vida, no de chistes ajenos.',
+  tags:['humor','inspirador','historias','presencia','energia']},
+ {id:'robbins',n:'Tony Robbins',ini:'TR',tono:'inspirador',estilo:'Energía física que contagia a miles',
+  d:'Habla con todo el cuerpo: se mueve, salta, cambia la voz y pone al público a hacer cosas. Su escenario es más un taller de emociones que una conferencia: interrumpe patrones, hace preguntas directas y lleva a la gente a decidir en el momento.',
+  aprender:'Hacer que el público participe con el cuerpo y que cada bloque termine en una decisión concreta.',
+  tags:['inspirador','energia','presencia','participacion','improvisacion']},
+ {id:'jobs',n:'Steve Jobs',ini:'SJ',tono:'didactico',estilo:'Sencillez obsesiva y una sola idea por pantalla',
+  d:'Presentaba un producto como quien cuenta una historia: un problema, un villano y una revelación. Ensayaba durante semanas, usaba pantallas casi vacías y guardaba una sorpresa para el final. Su calma en el escenario era fruto de una preparación enorme.',
+  aprender:'Reducir hasta lo esencial, ensayar hasta que parezca fácil y guardar una revelación para el momento justo.',
+  tags:['didactico','claridad','preparacion','sobrio','pausa']},
+ {id:'obama',n:'Barack Obama',ini:'BO',tono:'serio',estilo:'Pausas largas, calma y razonamiento en voz alta',
+  d:'Su marca es el silencio: se detiene en medio de una frase, deja que la idea respire y continúa con un tono sereno. Alterna el registro del profesor que razona con el del predicador que eleva, y casi nunca necesita levantar la voz para tener fuerza.',
+  aprender:'Que la pausa da autoridad. Puedes ser sobrio y conmovedor al mismo tiempo si cuidas el ritmo.',
+  tags:['serio','pausa','voz','argumento','sobrio','conviccion']},
+ {id:'churchill',n:'Winston Churchill',ini:'WC',tono:'serio',estilo:'Palabras cortas, imágenes grandes y firmeza en la crisis',
+  d:'Escribía sus discursos con enorme cuidado y los marcaba casi como poemas, para saber dónde respirar. Prefería palabras simples y antiguas, y con ellas pintaba imágenes que daban coraje en los peores momentos. No era un orador natural: se hizo a fuerza de trabajo.',
+  aprender:'Escribir para el oído: frases breves, palabras sencillas y un texto marcado con sus pausas.',
+  tags:['serio','escritor','imagenes','preparacion','conviccion']},
+ {id:'mandela',n:'Nelson Mandela',ini:'NM',tono:'serio',estilo:'Una serenidad que pesa más que cualquier grito',
+  d:'Hablaba despacio, con un tono casi parejo y sin artificios. Su poder no venía de la técnica sino de la coherencia: cada palabra estaba respaldada por décadas de vida. Elegía la reconciliación y la dignidad incluso al hablar de sus adversarios.',
+  aprender:'Que la credibilidad hace el trabajo que otros le piden a la voz. Hablar despacio y con dignidad también mueve a millones.',
+  tags:['serio','sobrio','credibilidad','conviccion','pausa']},
+ {id:'brene',n:'Brené Brown',ini:'BB',tono:'conversacional',estilo:'Vulnerabilidad con humor y datos',
+  d:'Une la investigación con confesiones personales y un humor que desarma. Cuenta sus propias fallas antes de enseñar, y eso hace que el público baje la guardia. Habla como si conversara con una amiga, aunque detrás haya años de estudio.',
+  aprender:'Abrir con tu propia lucha antes de enseñar, y unir la historia personal con el dato.',
+  tags:['conversacional','humor','vulnerabilidad','historias','cercania']},
+ {id:'sinek',n:'Simon Sinek',ini:'SS',tono:'didactico',estilo:'Una idea simple, dibujada frente a ti',
+  d:'Toma una sola idea y la vuelve inolvidable con un esquema sencillo, a veces dibujado a mano. Habla tranquilo y sin prisa, como quien explica algo obvio que nadie había visto. Repite su concepto central hasta que el público lo puede decir solo.',
+  aprender:'Encontrar tu propio modelo: simple de dibujar, fácil de repetir y fiel a tu mensaje.',
+  tags:['didactico','claridad','conversacional','sobrio','repeticion']},
+ {id:'lesbrown',n:'Les Brown',ini:'LB',tono:'inspirador',estilo:'La historia personal convertida en fuego',
+  d:'Cuenta su vida, desde la pobreza y las etiquetas que le pusieron de niño, con una intensidad que sube como un sermón. Usa la voz como un instrumento musical: susurra, grita, ríe y repite. Su público siente que si él pudo, ellos también.',
+  aprender:'Convertir tu historia de origen en una invitación para otros, y variar la voz como lo haría un músico.',
+  tags:['inspirador','historias','voz','energia','humor']},
+ {id:'oprah',n:'Oprah Winfrey',ini:'OW',tono:'conversacional',estilo:'Cercanía que hace sentir a cada uno escuchado',
+  d:'Habla como si estuviera sentada contigo en la sala. Comparte su historia con franqueza y siempre la conecta con la de quien escucha. Su fuerza está en la empatía: la gente siente que ella entiende su vida.',
+  aprender:'Hablarle a una persona, no a una multitud, y unir tu historia con la de tu público.',
+  tags:['conversacional','cercania','historias','vulnerabilidad','inspirador']},
+ {id:'robinson',n:'Ken Robinson',ini:'KR',tono:'humor',estilo:'Humor sereno al servicio de una idea seria',
+  d:'Con voz tranquila y casi sin moverse, mezclaba anécdotas graciosas con una crítica profunda a la educación. Su humor era seco y natural, nunca de chiste armado: salía de mirar la vida con ironía amable. Demostró que se puede ser divertido sin dejar de ser sobrio.',
+  aprender:'Las anécdotas de la vida diaria y la ironía amable. No necesitas moverte mucho para tener a la sala en tus manos.',
+  tags:['humor','sobrio','historias','didactico','conversacional']},
+ {id:'sagan',n:'Carl Sagan',ini:'CS',tono:'serio',estilo:'Asombro sereno ante el universo',
+  d:'Explicaba la ciencia con una voz pausada, casi poética, que invitaba a mirar hacia arriba. Unía el dato preciso con la imagen que deja sin aliento, y lo hacía sin prisa, con respeto por la inteligencia del público.',
+  aprender:'Llevar el dato hasta la imagen: que la gente entienda y sienta al mismo tiempo.',
+  tags:['serio','didactico','imagenes','pausa','voz']},
+ {id:'keller',n:'Timothy Keller',ini:'TK',tono:'serio',estilo:'Razonamiento sereno para mentes escépticas',
+  d:'Predicaba con un tono tranquilo, casi de conversación, sin gritos ni dramatismo. Su fuerza estaba en anticipar las objeciones del oyente escéptico, dialogar con pensadores de muchas tradiciones y construir argumentos claros que terminaban tocando el corazón.',
+  aprender:'Que la serenidad y un argumento bien construido pueden conmover tanto como la pasión.',
+  tags:['serio','argumento','sobrio','claridad','credibilidad']},
+ {id:'spurgeon',n:'Charles Spurgeon',ini:'CHS',tono:'serio',estilo:'Imágenes vivas y palabra sencilla para el pueblo',
+  d:'Predicó a multitudes en el siglo XIX, sin micrófono, con una voz clara y un lenguaje que entendía cualquier persona. Subía con un bosquejo breve, llenaba sus sermones de ilustraciones de la vida diaria y hablaba con una convicción nacida de la oración y el estudio.',
+  aprender:'Ilustrar cada verdad con una imagen de la vida cotidiana, y preparar el corazón antes que el bosquejo.',
+  tags:['serio','imagenes','bosquejador','voz','conviccion']},
+ {id:'michelle',n:'Michelle Obama',ini:'MO',tono:'conversacional',estilo:'Calidez, historia propia y firmeza tranquila',
+  d:'Habla desde su historia familiar y su experiencia como madre, con una calidez y una firmeza que no necesitan elevar el tono. Prepara mucho sus discursos y los entrega con naturalidad, mirando al público como a conocidos.',
+  aprender:'Anclar tus valores en recuerdos concretos de tu familia y de tu vida.',
+  tags:['conversacional','historias','cercania','credibilidad','preparacion']}
+];
+var TAG_N={serio:'Serio',humor:'Humor',inspirador:'Inspirador',didactico:'Didáctico',conversacional:'Conversacional',pausa:'Pausa',voz:'Voz',historias:'Historias',imagenes:'Imágenes',argumento:'Argumento',cercania:'Cercanía',claridad:'Claridad',preparacion:'Preparación',escritor:'Escribe todo',bosquejador:'Bosquejo',improvisacion:'Espontaneidad',energia:'Energía',presencia:'Presencia',sobrio:'Sobriedad',conviccion:'Convicción',credibilidad:'Credibilidad',vulnerabilidad:'Vulnerabilidad',participacion:'Participación',repeticion:'Repetición'};
+var TAG_TXT={serio:'un tono serio y reflexivo',humor:'el humor como puerta de entrada',inspirador:'la pasión que mueve a actuar',didactico:'el gusto por explicar con claridad',conversacional:'la cercanía de una conversación',pausa:'el poder de la pausa',voz:'una voz que es parte del mensaje',historias:'las historias como vehículo',imagenes:'imágenes que se quedan en la memoria',argumento:'el argumento bien construido',cercania:'la conexión personal con el público',claridad:'la claridad y la sencillez',preparacion:'una preparación minuciosa',escritor:'escribir el discurso con cuidado',bosquejador:'preparar con bosquejo y hablar con libertad',improvisacion:'la frescura de lo espontáneo',energia:'la energía física en el escenario',presencia:'una presencia que llena la sala',sobrio:'una entrega sobria, sin exageraciones',conviccion:'la convicción como motor',credibilidad:'una credibilidad que respalda cada palabra',vulnerabilidad:'la honestidad sobre las propias luchas',participacion:'hacer participar al público',repeticion:'la repetición intencional de una idea'};
+var TAGS_DE={
+ preparacion:{escritor:['escritor','preparacion'],bosquejador:['bosquejador','claridad'],memorizador:['preparacion','escritor'],improvisador:['improvisacion','energia']},
+ delivery:{contenido:['sobrio'],equilibrado:['cercania','pausa'],exagerado:['energia','presencia']},
+ voz:{plana:['sobrio'],variable:['voz','pausa'],intensa:['energia','voz']},
+ dims:{seg:['presencia'],pres:['voz','presencia'],clar:['claridad'],hist:['historias'],pers:['argumento'],con:['cercania','participacion'],cred:['credibilidad','conviccion'],prep:['preparacion']},
+ arq:{maestro:['didactico','claridad'],narrador:['historias'],abogado:['argumento'],inspirador:['inspirador','conviccion'],conversador:['conversacional','cercania'],estratega:['argumento','preparacion'],showman:['presencia','energia'],integral:[]}
+};
+
 /* =====================================================================
    CÁLCULO (puro: no toca el DOM)
    ===================================================================== */
-var N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+var N1=ITEMS.length,N2=SIT.length,N3=ADN_Q.length,N4=ABIERTAS.length;
+var NC=N1+N2+N3,TOTAL=NC+N4; /* NC = pasos con respuesta obligatoria; los N4 últimos son abiertos y opcionales */
 function lim(v){v=Number(v);if(!isFinite(v))v=0;return Math.max(0,Math.min(100,v))}
 function banda(v){return v<50?'bajo':(v<75?'medio':'alto')}
 var BANDA_LBL={bajo:'Por crecer',medio:'En desarrollo',alto:'Fortaleza'};
@@ -1061,6 +1427,7 @@ function calcular(resp){
   var brechas=DIM_IDS.filter(function(id){return dims[id].p1!=null&&dims[id].p2!=null&&dims[id].p1-dims[id].p2>=25});
   P.dims=dims;P.orden=ord;P.debil=debil;P.brechas=brechas;P.sub=ps;
   P.respondidas=Object.keys(resp).filter(function(k){return /^[as]\d+$/.test(k)}).length;
+  P.adn=perfilDe(resp); /* clasifica, no puntúa: el índice no cambia */
   return P;
 }
 
@@ -1078,15 +1445,15 @@ function colorV(v){return v>=75?'#2f7a5a':(v>=50?'#b7832c':'#b04a35')}
 var REDUCIR=false;try{REDUCIR=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 
 var persona={nombre:'',contexto:'',frecuencia:'',audiencia:'',anos:''};
-var R={},orden=[],paso=0,fecha=null,plan={},charla={};
+var R={},orden=[],paso=0,fecha=null,plan={},charla={},abiertas={},ia=null;
 var PERFIL=null,SIM=null;
 
 function guardar(fin){
-  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,orden:orden,fecha:fecha,fin:!!fin,plan:plan,charla:charla}))}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,orden:orden,fecha:fecha,fin:!!fin,plan:plan,charla:charla,abiertas:abiertas,ia:ia}))}catch(e){}
   if(fin)return;
   var g=$('guardado');if(!g)return;g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
 }
-function guardarSilencio(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{};g.persona=persona;g.R=R;g.paso=paso;g.orden=orden;g.fecha=fecha;g.plan=plan;g.charla=charla;localStorage.setItem(CLAVE,JSON.stringify(g))}catch(e){}}
+function guardarSilencio(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{};g.persona=persona;g.R=R;g.paso=paso;g.orden=orden;g.fecha=fecha;g.plan=plan;g.charla=charla;g.abiertas=abiertas;g.ia=ia;localStorage.setItem(CLAVE,JSON.stringify(g))}catch(e){}}
 function cargar(){
   try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');
     if(g&&g.persona&&g.persona.nombre){
@@ -1094,6 +1461,8 @@ function cargar(){
       R=(g.R&&typeof g.R==='object')?g.R:{};paso=Math.max(0,Math.min(TOTAL-1,Number(g.paso)||0));
       fecha=g.fecha||null;orden=ordenValido(g.orden)?g.orden:nuevoOrden();
       plan=(g.plan&&typeof g.plan==='object')?g.plan:{};charla=(g.charla&&typeof g.charla==='object')?g.charla:{};
+      abiertas={};if(g.abiertas&&typeof g.abiertas==='object')ABIERTAS.forEach(function(q){var v=g.abiertas[q.id];if(typeof v==='string'&&v)abiertas[q.id]=v.slice(0,AB_MAX)});
+      ia=(g.ia&&typeof g.ia==='object'&&(g.ia.identidad||g.ia.rutas))?g.ia:null;
       return g}}catch(e){}
   return null;
 }
@@ -1250,7 +1619,7 @@ function empezar(){
   if(!nom){av.textContent='Escribe tu nombre para la portada de tu informe.';$('nombre').focus();return}
   if(!$('contexto').value||!$('frecuencia').value||!$('audiencia').value||!$('anos').value){av.textContent='Completa dónde hablas, la frecuencia, tu público y tus años de experiencia: con eso adaptamos tu informe.';return}
   av.textContent='';
-  if(persona.nombre&&nom!==persona.nombre){R={};paso=0;fecha=null;plan={};charla={};orden=nuevoOrden()}
+  if(persona.nombre&&nom!==persona.nombre){R={};paso=0;fecha=null;plan={};charla={};abiertas={};ia=null;orden=nuevoOrden()}
   persona={nombre:nom,contexto:$('contexto').value,frecuencia:$('frecuencia').value,audiencia:$('audiencia').value,anos:$('anos').value};
   if(!ordenValido(orden))orden=nuevoOrden();
   mostrarTest();
@@ -1259,7 +1628,11 @@ function mostrarTest(){
   $('hero').style.display='none';$('intro').style.display='none';$('resultado').style.display='none';$('test').style.display='block';
   pintar();guardar();window.scrollTo(0,0);
 }
-function claveDe(p){return p<N1?'a'+p:'s'+(p-N1)}
+function claveDe(p){return p<N1?'a'+p:(p<N1+N2?'s'+(p-N1):(p<NC?'p'+(p-N1-N2):'o'+(p-NC)))}
+function esAbierta(p){return p>=NC}
+function pasoListo(p){return esAbierta(p)||R[claveDe(p)]!=null}
+function cerradasHechas(){return Object.keys(R).filter(function(x){return /^[asp]\d+$/.test(x)}).length}
+function abiertasLlenas(){return ABIERTAS.filter(function(q){return String(abiertas[q.id]||'').trim()})}
 function luces(){
   return DIM_IDS.map(function(id){
     var tot=0,ok=0;
@@ -1268,45 +1641,97 @@ function luces(){
     var f=tot?ok/tot:0;return '<i class="'+(f>=1?'on':'')+'" style="--c:'+DIMS[id].c+';opacity:'+(.15+.85*f).toFixed(2)+'" title="'+esc(DIMS[id].corto)+'"></i>';
   }).join('')+'<small>tu escenario se enciende</small>';
 }
+function progreso(){
+  /* cerradas respondidas + abiertas escritas o ya pasadas (saltarlas también cuenta como avance) */
+  var n=cerradasHechas();
+  ABIERTAS.forEach(function(q,i){if(String(abiertas[q.id]||'').trim()||paso>NC+i)n++});
+  return Math.min(TOTAL,n);
+}
+function pintarBarra(){$('barra').style.width=Math.round(progreso()/TOTAL*100)+'%'}
+function etiquetaSig(){
+  var b=$('sig');if(!b)return;
+  if(paso===TOTAL-1){b.textContent='Encender mi escenario →';return}
+  if(esAbierta(paso)){var q=ABIERTAS[paso-NC];b.textContent=String(abiertas[q.id]||'').trim()?'Siguiente →':'Saltar por ahora →';return}
+  b.textContent='Siguiente →';
+}
 function pintar(){
-  var k=claveDe(paso),h='',hechas=Object.keys(R).filter(function(x){return /^[as]\d+$/.test(x)}).length;
-  $('barra').style.width=Math.round(hechas/TOTAL*100)+'%';
+  var k=claveDe(paso),h='';
+  pintarBarra();
   $('paso').textContent=(paso+1)+' de '+TOTAL;
   $('luces').innerHTML=luces();
   $('atras').style.visibility=paso===0?'hidden':'visible';
-  $('sig').disabled=R[k]==null;
-  $('sig').textContent=paso===TOTAL-1?'Encender mi escenario →':'Siguiente →';
+  $('sig').disabled=!pasoListo(paso);
+  etiquetaSig();
   if(paso<N1){
     $('parte').textContent='Parte 1 · Cómo hablas';
     h+='<div class="q-tipo">Afirmación '+(paso+1)+' de '+N1+'</div>';
     if(paso===0)h+='<div class="intro-parte"><b>Parte 1.</b> Indica con qué frecuencia te pasa lo siguiente cuando hablas en público. Piensa en tus últimas charlas, reuniones o presentaciones, no en lo ideal.</div>';
     h+='<div class="preg">'+esc(ITEMS[paso].t)+'</div><div class="opciones">';
     ESCALA.forEach(function(e,i){var v=i+1;h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><i>'+v+'</i><span>'+esc(e)+'</span></button>'});
-  }else{
+    h+='</div>';
+  }else if(paso<N1+N2){
     var j=paso-N1,s=SIT[j];
     $('parte').textContent='Parte 2 · En el escenario';
     h+='<div class="q-tipo">Situación '+(j+1)+' de '+N2+'</div>';
     if(j===0)h+='<div class="intro-parte"><b>Parte 2.</b> Ahora vas a leer situaciones reales de escenario. Imagínate en cada una y elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer.</div>';
     h+='<div class="preg">'+esc(s.t)+'</div><div class="opciones">';
     orden[j].forEach(function(ci,pos){h+='<button type="button" class="'+(R[k]===ci?'on':'')+'" onclick="elegir(\''+k+'\','+ci+')"><i>'+'ABCD'.charAt(pos)+'</i><span>'+esc(s.o[ci])+'</span></button>'});
+    h+='</div>';
+  }else if(paso<NC){
+    var a=paso-N1-N2,q=ADN_Q[a];
+    $('parte').textContent='Parte 2 · Tu ADN de comunicación';
+    h+='<div class="q-tipo">Tu ADN · '+(a+1)+' de '+N3+'</div>';
+    if(a===0)h+='<div class="intro-parte"><b>Tu ADN de comunicación.</b> Ahora unas preguntas sobre cómo preparas, cómo te mueves y cómo suenas. <b>No suman ni restan</b> a tu índice: describen tu estilo natural. No hay respuestas mejores que otras.</div>';
+    h+='<div class="preg">'+esc(q.t)+'</div><div class="opciones">';
+    q.o.forEach(function(op,i){h+='<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')"><i>'+'ABCDE'.charAt(i)+'</i><span>'+esc(op.t)+'</span></button>'});
+    h+='</div>';
+  }else{
+    var b=paso-NC,qa=ABIERTAS[b],val=String(abiertas[qa.id]||'');
+    $('parte').textContent='Parte 3 · Tu voz, en tus palabras';
+    h+='<div class="q-tipo">Pregunta abierta '+(b+1)+' de '+N4+' · opcional</div>';
+    if(b===0)h+='<div class="intro-parte"><b>Parte 3.</b> Estas preguntas son opcionales, pero son las que más dicen de ti. Escribe como hablas, sin cuidar la redacción. Si al final eliges el análisis con IA, con ellas recibirás una lectura de tu identidad como orador y rutas de crecimiento hechas a tu medida. Si no, se quedan solo en este dispositivo.</div>';
+    h+='<div class="ab"><label class="preg" for="abierta" style="display:block">'+esc(qa.t)+'</label><p class="ab-ayuda">'+esc(qa.a)+'</p>'+
+       '<textarea id="abierta" rows="6" maxlength="'+AB_MAX+'" placeholder="Escribe aquí, con tus palabras…">'+esc(val)+'</textarea>'+
+       '<div class="ab-pie"><span id="ab-pista"></span><span id="ab-cuenta"></span></div>'+
+       '<div class="ab-salir"><button type="button" class="lnk" onclick="terminar()">Terminar y ver mi informe →</button></div></div>';
   }
-  $('pregunta').innerHTML=h+'</div>';
+  $('pregunta').innerHTML=h;
+  if(esAbierta(paso)){var ta=$('abierta');if(ta){ta.addEventListener('input',abiertaInput);abiertaPista()}}
+}
+function abiertaPista(){
+  var ta=$('abierta');if(!ta)return;var v=ta.value,n=v.length,ok=v.trim().length>=110||v.split('\n').filter(function(l){return l.trim()}).length>=2;
+  $('ab-cuenta').textContent=n+' / '+AB_MAX;
+  var p=$('ab-pista');p.className=ok?'ok':'';
+  p.textContent=!v.trim()?'Mínimo 2 líneas para un mejor análisis':(ok?'✓ Buen detalle para el análisis':'Un poco más de detalle ayuda: mínimo 2 líneas');
+}
+function abiertaInput(){
+  var ta=$('abierta');if(!ta||!esAbierta(paso))return;
+  var q=ABIERTAS[paso-NC],v=ta.value.slice(0,AB_MAX);
+  if(v.trim())abiertas[q.id]=v;else delete abiertas[q.id];
+  abiertaPista();etiquetaSig();pintarBarra();
+  clearTimeout(abiertaInput.t);abiertaInput.t=setTimeout(function(){guardarSilencio()},500);
 }
 function elegir(k,v){
   R[k]=v;guardar();pintar();
   setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260);
 }
 function mover(d){
-  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&!pasoListo(paso))return;
   if(d>0&&paso===TOTAL-1){terminar();return}
   paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();window.scrollTo(0,0);
+}
+/* saltar desde el informe a una parte del test (ADN o preguntas abiertas) */
+function irAParte(cual){
+  if(cual==='adn'){var j=0;while(j<N3-1&&R['p'+j]!=null)j++;paso=N1+N2+j}else paso=NC;
+  mostrarTest();
 }
 document.addEventListener('keydown',function(e){
   if(!$('test')||$('test').style.display==='none'||e.metaKey||e.ctrlKey||e.altKey)return;
   var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
-  var k=claveDe(paso),n=parseInt(e.key,10);
+  var k=claveDe(paso),n=parseInt(e.key,10),key=String(e.key).toLowerCase(),pos;
   if(paso<N1&&n>=1&&n<=5){elegir(k,n);return}
-  if(paso>=N1){var pos=n>=1&&n<=4?n-1:'abcd'.indexOf(String(e.key).toLowerCase());if(pos>=0&&pos<4){elegir(k,orden[paso-N1][pos]);return}}
+  if(paso>=N1&&paso<N1+N2){pos=n>=1&&n<=4?n-1:'abcd'.indexOf(key);if(pos>=0&&pos<4){elegir(k,orden[paso-N1][pos]);return}}
+  if(paso>=N1+N2&&paso<NC){var no=ADN_Q[paso-N1-N2].o.length;pos=n>=1&&n<=no?n-1:'abcde'.indexOf(key);if(key.length===1&&pos>=0&&pos<no){elegir(k,pos);return}}
   if(e.key==='ArrowRight')mover(1);if(e.key==='ArrowLeft')mover(-1);
 });
 
@@ -1363,7 +1788,7 @@ function triActivar(id){
 /* =====================================================================
    INFORME
    ===================================================================== */
-var SECCIONES=[['l-escenario','Escenario'],['l-resumen','Resumen'],['l-retorica','Retórica'],['l-arquetipo','Arquetipo'],['l-sim','Simulador'],['l-dims','Dimensiones'],['l-charla','Tu charla'],['l-plan','Plan 21 días'],['l-biblio','Biblioteca'],['l-compartir','Compartir']];
+var SECCIONES=[['l-escenario','Escenario'],['l-resumen','Resumen'],['l-adn','Tu ADN'],['l-oradores','16 oradores'],['l-ia','Análisis IA'],['l-rutas','Tus rutas'],['l-retorica','Retórica'],['l-arquetipo','Arquetipo'],['l-sim','Simulador'],['l-dims','Dimensiones'],['l-charla','Tu charla'],['l-plan','Plan 21 días'],['l-biblio','Biblioteca'],['l-compartir','Compartir']];
 function hoyTxt(){var f=new Date(fecha||Date.now());if(isNaN(f.getTime()))f=new Date();try{return f.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){return f.toDateString()}}
 function barraDim(id,P){var d=P.dims[id];return '<div class="bm"><span class="bm-l"><i style="background:'+DIMS[id].c+';box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>'+esc(DIMS[id].corto)+'</span><span class="bm-b"><i style="width:'+d.v+'%;background:'+colorV(d.v)+'"></i></span><span class="bm-n" style="color:'+colorV(d.v)+'">'+d.v+'</span></div>'}
 function fraseContexto(P){
@@ -1415,6 +1840,9 @@ function informe(P){
   }
   h+='<div class="bl"><h3>Para tu escenario: '+esc(ctx.n.toLowerCase())+'</h3><p>'+esc(ctx.foco)+'</p></div><ul class="lista">'+ctx.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
   h+='</section>';
+
+  /* ---- ADN, galería de oradores y análisis con IA ---- */
+  h+=adnHTML(P)+oradoresHTML(P)+iaSeccionesHTML();
 
   /* ---- retórica ---- */
   var tl=triLectura(P.tri),canOrd=CANONES.slice().sort(function(a,b){return P.can[b.id]-P.can[a.id]});
@@ -1696,6 +2124,264 @@ function biblioHTML(P){
 }
 
 /* =====================================================================
+   ADN DE COMUNICACIÓN (se calcula en el dispositivo, sin IA)
+   ===================================================================== */
+function perfilDe(resp){
+  resp=resp||{};var g={};
+  ADN_Q.forEach(function(q,j){var r=resp['p'+j];if(typeof r==='number'&&q.o[r])(g[q.k]=g[q.k]||[]).push(q.o[r].v)});
+  function dom(a){if(!a||!a.length)return null;var c={},best=a[0];a.forEach(function(x){c[x]=(c[x]||0)+1});a.forEach(function(x){if(c[x]>c[best])best=x});return best}
+  var t=g.tono||[];
+  var pf={preparacion:dom(g.preparacion),delivery:dom(g.delivery),voz:dom(g.voz),tono:t[0]||null,imitacion:dom(g.imitacion)};
+  pf.tono2=(t[1]&&t[1]!==t[0])?t[1]:null;
+  pf.completo=ADN_RASGOS.every(function(k){return !!pf[k]});
+  pf.alguno=ADN_RASGOS.some(function(k){return !!pf[k]});
+  return pf;
+}
+function adnVal(k,v){var T=ADN_TXT[k];return (T&&v&&T.vals[v])||null}
+function ava(o,mini){return '<span class="ava'+(mini?' mini':'')+'" style="--tc:'+(TONO_C[o.tono]||'#F2B84B')+'" aria-hidden="true">'+esc(o.ini)+'</span>'}
+function oradorDe(id){for(var i=0;i<ORADORES.length;i++)if(ORADORES[i].id===id)return ORADORES[i];return null}
+function adnHTML(P){
+  var pf=P.adn||perfilDe({}),h='<section id="l-adn" class="card sec"><div class="eyebrow">Tu ADN de comunicación</div><h2 class="h-grande">Cómo preparas, cómo suenas y desde dónde hablas</h2>'+
+    '<p class="suave">Estos rasgos no suman ni restan a tu índice: describen tu forma natural de comunicar. Ninguno es mejor que otro; cada uno tiene su poder, su riesgo y una práctica para afinarlo.</p>';
+  if(!pf.completo){
+    h+='<div class="bl azul"><h3>'+(pf.alguno?'Tu ADN está incompleto':'Te faltan 9 preguntas rápidas')+'</h3><p>Tu informe se hizo con una versión anterior del test o dejaste preguntas sin responder. Responde las preguntas de tu ADN (dos minutos) y verás cómo preparas, cómo te mueves, cómo suena tu voz, tu tono natural y los oradores que más se parecen a ti. Tus respuestas anteriores se conservan.</p>'+
+       '<div class="btns no-imp"><button type="button" class="btn oro chico" onclick="irAParte(\'adn\')">Completar mi ADN →</button></div></div>';
+    if(!pf.alguno)return h+'</section>';
+  }
+  var fr=ADN_RASGOS.map(function(k){var v=adnVal(k,pf[k]);return v&&k!=='imitacion'?v.f:null}).filter(Boolean);
+  if(fr.length){var t0=lista(fr);h+='<p class="adn-lead">'+esc(t0.charAt(0).toUpperCase()+t0.slice(1))+'.</p>'}
+  h+='<div class="adn-grid">';
+  ADN_RASGOS.forEach(function(k){
+    var v=adnVal(k,pf[k]);if(!v)return;
+    h+='<div class="adn"><small>'+esc(ADN_TXT[k].t)+'</small><h3>'+esc(v.n)+'</h3><p>'+esc(v.d)+'</p><div class="rz"><b>Riesgo:</b> '+esc(v.r)+'</div><div class="pr"><b>Práctica:</b> '+esc(v.p)+'</div></div>';
+  });
+  h+='</div>';
+  var T=TONOS[pf.tono];
+  if(T){
+    h+='<div class="tono" style="--tc:'+TONO_C[pf.tono]+'"><div class="k">'+esc(T.k)+'</div><h3>'+T.h+'</h3>'+T.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+       '<div class="herr">'+T.herr.map(function(x){return '<div><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>';
+    if(pf.imitacion==='fallido'||pf.imitacion==='atrapado')h+='<p><b style="color:var(--oro)">Y tú ya lo viviste.</b> '+esc(pf.imitacion==='fallido'?'Probaste un estilo que no era el tuyo y no funcionó. No fue falta de talento: fue tu identidad pidiendo espacio.':'Todavía hablas, en parte, con un estilo prestado. Empieza a recuperar el tuyo por bloques pequeños: cinco minutos por charla en tu tono natural.')+'</p>';
+    h+='<p>'+esc(T.p2)+'</p><div class="sub">Maestros de este estilo</div><div class="maestros">'+T.m.map(function(id){var o=oradorDe(id);return o?'<span>'+ava(o,1)+esc(o.n)+'</span>':''}).join('')+'</div>'+
+       '<p class="cierre">'+esc(T.cierre)+'</p></div>';
+    if(pf.tono2&&ADN_TXT.tono.vals[pf.tono2])h+='<p class="suave tono2">Tu segundo registro es <b>'+esc(ADN_TXT.tono.vals[pf.tono2].n.toLowerCase())+'</b>: no es tu tono de base, pero puedes usarlo como contraste en momentos puntuales de tu charla.</p>';
+  }
+  return h+'</section>';
+}
+
+/* =====================================================================
+   GALERÍA: 16 ORADORES Y TUS ESPEJOS
+   ===================================================================== */
+function pesosUsuario(P){
+  var w={},pf=P.adn||{};
+  function add(tags,x){(tags||[]).forEach(function(t){w[t]=(w[t]||0)+x})}
+  if(pf.tono)add([pf.tono],3);if(pf.tono2)add([pf.tono2],1.5);
+  ['preparacion','delivery','voz'].forEach(function(k){if(pf[k])add(TAGS_DE[k][pf[k]],1)});
+  add(TAGS_DE.dims[P.orden[0]],1.2);add(TAGS_DE.dims[P.orden[1]],.8);
+  add(TAGS_DE.arq[P.arq],1);
+  return w;
+}
+function espejosLocales(P){
+  var w=pesosUsuario(P),pf=P.adn||{};
+  return ORADORES.map(function(o,i){
+    var s=0,m=[];o.tags.forEach(function(t){if(w[t]){s+=w[t];m.push(t)}});
+    if(pf.tono&&o.tono===pf.tono)s+=1.5;
+    return {o:o,s:s/Math.sqrt(o.tags.length),m:m,i:i};
+  }).sort(function(a,b){return b.s-a.s||a.i-b.i}).slice(0,3).map(function(x){
+    var m=x.m.slice().sort(function(a,b){return w[b]-w[a]}).slice(0,3);
+    var pq=m.length?'Como tú, se apoya en '+lista(m.map(function(t){return TAG_TXT[t]}))+'.':'Su estilo complementa el tuyo y te muestra un camino que todavía no exploras.';
+    if(pf.tono&&x.o.tono===pf.tono)pq+=' Y su tono de base es el mismo que el tuyo: '+ADN_TXT.tono.vals[pf.tono].n.toLowerCase()+'.';
+    return {id:x.o.id,por_que:pq,aprender:x.o.aprender};
+  });
+}
+function espejosIA(){
+  if(!ia||!ia.identidad||!Array.isArray(ia.identidad.espejos))return null;
+  var vistos={},out=[];
+  ia.identidad.espejos.forEach(function(e){if(e&&typeof e==='object'&&oradorDe(e.id)&&!vistos[e.id]&&out.length<3){vistos[e.id]=1;out.push(e)}});
+  return out.length?out:null;
+}
+function espejosHTML(P){
+  var ei=espejosIA(),lst=ei||espejosLocales(P);if(!lst.length)return '';
+  return '<div class="espejos-cab"><b>Tus oradores espejo</b><span>'+(ei?'Elegidos por tu análisis con IA':'Según tu ADN, tus dimensiones y tu arquetipo')+'</span></div><div class="espejos">'+
+    lst.map(function(e,i){var o=oradorDe(e.id);
+      return '<div class="esp" style="--tc:'+TONO_C[o.tono]+'"><span class="num">0'+(i+1)+'</span><div class="esp-top">'+ava(o)+'<div><h3>'+esc(o.n)+'</h3><div class="est">'+esc(o.estilo)+'</div></div></div>'+
+        '<p><b>Por qué se parece a ti</b>'+esc(e.por_que||'')+'</p><p><b>Lo que puedes aprender</b>'+esc(e.aprender||o.aprender)+'</p></div>'}).join('')+'</div>';
+}
+function oraCard(o,espejo){
+  var tags=[o.tono].concat(o.tags.filter(function(t){return t!==o.tono})).slice(0,5);
+  return '<article class="ora'+(espejo?' espejo':'')+'" data-tags="'+esc(' '+o.tags.join(' ')+' '+o.tono+' ')+'" style="--tc:'+TONO_C[o.tono]+'"><div class="ora-top">'+ava(o)+'<div><h3>'+esc(o.n)+'</h3><div class="est">'+esc(o.estilo)+'</div></div></div>'+
+    '<p>'+esc(o.d)+'</p><div class="apr"><b>Lo que puedes aprender:</b> '+esc(o.aprender)+'</div>'+
+    '<div class="ora-tags">'+tags.map(function(t,i){return '<span class="'+(i===0?'t':'')+'">'+esc(TAG_N[t]||t)+'</span>'}).join('')+'</div></article>';
+}
+function oradoresHTML(P){
+  var esp={};(espejosIA()||espejosLocales(P)).forEach(function(e){esp[e.id]=1});
+  var h='<section id="l-oradores" class="card sec"><div class="eyebrow">Galería de estilos</div><h2 class="h-grande">16 oradores que cambiaron el mundo con su estilo</h2>'+
+    '<p class="suave">No están aquí por su industria ni por sus ideas, sino por su forma de hablar. Cada uno encontró su estilo y lo llevó al máximo; ninguno se parece a otro. Busca a quienes se parecen a ti, no a quienes te gustaría imitar: de ellos aprenderás más rápido.</p>'+
+    '<div id="ora-espejos">'+espejosHTML(P)+'</div>';
+  h+='<div class="ora-filtros no-imp" id="ora-filtros" role="group" aria-label="Filtrar oradores por tono"><button type="button" class="on" data-f="" aria-pressed="true" style="--tc:#F2B84B">Todos</button>'+
+    TONO_IDS.map(function(t){return '<button type="button" data-f="'+t+'" aria-pressed="false" style="--tc:'+TONO_C[t]+'"><i></i>'+esc(ADN_TXT.tono.vals[t].n)+'</button>'}).join('')+'</div>';
+  h+='<div class="ora-grid no-imp" id="ora-grid">'+ORADORES.map(function(o){return oraCard(o,esp[o.id])}).join('')+'</div>';
+  h+='<div class="solo-imp ora-lista">'+ORADORES.map(function(o){return '<div><b>'+esc(o.n)+'.</b> '+esc(o.estilo)+'.</div>'}).join('')+'</div>';
+  h+='<p class="suave" style="font-size:.8rem;margin-top:.9rem">Las descripciones son una lectura propia de Hostify sobre el estilo de cada orador, con fines formativos. No hay afiliación con ninguna de estas personas.</p></section>';
+  return h;
+}
+function pintarEspejos(){
+  if(!PERFIL)return;var box=$('ora-espejos');if(box)box.innerHTML=espejosHTML(PERFIL);
+  var esp={};(espejosIA()||espejosLocales(PERFIL)).forEach(function(e){esp[e.id]=1});
+  var g=$('ora-grid');if(g)g.innerHTML=ORADORES.map(function(o){return oraCard(o,esp[o.id])}).join('');
+  oraFiltrar(oraFiltrar.f||'');
+}
+function oraFiltrar(f){
+  oraFiltrar.f=f;
+  document.querySelectorAll('#ora-filtros button').forEach(function(b){var on=b.getAttribute('data-f')===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('#ora-grid .ora').forEach(function(c){c.hidden=!!f&&c.getAttribute('data-tags').indexOf(' '+f+' ')<0});
+}
+
+/* =====================================================================
+   ANÁLISIS PROFUNDO CON IA (opcional; nada se envía sin el clic)
+   ===================================================================== */
+var IA={intento:null,activo:false,verificado:false,cargando:false,error:null,t:null};
+var IA_URL='/api/oratoria/analisis';
+var IA_LINEAS=['Leyendo tus respuestas como lo haría un coach…','Buscando tu firma como orador…','Escuchando tu tono entre líneas…','Comparando tu estilo con 16 grandes oradores…','Afilando tu frase de apertura…','Trazando tus rutas de 30 días, 90 días y 12 meses…'];
+var IA_ERR={limite:'Ya usaste los análisis disponibles para este acceso al test.',vencido:'Tu acceso a este test ya venció, así que no podemos generar el análisis.',sin_permiso:'No pudimos confirmar tu acceso al test. Abre de nuevo el enlace con el que entraste e inténtalo otra vez.',inactivo:'El análisis con IA no está disponible en este momento.'};
+function iaIntento(){try{var m=location.pathname.match(/^\/t\/([^/?#]+)/);return m?decodeURIComponent(m[1]):null}catch(e){return null}}
+function obj(x){return (x&&typeof x==='object'&&!Array.isArray(x))?x:{}}
+function arr(x){return Array.isArray(x)?x:[]}
+function txt(x){return (x==null||typeof x==='object')?'':String(x).trim()}
+function iaTiene(){return !!(ia&&(ia.identidad||ia.rutas))}
+function huella(){
+  var s=JSON.stringify(abiertas||{})+'|'+(PERFIL&&PERFIL.adn?ADN_RASGOS.map(function(k){return PERFIL.adn[k]}).join(','):''),h=0;
+  for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h);
+}
+function iaVerificar(){
+  if(IA.verificado){iaPintar();return}
+  IA.verificado=true;IA.intento=iaIntento();iaPintar();
+  if(!IA.intento||!window.fetch)return;
+  fetch(IA_URL,{headers:{Accept:'application/json'},cache:'no-store',credentials:'same-origin'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){IA.activo=!!(j&&j.activo===true);iaPintar()})
+    .catch(function(){});
+}
+function iaDatos(){
+  var P=PERFIL,pf=P.adn||{},dims={},pl={};
+  DIM_IDS.forEach(function(id){dims[id]=P.dims[id].v});
+  ADN_RASGOS.forEach(function(k){var v=adnVal(k,pf[k]);pl[k]=v?v.n:'Sin responder'});
+  return {nombre:persona.nombre||'',contexto:(CONTEXTOS[persona.contexto]||CONTEXTOS.otro).n,frecuencia:FRECUENCIAS[persona.frecuencia]||'',audiencia:AUDIENCIAS[persona.audiencia]||'',anos:ANOS[persona.anos]||'',
+    indice:P.indice,nivel:P.nivel.n,arquetipo:ARQ[P.arq].n,dims:dims,perfil:pl,
+    abiertas:abiertasLlenas().map(function(q){return {id:q.id,pregunta:q.t+' '+q.a,respuesta:String(abiertas[q.id]).trim().slice(0,AB_MAX)}})};
+}
+function iaPost(parte,datos){
+  var ctrl=window.AbortController?new AbortController():null,to=ctrl?setTimeout(function(){ctrl.abort()},150000):null;
+  return fetch(IA_URL,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({intento:IA.intento,parte:parte,datos:datos}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(res){return res.text().then(function(t){
+      if(to)clearTimeout(to);
+      var j=null;try{j=JSON.parse(String(t||'').trim())}catch(e){}
+      if(!res.ok||!j||typeof j!=='object'||Array.isArray(j)||(j.error&&Object.keys(j).length===1))throw new Error((j&&typeof j.error==='string'&&j.error)||'');
+      return j})},function(e){if(to)clearTimeout(to);throw e});
+}
+function iaAnalizar(todo){
+  if(IA.cargando||!IA.intento||!PERFIL)return;
+  var partes=['identidad','rutas'];
+  if(!todo&&iaTiene())partes=partes.filter(function(p){return !ia[p]});
+  if(!partes.length)partes=['identidad','rutas'];
+  var datos=iaDatos(),nuevo={identidad:ia&&ia.identidad||null,rutas:ia&&ia.rutas||null},err=[],ok=0;
+  IA.cargando=true;IA.error=null;iaPintar();
+  var sec=$('l-ia');if(sec){var nav=$('lnav'),y=sec.getBoundingClientRect().top+window.pageYOffset-((nav?nav.offsetHeight:0)+10);window.scrollTo({top:Math.max(0,y),behavior:REDUCIR?'auto':'smooth'})}
+  Promise.all(partes.map(function(p){return iaPost(p,datos).then(function(j){nuevo[p]=j;ok++},function(e){err.push((e&&e.message)||'')})})).then(function(){
+    IA.cargando=false;
+    if(ok){nuevo.fecha=new Date().toISOString();nuevo.huella=huella();ia=nuevo;guardarSilencio()}
+    IA.error=err.length?{cod:err.filter(Boolean)[0]||'',parcial:!!ok}:null;
+    iaPintar();pintarEspejos();
+  });
+}
+function iaCargaHTML(){
+  var s='<svg viewBox="0 0 340 110" aria-hidden="true"><rect x="20" y="10" width="300" height="5" rx="2.5" fill="#1b2038" stroke="#30375a"/>';
+  DIM_IDS.forEach(function(id,i){var x=38+i*37.7,c=DIMS[id].c,dl=(i*.28).toFixed(2);
+    s+='<g class="ia-haz" style="animation-delay:'+dl+'s"><polygon points="'+(x-4)+',16 '+(x+4)+',16 '+(x+16)+',96 '+(x-16)+',96" fill="'+c+'" opacity=".42"/><ellipse cx="'+x+'" cy="97" rx="17" ry="4" fill="'+c+'" opacity=".7"/></g><circle cx="'+x+'" cy="15" r="4" fill="'+c+'"/>'});
+  return s+'<line x1="10" y1="101" x2="330" y2="101" stroke="#F2B84B" stroke-opacity=".4"/></svg>'+
+    '<p id="ia-linea">'+esc(IA_LINEAS[0])+'</p><small>Esto puede tardar entre 20 y 40 segundos. Puedes seguir leyendo tu informe mientras tanto.</small>';
+}
+function iaRotar(){
+  clearInterval(IA.t);IA.t=null;if(!IA.cargando||REDUCIR)return;var k=0;
+  IA.t=setInterval(function(){var el=$('ia-linea');if(!el||!IA.cargando){clearInterval(IA.t);IA.t=null;return}k=(k+1)%IA_LINEAS.length;el.style.opacity=0;setTimeout(function(){el.textContent=IA_LINEAS[k];el.style.opacity=1},350)},3800);
+}
+function iaErrorHTML(){
+  if(!IA.error)return '';
+  var m=IA_ERR[IA.error.cod];
+  var t=IA.error.parcial?'Una parte de tu análisis no alcanzó a generarse.':'No pudimos completar tu análisis en este momento.';
+  return '<div class="ia-error" role="alert"><b>'+esc(t)+'</b> '+esc(m||'Tus respuestas siguen guardadas en este dispositivo; inténtalo de nuevo en un minuto.')+
+    (IA.activo&&IA.error.cod!=='limite'&&IA.error.cod!=='vencido'?'<div class="btns"><button type="button" class="btn chico" onclick="iaAnalizar(false)">Reintentar</button></div>':'')+'</div>';
+}
+function identidadHTML(d){
+  d=obj(d);var h='',f=obj(d.firma),t=obj(d.tono),fr=obj(d.frase);
+  if(txt(f.titulo)||txt(f.descripcion))h+='<div class="ia-firma"><small>Tu firma como orador</small><h3>'+esc(txt(f.titulo))+'</h3>'+(txt(f.descripcion)?'<p>'+esc(txt(f.descripcion))+'</p>':'')+'</div>';
+  if(txt(d.superpoder)||txt(d.sombra))h+='<div class="dos">'+(txt(d.superpoder)?'<div class="rc rc-f"><div class="rc-et">Tu superpoder</div><p>'+esc(txt(d.superpoder))+'</p></div>':'')+(txt(d.sombra)?'<div class="rc rc-d"><div class="rc-et">Tu sombra</div><p>'+esc(txt(d.sombra))+'</p></div>':'')+'</div>';
+  if(txt(t.lectura)||txt(t.consejo))h+='<div class="bl"><h3>Tu tono, leído a fondo</h3>'+(txt(t.lectura)?'<p>'+esc(txt(t.lectura))+'</p>':'')+(txt(t.consejo)?'<p><b>Consejo:</b> '+esc(txt(t.consejo))+'</p>':'')+'</div>';
+  if(txt(fr.original)||txt(fr.mejorada)){
+    h+='<h3 class="h3">Tu frase de apertura, afilada</h3><div class="ad">'+(txt(fr.original)?'<div class="ad-a"><small>Tu versión</small><p>'+esc(txt(fr.original))+'</p></div><div class="ad-f" aria-hidden="true">→</div>':'')+
+       (txt(fr.mejorada)?'<div class="ad-d"><small>Versión afilada</small><p>'+esc(txt(fr.mejorada))+'</p></div>':'')+'</div>'+(txt(fr.por_que)?'<p class="suave">'+esc(txt(fr.por_que))+'</p>':'');
+  }
+  var ei=espejosIA();
+  if(ei)h+='<p class="suave" style="margin-top:1rem">Tus oradores espejo según este análisis: <b>'+esc(lista(ei.map(function(e){return oradorDe(e.id).n})))+'</b>. Los encuentras destacados en la <a href="#l-oradores" style="color:var(--oro2)">galería de oradores</a>.</p>';
+  var lec=arr(d.lecturas).map(obj).filter(function(x){return txt(x.lectura)});
+  if(lec.length)h+='<h3 class="h3">Lo que dicen tus respuestas</h3>'+lec.map(function(x){var q=null;ABIERTAS.forEach(function(a){if(a.id===x.id)q=a});return '<div class="lect-ia"><small>'+esc(q?q.c:(txt(x.id)||'Tu respuesta'))+'</small><p>'+esc(txt(x.lectura))+'</p></div>'}).join('');
+  return h;
+}
+function rutasHTML(d){
+  d=obj(d);var h='',rs=arr(d.rutas).map(obj),pr=obj(d.proceso),ej=obj(d.ejercicio),HZ=['30 días','90 días','12 meses'];
+  if(rs.length)h+='<div class="rutas">'+rs.map(function(r,i){var ps=arr(r.pasos).map(txt).filter(Boolean);
+    return '<div class="ruta"><div class="ruta-h">'+esc(txt(r.horizonte)||HZ[i]||'')+'</div><div class="ruta-c">'+(txt(r.titulo)?'<h3>'+esc(txt(r.titulo))+'</h3>':'')+
+      (txt(r.para_que)?'<p class="ruta-p"><b>Para qué:</b> '+esc(txt(r.para_que))+'</p>':'')+(ps.length?'<ol>'+ps.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ol>':'')+'</div></div>'}).join('')+'</div>';
+  var PL=[['preparacion','Tu preparación'],['delivery','Tu entrega'],['voz','Tu voz']],pi=PL.filter(function(x){var o=obj(pr[x[0]]);return txt(o.diagnostico)||txt(o.practica)});
+  if(pi.length)h+='<h3 class="h3">Tu proceso, diagnosticado</h3><div class="proc">'+pi.map(function(x){var o=obj(pr[x[0]]);return '<div class="proc-i"><small>'+x[1]+'</small>'+(txt(o.diagnostico)?'<p>'+esc(txt(o.diagnostico))+'</p>':'')+(txt(o.practica)?'<p class="proc-p"><b>Practica:</b> '+esc(txt(o.practica))+'</p>':'')+'</div>'}).join('')+'</div>';
+  var ins=Array.isArray(ej.instrucciones)?ej.instrucciones.map(txt).filter(Boolean):null;
+  if(txt(ej.titulo)||txt(ej.instrucciones)||(ins&&ins.length))h+='<div class="ejercicio" style="margin-top:1.2rem"><b>Ejercicio de la semana</b>'+(txt(ej.titulo)?'<h4>'+esc(txt(ej.titulo))+'</h4>':'')+
+    (ins?'<ol>'+ins.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ol>':'<p style="margin:0">'+esc(txt(ej.instrucciones))+'</p>')+'</div>';
+  if(txt(d.cierre))h+='<div class="ia-cierre">'+esc(txt(d.cierre))+'</div>';
+  return h;
+}
+function iaSeccionesHTML(){
+  return '<section id="l-ia" class="card sec no-imp" style="display:none"><div class="eyebrow">Análisis profundo con IA</div><h2 class="h-grande">Tu identidad como orador</h2><div id="ia-cuerpo"></div></section>'+
+    '<section id="l-rutas" class="card sec" style="display:none"><div class="eyebrow">Análisis profundo con IA</div><h2 class="h-grande">Tus rutas de crecimiento</h2><p class="suave">Tres horizontes hechos a tu medida a partir de tus respuestas: lo que puedes mover este mes, en un trimestre y en un año.</p><div id="rutas-cuerpo"></div></section>';
+}
+function iaPintar(){
+  var sec=$('l-ia'),sr=$('l-rutas'),box=$('ia-cuerpo');if(!sec||!box)return;
+  var tid=!!(ia&&ia.identidad),h='';
+  sec.style.display=(IA.activo||iaTiene())?'':'none';
+  sec.classList.toggle('no-imp',!tid);
+  if(IA.cargando){
+    h='<div class="ia-carga" role="status" aria-live="polite">'+iaCargaHTML()+'</div>';
+  }else if(tid){
+    h=identidadHTML(ia.identidad)+iaErrorHTML();
+    var pie='';
+    if(ia.huella&&ia.huella!==huella())pie+='<span>Cambiaste respuestas desde este análisis.</span>';
+    else pie+='<span>Análisis generado el '+esc(fechaCorta(ia.fecha))+'.</span>';
+    if(IA.activo)pie+='<span>'+(!ia.rutas?'<button type="button" class="btn oro chico" onclick="iaAnalizar(false)">Generar mis rutas de crecimiento</button> ':'')+'<button type="button" class="lnk" onclick="iaAnalizar(true)">Volver a analizar</button></span>';
+    h+='<div class="ia-pie no-imp">'+pie+'</div>';
+  }else{
+    var n=abiertasLlenas().length;
+    h='<p class="suave">Tus respuestas cerradas ya encendieron tu escenario. Las abiertas dicen lo que ningún número puede: cómo piensas, cómo te preparas, qué te ha dolido y qué sueñas. El análisis con IA las lee como lo haría un coach.</p>';
+    if(n<2)h+='<div class="bl azul"><h3>'+(n?'Escribiste 1 de 8 respuestas abiertas':'Aún no escribiste respuestas abiertas')+'</h3><p>Con al menos dos (idealmente todas), el análisis será mucho más preciso y personal. Te toma unos diez minutos y tus respuestas cerradas se conservan.</p><div class="btns"><button type="button" class="btn oro chico" onclick="irAParte(\'abiertas\')">Ir a la Parte 3 →</button></div></div>';
+    if(IA.activo){
+      h+='<div class="ia-cta"><h3>Lleva tu informe un nivel más profundo</h3><p>Recibirás, a partir de tus '+n+' respuesta'+(n===1?'':'s')+' abierta'+(n===1?'':'s')+' y tus resultados:</p>'+
+         '<ul><li>Tu firma como orador</li><li>Tu superpoder y tu sombra</li><li>Una lectura de tu tono</li><li>Tu frase de apertura, afilada</li><li>Tus 3 oradores espejo</li><li>Rutas a 30 días, 90 días y 12 meses</li></ul>'+
+         '<button type="button" class="btn oro" onclick="iaAnalizar(true)">Analizar mis respuestas con IA</button>'+
+         '<p class="ia-nota"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#F2B84B" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#F2B84B" stroke-width="1.4"/></svg><span>Tus respuestas abiertas se envían de forma segura para generar el análisis y no se guardan en ningún servidor.<small>Se envían junto con tu nombre, tu contexto, tus puntajes y tu ADN, para personalizar la lectura. Nada sale de este dispositivo hasta que tocas el botón.</small></span></p></div>';
+    }
+    h+=iaErrorHTML();
+  }
+  box.innerHTML=h;
+  var rc=$('rutas-cuerpo');
+  if(sr&&rc){var tr=!!(ia&&ia.rutas)&&!IA.cargando;sr.style.display=tr?'':'none';rc.innerHTML=tr?rutasHTML(ia.rutas):''}
+  iaRotar();navSync();
+}
+function fechaCorta(f){var d=new Date(f||Date.now());if(isNaN(d.getTime()))d=new Date();try{return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d.toDateString()}}
+function navSync(){
+  var nav=$('lnav');if(!nav)return;
+  nav.querySelectorAll('a').forEach(function(a){var el=$(a.getAttribute('data-sec'));a.style.display=(el&&el.style.display!=='none')?'':'none'});
+  espiar.act=null;espiar();
+}
+
+/* =====================================================================
    TERMINAR, NAVEGACIÓN, CONTADORES
    ===================================================================== */
 function terminar(){
@@ -1720,13 +2406,16 @@ function montar(){
     var y=el.getBoundingClientRect().top+window.pageYOffset-(el.id==='l-escenario'?12:nav.offsetHeight+4);
     window.scrollTo({top:Math.max(0,y),behavior:REDUCIR?'auto':'smooth'});
   });
+  var of=$('ora-filtros');if(of)of.addEventListener('click',function(e){var b=e.target.closest('button');if(b)oraFiltrar(b.getAttribute('data-f')||'')});
+  oraFiltrar.f='';
+  iaVerificar();
   espiar.act=null;espiar();contadores();
   try{window._tarjeta=dibujarTarjeta(P);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){if(window.console)console.error(err)}
 }
 function espiar(){
   var nav=$('lnav');if(!nav||$('resultado').style.display==='none')return;
   var act=SECCIONES[0][0],lim2=nav.offsetHeight+40;
-  SECCIONES.forEach(function(s){var el=$(s[0]);if(el&&el.getBoundingClientRect().top<lim2)act=s[0]});
+  SECCIONES.forEach(function(s){var el=$(s[0]);if(el&&el.style.display!=='none'&&el.getBoundingClientRect().top<lim2)act=s[0]});
   if(act===espiar.act)return;espiar.act=act;
   var inn=nav.querySelector('.lnav-in');
   nav.querySelectorAll('a').forEach(function(a){var on=a.getAttribute('data-sec')===act;a.classList.toggle('on',on);
@@ -1849,6 +2538,8 @@ function resumenTxt(){
   t+=DIM_IDS.map(function(id){return DIMS[id].corto+' '+P.dims[id].v}).join(' · ')+'\n';
   t+='Ethos '+P.tri.ethos+' · Pathos '+P.tri.pathos+' · Logos '+P.tri.logos+'\n';
   t+='Fortalezas: '+DIMS[P.orden[0]].n+' y '+DIMS[P.orden[1]].n+'. Por crecer: '+DIMS[P.debil[0]].n+' y '+DIMS[P.debil[1]].n+'.';
+  var pf=P.adn||{},adn=ADN_RASGOS.map(function(k){var v=adnVal(k,pf[k]);return v?v.n:null}).filter(Boolean);
+  if(adn.length)t+='\nMi ADN de comunicación: '+adn.join(' · ');
   return t;
 }
 function copiarTexto(t,b,lbl){
@@ -1860,7 +2551,7 @@ function copiarResumen(b){copiarTexto(resumenTxt(),b,'Copiar resumen')}
 function reiniciar(){
   if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
   try{localStorage.removeItem(CLAVE)}catch(e){}
-  R={};paso=0;fecha=null;plan={};charla={};orden=nuevoOrden();PERFIL=null;
+  R={};paso=0;fecha=null;plan={};charla={};abiertas={};ia=null;orden=nuevoOrden();PERFIL=null;
   $('resultado').style.display='none';$('resultado').innerHTML='';$('intro').style.display='block';$('hero').style.display='';llenarForm();window.scrollTo(0,0);
 }
 
@@ -1871,8 +2562,9 @@ function reiniciar(){
   if(!ordenValido(orden))orden=nuevoOrden();
   llenarForm();
   if(g&&persona.nombre){
+    /* el informe solo exige las 56 preguntas puntuadas: así un estado guardado con la versión anterior sigue abriendo su informe */
     var n=Object.keys(R).filter(function(k){return /^[as]\d+$/.test(k)}).length;
-    if(g.fin&&n===TOTAL)terminar();
+    if(g.fin&&n===N1+N2)terminar();
     else if(n){$('hero').style.display='none';$('intro').style.display='none';$('test').style.display='block';pintar()}
   }
 })();
