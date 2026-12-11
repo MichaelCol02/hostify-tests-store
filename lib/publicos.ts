@@ -146,7 +146,7 @@ export function getPublico(id: Publico['id']): Publico {
     testsEtiqueta: 'Las herramientas',
     testsTitulo: 'Para equipos, líderes y procesos de coaching.',
     testsTexto: 'Cada test entrega un reporte amplio y un plan de 21 días. Para empresas, el más pedido es el DISC; para coaches, las 12 áreas de la vida.',
-    tests: ['disc', '5-niveles-liderazgo', 'vendedor-alto-nivel', 'hii', 'areas-vida', 'eneagrama', 'cinco-grandes', 'inteligencia-emocional', 'asertividad'],
+    tests: ['oratoria', 'disc', '5-niveles-liderazgo', 'vendedor-alto-nivel', 'hii', 'areas-vida', 'eneagrama', 'cinco-grandes', 'inteligencia-emocional'],
     paquetes: 'profesionales',
     volumen: [
       { cuantos: 25, para: 'Para coaches, psicólogos y consejeros que acompañan a varios clientes al mes.', whatsapp: 'mis clientes de coaching' },

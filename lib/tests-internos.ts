@@ -12,6 +12,7 @@ import nivelEnfoque from '@/tests-internos/nivel-enfoque.html'
 import calidezFirmeza from '@/tests-internos/calidez-firmeza.html'
 import areasVida from '@/tests-internos/areas-vida.html'
 import vendedorAltoNivel from '@/tests-internos/vendedor-alto-nivel.html'
+import oratoria from '@/tests-internos/oratoria.html'
 import caracterBerger from '@/tests-internos/caracter-berger.html'
 import asertividad from '@/tests-internos/asertividad.html'
 import tiempoProcrastinacion from '@/tests-internos/tiempo-procrastinacion.html'
@@ -45,6 +46,7 @@ const TESTS: Record<string, TestInterno> = {
   'calidez-firmeza': { html: calidezFirmeza },
   'areas-vida': { html: areasVida },
   'vendedor-alto-nivel': { html: vendedorAltoNivel },
+  oratoria: { html: oratoria },
   'caracter-berger': { html: caracterBerger },
   asertividad: { html: asertividad },
   'tiempo-procrastinacion': { html: tiempoProcrastinacion },

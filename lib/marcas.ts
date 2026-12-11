@@ -52,6 +52,18 @@ export interface Marca {
 const ORO = '#E8B84A'
 
 export const MARCAS: Record<string, Marca> = {
+  oratoria: {
+    fondo: ['#0B0F1E', '#3A2A12'],
+    tinta: '#F7F1E1',
+    acento: '#F2B84B',
+    motivo: 'rayos',
+    profundo: '#070A14',
+    lineas: [
+      { t: 'test insignia', f: 'serif', s: 6, i: true, ls: 0.08 },
+      { t: 'ORATORIA', f: 'anton', s: 14 },
+      { t: 'el arte de hablar en público', f: 'script', s: 7 },
+    ],
+  },
   'vendedor-alto-nivel': {
     fondo: ['#0A1A3F', '#2F6FEB'],
     tinta: '#F7F1E1',

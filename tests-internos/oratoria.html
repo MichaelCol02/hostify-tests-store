@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0F1E">
+<link rel="icon" href="data:,">
+<title>Tu escenario: test insignia de oratoria · Hostify Tests</title>
+<meta name="description" content="Test insignia de oratoria y hablar en público: ocho dimensiones, triángulo de Aristóteles, cinco cánones de la retórica, escenario interactivo y plan de 21 días.">
+<style>
+:root{--noche:#0B0F1E;--noche2:#121833;--noche3:#1c2550;--oro:#F2B84B;--oro2:#9a6a14;--oroclaro:#f8d58a;--orosuave:#fbf1dc;
+ --crema:#F7F1E1;--papel:#fff;--fondo:#f6f1e6;--tinta:#15182a;--suave:#585c6e;--tenue:#8b8e9b;--linea:#e6ddcb;--linea2:#efe9dc;
+ --rojo:#b04a35;--ambar:#b7832c;--verde:#2f7a5a;--azul:#3a5bb8;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+ --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{background:var(--fondo);color:var(--tinta);font-family:var(--sans);line-height:1.6}
+body{overflow-x:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:600}
+p{margin-bottom:.8rem}
+.suave{color:var(--suave);font-size:.93rem}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.solo-imp{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+ background:radial-gradient(ellipse at 80% 0%,rgba(242,184,75,.22) 0%,rgba(242,184,75,0) 50%),
+  radial-gradient(ellipse at 0% 100%,rgba(122,31,46,.35) 0%,rgba(122,31,46,0) 50%),
+  linear-gradient(165deg,#05070f 0%,#0B0F1E 50%,#161d3d 100%)}
+.hero-in{max-width:1040px;margin:0 auto;padding:2.3rem 1.2rem 2.2rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem;align-items:center}
+.marca{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#c9c6bd;font-weight:600;margin-bottom:1.1rem;line-height:1.5}
+.marca i{width:9px;height:9px;background:var(--oro);transform:rotate(45deg);display:inline-block;margin-right:.6rem;vertical-align:1px}
+.sello{display:inline-block;border:1px solid rgba(242,184,75,.7);color:var(--oroclaro);border-radius:99px;padding:.18rem .75rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.9rem}
+.hero h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.03;letter-spacing:-.015em;margin-bottom:.9rem}
+.hero h1 em{display:block;font-style:italic;color:var(--oro);font-weight:500}
+.hero p{color:#d6d2c6;max-width:560px;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.chips span{display:inline-flex;align-items:baseline;gap:.35rem;border:1px solid rgba(242,184,75,.3);background:rgba(255,255,255,.05);border-radius:99px;padding:.42rem .85rem;font-size:.82rem;color:#e2ddd0}
+.chips b{font-family:var(--serif);font-size:1.08rem;color:#fff;font-weight:600}
+.hero-esc{width:100%;max-width:470px;margin:0 auto}
+.hero-esc svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+
+/* ---------- base ---------- */
+.wrap{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.lect{max-width:900px;margin:0 auto}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:1.7rem 1.6rem;margin-bottom:1.1rem;box-shadow:0 1px 0 rgba(11,15,30,.02),0 14px 34px -24px rgba(11,15,30,.3)}
+.eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.45rem;display:flex;align-items:center;gap:.5rem}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--oro);display:inline-block}
+h2{font-size:1.5rem;line-height:1.22;color:var(--noche);margin-bottom:.6rem}
+.h-grande{font-size:clamp(1.55rem,5vw,2.1rem);letter-spacing:-.01em}
+.h3{font-size:1.15rem;color:var(--noche3);margin:1.5rem 0 .5rem;line-height:1.3}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--noche);color:#fff;border:0;border-radius:999px;padding:.9rem 1.6rem;font-weight:600;font-size:.98rem;min-height:48px;letter-spacing:.01em;transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 8px 20px -10px rgba(11,15,30,.6)}
+.btn:hover{background:var(--noche3)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#cfccc4;box-shadow:none;cursor:default}
+.btn.oro{background:var(--oro);color:#2a1d02}
+.btn.oro:hover{background:#f6c867}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea);box-shadow:none}
+.btn.sec:hover{border-color:var(--oro)}
+.btn.chico{padding:.55rem 1rem;min-height:38px;font-size:.88rem}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.lab span{font-weight:400;color:var(--suave)}
+input[type=text],select,textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--linea);border-radius:14px;background:#fdfbf6;font-size:1rem}
+textarea{resize:vertical;min-height:84px}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--oro);background:#fff;box-shadow:0 0 0 4px rgba(242,184,75,.16)}
+.campo{margin-bottom:1rem}
+.campos2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.aviso-campo{color:var(--rojo);font-size:.88rem;min-height:1.2em;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--noche);color:#fff;font-size:.78rem;padding:.4rem .95rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.guardado.ver{opacity:.9}
+.lista{padding-left:1.15rem}
+.lista li{margin-bottom:.4rem}
+.lista li::marker{color:var(--oro)}
+
+/* ---------- intro ---------- */
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.1rem 0}
+.pilar{border-radius:18px;padding:1rem 1rem .9rem;background:linear-gradient(160deg,#fff8e8,#fdfbf5);border:1px solid #efdfb9}
+.pilar small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro2);font-weight:700}
+.pilar b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--noche);line-height:1.15;margin:.15rem 0 .3rem}
+.pilar span{font-size:.86rem;color:var(--suave);line-height:1.45;display:block}
+.dims-intro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:1rem 0}
+.dims-intro div{border-radius:14px;padding:.7rem .75rem;background:var(--noche);color:#e9e4d7;font-size:.82rem;line-height:1.35;position:relative;overflow:hidden}
+.dims-intro div::before{content:"";position:absolute;top:-30px;left:50%;width:70px;height:70px;transform:translateX(-50%);border-radius:50%;background:var(--c);opacity:.28;filter:blur(14px)}
+.dims-intro b{display:block;font-family:var(--serif);font-size:.98rem;color:#fff;font-weight:600;position:relative}
+.dims-intro span{position:relative}
+.como{background:var(--orosuave);border-radius:16px;padding:1rem 1.1rem;margin:1rem 0;font-size:.93rem}
+.como ol{list-style:none;margin-top:.55rem;display:grid;gap:.45rem}
+.como li{display:flex;gap:.7rem;align-items:flex-start}
+.como li span{flex:none;min-width:2.1rem;height:1.6rem;border-radius:99px;background:var(--noche);color:#fff;font-size:.74rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 .45rem;margin-top:.05rem}
+.priv{font-size:.82rem;margin-top:.9rem}
+
+/* ---------- test ---------- */
+.lado{position:sticky;top:0;z-index:15;background:rgba(246,241,230,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin:0 -1rem .9rem;padding:.6rem 1rem .55rem;border-bottom:1px solid var(--linea)}
+.lado-paso{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.8rem;color:var(--suave);margin-bottom:.4rem}
+.lado-paso b{font-family:var(--serif);font-size:1rem;color:var(--noche)}
+.barra{height:6px;background:var(--linea);border-radius:99px;overflow:hidden}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--noche3),var(--oro));width:0;transition:width .35s}
+.luces{display:flex;gap:6px;margin-top:.5rem;align-items:center}
+.luces i{flex:1;height:5px;border-radius:9px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(11,15,30,.14);transition:opacity .4s,box-shadow .4s}
+.luces i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+.luces small{font-size:.7rem;color:var(--tenue);white-space:nowrap;margin-left:.3rem}
+.q{padding:1.6rem 1.5rem 1.3rem}
+.q-tipo{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.5rem}
+.intro-parte{background:var(--orosuave);border-radius:14px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.93rem}
+.preg{font-family:var(--serif);font-size:1.28rem;font-weight:600;line-height:1.4;margin:.1rem 0 1.2rem;color:var(--noche)}
+.opciones button{display:flex;gap:.9rem;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--linea);background:#fff;border-radius:15px;padding:.9rem 1rem;font-size:.98rem;line-height:1.48;color:var(--tinta);margin-bottom:.55rem;transition:border-color .15s,background .15s,transform .1s}
+.opciones button:hover{border-color:var(--oro)}
+.opciones button:active{transform:scale(.99)}
+.opciones button i{flex:0 0 1.85rem;height:1.85rem;border-radius:50%;border:1.5px solid var(--noche3);color:var(--noche3);font-style:normal;font-family:var(--serif);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem;margin-top:.02rem}
+.opciones button.on{background:#fff7e4;border-color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+.opciones button.on i{background:var(--noche);border-color:var(--noche);color:var(--oro)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+
+/* ---------- informe: portada / escenario ---------- */
+.portada{position:relative;overflow:hidden;color:#fff;border-radius:26px;margin-bottom:1rem;padding:2rem 1.6rem 1.6rem;
+ background:radial-gradient(ellipse at 50% -10%,rgba(242,184,75,.22) 0%,rgba(242,184,75,0) 55%),linear-gradient(180deg,#070a15 0%,#0B0F1E 55%,#111733 100%)}
+.pt-marca{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#c9c6bd;font-weight:600;line-height:1.5}
+.pt-marca i{width:8px;height:8px;background:var(--oro);transform:rotate(45deg);display:inline-block;margin-right:.6rem;vertical-align:1px}
+.pt-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.5rem;align-items:end;margin:1rem 0 1.1rem}
+.pt-fecha{font-size:.8rem;color:#a9a8b6;margin-bottom:.2rem}
+.portada h1{font-size:clamp(1.9rem,6.5vw,3rem);line-height:1.05;letter-spacing:-.01em}
+.portada h1 em{font-style:italic;color:var(--oro);font-weight:500}
+.pt-sub{color:#cfcabd;font-size:.98rem;max-width:560px;margin:.6rem 0 0}
+.pt-ind{text-align:right}
+.pt-ind .n{font-family:var(--serif);font-size:4.6rem;line-height:.9;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.pt-ind .n small{font-size:1.1rem;color:#9a99a8;font-weight:400}
+.pt-ind .l{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#a9a8b6;margin-top:.3rem}
+.pt-ind .nv{font-family:var(--serif);font-size:1.25rem;color:var(--oro);line-height:1.2;margin-top:.15rem}
+.escena{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(242,184,75,.16);background:#05070f}
+.escena svg{display:block;width:100%;height:auto}
+.foco{cursor:pointer;outline:none}
+.foco .hz{transition:opacity .45s}
+.esc-svg.enf .foco:not(.sel) .hz{opacity:.18}
+.esc-svg.enf .foco.sel .hz{filter:brightness(1.5) saturate(1.2)}
+.foco:focus-visible polygon{stroke:#fff;stroke-width:2}
+.foco.sel .lente{stroke:#fff;stroke-width:2.5}
+.esc-anim .hz-in{animation:encender 1.4s cubic-bezier(.2,.7,.2,1) both}
+.esc-anim .sway{animation:vaiven 7s ease-in-out infinite alternate}
+.esc-anim .silla-on{animation:llegar .6s cubic-bezier(.2,.8,.3,1.2) both}
+.esc-anim .titila{animation:titila 3.6s ease-in-out infinite}
+@keyframes encender{0%{opacity:0}35%{opacity:.35}45%{opacity:.15}100%{opacity:1}}
+@keyframes vaiven{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes llegar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes titila{0%,100%{opacity:.55}50%{opacity:1}}
+.ley-focos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:.9rem}
+.lf{display:flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:14px;padding:.5rem .65rem;color:#e8e3d6;text-align:left;font-size:.8rem;line-height:1.2;transition:background .2s,border-color .2s}
+.lf:hover,.lf.sel{background:rgba(242,184,75,.12);border-color:rgba(242,184,75,.55)}
+.lf i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.lf span{flex:1;min-width:0}
+.lf b{font-family:var(--serif);font-size:1.05rem;color:#fff;font-variant-numeric:tabular-nums}
+.pt-ley{font-size:.8rem;color:#9a99a8;text-align:center;margin:.7rem 0 0}
+.panel-foco{margin-top:.9rem;border-radius:18px;padding:1.1rem 1.2rem;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);display:none}
+.panel-foco.ver{display:block;animation:llegar .4s ease both}
+.pf-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.pf-cab h3{font-size:1.35rem;color:#fff}
+.pf-cab h3 small{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.pf-n{font-family:var(--serif);font-size:2.4rem;line-height:1;color:#fff;font-weight:600}
+.pf-n small{font-size:.9rem;color:#9a99a8}
+.panel-foco p{color:#d8d3c6;font-size:.94rem;margin:.6rem 0 0}
+.panel-foco .pf-t{margin-top:.7rem;font-size:.9rem;color:#e9e4d7}
+.panel-foco .pf-t b{color:var(--oro)}
+.panel-foco .btns{margin-top:.8rem}
+.btn.claro{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+.btn.claro:hover{background:rgba(255,255,255,.18)}
+.pt-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:1.2rem;border-top:1px solid rgba(242,184,75,.22);padding-top:1rem;font-size:.78rem;color:#a9a8b6}
+.pt-datos b{display:block;color:#fff;font-weight:600;font-size:.92rem;line-height:1.3}
+
+/* ---------- nav de secciones ---------- */
+.lnav{position:sticky;top:0;z-index:20;margin:0 -1rem 1rem;padding:.55rem 1rem;background:rgba(246,241,230,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.lnav-in{display:flex;gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#ebe3d2;border-radius:99px;padding:3px;max-width:900px;margin:0 auto}
+.lnav-in::-webkit-scrollbar{display:none}
+.lnav a{flex:none;font-size:.84rem;font-weight:600;color:#55596a;text-decoration:none;padding:.5rem .95rem;border-radius:99px;transition:background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.lnav a:hover{color:var(--noche)}
+.lnav a.on{background:var(--noche);color:var(--oro);box-shadow:0 2px 8px -2px rgba(11,15,30,.35)}
+section.card,section.portada,.dm{scroll-margin-top:72px}
+
+/* ---------- resumen ---------- */
+.niveles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:1rem 0 .4rem}
+.niveles div{height:10px;border-radius:3px;background:#e9e2d3;position:relative}
+.niveles div.on{background:linear-gradient(90deg,#c9932f,var(--oro))}
+.niveles div.aqui{box-shadow:0 0 0 2px var(--noche)}
+.niveles-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:.7rem;color:var(--tenue);line-height:1.25}
+.niveles-t span.on{color:var(--noche);font-weight:700}
+.bl{border-left:3px solid var(--oro);background:var(--orosuave);border-radius:0 16px 16px 0;padding:1rem 1.15rem;margin:1rem 0}
+.bl h3{font-size:1.06rem;color:var(--noche);margin-bottom:.3rem;line-height:1.3}
+.bl p{margin-bottom:0;font-size:.95rem}
+.bl p+p{margin-top:.5rem}
+.bl.azul{border-left-color:var(--azul);background:#eef1fa}
+.bl.rojo{border-left-color:var(--rojo);background:#fbefeb}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.rc{border-radius:18px;padding:1.05rem 1.15rem;border:1px solid}
+.rc-f{background:linear-gradient(160deg,#eaf5ef,#f7fbf8);border-color:#2f7a5a44}
+.rc-d{background:linear-gradient(160deg,#fbeee8,#fdf8f5);border-color:#b04a3544}
+.rc-et{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.rc-f .rc-et{color:var(--verde)} .rc-d .rc-et{color:var(--rojo)}
+.rc ul{list-style:none;margin-top:.4rem}
+.rc li{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-bottom:1px dashed rgba(0,0,0,.08);font-size:.95rem}
+.rc li:last-child{border-bottom:0}
+.rc li b{font-family:var(--serif);font-variant-numeric:tabular-nums}
+.barras{margin-top:.6rem}
+.bm{display:grid;grid-template-columns:150px minmax(0,1fr) 36px;align-items:center;gap:.6rem;font-size:.86rem;margin:.32rem 0}
+.bm-l{color:#3c4050;display:flex;align-items:center;gap:.45rem;min-width:0}
+.bm-l i{flex:none;width:9px;height:9px;border-radius:50%}
+.bm-b{height:10px;background:#ece5d6;border-radius:9px;overflow:hidden;position:relative}
+.bm-b i{display:block;height:100%;border-radius:9px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bm-b u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--noche);text-decoration:none;opacity:.55}
+.bm-n{text-align:right;font-family:var(--serif);font-weight:700;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.64rem;font-weight:700;padding:.1rem .5rem;border-radius:99px;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.tag.bajo{background:#f6e2dc;color:var(--rojo)}.tag.medio{background:#f6ead2;color:#87601d}.tag.alto{background:#dcefe5;color:var(--verde)}
+
+/* ---------- retórica: triángulo + cánones ---------- */
+.tri-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3rem;align-items:center;margin-top:.6rem}
+.tri-box{background:radial-gradient(ellipse at 50% 30%,#1a2246 0%,#0B0F1E 75%);border-radius:22px;padding:.8rem}
+.tri-box svg{width:100%;height:auto;display:block;max-width:420px;margin:0 auto}
+.vx{cursor:pointer}
+.vx circle.h{transition:r .25s,opacity .25s}
+.vx.on circle.h{opacity:1}
+.tri-tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}
+.tri-tabs button{flex:1;min-width:88px;border:1.5px solid var(--linea);background:#fff;border-radius:14px;padding:.55rem .6rem;text-align:left;line-height:1.2;transition:border-color .2s,background .2s}
+.tri-tabs button small{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+.tri-tabs button b{font-family:var(--serif);font-size:1.5rem;color:var(--noche);font-variant-numeric:tabular-nums}
+.tri-tabs button.on{border-color:var(--oro);background:#fff8e6}
+.tri-txt h3{font-size:1.15rem;color:var(--noche);margin-bottom:.3rem}
+.tri-txt p{font-size:.94rem}
+.canon{display:grid;grid-template-columns:118px minmax(0,1fr) 40px;gap:.7rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--linea2)}
+.canon:last-child{border-bottom:0}
+.canon-n b{display:block;font-family:var(--serif);font-size:1.08rem;color:var(--noche);font-style:italic;line-height:1.1}
+.canon-n small{font-size:.74rem;color:var(--tenue)}
+.canon-c small{display:block;font-size:.8rem;color:var(--suave);line-height:1.4;margin-top:.35rem}
+.canon-r{height:12px;border-radius:9px;background:#ece5d6;overflow:hidden}
+.canon-r i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#24306a,#c9932f 70%,var(--oro));transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.canon-v{font-family:var(--serif);font-weight:700;font-size:1.2rem;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- arquetipo ---------- */
+.arq{background:radial-gradient(ellipse at 100% 0%,rgba(242,184,75,.2),rgba(242,184,75,0) 55%),linear-gradient(160deg,#0B0F1E,#18204a);color:#e3dfd3;border-radius:22px;padding:1.5rem 1.4rem;margin-top:.6rem;position:relative;overflow:hidden}
+.arq-sim{position:absolute;right:-10px;top:-10px;width:150px;height:150px;opacity:.16}
+.arq .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);font-weight:700}
+.arq h3{font-size:2rem;color:#fff;margin:.15rem 0 .1rem;line-height:1.1}
+.arq .lema{font-family:var(--serif);font-style:italic;color:var(--oroclaro);font-size:1.05rem;margin-bottom:.7rem}
+.arq p{font-size:.96rem}
+.arq3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.arq3 div{background:rgba(255,255,255,.06);border-radius:14px;padding:.85rem .95rem;font-size:.9rem;line-height:1.5}
+.arq3 b{display:block;color:var(--oro);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.25rem}
+.arq-otros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:1rem}
+.ao{border:1px solid var(--linea);border-radius:14px;padding:.6rem .7rem;background:#fff;font-size:.8rem;line-height:1.35}
+.ao b{display:block;font-family:var(--serif);font-size:.98rem;color:var(--noche)}
+.ao .m{height:5px;border-radius:9px;background:#ece5d6;margin-top:.4rem;overflow:hidden}
+.ao .m i{display:block;height:100%;background:var(--oro)}
+.ao.yo{border-color:var(--oro);background:#fff8e6}
+
+/* ---------- simulador ---------- */
+.sim{background:linear-gradient(170deg,#0B0F1E,#141b3c);color:#e3dfd3;border-color:#0B0F1E}
+.sim h2{color:#fff}
+.sim .eyebrow{color:var(--oro)}
+.sim .suave{color:#aeacb8}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;align-items:start;margin-top:.8rem}
+.sim-esc{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.sim-esc svg{display:block;width:100%;height:auto}
+.sim-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+.sim-res div{background:rgba(255,255,255,.06);border-radius:14px;padding:.7rem .8rem}
+.sim-res small{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#9a99a8;font-weight:700}
+.sim-res b{display:block;font-family:var(--serif);font-size:1.5rem;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums}
+.sim-res b.txt{font-size:1.02rem;line-height:1.25;margin-top:.15rem}
+.sim-res em{font-style:normal;font-size:.85rem;font-weight:700}
+.sl{display:grid;grid-template-columns:112px minmax(0,1fr) 54px;gap:.6rem;align-items:center;padding:.3rem 0}
+.sl label{font-size:.84rem;color:#e3dfd3;display:flex;gap:.4rem;align-items:center;min-width:0}
+.sl label i{flex:none;width:9px;height:9px;border-radius:50%}
+.sl output{font-family:var(--serif);font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-size:1rem}
+.sl output small{display:block;font-family:var(--sans);font-size:.68rem;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--c)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--c);margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+.sim-pre{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
+.sim-pre button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#efe9da;border-radius:99px;padding:.42rem .85rem;font-size:.8rem;font-weight:600}
+.sim-pre button:hover{border-color:var(--oro);color:var(--oro)}
+.sim-txt{margin-top:.8rem;background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.25);border-radius:14px;padding:.8rem .95rem;font-size:.92rem;color:#efe9da}
+.sim-txt b{color:var(--oro)}
+
+/* ---------- dimensiones ---------- */
+.dm{border:1px solid var(--linea);border-radius:18px;margin-top:.7rem;overflow:hidden;background:#fff;transition:box-shadow .3s}
+.dm.destello{box-shadow:0 0 0 3px var(--oro)}
+.dm-cab{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.8rem;align-items:center;padding:.95rem 1.05rem;background:none;border:0;text-align:left}
+.dm-cab .bolita{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--noche);box-shadow:inset 0 0 0 2px var(--c)}
+.dm-cab .bolita i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.dm-cab h3{font-size:1.1rem;color:var(--noche);line-height:1.2}
+.dm-cab h3 small{display:block;font-family:var(--sans);font-size:.74rem;color:var(--tenue);font-weight:500;margin-top:.1rem}
+.dm-cab .v{font-family:var(--serif);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.dm-cab .fl{width:26px;height:26px;border-radius:50%;border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;transition:transform .3s;font-size:.8rem;color:var(--suave)}
+.dm.abierta .fl{transform:rotate(180deg)}
+.dm-body{display:none;padding:0 1.1rem 1.2rem;border-top:1px solid var(--linea2)}
+.dm.abierta .dm-body{display:block;animation:llegar .35s ease both}
+.dm-meta{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--suave);margin:.9rem 0 .4rem}
+.dm-meta b{color:var(--noche)}
+.def{background:#f4f1ea;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;font-size:.93rem}
+.def b{color:var(--oro2)}
+.dm h4{font-size:1rem;color:var(--noche3);margin:1rem 0 .35rem}
+.tecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.tec{border:1px solid var(--linea);border-radius:14px;padding:.8rem .9rem;font-size:.88rem;line-height:1.45;background:#fdfbf6}
+.tec b{display:block;font-family:var(--serif);font-size:1rem;color:var(--noche);margin-bottom:.2rem}
+.ejercicio{border:1.5px dashed var(--oro);border-radius:14px;padding:.9rem 1rem;margin-top:.9rem;background:#fffaf0;font-size:.93rem}
+.ejercicio b{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro2);margin-bottom:.2rem}
+.frase{background:var(--noche);color:#f1ecdf;border-radius:12px;padding:.65rem .95rem;margin:.45rem 0 0;font-size:.96rem;font-family:var(--serif);font-style:italic}
+.frase::before{content:"«";color:var(--oro);margin-right:.15rem}
+.frase::after{content:"»";color:var(--oro);margin-left:.15rem}
+.dos-t{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.dos-t div{border-radius:14px;padding:.8rem .9rem;font-size:.9rem;line-height:1.5}
+.dos-t .f{background:#eaf5ef}
+.dos-t .t{background:#fbefeb}
+.dos-t b{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.2rem}
+.dos-t .f b{color:var(--verde)} .dos-t .t b{color:var(--rojo)}
+
+/* ---------- constructor ---------- */
+.cons-form{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem}
+.cons-form .ancho{grid-column:1/-1}
+.cons-out{margin-top:1rem;border-radius:20px;background:#fdfbf6;border:1px solid var(--linea);padding:1.2rem 1.2rem 1rem}
+.cons-out.vacio{color:var(--tenue);text-align:center;font-size:.92rem}
+.cons-tit{font-family:var(--serif);font-size:1.3rem;color:var(--noche);line-height:1.25;margin-bottom:.2rem}
+.cons-meta{font-size:.8rem;color:var(--suave);margin-bottom:.8rem}
+.bloq{display:grid;grid-template-columns:62px minmax(0,1fr);gap:.8rem;padding:.75rem 0;border-top:1px solid var(--linea2)}
+.bloq .t{font-family:var(--serif);font-weight:700;color:var(--oro2);font-size:.95rem;line-height:1.2}
+.bloq .t small{display:block;font-family:var(--sans);font-size:.68rem;color:var(--tenue);font-weight:600}
+.bloq h4{font-size:1rem;color:var(--noche);margin-bottom:.15rem}
+.bloq p{font-size:.92rem;margin-bottom:.3rem}
+.bloq .hueco{display:block;border:1px dashed #d8ccb2;background:#fff;border-radius:10px;padding:.5rem .7rem;font-size:.9rem;color:#4a4e5e;margin-top:.3rem}
+.bloq .tipx{display:block;font-size:.84rem;color:#7a5a1a;background:#fff4dc;border-radius:10px;padding:.45rem .7rem;margin-top:.35rem}
+
+/* ---------- plan ---------- */
+.plan-prog{display:flex;align-items:center;gap:.8rem;margin:.6rem 0 1rem}
+.plan-prog .barra{flex:1;height:10px}
+.plan-prog b{font-family:var(--serif);font-size:1.1rem;white-space:nowrap}
+.semana{margin-top:1rem}
+.semana h3{font-size:1.1rem;color:var(--noche);margin-bottom:.1rem}
+.semana>p{font-size:.86rem;color:var(--suave);margin-bottom:.4rem}
+.dia{display:flex;gap:.75rem;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:.6rem .2rem;border-bottom:1px dashed var(--linea);font-size:.94rem;line-height:1.45}
+.dia:hover{background:#fdf9ef}
+.dia u{flex:0 0 22px;height:22px;border:2px solid var(--noche3);border-radius:7px;margin-top:.05rem;text-decoration:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;transition:background .2s}
+.dia.ok u{background:var(--verde);border-color:var(--verde)}
+.dia.ok span{color:var(--tenue);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.dia em{font-style:normal;flex:0 0 3.4rem;font-weight:700;color:var(--oro2);font-size:.82rem;padding-top:.1rem}
+.dia span b{color:var(--noche)}
+.dia .foco-d{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--noche);color:var(--oro);border-radius:99px;padding:.05rem .5rem;margin-left:.3rem;vertical-align:middle}
+
+/* ---------- biblioteca ---------- */
+.lib-top{border-radius:18px;background:linear-gradient(160deg,#fff8e6,#fdfbf5);border:1px solid #efdfb9;padding:.4rem 1.1rem .2rem;margin:1rem 0 .4rem}
+.lib-et{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro2);font-weight:700;padding-top:.7rem}
+.libros{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.libros .libro:nth-child(2){border-top:0}
+.libro{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--linea);padding:.9rem 0}
+.libro:first-of-type{border-top:0}
+.libro i{flex:0 0 2.3rem;height:3rem;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#070a15 0 22%,var(--lc,#1c2550) 22%);box-shadow:inset -3px 0 0 var(--oro)}
+.libro b{font-family:var(--serif);font-size:1.03rem;color:var(--noche)}
+.libro .au{font-size:.85rem;color:var(--suave)}
+.libro p{font-size:.9rem;margin:.2rem 0 0}
+.libro .para{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#fff1d2;color:#7a5a1a;border-radius:99px;padding:.05rem .5rem;margin-left:.3rem;vertical-align:middle}
+.aviso-final{border:1px solid var(--linea);background:var(--orosuave);border-radius:14px;padding:1rem 1.1rem;font-size:.9rem;margin-top:1rem}
+
+/* ---------- compartir / pie ---------- */
+.compartir{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:16px;box-shadow:0 18px 40px -16px rgba(11,15,30,.5);display:block}
+.firma{display:flex;gap:1rem;align-items:center;margin-top:1.6rem;padding:1.1rem 1.2rem;border-radius:18px;background:var(--noche);color:#d9d4c7}
+.firma svg{flex:none;width:46px;height:46px}
+.firma b{display:block;font-family:var(--serif);color:#fff;font-size:1.05rem}
+.firma span{font-size:.86rem;line-height:1.45;display:block}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:1.6rem}
+
+@media(min-width:900px){.lado{margin:0 0 1rem;border-radius:16px;border:1px solid var(--linea);top:.6rem}}
+@media(max-width:760px){
+ .hero-in{grid-template-columns:1fr;padding:1.9rem 1.15rem 1.5rem}
+ .hero-esc{max-width:420px}
+ .pilares,.tri-wrap,.dos,.sim-grid,.compartir,.arq3,.dos-t,.tecs,.libros{grid-template-columns:1fr}
+ .libros .libro:nth-child(2){border-top:1px solid var(--linea)}
+ .dims-intro,.ley-focos,.arq-otros{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-cab{grid-template-columns:1fr}
+ .pt-ind{text-align:left;display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+ .pt-ind .n{font-size:3.8rem}
+ .pt-datos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compartir img{max-width:260px;margin:0 auto}
+ .portada{padding:1.5rem 1rem 1.2rem;border-radius:22px}
+}
+@media(max-width:480px){
+ .wrap{padding:1rem .75rem 3rem}
+ .lado,.lnav{margin-left:-.75rem;margin-right:-.75rem;padding-left:.75rem;padding-right:.75rem}
+ .card{padding:1.25rem 1.05rem;border-radius:20px}
+ .q{padding:1.25rem 1rem 1rem}
+ .preg{font-size:1.15rem}
+ .campos2,.cons-form{grid-template-columns:1fr}
+ .bm{grid-template-columns:104px minmax(0,1fr) 30px;font-size:.8rem}
+ .sl{grid-template-columns:92px minmax(0,1fr) 46px}
+ .canon{grid-template-columns:92px minmax(0,1fr) 34px;gap:.5rem}
+ .niveles-t{font-size:.6rem}
+ .sim-res b{font-size:1.25rem}
+ .bloq{grid-template-columns:1fr;gap:.2rem}
+ .cons-out{padding:1rem .85rem .8rem}
+ .dm-cab{gap:.6rem;padding:.85rem .8rem}
+ .dm-body{padding:0 .85rem 1rem}
+ .arq h3{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- impresión ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@page:first{margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+ html,body{background:#fff!important;font-size:10pt}
+ .hero,#intro,#test,.lnav,.no-imp,.guardado{display:none!important}
+ .solo-imp{display:block}
+ .wrap{max-width:none;padding:0}
+ .lect{max-width:none}
+ .portada{height:297mm;overflow:hidden;margin:0;border-radius:0;padding:14mm 13mm 10mm;break-after:page;page-break-after:always;display:flex;flex-direction:column}
+ .portada .escena{margin-top:2mm}
+ .portada .ley-focos{grid-template-columns:repeat(4,1fr)}
+ .portada .pt-datos{grid-template-columns:repeat(4,1fr)}
+ .pt-cab{grid-template-columns:minmax(0,1fr) auto}
+ .pt-ind{text-align:right;display:block}
+ .card{border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 6mm}
+ .sec{break-before:page;page-break-before:always}
+ .bl,.rc,.tec,.ejercicio,.frase,.canon,.libro,.dia,.semana h3,.bloq,.arq3 div,.ao,.tri-box,.bm,.firma,.dos-t div{break-inside:avoid}
+ h2,h3,h4,.eyebrow{break-after:avoid}
+ .tri-wrap{grid-template-columns:1fr 1fr}
+ .libros{grid-template-columns:1fr 1fr}
+ .lib-top{break-inside:avoid}
+ .dos,.dos-t{grid-template-columns:1fr 1fr}
+ .tecs{grid-template-columns:repeat(3,1fr)}
+ .arq3{grid-template-columns:repeat(3,1fr)}
+ .arq-otros{grid-template-columns:repeat(4,1fr)}
+ .dm{border:0;border-top:1px solid #ddd;border-radius:0;margin-top:3mm;break-inside:auto}
+ .dm-body{display:block!important;padding:0 0 2mm}
+ .dm .fl{display:none}
+ .dm-cab{padding:3mm 0 1mm}
+ .dia{padding:1.6mm 0}
+ .cons-out{border:0;padding:0;background:none}
+ .compartir{display:none}
+ .lf i,.dm-cab .bolita i,.luces i,.libro i{box-shadow:none!important}
+ .dm-cab .bolita{box-shadow:none!important;border:2px solid var(--c)}
+ #l-sim{break-before:auto;page-break-before:auto;background:#fff!important;color:var(--tinta);border-top:1px solid #ddd;padding-top:5mm}
+ #l-sim h2{color:var(--noche);font-size:1.3rem}
+ #l-sim .eyebrow{color:var(--oro2)}
+ .dm-cab,.dm-meta{break-after:avoid}
+ .pie{margin-top:6mm}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <div>
+      <div class="marca"><i></i>Hostify Tests · Comunicación e influencia</div>
+      <div class="sello">Test insignia</div>
+      <h1>Tu escenario<em>el test insignia de oratoria</em></h1>
+      <p>Descubre cómo hablas en público de verdad: tu seguridad, tu voz, tus historias, tu poder para persuadir y conectar. Recibes un escenario interactivo encendido con tus resultados, tu arquetipo de orador, el triángulo de Aristóteles, los cinco cánones de la retórica y un plan de 21 días.</p>
+      <div class="chips">
+        <span><b>56</b> preguntas</span>
+        <span><b>25–30</b> min</span>
+        <span><b>8</b> dimensiones</span>
+        <span><b>Informe</b> + PDF</span>
+      </div>
+    </div>
+    <div class="hero-esc" id="hero-esc" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="eyebrow">Antes de empezar</div>
+    <h2 class="h-grande">Hablar bien en público no es un don. Es un oficio que se entrena.</h2>
+    <p>Hace más de dos mil años, Aristóteles explicó que un discurso convence por tres caminos: el <b>carácter</b> de quien habla, la <b>emoción</b> que despierta en el público y la <b>razón</b> de sus argumentos. Los maestros de retórica que vinieron después dividieron el oficio en cinco tareas: encontrar qué decir, ordenarlo, decirlo bien, recordarlo y entregarlo con la voz y el cuerpo.</p>
+    <div class="pilares">
+      <div class="pilar"><small>Ethos</small><b>Tu carácter</b><span>Por qué te creen: coherencia, autenticidad, autoridad ganada.</span></div>
+      <div class="pilar"><small>Pathos</small><b>Su emoción</b><span>Por qué les importa: historias, empatía, conexión con su mundo.</span></div>
+      <div class="pilar"><small>Logos</small><b>Tu razón</b><span>Por qué tiene sentido: claridad, estructura, argumentos y pruebas.</span></div>
+    </div>
+    <p>Este test une esa arquitectura clásica con la práctica moderna de hablar en público y mide <b>ocho dimensiones</b>:</p>
+    <div class="dims-intro" id="dims-intro"></div>
+    <div class="como">
+      <b>Cómo funciona</b>
+      <ol>
+        <li><span>40</span><div><b>Afirmaciones sobre tu forma de hablar.</b> Respondes con qué frecuencia te pasa cada cosa. Piensa en tus últimas charlas, no en lo ideal.</div></li>
+        <li><span>16</span><div><b>Situaciones reales de escenario.</b> Se apaga el proyector, te contradicen, te quedas en blanco… Eliges lo que de verdad harías.</div></li>
+        <li><span>✦</span><div><b>Tu escenario se enciende.</b> Cada reflector se ilumina según tu puntaje y el público llena la sala según tu índice. Todo es interactivo.</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Tus datos</div>
+    <h2>Cuéntanos dónde hablas</h2>
+    <p class="suave">Con esto adaptamos los consejos, la plantilla de tu próxima charla y las lecturas a tu contexto.</p>
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que aparezca en tu informe" autocomplete="name" maxlength="60">
+    </div>
+    <div class="campos2">
+      <div class="campo">
+        <label class="lab" for="contexto">Dónde hablas principalmente</label>
+        <select id="contexto"><option value="">Elige una opción</option></select>
+      </div>
+      <div class="campo">
+        <label class="lab" for="frecuencia">Con qué frecuencia hablas en público</label>
+        <select id="frecuencia"><option value="">Elige una opción</option></select>
+      </div>
+      <div class="campo">
+        <label class="lab" for="audiencia">Tamaño habitual de tu público</label>
+        <select id="audiencia"><option value="">Elige una opción</option></select>
+      </div>
+      <div class="campo">
+        <label class="lab" for="anos">Años hablando en público</label>
+        <select id="anos"><option value="">Elige una opción</option></select>
+      </div>
+    </div>
+    <p class="aviso-campo" id="aviso"></p>
+    <div class="btns"><button class="btn oro" type="button" onclick="empezar()">Encender mi escenario →</button></div>
+    <p class="suave priv">Tus respuestas se guardan solo en este dispositivo, para que puedas pausar y retomar. No se envían a ningún servidor.</p>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="lado">
+    <div class="lado-paso"><span id="parte">Parte 1</span><b id="paso"></b></div>
+    <div class="barra"><span id="barra"></span></div>
+    <div class="luces" id="luces"></div>
+  </div>
+  <div class="card q" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" type="button" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" type="button" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+</main>
+
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   TEST INSIGNIA DE ORATORIA · Hostify Tests
+   Creado por Michael Colmenares. Todo el contenido es original; el marco
+   se inspira en la retórica clásica (Aristóteles, cánones latinos) y en la
+   práctica moderna de hablar en público. No reproduce ningún libro.
+   ===================================================================== */
+var SITIO='hostifycol.netlify.app';
+var CLAVE='hostify_oratoria_v1';
+
+/* ---------- dimensiones ---------- */
+var DIM_IDS=['seg','pres','clar','hist','pers','con','cred','prep'];
+var DIMS={
+ seg:{n:'Seguridad escénica',corto:'Seguridad',c:'#F2B84B',raiz:'Dominio del miedo',
+  def:'Es tu relación con los nervios. No se trata de no sentir miedo, sino de que el miedo no decida por ti: subir aunque tiemble la voz, recuperarte de un error sin derrumbarte y sostener un silencio sin pánico.',
+  bajo:'Hoy los nervios todavía deciden más de lo que te gustaría: te hacen evitar oportunidades, acelerar o sentir que un error lo arruina todo. La buena noticia: esta es la dimensión que más rápido se mueve con exposición gradual y preparación física.',
+  medio:'Sabes subir al escenario y sostenerte, pero ciertas situaciones (un público importante, un error en vivo, una pregunta inesperada) todavía te sacan de tu centro. Te falta convertir la seguridad en algo que no dependa de que todo salga bien.',
+  alto:'Los nervios ya no te gobiernan: los usas como energía. Te recuperas de los errores con naturalidad y el silencio no te asusta. Tu reto es no confiarte: la seguridad sin preparación se nota.',
+  fuerza:'Transmites calma, y la calma del orador tranquiliza al público. Puedes improvisar, recuperarte y sostener momentos difíciles.',
+  trampa:'Confundir seguridad con improvisación. O, en el otro extremo, querer eliminar los nervios en vez de aprender a usarlos.',
+  tecs:[{t:'Respiración 4–6',d:'Antes de subir, inhala en cuatro tiempos y exhala en seis, cinco veces. Alargar la exhalación le dice a tu cuerpo que no hay peligro.'},
+   {t:'Los primeros 60 segundos',d:'Memoriza palabra por palabra solo tu apertura. Cuando el inicio está asegurado, el cuerpo se calma y el resto fluye.'},
+   {t:'Error con naturalidad',d:'Ten lista una frase para cuando te equivoques. El público no recuerda el error; recuerda cómo lo manejaste.'}],
+  ej:'Esta semana, di que sí a una oportunidad pequeña de hablar (una reunión, una presentación de dos minutos). Antes, haz la respiración 4–6; después, anota tres cosas que salieron bien.',
+  frases:['Déjenme empezar de nuevo esta idea, porque merece decirse bien.','Me quedo un segundo en esto, porque es lo más importante de hoy.']},
+ pres:{n:'Presencia y voz',corto:'Presencia',c:'#FF8A5B',raiz:'Actio',
+  def:'Es la entrega: cómo usas tu voz (volumen, ritmo, pausas, tono), tu cuerpo (postura, manos, desplazamiento) y tu mirada para que el mensaje llegue. Los antiguos la llamaban actio y decían que era lo primero, lo segundo y lo tercero en importancia.',
+  bajo:'Tu contenido puede ser bueno, pero tu voz y tu cuerpo todavía no lo están cargando: es probable que hables rápido, con un tono parejo, o que tus manos y tu mirada delaten los nervios. Pequeños ajustes aquí cambian mucho la percepción del público.',
+  medio:'Tienes una presencia correcta y a veces muy buena, pero todavía no usas la voz y el cuerpo a propósito. El salto está en las pausas, en variar el ritmo y en moverte con intención.',
+  alto:'Tu voz y tu cuerpo son instrumentos que dominas: pausas, cambios de ritmo, mirada que sostiene. El público te sigue incluso cuando el contenido es denso. Tu reto: que la técnica no se note más que el mensaje.',
+  fuerza:'Llenas el espacio. Tu forma de decir las cosas hace que la gente se quede contigo.',
+  trampa:'Actuar en lugar de comunicar: gestos ensayados, tono de locutor o energía que no corresponde al momento.',
+  tecs:[{t:'La pausa de tres',d:'Antes de tu idea principal, haz silencio y cuenta mentalmente hasta tres. Después de decirla, otra vez. Las pausas son los signos de puntuación de la voz.'},
+   {t:'Una idea, una persona',d:'Termina cada frase mirando a una persona concreta. Luego cambia a otra zona de la sala. Así nadie se siente fuera.'},
+   {t:'Ancla de pies',d:'Quédate quieto mientras dices algo importante; muévete solo para cambiar de idea. El desplazamiento con propósito ordena la charla.'}],
+  ej:'Graba un minuto de una charla con el celular. Escúchalo sin mirar: marca dónde aceleras y dónde tu tono se aplana. Vuelve a grabar con dos pausas intencionales y compara.',
+  frases:['(Pausa) Esto es lo que quiero que se lleven hoy. (Pausa)','Miren esto conmigo un momento.']},
+ clar:{n:'Claridad y estructura',corto:'Claridad',c:'#7FC8F8',raiz:'Dispositio',
+  def:'Es tu capacidad de ordenar el mensaje: tener una idea central que se puede decir en una frase, abrir con fuerza, avanzar en pocas partes claras y cerrar con intención. Los antiguos lo llamaban dispositio: poner cada cosa en su lugar.',
+  bajo:'Es probable que tus charlas tengan buen contenido pero el público salga sin saber muy bien cuál era el punto. Falta un hilo conductor: una idea central que lo ordene todo.',
+  medio:'Tus charlas suelen tener orden, pero la idea central no siempre está afilada, o la apertura y el cierre se quedan en lo convencional («gracias por invitarme», «bueno, eso era todo»).',
+  alto:'Sabes construir charlas que se siguen sin esfuerzo: idea central clara, partes reconocibles, apertura que engancha y cierre que deja una acción. Tu reto es no volverte predecible: la estructura debe servir, no encorsetar.',
+  fuerza:'La gente entiende y recuerda lo que dices. Tu orden le ahorra trabajo al público.',
+  trampa:'Querer decirlo todo. Cada idea extra le quita fuerza a la principal.',
+  tecs:[{t:'Idea central en 15 palabras',d:'Antes de preparar cualquier cosa, escribe tu mensaje en una frase de máximo 15 palabras. Si no cabe, todavía no sabes qué quieres decir.'},
+   {t:'Regla de tres',d:'Organiza el cuerpo de tu charla en tres partes como máximo. Anúncialas al inicio y recuérdalas al pasar de una a otra.'},
+   {t:'Cierre circular',d:'Termina volviendo a la imagen o pregunta con la que abriste, ahora respondida. Da sensación de obra completa.'}],
+  ej:'Toma tu próxima charla y escribe en una tarjeta: idea central (una frase), tres puntos (tres palabras cada uno) y la acción final. Si no cabe en una tarjeta, recorta.',
+  frases:['Si hoy se llevan una sola cosa, que sea esta…','Hemos visto tres cosas. Ahora les pido una sola.']},
+ hist:{n:'Storytelling',corto:'Historias',c:'#C792EA',raiz:'El arte de narrar',
+  def:'Es tu capacidad de convertir ideas en historias: escenas concretas, personajes, tensión y una lección que se desprende sola. Las historias son la forma en que el cerebro humano recuerda; los datos informan, las historias transforman.',
+  bajo:'Hoy tus charlas se apoyan más en conceptos que en historias. Puede que cuentes anécdotas, pero sin detalle, sin tensión o sin conexión clara con tu mensaje. Aquí hay un gran terreno para ganar impacto.',
+  medio:'Usas historias y a veces funcionan muy bien, pero todavía dependen de la inspiración del momento. Te falta un banco de historias y una estructura que puedas repetir.',
+  alto:'Narras con detalle, tensión y propósito. Tus historias hacen sentir y luego enseñan. Tu reto: que la historia no se coma el mensaje, y renovar tu repertorio.',
+  fuerza:'La gente recuerda tus charlas por las historias, y a través de ellas recuerda tus ideas.',
+  trampa:'Historias largas, sin conflicto o que terminan en una moraleja explicada de más.',
+  tecs:[{t:'Escena, no resumen',d:'Empieza en un momento y un lugar: «Era martes, siete de la mañana, y el jefe me llamó». Los detalles concretos hacen que el público entre a la escena.'},
+   {t:'Tensión antes del giro',d:'Toda historia necesita algo que esté en juego. Dedica tiempo al problema antes de la solución; sin tensión no hay atención.'},
+   {t:'Banco de historias',d:'Ten una nota en el celular con tus historias: título, emoción que despierta y la lección que enseña. Agrega una cada semana.'}],
+  ej:'Escribe tres historias de tu vida en una línea cada una: una de un fracaso, una de un cambio y una de alguien que te enseñó algo. Cuenta una en voz alta en máximo 90 segundos, con un momento de tensión.',
+  frases:['Déjenme contarles lo que pasó ese día…','Y en ese momento entendí algo que cambió todo.']},
+ pers:{n:'Persuasión y argumentación',corto:'Persuasión',c:'#F26B6B',raiz:'Logos',
+  def:'Es tu capacidad de llevar al público de donde está a donde propones: argumentar con pruebas, anticipar objeciones, debatir sin perder la calma y pedir una acción concreta. Es el logos de Aristóteles, sumado a una influencia ética que respeta la libertad del otro.',
+  bajo:'Hoy te cuesta convencer cuando el público no está de acuerdo desde el principio: quizás expones bien, pero no anticipas objeciones, no pides una acción clara o te tensas cuando te contradicen.',
+  medio:'Argumentas bien con públicos favorables. El salto está en los públicos escépticos: anticipar sus objeciones, reconocer lo válido del otro lado y cerrar con un pedido concreto.',
+  alto:'Construyes argumentos sólidos, manejas objeciones con serenidad y sabes pedir. Tu reto es que la persuasión siempre vaya acompañada de respeto: convencer no es ganar.',
+  fuerza:'Mueves decisiones. Cuando hablas, algo cambia: se aprueba, se compra, se decide.',
+  trampa:'Querer ganar la discusión en vez de ganar a la persona. O acumular argumentos sin preguntar qué le importa al público.',
+  tecs:[{t:'Objeción primero',d:'Nombra tú la objeción más fuerte antes de que alguien la diga: «Sé que algunos estarán pensando…». Desarma la resistencia y muestra honestidad.'},
+   {t:'Dato + significado',d:'Nunca dejes un dato solo. Después de cada cifra, di qué significa para el público: «Eso quiere decir que…».'},
+   {t:'Pedido pequeño y claro',d:'Termina con una acción concreta, alcanzable y con fecha. «Piénsenlo» no es un llamado a la acción.'}],
+  ej:'Elige una idea en la que crees y escribe los tres mejores argumentos en su contra. Luego prepara una respuesta respetuosa de 30 segundos para cada uno.',
+  frases:['Tienes razón en algo importante, y quiero sumarle otra mirada.','Les pido una sola cosa, y es posible esta misma semana.']},
+ con:{n:'Conexión con la audiencia',corto:'Conexión',c:'#5ED3A5',raiz:'Pathos',
+  def:'Es tu capacidad de hablar con el público y no solo frente a él: conocer su mundo antes de preparar, leer la sala mientras hablas, adaptar el ritmo y hacer que participen. Es el pathos de Aristóteles: tocar lo que al otro le importa.',
+  bajo:'Hoy tu atención está más en tu contenido que en las personas que tienes al frente. Es posible que prepares charlas que te gustan a ti, sin averiguar qué necesita ese público en particular.',
+  medio:'Conectas bien cuando el público es receptivo, pero te cuesta ajustar sobre la marcha cuando la sala está fría, distraída o es muy distinta a ti.',
+  alto:'Lees la sala, ajustas en vivo y haces que la gente se sienta vista. El público siente que hablas con cada uno. Tu reto: no depender de la aprobación del público para sostener tu mensaje.',
+  fuerza:'La gente siente que les hablas a ellos. Generas cercanía incluso con públicos grandes.',
+  trampa:'Agradar en lugar de servir: decir lo que el público quiere oír y diluir el mensaje.',
+  tecs:[{t:'Tres preguntas previas',d:'Antes de preparar, averigua: ¿qué le preocupa a este público?, ¿qué ya sabe?, ¿qué quiere llevarse? Ajusta ejemplos y lenguaje a esas respuestas.'},
+   {t:'Termómetro cada cinco minutos',d:'Cada cinco minutos, mira rostros, celulares y posturas. Si la energía baja, cambia algo: una pregunta, una historia, un movimiento.'},
+   {t:'Su mundo, sus palabras',d:'Usa ejemplos de la vida de ellos, no de la tuya. Un ejemplo del sector, la ciudad o la edad del público vale por diez genéricos.'}],
+  ej:'Antes de tu próxima charla, habla con dos personas del público que vas a tener (o alguien que lo conozca) y pregúntales qué les preocupa del tema. Usa una de sus palabras exactas en tu apertura.',
+  frases:['Levanten la mano si alguna vez les ha pasado esto…','Tú, que estás aquí hoy, sabes mejor que nadie de qué hablo.']},
+ cred:{n:'Credibilidad y autenticidad',corto:'Credibilidad',c:'#F4EEDC',raiz:'Ethos',
+  def:'Es el ethos de Aristóteles: por qué el público te cree. Nace de la coherencia entre lo que dices y lo que vives, de hablar de lo que sabes, de admitir lo que no sabes y de mostrarte humano. Ninguna técnica reemplaza el carácter.',
+  bajo:'Es posible que en el escenario adoptes un personaje que no eres, o que te cueste mostrar tu lado humano. El público percibe la distancia aunque no sepa nombrarla.',
+  medio:'El público te cree, pero todavía guardas una parte de ti: te cuesta mostrar errores propios, admitir lo que no sabes o hablar con plena convicción.',
+  alto:'Eres creíble porque eres coherente: hablas de lo que vives, admites lo que no sabes y compartes tus luchas cuando sirven al mensaje. Tu reto es cuidar esa coherencia fuera del escenario, que es donde se gana o se pierde.',
+  fuerza:'La gente confía en ti. Tu palabra pesa porque tu vida la respalda.',
+  trampa:'Confundir autenticidad con descuido, o vulnerabilidad con exhibir heridas que todavía no has sanado.',
+  tecs:[{t:'Credenciales con historia',d:'En lugar de enumerar títulos, cuenta brevemente cómo llegaste a saber lo que sabes. La experiencia vivida convence más que el cargo.'},
+   {t:'Vulnerabilidad útil',d:'Comparte un error propio solo si ya lo superaste y si enseña algo al público. Es un puente, no una confesión.'},
+   {t:'«No lo sé, y lo averiguo»',d:'Cuando no sepas una respuesta, dilo y comprométete a responder después. Aumenta tu credibilidad en todo lo demás.'}],
+  ej:'Escribe en un párrafo por qué tú, y no otra persona, tienes derecho a hablar de tu tema. Incluye un error que te enseñó algo. Léelo en voz alta: ¿suena a ti?',
+  frases:['Les voy a contar algo que no me sale bien todavía.','No tengo esa respuesta hoy; la busco y te la envío esta semana.']},
+ prep:{n:'Preparación y palabra',corto:'Preparación',c:'#9DB4FF',raiz:'Inventio · Elocutio · Memoria',
+  def:'Es el trabajo invisible: investigar más allá de lo obvio (inventio), pulir las palabras hasta que sean precisas y memorables (elocutio), ensayar en voz alta y manejar el tiempo (memoria). Las charlas que parecen naturales casi siempre fueron muy preparadas.',
+  bajo:'Hoy confías mucho en la improvisación o preparas a última hora. Es posible que tus charlas dependan del día: a veces salen muy bien, a veces no.',
+  medio:'Preparas tu contenido, pero el ensayo en voz alta y el pulido del lenguaje todavía quedan cortos. Ahí está la diferencia entre una buena charla y una charla memorable.',
+  alto:'Investigas, pules y ensayas. Tus palabras son precisas, tienes frases que la gente repite y respetas el tiempo. Tu reto: que tanta preparación no te quite frescura ni capacidad de adaptarte.',
+  fuerza:'Tus charlas son sólidas y consistentes. Respetas el tiempo del público y eso se nota.',
+  trampa:'Memorizar palabra por palabra todo el discurso (suena recitado) o, al contrario, creer que ensayar te quita naturalidad.',
+  tecs:[{t:'Ensayo en tres rondas',d:'Primero de pie y en voz alta solo; luego grabándote; luego frente a una persona que te dé retroalimentación. Cada ronda revela cosas distintas.'},
+   {t:'La frase que se repite',d:'Escribe a propósito una frase corta, con ritmo, que resuma tu idea. Repítela dos o tres veces durante la charla.'},
+   {t:'Corta el 20 %',d:'Cuando tengas el texto listo, quita una de cada cinco palabras. Lo que sobrevive es más fuerte.'}],
+  ej:'Para tu próxima charla, agenda tres ensayos en voz alta con cronómetro. En el segundo, grábate. Anota el tiempo real de cada ensayo: la mayoría descubre que se pasa un 30 %.',
+  frases:['Lo digo en una frase para que la recuerden: …','Me comprometí con ustedes a terminar a tiempo, y voy a cumplir.']}
+};
+
+/* ---------- escala ---------- */
+var ESCALA=['Casi nunca','Pocas veces','A veces','Con frecuencia','Casi siempre'];
+
+/* ---------- Parte 1: 40 afirmaciones (5 por dimensión; inv = se puntúa al revés;
+   k = canon de la retórica para los ítems de Preparación) ---------- */
+var ITEMS=[
+ {d:'clar',t:'Antes de hablar, puedo decir mi idea central en una sola frase.'},
+ {d:'seg',t:'Cuando me toca hablar en público, los nervios me ponen alerta en lugar de bloquearme.'},
+ {d:'hist',t:'Uso historias reales, mías o de otros, para ilustrar las ideas importantes.'},
+ {d:'con',t:'Antes de preparar, averiguo quién estará en el público: qué les preocupa, qué saben y qué esperan.'},
+ {d:'pres',t:'Cambio a propósito el volumen y el ritmo de mi voz para subrayar lo importante.'},
+ {d:'pers',t:'Antes de una charla para convencer, identifico las objeciones del público y las respondo antes de que surjan.'},
+ {d:'cred',t:'Lo que digo en el escenario es coherente con cómo vivo fuera de él.'},
+ {d:'prep',k:'inv',t:'Para cada charla investigo más allá de lo que ya sé: busco datos, ejemplos y voces nuevas.'},
+
+ {d:'seg',inv:1,t:'Días antes de una presentación, la preocupación por hacerlo mal me quita el sueño o la concentración.'},
+ {d:'pres',t:'Hago pausas intencionales antes y después de las ideas clave.'},
+ {d:'clar',t:'Mis primeros treinta segundos están pensados para captar la atención, no para presentarme o agradecer.'},
+ {d:'hist',t:'Tengo un banco de anécdotas anotadas que puedo usar según el tema.'},
+ {d:'con',t:'Mientras hablo, noto las señales del público (caras, celulares, posturas) y ajusto sobre la marcha.'},
+ {d:'cred',t:'Me atrevo a compartir un error o una lucha propia cuando sirve al mensaje.'},
+ {d:'pers',t:'Respaldo lo que afirmo con datos, ejemplos o fuentes que el público puede verificar.'},
+ {d:'prep',k:'elo',t:'Reviso mis frases para decir lo mismo con menos palabras y más precisión.'},
+
+ {d:'seg',t:'Si me equivoco en medio de una charla, lo reconozco con naturalidad y sigo sin perder el hilo.'},
+ {d:'clar',inv:1,t:'Me pasa que, al final de una charla, la gente no tiene claro cuál era el punto.'},
+ {d:'pres',inv:1,t:'Cuando hablo, mis manos no saben dónde estar: se esconden, juegan con algo o se cruzan.'},
+ {d:'hist',t:'Cuando cuento una historia, incluyo detalles concretos: un lugar, un momento, lo que alguien dijo.'},
+ {d:'pers',inv:1,t:'Cuando alguien me contradice en público, me pongo a la defensiva o intento ganar la discusión.'},
+ {d:'con',t:'Hago participar al público con preguntas, ejercicios cortos o ejemplos de su propio mundo.'},
+ {d:'cred',inv:1,t:'En público adopto un personaje o un tono que no es el mío.'},
+ {d:'prep',k:'mem',t:'Antes de una charla importante, ensayo en voz alta o me grabo, controlando el tiempo.'},
+
+ {d:'seg',t:'Puedo sostener un silencio de tres segundos frente al público sin sentir que debo llenarlo.'},
+ {d:'pres',t:'Miro a personas concretas del público y sostengo la mirada mientras termino una idea.'},
+ {d:'clar',t:'Organizo mis charlas en pocas partes claras (por ejemplo, tres) que el público puede seguir.'},
+ {d:'hist',inv:1,t:'Mis historias se alargan o se desvían, y a veces no sé cómo conectarlas con el mensaje.'},
+ {d:'con',inv:1,t:'Me concentro tanto en mi contenido que casi no miro cómo está reaccionando la gente.'},
+ {d:'pers',t:'Al final pido una acción concreta y alcanzable, no solo que «lo piensen».'},
+ {d:'cred',t:'Cuando no sé algo, lo digo con tranquilidad en lugar de improvisar una respuesta.'},
+ {d:'prep',k:'elo',t:'Preparo a propósito una o dos frases memorables que la gente pueda repetir.'},
+
+ {d:'seg',inv:1,t:'Evito oportunidades de hablar en público aunque sean importantes para mi crecimiento.'},
+ {d:'pres',inv:1,t:'Frente a un grupo hablo más rápido de lo normal.'},
+ {d:'clar',t:'Termino con un cierre preparado que resume y deja una acción, no con un «bueno, eso era todo».'},
+ {d:'hist',t:'Mis historias tienen un momento de tensión o dificultad antes de la solución.'},
+ {d:'pers',t:'Puedo presentar con justicia el punto de vista contrario antes de explicar por qué propongo otra cosa.'},
+ {d:'con',t:'Uso palabras, ejemplos y referencias que mi público reconoce como suyos.'},
+ {d:'cred',t:'Hablo de temas en los que tengo experiencia real o que he estudiado a fondo.'},
+ {d:'prep',k:'inv',inv:1,t:'Preparo mis charlas a última hora.'}
+];
+
+/* ---------- Parte 2: 16 situaciones. o[0] vale 3 puntos … o[3] vale 0.
+   El orden de las opciones se baraja para cada persona. ---------- */
+var SIT=[
+ {d:['seg','prep'],t:'Llevas cinco minutos de tu charla y el proyector se apaga. Tus diapositivas tenían los datos más importantes.',
+  o:['Hago una broma breve («mejor, así conversamos») y sigo con la estructura que me sé; si un dato es clave, lo digo despacio o lo escribo en un tablero.',
+     'Pido dos minutos para que lo arreglen y mientras tanto le hago una pregunta al público para no perder el ritmo.',
+     'Sigo adelante, pero voy pidiendo disculpas por no poder mostrar las gráficas.',
+     'Espero en silencio a que alguien lo resuelva; sin las diapositivas me cuesta continuar.']},
+ {d:['pers','cred'],t:'Alguien del público te interrumpe en voz alta y te contradice con un dato que crees incorrecto.',
+  o:['Le agradezco, reconozco lo que tiene de razón, explico de dónde sale mi dato y le ofrezco revisarlo juntos al final.',
+     'Le digo que es una buena observación y que lo hablamos después, sin entrar en el tema.',
+     'Le explico con firmeza por qué está equivocado hasta que quede claro para todos.',
+     'Me desconcierto, cambio de tema rápido y pierdo el hilo por un rato.']},
+ {d:['clar','prep'],t:'Cinco minutos antes de subir, el organizador te dice que tu tiempo se redujo a la mitad.',
+  o:['Me quedo con la idea central, una historia y el cierre; quito un punto entero en lugar de acelerar todo.',
+     'Recorto ejemplos de cada punto y mantengo la estructura completa.',
+     'Hablo más rápido para alcanzar a decir todo lo que preparé.',
+     'Empiezo igual que lo tenía planeado y me detengo cuando me avisen.']},
+ {d:['con','pres'],t:'Es después del almuerzo. La gente está somnolienta y varios miran el celular.',
+  o:['Cambio el ritmo: les pido ponerse de pie o comentar algo con quien tienen al lado, y subo la energía con una historia.',
+     'Hago una pregunta al público para despertarlos y sigo con mi plan.',
+     'Subo el volumen y sigo con el contenido.',
+     'Sigo igual; es normal que a esa hora la gente esté cansada.']},
+ {d:['seg','prep'],t:'En la mitad de la charla te quedas en blanco: no recuerdas qué seguía.',
+  o:['Hago una pausa, tomo agua, repito en voz alta la última idea y miro mi guía de palabras clave para retomar.',
+     'Le pregunto al público con humor «¿en qué íbamos?» y retomo desde ahí.',
+     'Salto a otra parte que sí recuerdo, aunque se pierda el orden.',
+     'Me pongo muy nervioso, pido disculpas varias veces y termino antes.']},
+ {d:['seg','hist'],t:'En una celebración familiar te piden, sin aviso, unas palabras de un minuto para brindar.',
+  o:['Respiro, cuento un recuerdo corto y concreto de la persona, digo lo que significa para todos y levanto la copa.',
+     'Digo unas palabras sinceras y breves de agradecimiento y buenos deseos.',
+     'Acepto, pero hablo en general y se me alarga sin saber cómo terminar.',
+     'Me niego con amabilidad o le paso el turno a otra persona.']},
+ {d:['cred','seg'],t:'En la ronda de preguntas, alguien te dice en tono hostil: «¿Y por qué deberíamos creerle a usted?».',
+  o:['Respiro, valido la duda, cuento en una frase mi experiencia concreta con el tema e invito a juzgar por los resultados.',
+     'Respondo enumerando mis estudios, cargos y años de experiencia.',
+     'Contesto con ironía para que el público se ría y se desactive el ataque.',
+     'Me molesto y respondo de forma cortante.']},
+ {d:['con','pres'],t:'Preparaste una charla para auditorio, pero al llegar descubres que son ocho personas alrededor de una mesa.',
+  o:['Bajo la intensidad, me siento o me acerco, convierto partes en conversación y les pregunto por sus casos.',
+     'Hago la misma charla, pero con un tono más suave.',
+     'Hago la charla tal como la preparé, de pie y con diapositivas.',
+     'Me incomoda tanto tenerlos cerca que termino leyendo mis notas.']},
+ {d:['con','cred','pers'],t:'Te invitan a hablar de tus convicciones (de fe o de valores) ante un público que no las comparte.',
+  o:['Parto de preguntas y necesidades que compartimos, hablo con respeto de sus dudas y presento mi convicción con claridad, sin imponerla.',
+     'Presento mis convicciones tal como lo haría con los míos y confío en que el mensaje haga su trabajo.',
+     'Suavizo tanto el mensaje que al final no queda claro lo que creo.',
+     'Aprovecho el espacio para señalar los errores de su forma de pensar.']},
+ {d:['clar','pers'],t:'Tienes diez minutos para presentar cifras a la junta directiva y necesitas que aprueben una decisión.',
+  o:['Empiezo por la decisión que necesito, muestro tres cifras clave con lo que significan y dejo el detalle en un anexo.',
+     'Les entrego un resumen de una página y recorro las cifras principales.',
+     'Muestro todas las cifras en orden para que vean el trabajo completo.',
+     'Leo las diapositivas para no equivocarme con los números.']},
+ {d:['hist','con'],t:'Abriste con una historia, pero notas que se está alargando y la gente empieza a distraerse.',
+  o:['Salto al momento de mayor tensión, cierro con el giro y la conecto con mi mensaje en una frase.',
+     'La resumo rápido y paso al contenido.',
+     'La termino completa, porque el final vale la pena.',
+     'La dejo a medias y paso a otra cosa.']},
+ {d:['clar','pres'],t:'Te piden grabar un video de 60 segundos para redes sociales sobre tu tema.',
+  o:['Abro con una frase que plantea un problema, doy una sola idea con un ejemplo y cierro con una invitación; lo grabo varias veces.',
+     'Escribo un guion corto y lo leo mirando a la cámara.',
+     'Grabo improvisando todo lo que sé del tema y después recorto.',
+     'Lo aplazo, porque no me gusta cómo me veo en cámara.']},
+ {d:['prep'],t:'Falta una semana para la conferencia más importante de tu año.',
+  o:['Tengo la estructura lista, la ensayo varias veces en voz alta, me grabo, mido el tiempo y la pruebo con alguien que me dé retroalimentación.',
+     'Tengo las diapositivas listas y repaso mentalmente el orden.',
+     'Tengo claro el tema; prefiero no ensayar para sonar natural.',
+     'Todavía no he empezado; trabajo mejor bajo presión.']},
+ {d:['pers','con','hist'],t:'Te piden motivar a un equipo después de un trimestre muy malo.',
+  o:['Reconozco lo difícil sin dramatizar, cuento el caso de alguien que se recuperó y propongo dos acciones concretas para la próxima semana.',
+     'Les recuerdo sus logros pasados y les digo que confío en ellos.',
+     'Les doy un discurso enérgico sobre actitud y ganas.',
+     'Les muestro las cifras en rojo para que tomen conciencia.']},
+ {d:['cred'],t:'Quien te presenta exagera tus logros y te pone en un pedestal que te incomoda.',
+  o:['Agradezco con humor, pongo los pies en la tierra con un detalle humano y paso a lo que el público necesita.',
+     'Agradezco y empiezo sin comentarlo.',
+     'Aprovecho para reforzar mis logros, ya que el público está atento.',
+     'Corrijo frente a todos, una por una, cada exageración.']},
+ {d:['pers','seg'],t:'En un panel, otro invitado acapara el micrófono y no te deja intervenir.',
+  o:['Espero una pausa, entro con «quiero sumar algo a lo que dijo…», hago mi punto en treinta segundos y devuelvo la palabra.',
+     'Le pido al moderador que me dé el turno.',
+     'Lo interrumpo para no quedarme sin hablar.',
+     'Me quedo callado hasta que me pregunten.']}
+];
+
+/* ---------- niveles del Índice de oratoria ---------- */
+var NIVELES=[
+ {min:0,n:'Voz en formación',d:'Tienes material, ganas y una voz que todavía se está formando. Muchas de las habilidades de este test están en construcción, y eso es una buena noticia: son las que más rápido crecen con práctica deliberada.'},
+ {min:50,n:'Comunicador sólido',d:'Te defiendes bien en las situaciones habituales y el público te entiende. El salto está en pasar de «cumplir» a «impactar»: historias, pausas, persuasión y una idea central afilada.'},
+ {min:64,n:'Orador hábil',d:'Combinas técnica y conexión en la mayoría de los escenarios. Tu crecimiento está en los detalles finos y en volver constantes tus mejores momentos.'},
+ {min:77,n:'Orador de alto impacto',d:'Cuando hablas, algo pasa en la sala: la gente entiende, siente y se mueve. Tu reto es sostener ese nivel en escenarios hostiles o nuevos, y empezar a formar a otros.'},
+ {min:89,n:'Orador insignia',d:'Dominas el oficio en sus tres dimensiones: carácter, emoción y razón. Eres referente. Tu reto es seguir siendo alumno y usar tu voz para causas que valgan la pena.'}
+];
+
+/* ---------- arquetipos (pesos sobre las fortalezas relativas) ---------- */
+var ARQ={
+ maestro:{n:'El Maestro',lema:'Hace fácil lo difícil.',w:{clar:1,prep:.7,hist:.2},
+  d:'Tu fuerza está en ordenar y explicar. Conviertes temas complejos en caminos claros, y la gente sale de tus charlas entendiendo algo que antes no entendía.',
+  estilo:'Piensa en el profesor que todos recuerdan: el que llegaba con el tablero organizado, usaba ejemplos sencillos y hacía que el tema difícil pareciera obvio.',
+  fuerza:'Claridad, orden y preparación. El público confía en que no le harás perder el tiempo.',
+  riesgo:'Sonar a clase cuando el momento pide emoción. Explicar de más lo que una historia diría mejor.',
+  consejo:'Por cada concepto, agrega una escena humana. Tu claridad más una historia es una combinación difícil de igualar.'},
+ narrador:{n:'El Narrador',lema:'Enseña a través de historias.',w:{hist:1,con:.6,pres:.3},
+  d:'Tu fuerza está en las historias. Haces que la gente vea escenas, sienta tensión y saque sus propias conclusiones. Te recuerdan por lo que contaste.',
+  estilo:'Piensa en el abuelo o la abuela que, en una sobremesa, tenía a todos en silencio con un relato, y al final dejaba una enseñanza sin necesidad de explicarla.',
+  fuerza:'Memoria y emoción: tus ideas viajan dentro de tus historias.',
+  riesgo:'Que la historia se coma el mensaje, o que las anécdotas no lleven a ninguna decisión.',
+  consejo:'Antes de cada historia, escribe la frase que quieres que el público se lleve. Después de contarla, dila una sola vez y sigue.'},
+ abogado:{n:'El Abogado',lema:'Convence con razones.',w:{pers:1,clar:.6,prep:.3},
+  d:'Tu fuerza está en argumentar. Construyes casos sólidos, anticipas objeciones y llevas al público, paso a paso, a una conclusión difícil de rebatir.',
+  estilo:'Piensa en el gran alegato de tribunal: pruebas ordenadas, contraargumentos respondidos y un cierre que deja a todos pensando en la misma dirección.',
+  fuerza:'Lógica, pruebas y manejo de objeciones. Mueves decisiones.',
+  riesgo:'Ganar la discusión y perder a la persona. Sonar frío cuando el público necesita sentirse comprendido.',
+  consejo:'Antes del primer argumento, muestra que entiendes lo que el público siente. La razón entra mejor por una puerta abierta.'},
+ inspirador:{n:'El Inspirador',lema:'Despierta convicción.',w:{cred:1,hist:.5,pres:.5},
+  d:'Tu fuerza está en la convicción. Hablas desde lo que crees y lo que has vivido, y eso enciende a otros. La gente sale de tus charlas con ganas de hacer algo.',
+  estilo:'Piensa en el discurso de vestuario antes de una final, o en la líder comunitaria que, sin micrófono, logra que todo un barrio se ponga de pie.',
+  fuerza:'Autenticidad, energía y propósito. Movilizas.',
+  riesgo:'Que la emoción no se convierta en acción concreta, o que el entusiasmo tape la falta de estructura.',
+  consejo:'Cierra cada charla con un paso pequeño y concreto. La inspiración que no se vuelve acción se evapora en 48 horas.'},
+ conversador:{n:'El Conversador',lema:'Habla con cada uno.',w:{con:1,cred:.6,seg:.2},
+  d:'Tu fuerza está en la cercanía. Aun frente a cien personas, cada una siente que le hablas a ella. Lees la sala y ajustas en vivo.',
+  estilo:'Piensa en el anfitrión que hace sentir a todos en casa: pregunta, escucha, recuerda nombres y convierte una charla en una conversación.',
+  fuerza:'Empatía, lectura de la sala y adaptación. Generas confianza.',
+  riesgo:'Diluir el mensaje para agradar, o perder la estructura por seguir la conversación.',
+  consejo:'Ten clara tu idea central y vuelve a ella después de cada interacción. La cercanía necesita un norte.'},
+ estratega:{n:'El Estratega',lema:'Lee la sala y la mueve.',w:{pers:.65,con:.65,prep:.75},
+  d:'Tu fuerza está en preparar el terreno. Estudias a tu público, anticipas lo que pensará y diseñas tu charla para llevarlo de donde está a donde propones.',
+  estilo:'Piensa en el negociador que entra a la reunión sabiendo qué le importa a cada persona en la mesa, y sale con un acuerdo que todos sienten como propio.',
+  fuerza:'Análisis del público, persuasión y preparación. Logras resultados en escenarios difíciles.',
+  riesgo:'Parecer calculador. Que la estrategia se note más que la convicción.',
+  consejo:'Deja ver tu porqué personal. La estrategia convence la mente; la convicción gana la confianza.'},
+ showman:{n:'El Showman',lema:'Enciende el escenario.',w:{pres:1,seg:.8},
+  d:'Tu fuerza está en la presencia. Disfrutas el escenario, tu voz y tu cuerpo llenan el espacio, y el público no despega los ojos de ti.',
+  estilo:'Piensa en el maestro de ceremonias que, con una sola frase y un gesto, cambia la energía de un auditorio entero.',
+  fuerza:'Energía, seguridad y entrega. Haces que la gente se quede.',
+  riesgo:'Que la forma brille más que el fondo. Que el público recuerde el show y no el mensaje.',
+  consejo:'Pon tu presencia al servicio de una sola idea. Pregúntate al final de cada charla: ¿qué se llevaron, además de pasarla bien?'},
+ integral:{n:'El Orador integral',lema:'Carácter, emoción y razón en equilibrio.',w:{},
+  d:'Tu perfil es alto y parejo: no dependes de una sola fortaleza. Puedes enseñar, narrar, persuadir y conectar según lo que pida el momento.',
+  estilo:'Piensa en el conferencista que puede abrir un congreso, moderar un debate difícil y dar un brindis emotivo, todo en la misma semana y con la misma solvencia.',
+  fuerza:'Versatilidad. Te adaptas a cualquier escenario sin perder tu esencia.',
+  riesgo:'Volverte correcto en todo y memorable en nada. Un perfil equilibrado necesita una firma propia.',
+  consejo:'Elige un sello: una forma de abrir, un tipo de historia o una frase que sea solo tuya. El equilibrio es la base; la firma es lo que te hace inolvidable.'}
+};
+var ARQ_IDS=['maestro','narrador','abogado','inspirador','conversador','estratega','showman'];
+
+/* ---------- pruebas de Aristóteles ---------- */
+var PRUEBAS={
+ ethos:{n:'Ethos',sub:'Tu carácter',c:'#F4EEDC',
+  d:'Es la confianza que el público deposita en ti antes y durante la charla. Se construye con coherencia, experiencia real, honestidad y buena voluntad hacia el público.',
+  alto:'El público te cree. Esa confianza te permite proponer cosas difíciles y ser escuchado.',
+  bajo:'Antes de convencer con argumentos, necesitas que te crean. Muestra cómo llegaste a saber lo que sabes y admite lo que no.'},
+ pathos:{n:'Pathos',sub:'Su emoción',c:'#C792EA',
+  d:'Es tu capacidad de despertar en el público la emoción adecuada: esperanza, indignación justa, ternura, urgencia. Sin emoción no hay movimiento.',
+  alto:'Tocas lo que al público le importa. La gente siente tus charlas, no solo las entiende.',
+  bajo:'Tu público entiende, pero quizás no siente. Una historia concreta y un ejemplo de su mundo cambian eso.'},
+ logos:{n:'Logos',sub:'Tu razón',c:'#7FC8F8',
+  d:'Es la fuerza de tus argumentos: claridad, orden, pruebas y lógica. Es lo que hace que la emoción tenga dónde apoyarse.',
+  alto:'Tus ideas se sostienen. Incluso quien no está de acuerdo tiene que reconocer que tu razonamiento es serio.',
+  bajo:'La emoción y la confianza abren la puerta, pero sin razones la decisión no se sostiene. Afila tu idea central y respalda con pruebas.'}
+};
+
+/* ---------- cinco cánones ---------- */
+var CANONES=[
+ {id:'inv',lat:'Inventio',n:'Invención',d:'Encontrar qué decir: investigar, elegir argumentos y ejemplos pensando en este público.'},
+ {id:'dis',lat:'Dispositio',n:'Disposición',d:'Ordenar lo que vas a decir: idea central, apertura, partes y cierre.'},
+ {id:'elo',lat:'Elocutio',n:'Estilo',d:'Decirlo bien: palabras precisas, imágenes, ritmo y frases que se recuerdan.'},
+ {id:'mem',lat:'Memoria',n:'Memoria',d:'Tener la charla en ti: ensayo, dominio del tiempo y recuperación cuando te quedas en blanco.'},
+ {id:'act',lat:'Actio',n:'Entrega',d:'La voz, el cuerpo, la mirada y el espacio puestos al servicio del mensaje.'}
+];
+
+/* ---------- datos de la persona ---------- */
+var CONTEXTOS={
+ empresa:{n:'Empresa y ventas',dond:'en la empresa y en ventas',
+  foco:'En el mundo empresarial, el público casi nunca tiene tiempo y casi siempre tiene que decidir algo. Tu oratoria se mide en decisiones: proyectos aprobados, clientes que firman, equipos que se alinean.',
+  tips:['Con directivos, empieza por la conclusión y la decisión que necesitas; el detalle va después o en un anexo.','Cada cifra necesita su traducción: «esto significa que…». Tres cifras bien explicadas valen más que treinta en una tabla.','En presentaciones de venta, habla más del problema del cliente que de tu producto. La primera diapositiva es sobre ellos.'],
+  apertura:'Plantea el costo de no decidir: «Cada mes que pasa sin resolver esto nos cuesta…».',extra:null},
+ educacion:{n:'Educación y capacitación',dond:'en educación y capacitación',
+  foco:'Cuando enseñas, el éxito no es que te entiendan mientras hablas, sino que puedan hacerlo solos mañana. Tu oratoria se mide en aprendizaje aplicado.',
+  tips:['Cada 10 a 15 minutos, cambia de actividad: explicación, ejemplo, práctica, pregunta. La atención se renueva con el cambio.','Enseña con el ciclo concepto → ejemplo → práctica → retroalimentación. Sin práctica no hay aprendizaje, solo información.','Cierra con una pregunta que los obligue a recuperar lo aprendido. Recordar es lo que fija la memoria.'],
+  apertura:'Abre con un reto o pregunta que todavía no puedan resolver; al final de la sesión, resuélvanlo juntos.',extra:{t:'Práctica guiada',p:'Diseña un ejercicio de 3 a 5 minutos en el que el público aplique lo que acabas de explicar, en parejas o solo.',h:'Ejercicio: ___ · Tiempo: ___ min · En parejas o solo: ___'}},
+ iglesia:{n:'Iglesia y predicación',dond:'en la iglesia y en la predicación',
+  foco:'Predicar y enseñar la fe es tender un puente entre dos mundos: el del texto y el de las personas que tienes al frente. Tu oratoria se mide en vidas que entienden, creen y cambian, no en aplausos.',
+  tips:['Prepara primero tu corazón y luego el sermón: estudia el texto hasta que te hable a ti antes de hablarle a otros.','Tiende el puente completo: qué dice el texto, qué significaba para sus primeros oyentes y qué significa el martes por la mañana para quien te escucha.','Piensa en el visitante escéptico mientras preparas: explica lo que das por sentado, evita el lenguaje de iniciados y responde las preguntas que no se atreve a hacer.'],
+  apertura:'Abre con una tensión real de la vida de tu congregación que el texto va a iluminar.',extra:{t:'Texto y puente',p:'Escribe el texto base, su idea central en una frase y el puente: cómo esa verdad toca el lunes de quien escucha.',h:'Texto: ___ · Idea del texto: ___ · Puente al lunes: ___'}},
+ eventos:{n:'Eventos y conferencias',dond:'en eventos y conferencias',
+  foco:'En una conferencia compites con otros oradores y con el celular. Tu oratoria se mide en lo que la gente recuerda (y comparte) al día siguiente.',
+  tips:['Una conferencia memorable tiene una sola idea poderosa, no diez buenas. Elige la que solo tú puedes contar.','Diseña tus diapositivas para que se miren en tres segundos: una imagen, una frase. Tú eres la presentación.','Ten preparada una versión de tu charla a la mitad del tiempo. En los eventos, los horarios siempre se corren.'],
+  apertura:'Abre con una escena o una pregunta provocadora, nunca con agradecimientos ni con tu hoja de vida.',extra:null},
+ politica:{n:'Política y comunidad',dond:'en política y liderazgo comunitario',
+  foco:'Cuando hablas a una comunidad, hablas a personas con historias, miedos y desconfianzas acumuladas. Tu oratoria se mide en confianza ganada y en gente que se moviliza.',
+  tips:['Habla de casos concretos con nombre propio (con permiso) antes que de cifras abstractas. La comunidad se reconoce en historias.','Reconoce lo que no se ha hecho bien antes de proponer. La credibilidad en lo público se gana admitiendo límites.','Termina siempre con una acción colectiva clara: una reunión, una firma, una tarea para la semana.'],
+  apertura:'Abre nombrando una realidad que todos en la sala viven y pocos dicen en voz alta.',extra:null},
+ redes:{n:'Redes sociales y video',dond:'en redes sociales y video',
+  foco:'Frente a una cámara, tu público decide en dos segundos si se queda. Tu oratoria se mide en retención: que lleguen al final y quieran ver más.',
+  tips:['Los primeros dos segundos son tu apertura completa: empieza por el problema o la promesa, nunca con «hola, ¿cómo están?».','Habla a una sola persona: imagina a alguien concreto al otro lado del lente. La cámara amplifica la cercanía.','Una idea por video. Si tienes tres ideas, tienes tres videos.'],
+  apertura:'Empieza con una frase que nombre el problema de quien te ve: «Si te pasa esto cuando…».',extra:null},
+ otro:{n:'Otro contexto',dond:'en tu contexto',
+  foco:'Sea cual sea tu escenario, la oratoria se mide en lo mismo: que el público entienda, sienta y haga algo distinto después de escucharte.',
+  tips:['Averigua siempre qué espera el público y qué necesita, que no siempre es lo mismo.','Prepara la apertura y el cierre palabra por palabra; el resto, con palabras clave.','Pide retroalimentación concreta después de cada charla: ¿qué recuerdas? ¿qué sobró?'],
+  apertura:'Abre con una pregunta que tu público se esté haciendo en silencio.',extra:null}
+};
+var FRECUENCIAS={casi:'Casi nunca',anual:'Algunas veces al año',mensual:'Una o dos veces al mes',semanal:'Cada semana',diaria:'Varias veces por semana'};
+var AUDIENCIAS={pequeno:'Grupos pequeños (menos de 15)',mediano:'Salones (15 a 80 personas)',grande:'Auditorios (80 a 300)',masivo:'Grandes eventos (más de 300)',camara:'Sobre todo frente a cámara'};
+var ANOS={menos1:'Menos de 1 año','1a3':'1 a 3 años','4a9':'4 a 9 años','10mas':'10 años o más'};
+
+/* ---------- biblioteca del orador (títulos y autores reales; una línea propia por libro) ---------- */
+var LIBROS=[
+ {t:'Charlas TED: la guía oficial TED para hablar en público',a:'Chris Anderson',d:['clar','prep','hist'],p:'La idea de que una charla es un regalo: una sola idea bien construida que viaja de tu mente a la del público.'},
+ {t:'Say It Well (edición en español)',a:'Terry Szuplat',d:['prep','cred','pres'],p:'La mirada de un escritor de discursos presidenciales sobre cómo hablar con sencillez, verdad y corazón en cualquier ocasión.'},
+ {t:'El factor historia (The Story Factor)',a:'Annette Simmons',d:['hist','cred'],p:'Por qué las historias influyen donde los argumentos fallan, y qué tipos de historias necesita contar quien quiere guiar a otros.'},
+ {t:'Gracias por discutir (Thank You for Arguing)',a:'Jay Heinrichs',d:['pers','cred'],p:'La retórica clásica traída a la vida diaria: cómo argumentar para lograr acuerdos, no para ganar peleas.'},
+ {t:'Gana todos los debates',a:'',d:['pers','seg'],p:'Herramientas para sostener tu posición bajo presión, responder objeciones y no perder la calma frente a quien te contradice.'},
+ {t:'Influencia: la psicología de la persuasión',a:'Robert Cialdini',d:['pers','con'],p:'Los principios que mueven las decisiones humanas, para usarlos con ética y para reconocer cuándo los usan contigo.'},
+ {t:'El arte de hablar en público',a:'Dale Carnegie',d:['seg','pres','cred'],p:'Un clásico sobre la confianza: hablar de lo que te apasiona, prepararte bien y perderle el miedo al público con práctica.'},
+ {t:'Retórica (Biblioteca Clásica Gredos)',a:'Aristóteles',d:['pers','cred','con'],p:'La fuente de todo: ethos, pathos y logos, y la idea de que persuadir es descubrir lo que en cada caso puede convencer.'},
+ {t:'El poder de la palabra (PNL)',a:'Robert Dilts',d:['pers','prep'],p:'Cómo el lenguaje enmarca las creencias, y cómo reencuadrar una objeción para abrir una nueva forma de verla.'},
+ {t:'Storytelling: cómo contar tu historia para que el mundo quiera escucharla',a:'',d:['hist','con'],p:'Un camino práctico para encontrar tu historia personal y contarla de forma que conecte con otros.'},
+ {t:'La isla de los 5 faros',a:'Ferran Ramon-Cortés',d:['con','cred','clar'],p:'Una fábula breve sobre los principios de la buena comunicación: coherencia, ejemplos, foco, conexión y escucha.'},
+ {t:'El arte de presentar (Presentation Zen)',a:'Garr Reynolds',d:['clar','prep'],p:'Simplicidad, claridad y belleza en tus diapositivas: menos texto, más imagen, y tú en el centro.'},
+ {t:'Hablar bien en público',a:'',d:['seg','pres'],p:'Fundamentos prácticos de voz, postura, nervios y estructura para quien está empezando o quiere repasar las bases.'},
+ {t:'Comunicación: la clave para lograr cambios',a:'',d:['con','pers'],p:'La comunicación como herramienta para movilizar personas y acompañar procesos de cambio.'},
+ {t:'La predicación',a:'Timothy Keller',d:['con','pers','cred'],iglesia:1,p:'Cómo predicar a una cultura escéptica: llegar al corazón, responder sus preguntas y presentar el mensaje con claridad y respeto.'},
+ {t:'La predicación: puente entre dos mundos',a:'John Stott',d:['prep','con','clar'],iglesia:1,p:'La imagen del predicador como constructor de puentes entre el texto antiguo y el mundo de hoy.'},
+ {t:'Discursos a mis estudiantes',a:'Charles H. Spurgeon',d:['pres','cred','prep'],iglesia:1,p:'Consejos de un predicador del siglo XIX a sus alumnos: la voz, el gesto, la preparación y, sobre todo, la vida del que habla.'}
+];
+
+/* ---------- plan de 21 días (base; tres días se reemplazan por tus dimensiones a crecer) ---------- */
+var PLAN=[
+ {s:'Semana 1 · Cuerpo, voz y calma',sub:'Tu instrumento: preparar el cuerpo para que el mensaje tenga por dónde salir.',dias:[
+  ['seg','<b>Respiración 4–6.</b> Cinco minutos por la mañana: inhala en cuatro tiempos, exhala en seis. Hazlo también antes de cualquier reunión.'],
+  ['pres','<b>Lee en voz alta.</b> Cinco minutos de un texto que te guste, exagerando pausas y cambios de volumen. Grábate el último minuto.'],
+  ['pres','<b>Pausa de tres.</b> En cada conversación de hoy, antes de tu idea más importante, haz un silencio de tres segundos.'],
+  ['seg','<b>Postura de escenario.</b> Practica dos minutos frente al espejo: pies anclados, manos visibles a la altura de la cintura, mirada al frente.'],
+  [null,'<b>Día de tu dimensión por crecer.</b>'],
+  ['pres','<b>Mirada por ideas.</b> En una reunión, termina cada frase mirando a una persona distinta. Observa cómo cambia la atención.'],
+  [null,'<b>Repaso de la semana.</b> Escucha tus grabaciones del día 2. Anota dos mejoras y una cosa que ya haces bien.']]},
+ {s:'Semana 2 · Mensaje e historias',sub:'Tu contenido: decir menos, decirlo mejor y hacerlo memorable.',dias:[
+  ['clar','<b>Idea central.</b> Escribe en 15 palabras o menos el mensaje de tu próxima charla. Reescríbela tres veces hasta que suene natural.'],
+  ['hist','<b>Banco de historias.</b> Anota cinco historias de tu vida: un título, la emoción que despierta y la lección que enseña.'],
+  ['hist','<b>Una historia en 90 segundos.</b> Cuéntale una de tus historias a alguien, empezando en una escena concreta y con un momento de tensión.'],
+  ['clar','<b>Apertura sin agradecimientos.</b> Escribe tres aperturas distintas para tu próxima charla: una pregunta, un dato y una escena. Elige la mejor.'],
+  [null,'<b>Día de tu dimensión por crecer.</b>'],
+  ['prep','<b>Frase memorable.</b> Escribe una frase de menos de diez palabras que resuma tu mensaje. Pruébala: ¿alguien puede repetirla después de oírla una vez?'],
+  [null,'<b>Repaso de la semana.</b> Arma en una tarjeta tu próxima charla: apertura, idea central, tres puntos, una historia y cierre.']]},
+ {s:'Semana 3 · Público, persuasión y escenario',sub:'Tu sala: leer al público, sostener la presión y llevarlos a la acción.',dias:[
+  ['con','<b>Conoce a tu público.</b> Habla con dos personas que podrían estar en tu próxima charla. Pregúntales qué les preocupa del tema.'],
+  ['pers','<b>La objeción más fuerte.</b> Escribe la objeción que más temes y prepara una respuesta de 30 segundos que empiece reconociendo lo válido.'],
+  ['cred','<b>Tu porqué.</b> Escribe un párrafo sobre por qué tú tienes derecho a hablar de este tema. Incluye un error que te enseñó algo.'],
+  ['prep','<b>Ensayo grabado completo.</b> Haz tu charla de pie, en voz alta, con cronómetro y grabándote. Mira el video sin sonido y luego solo escúchalo.'],
+  [null,'<b>Día de tu dimensión por crecer.</b>'],
+  ['seg','<b>Escenario real.</b> Busca una oportunidad de hablar hoy, aunque sea pequeña: una reunión, un brindis, un video. Hazlo y celebra que lo hiciste.'],
+  [null,'<b>Cierre del plan.</b> Repite este test o vuelve a tu informe. Escribe qué cambió y elige la próxima dimensión a entrenar.']]}
+];
+
+/* ---------- ejercicios para los días «de tu dimensión por crecer» ---------- */
+var EJ_DIA={
+ seg:'Exposición gradual: graba un video de dos minutos hablando de tu tema y envíaselo a una persona de confianza pidiéndole una sola observación.',
+ pres:'Lee en voz alta un párrafo tres veces: lento y grave, rápido y agudo, y luego con pausas donde importan. Elige el registro que mejor sirve al mensaje.',
+ clar:'Toma una charla o presentación vieja y reorganízala en tres partes con una idea central. Quita todo lo que no sirva a esa idea.',
+ hist:'Reescribe una historia que ya cuentas empezando en el momento de mayor tensión. Compárala con la versión anterior.',
+ pers:'Defiende durante dos minutos la postura contraria a la tuya en un tema que te importe. Luego anota qué argumento de ese lado es más fuerte.',
+ con:'En tu próxima conversación grupal, haz tres preguntas antes de dar tu opinión y usa en tu respuesta una palabra exacta que dijo otra persona.',
+ cred:'Cuenta a alguien un error profesional del que aprendiste algo, en menos de un minuto, sin justificarte. Observa cómo cambia la conversación.',
+ prep:'Toma tu próxima charla y córtale el 20 % de las palabras. Ensáyala dos veces con cronómetro y anota la diferencia de tiempo.'
+};
+
+/* =====================================================================
+   CÁLCULO (puro: no toca el DOM)
+   ===================================================================== */
+var N1=ITEMS.length,N2=SIT.length,TOTAL=N1+N2;
+function lim(v){v=Number(v);if(!isFinite(v))v=0;return Math.max(0,Math.min(100,v))}
+function banda(v){return v<50?'bajo':(v<75?'medio':'alto')}
+var BANDA_LBL={bajo:'Por crecer',medio:'En desarrollo',alto:'Fortaleza'};
+function nivelDe(ind){var k=0;NIVELES.forEach(function(n,i){if(ind>=n.min)k=i});return k}
+function media(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:0}
+
+/* Perfil derivado de los valores de las 8 dimensiones (lo usa también el simulador) */
+function derivar(vals,sub){
+  var v={};DIM_IDS.forEach(function(id){v[id]=lim(vals[id])});
+  sub=sub||{inv:v.prep,elo:v.prep,mem:v.prep};
+  var indice=Math.round(media(DIM_IDS.map(function(id){return v[id]})));
+  var ni=nivelDe(indice);
+  var tri={
+    ethos:Math.round(.55*v.cred+.25*v.seg+.20*v.prep),
+    pathos:Math.round(.45*v.con+.40*v.hist+.15*v.pres),
+    logos:Math.round(.50*v.pers+.35*v.clar+.15*v.prep)};
+  var can={
+    inv:Math.round(.45*lim(sub.inv)+.30*v.pers+.25*v.con),
+    dis:Math.round(.75*v.clar+.25*v.hist),
+    elo:Math.round(.40*lim(sub.elo)+.35*v.hist+.25*v.clar),
+    mem:Math.round(.60*lim(sub.mem)+.40*v.seg),
+    act:Math.round(.70*v.pres+.30*v.seg)};
+  var m=media(DIM_IDS.map(function(id){return v[id]}));
+  var sc={};
+  ARQ_IDS.forEach(function(a){var w=ARQ[a].w,s=0,t=0;Object.keys(w).forEach(function(d){s+=w[d]*(v[d]-m);t+=w[d]*w[d]});sc[a]=t?s/Math.sqrt(t):0});
+  var rank=ARQ_IDS.slice().sort(function(a,b){return sc[b]-sc[a]||ARQ_IDS.indexOf(a)-ARQ_IDS.indexOf(b)});
+  var vs=DIM_IDS.map(function(id){return v[id]}),rango=Math.max.apply(null,vs)-Math.min.apply(null,vs);
+  var arq=(indice>=75&&rango<=15)?'integral':rank[0];
+  var arq2=arq==='integral'?rank[0]:rank[1];
+  return {v:v,indice:indice,nivIdx:ni,nivel:NIVELES[ni],tri:tri,can:can,arq:arq,arq2:arq2,arqSc:sc,arqRank:rank,rango:rango};
+}
+
+function calcular(resp){
+  resp=resp||{};
+  var acc={};DIM_IDS.forEach(function(id){acc[id]={s1:0,m1:0,s2:0,m2:0}});
+  var sub={inv:[0,0],elo:[0,0],mem:[0,0]};
+  ITEMS.forEach(function(it,i){
+    var r=resp['a'+i];
+    if(typeof r==='number'&&r>=1&&r<=5){var s=(it.inv?6-r:r)-1;acc[it.d].s1+=s;acc[it.d].m1+=4;if(it.k){sub[it.k][0]+=s;sub[it.k][1]+=4}}
+  });
+  SIT.forEach(function(s,j){
+    var o=resp['s'+j];
+    if(typeof o==='number'&&o>=0&&o<=3){var pts=3-o;s.d.forEach(function(id){acc[id].s2+=pts;acc[id].m2+=3})}
+  });
+  var dims={},vals={};
+  DIM_IDS.forEach(function(id){
+    var a=acc[id],p1=a.m1?a.s1/a.m1*100:null,p2=a.m2?a.s2/a.m2*100:null,v;
+    if(p1!=null&&p2!=null)v=.6*p1+.4*p2;else if(p1!=null)v=p1;else if(p2!=null)v=p2;else v=0;
+    v=Math.round(lim(v));vals[id]=v;
+    dims[id]={id:id,v:v,p1:p1==null?null:Math.round(p1),p2:p2==null?null:Math.round(p2),banda:banda(v)};
+  });
+  var p2prep=dims.prep.p2==null?vals.prep:dims.prep.p2;
+  var ps={};['inv','elo','mem'].forEach(function(k){var x=sub[k];ps[k]=x[1]?Math.round(.6*(x[0]/x[1]*100)+.4*p2prep):vals.prep});
+  var P=derivar(vals,ps);
+  var ord=DIM_IDS.slice().sort(function(a,b){return vals[b]-vals[a]||DIM_IDS.indexOf(a)-DIM_IDS.indexOf(b)});
+  var debil=DIM_IDS.slice().sort(function(a,b){return vals[a]-vals[b]||DIM_IDS.indexOf(b)-DIM_IDS.indexOf(a)})
+    .filter(function(id){return id!==ord[0]&&id!==ord[1]});
+  var brechas=DIM_IDS.filter(function(id){return dims[id].p1!=null&&dims[id].p2!=null&&dims[id].p1-dims[id].p2>=25});
+  P.dims=dims;P.orden=ord;P.debil=debil;P.brechas=brechas;P.sub=ps;
+  P.respondidas=Object.keys(resp).filter(function(k){return /^[as]\d+$/.test(k)}).length;
+  return P;
+}
+
+/* =====================================================================
+   UTILIDADES Y ESTADO
+   ===================================================================== */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function barajar(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function ordenValido(o){return !!o&&o.length===N2&&o.every(function(p){return p&&p.length===4&&p.slice().sort().join()==='0,1,2,3'})}
+function nuevoOrden(){var o=[];for(var j=0;j<N2;j++)o.push(barajar(4));return o}
+function minus(s){s=String(s||'');return s.charAt(0).toLowerCase()+s.slice(1)}
+function lista(a,sep){if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+' '+(sep||'y')+' '+a[a.length-1]}
+function colorV(v){return v>=75?'#2f7a5a':(v>=50?'#b7832c':'#b04a35')}
+var REDUCIR=false;try{REDUCIR=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+var persona={nombre:'',contexto:'',frecuencia:'',audiencia:'',anos:''};
+var R={},orden=[],paso=0,fecha=null,plan={},charla={};
+var PERFIL=null,SIM=null;
+
+function guardar(fin){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,orden:orden,fecha:fecha,fin:!!fin,plan:plan,charla:charla}))}catch(e){}
+  if(fin)return;
+  var g=$('guardado');if(!g)return;g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function guardarSilencio(){try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{};g.persona=persona;g.R=R;g.paso=paso;g.orden=orden;g.fecha=fecha;g.plan=plan;g.charla=charla;localStorage.setItem(CLAVE,JSON.stringify(g))}catch(e){}}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');
+    if(g&&g.persona&&g.persona.nombre){
+      persona={nombre:String(g.persona.nombre||'').slice(0,60),contexto:g.persona.contexto||'',frecuencia:g.persona.frecuencia||'',audiencia:g.persona.audiencia||'',anos:g.persona.anos||''};
+      R=(g.R&&typeof g.R==='object')?g.R:{};paso=Math.max(0,Math.min(TOTAL-1,Number(g.paso)||0));
+      fecha=g.fecha||null;orden=ordenValido(g.orden)?g.orden:nuevoOrden();
+      plan=(g.plan&&typeof g.plan==='object')?g.plan:{};charla=(g.charla&&typeof g.charla==='object')?g.charla:{};
+      return g}}catch(e){}
+  return null;
+}
+
+/* =====================================================================
+   ESCENARIO (SVG): 8 reflectores, podio y público
+   ===================================================================== */
+var SILLAS=(function(){
+  var filas=[{y:470,n:13,s:.72,sp:300},{y:498,n:15,s:.82,sp:332},{y:527,n:17,s:.92,sp:364},{y:556,n:19,s:1.02,sp:396}],out=[];
+  filas.forEach(function(f,r){for(var k=0;k<f.n;k++){var u=f.n>1?k/(f.n-1)*2-1:0,x=400+u*f.sp,y=f.y-u*u*16;out.push({x:x,y:y,s:f.s,r:r,d:Math.abs(u)})}});
+  var ord=out.slice().sort(function(a,b){return a.r-b.r||a.d-b.d});
+  ord.forEach(function(s,i){s.k=i});
+  return out;
+})();
+function focoGeo(i){var fx=110+i*(580/7),tx=400+(fx-400)*.62,ty=352+(i%2?20:0);return {fx:fx,tx:tx,ty:ty}}
+function escenarioSVG(vals,ind,o){
+  o=o||{};var p=o.pid||'e',anim=!!o.anim&&!REDUCIR,T=Math.max(0,Math.min(1,ind/100)),h='',d='';
+  h+='<svg class="esc-svg'+(anim?' esc-anim':'')+'" id="'+p+'-svg" viewBox="0 0 800 560" role="img" aria-label="'+esc(o.aria||'Tu escenario')+'" xmlns="http://www.w3.org/2000/svg">';
+  d+='<linearGradient id="'+p+'-pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1328"/><stop offset="1" stop-color="#05070f"/></linearGradient>';
+  d+='<radialGradient id="'+p+'-halo" cx="400" cy="290" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2B84B" stop-opacity="'+(.04+.2*T).toFixed(3)+'"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient>';
+  d+='<linearGradient id="'+p+'-tel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e0911"/><stop offset=".35" stop-color="#7a1f2e"/><stop offset=".6" stop-color="#43101c"/><stop offset=".85" stop-color="#8c2a3a"/><stop offset="1" stop-color="#3a0c16"/></linearGradient>';
+  d+='<linearGradient id="'+p+'-telv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1522"/><stop offset="1" stop-color="#8c2a3a"/></linearGradient>';
+  d+='<linearGradient id="'+p+'-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b1f"/><stop offset="1" stop-color="#1a110b"/></linearGradient>';
+  d+='<linearGradient id="'+p+'-podio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a120d"/><stop offset=".5" stop-color="#3e2c20"/><stop offset="1" stop-color="#1a120d"/></linearGradient>';
+  d+='<linearGradient id="'+p+'-sala" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0d1a"/><stop offset="1" stop-color="#04060c"/></linearGradient>';
+  var focos='',fix='';
+  DIM_IDS.forEach(function(id,i){
+    var v=Math.max(0,Math.min(100,Number(vals[id])||0)),t=v/100,c=DIMS[id].c,g=focoGeo(i),rw=24+30*t,op=(.1+.7*Math.pow(t,1.15)).toFixed(3);
+    d+='<linearGradient id="'+p+'-b'+i+'" gradientUnits="userSpaceOnUse" x1="'+g.fx.toFixed(1)+'" y1="76" x2="'+g.tx.toFixed(1)+'" y2="'+g.ty+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".95"/><stop offset=".65" stop-color="'+c+'" stop-opacity=".38"/><stop offset="1" stop-color="'+c+'" stop-opacity=".22"/></linearGradient>';
+    d+='<radialGradient id="'+p+'-s'+i+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".95"/><stop offset=".55" stop-color="'+c+'" stop-opacity=".4"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';
+    var dl=anim?' style="animation-delay:'+(.25+i*.16).toFixed(2)+'s"':'';
+    var sw=anim?' style="transform-origin:'+g.fx.toFixed(1)+'px 76px;animation-delay:'+(-i*1.3).toFixed(1)+'s"':'';
+    focos+='<g class="foco" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(DIMS[id].n)+': '+v+' de 100">'+
+      '<g class="sway"'+sw+'><g class="hz"><g class="hz-in"'+dl+'>'+
+      '<polygon points="'+(g.fx-7).toFixed(1)+',77 '+(g.fx+7).toFixed(1)+',77 '+(g.tx+rw).toFixed(1)+','+g.ty+' '+(g.tx-rw).toFixed(1)+','+g.ty+'" fill="url(#'+p+'-b'+i+')" opacity="'+op+'"/>'+
+      '<ellipse cx="'+g.tx.toFixed(1)+'" cy="'+g.ty+'" rx="'+(rw*1.15).toFixed(1)+'" ry="'+(rw*.3).toFixed(1)+'" fill="url(#'+p+'-s'+i+')" opacity="'+(.2+.8*t).toFixed(3)+'"/>'+
+      '</g></g></g>'+
+      '<circle cx="'+g.fx.toFixed(1)+'" cy="100" r="42" fill="transparent"/></g>';
+    fix+='<g class="foco" data-id="'+id+'" aria-hidden="true">'+
+      '<circle cx="'+g.fx.toFixed(1)+'" cy="78" r="'+(8+16*t).toFixed(1)+'" fill="url(#'+p+'-s'+i+')" opacity="'+(.3+.7*t).toFixed(2)+'"/>'+
+      '<rect x="'+(g.fx-12).toFixed(1)+'" y="59" width="24" height="15" rx="4" fill="#20263f" stroke="#3a4266"/>'+
+      '<ellipse class="lente" cx="'+g.fx.toFixed(1)+'" cy="76" rx="10" ry="3.6" fill="'+c+'" opacity="'+(.3+.7*t).toFixed(2)+'"/>'+
+      (o.demo?'':'<text x="'+g.fx.toFixed(1)+'" y="113" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="'+(t>=.5?'#fff':'#a9a6b3')+'">'+v+'</text>')+
+      (o.sinNombres?'':'<text x="'+g.fx.toFixed(1)+'" y="'+(o.demo?(i%2?118:101):(i%2?148:131))+'" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing=".6" fill="#d6cfbd" opacity=".9">'+esc(DIMS[id].corto.toUpperCase())+'</text>')+
+      '<circle cx="'+g.fx.toFixed(1)+'" cy="95" r="40" fill="transparent"/></g>';
+  });
+  h+='<defs>'+d+'</defs>';
+  /* pared y halo */
+  h+='<rect width="800" height="442" fill="url(#'+p+'-pared)"/><rect width="800" height="442" fill="url(#'+p+'-halo)"/>';
+  for(var k=1;k<8;k++)h+='<line x1="'+(100*k)+'" y1="60" x2="'+(100*k)+'" y2="318" stroke="#ffffff" stroke-opacity=".025"/>';
+  /* piso del escenario */
+  h+='<polygon points="130,318 670,318 792,432 8,432" fill="url(#'+p+'-piso)"/>';
+  for(k=1;k<12;k++){var xt=130+k*540/12,xb=8+k*784/12;h+='<line x1="'+xt.toFixed(1)+'" y1="318" x2="'+xb.toFixed(1)+'" y2="432" stroke="#000" stroke-opacity=".28"/>'}
+  [342,368,398].forEach(function(y){var f=(y-318)/114,xl=130+(8-130)*f,xr=670+(792-670)*f;h+='<line x1="'+xl.toFixed(1)+'" y1="'+y+'" x2="'+xr.toFixed(1)+'" y2="'+y+'" stroke="#000" stroke-opacity=".18"/>'});
+  h+='<line x1="130" y1="318" x2="670" y2="318" stroke="#F2B84B" stroke-opacity=".12"/>';
+  /* orador y podio */
+  h+='<g aria-hidden="true"><circle cx="400" cy="256" r="14" fill="#0a0d18" stroke="#f6e3b8" stroke-opacity=".45" stroke-width="1.5"/>'+
+     '<path d="M366,304 C366,282 380,274 400,274 C420,274 434,282 434,304 Z" fill="#0a0d18" stroke="#f6e3b8" stroke-opacity=".4" stroke-width="1.5"/>'+
+     '<line x1="414" y1="300" x2="421" y2="276" stroke="#8d8a85" stroke-width="2.2" stroke-linecap="round"/><circle cx="422" cy="272" r="4.2" fill="#cfcac0"/>'+
+     '<polygon points="356,298 444,298 452,396 348,396" fill="url(#'+p+'-podio)" stroke="#F2B84B" stroke-opacity=".35"/>'+
+     '<rect x="352" y="294" width="96" height="8" rx="2" fill="#4a3526" stroke="#F2B84B" stroke-opacity=".4"/>'+
+     '<rect x="394" y="334" width="12" height="12" transform="rotate(45 400 340)" fill="#F2B84B" opacity=".75"/></g>';
+  /* haces de luz (suma de luz) */
+  h+='<g style="mix-blend-mode:screen">'+focos+'</g>';
+  /* borde del escenario */
+  h+='<rect x="0" y="432" width="800" height="10" fill="#120c08"/><line x1="0" y1="432.5" x2="800" y2="432.5" stroke="#F2B84B" stroke-opacity=".45"/>';
+  /* telones */
+  h+='<path d="M0,0 H78 C64,120 72,290 44,442 H0 Z" fill="url(#'+p+'-tel)"/><path d="M28,0 C24,150 30,300 16,442" stroke="#000" stroke-opacity=".25" stroke-width="3" fill="none"/>'+
+     '<path d="M800,0 H722 C736,120 728,290 756,442 H800 Z" fill="url(#'+p+'-tel)"/><path d="M772,0 C776,150 770,300 784,442" stroke="#000" stroke-opacity=".25" stroke-width="3" fill="none"/>';
+  var cen='M0,0 H800 V30';for(k=8;k>0;k--)cen+=' Q'+(k*100-50)+',54 '+((k-1)*100)+',30';
+  h+='<path d="'+cen+' Z" fill="url(#'+p+'-telv)"/>';
+  var fl='M800,30';for(k=8;k>0;k--)fl+=' Q'+(k*100-50)+',54 '+((k-1)*100)+',30';
+  h+='<path d="'+fl+'" fill="none" stroke="#d9a441" stroke-opacity=".7" stroke-width="2"/>';
+  /* riel de luces + reflectores */
+  h+='<rect x="70" y="52" width="660" height="6" rx="3" fill="#1b2038" stroke="#30375a"/>';
+  h+=fix;
+  /* sala y público */
+  h+='<rect x="0" y="442" width="800" height="118" fill="url(#'+p+'-sala)"/>';
+  var llenas=Math.round(SILLAS.length*T),gs='';
+  SILLAS.forEach(function(s){
+    var x=s.x,y=s.y,z=s.s;
+    if(s.k<llenas){
+      var dl2=anim?' style="animation-delay:'+(1.2+s.k*.03).toFixed(2)+'s"':'';
+      gs+='<g class="silla-on"'+dl2+'><path d="M'+(x-14*z).toFixed(1)+','+(y+8*z).toFixed(1)+' Q'+(x-14*z).toFixed(1)+','+(y-8*z).toFixed(1)+' '+x.toFixed(1)+','+(y-8*z).toFixed(1)+' Q'+(x+14*z).toFixed(1)+','+(y-8*z).toFixed(1)+' '+(x+14*z).toFixed(1)+','+(y+8*z).toFixed(1)+' Z" fill="#0b0e1c" stroke="#F2B84B" stroke-opacity=".38" stroke-width="1.1"/>'+
+        '<circle cx="'+x.toFixed(1)+'" cy="'+(y-16*z).toFixed(1)+'" r="'+(8*z).toFixed(1)+'" fill="#0b0e1c" stroke="#F2B84B" stroke-opacity=".42" stroke-width="1.1"/></g>';
+    }else{
+      gs+='<rect x="'+(x-11*z).toFixed(1)+'" y="'+(y-10*z).toFixed(1)+'" width="'+(22*z).toFixed(1)+'" height="'+(16*z).toFixed(1)+'" rx="'+(5*z).toFixed(1)+'" fill="#131830" stroke="#262d4c"/>';
+    }
+  });
+  h+=gs;
+  return h+'</svg>';
+}
+
+/* =====================================================================
+   INTRO Y TEST
+   ===================================================================== */
+function opciones(sel,obj){var s=$(sel);if(!s)return;Object.keys(obj).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=typeof obj[k]==='string'?obj[k]:obj[k].n;s.appendChild(o)})}
+function pintarIntro(){
+  opciones('contexto',CONTEXTOS);opciones('frecuencia',FRECUENCIAS);opciones('audiencia',AUDIENCIAS);opciones('anos',ANOS);
+  $('dims-intro').innerHTML=DIM_IDS.map(function(id){return '<div style="--c:'+DIMS[id].c+'"><b>'+esc(DIMS[id].n)+'</b><span>'+esc(DIMS[id].raiz)+'</span></div>'}).join('');
+  $('hero-esc').innerHTML=escenarioSVG({seg:80,pres:72,clar:88,hist:76,pers:66,con:84,cred:92,prep:70},74,{pid:'h',anim:true,aria:'Escenario de ejemplo',demo:true});
+}
+function llenarForm(){['nombre','contexto','frecuencia','audiencia','anos'].forEach(function(k){if($(k))$(k).value=persona[k]||''})}
+function empezar(){
+  var nom=($('nombre').value||'').trim().slice(0,60),av=$('aviso');
+  if(!nom){av.textContent='Escribe tu nombre para la portada de tu informe.';$('nombre').focus();return}
+  if(!$('contexto').value||!$('frecuencia').value||!$('audiencia').value||!$('anos').value){av.textContent='Completa dónde hablas, la frecuencia, tu público y tus años de experiencia: con eso adaptamos tu informe.';return}
+  av.textContent='';
+  if(persona.nombre&&nom!==persona.nombre){R={};paso=0;fecha=null;plan={};charla={};orden=nuevoOrden()}
+  persona={nombre:nom,contexto:$('contexto').value,frecuencia:$('frecuencia').value,audiencia:$('audiencia').value,anos:$('anos').value};
+  if(!ordenValido(orden))orden=nuevoOrden();
+  mostrarTest();
+}
+function mostrarTest(){
+  $('hero').style.display='none';$('intro').style.display='none';$('resultado').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function claveDe(p){return p<N1?'a'+p:'s'+(p-N1)}
+function luces(){
+  return DIM_IDS.map(function(id){
+    var tot=0,ok=0;
+    ITEMS.forEach(function(it,i){if(it.d===id){tot++;if(R['a'+i]!=null)ok++}});
+    SIT.forEach(function(s,j){if(s.d.indexOf(id)>=0){tot++;if(R['s'+j]!=null)ok++}});
+    var f=tot?ok/tot:0;return '<i class="'+(f>=1?'on':'')+'" style="--c:'+DIMS[id].c+';opacity:'+(.15+.85*f).toFixed(2)+'" title="'+esc(DIMS[id].corto)+'"></i>';
+  }).join('')+'<small>tu escenario se enciende</small>';
+}
+function pintar(){
+  var k=claveDe(paso),h='',hechas=Object.keys(R).filter(function(x){return /^[as]\d+$/.test(x)}).length;
+  $('barra').style.width=Math.round(hechas/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('luces').innerHTML=luces();
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Encender mi escenario →':'Siguiente →';
+  if(paso<N1){
+    $('parte').textContent='Parte 1 · Cómo hablas';
+    h+='<div class="q-tipo">Afirmación '+(paso+1)+' de '+N1+'</div>';
+    if(paso===0)h+='<div class="intro-parte"><b>Parte 1.</b> Indica con qué frecuencia te pasa lo siguiente cuando hablas en público. Piensa en tus últimas charlas, reuniones o presentaciones, no en lo ideal.</div>';
+    h+='<div class="preg">'+esc(ITEMS[paso].t)+'</div><div class="opciones">';
+    ESCALA.forEach(function(e,i){var v=i+1;h+='<button type="button" class="'+(R[k]===v?'on':'')+'" onclick="elegir(\''+k+'\','+v+')"><i>'+v+'</i><span>'+esc(e)+'</span></button>'});
+  }else{
+    var j=paso-N1,s=SIT[j];
+    $('parte').textContent='Parte 2 · En el escenario';
+    h+='<div class="q-tipo">Situación '+(j+1)+' de '+N2+'</div>';
+    if(j===0)h+='<div class="intro-parte"><b>Parte 2.</b> Ahora vas a leer situaciones reales de escenario. Imagínate en cada una y elige lo que <b>de verdad</b> harías, no lo que crees que deberías hacer.</div>';
+    h+='<div class="preg">'+esc(s.t)+'</div><div class="opciones">';
+    orden[j].forEach(function(ci,pos){h+='<button type="button" class="'+(R[k]===ci?'on':'')+'" onclick="elegir(\''+k+'\','+ci+')"><i>'+'ABCD'.charAt(pos)+'</i><span>'+esc(s.o[ci])+'</span></button>'});
+  }
+  $('pregunta').innerHTML=h+'</div>';
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if(claveDe(paso)===k&&paso<TOTAL-1)mover(1)},260);
+}
+function mover(d){
+  if(d>0&&R[claveDe(paso)]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();window.scrollTo(0,0);
+}
+document.addEventListener('keydown',function(e){
+  if(!$('test')||$('test').style.display==='none'||e.metaKey||e.ctrlKey||e.altKey)return;
+  var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+  var k=claveDe(paso),n=parseInt(e.key,10);
+  if(paso<N1&&n>=1&&n<=5){elegir(k,n);return}
+  if(paso>=N1){var pos=n>=1&&n<=4?n-1:'abcd'.indexOf(String(e.key).toLowerCase());if(pos>=0&&pos<4){elegir(k,orden[paso-N1][pos]);return}}
+  if(e.key==='ArrowRight')mover(1);if(e.key==='ArrowLeft')mover(-1);
+});
+
+/* =====================================================================
+   TRIÁNGULO DE ARISTÓTELES
+   ===================================================================== */
+var TRI_V={ethos:[200,66],pathos:[62,292],logos:[338,292]},TRI_C=[200,216.67],TRI_IDS=['ethos','pathos','logos'];
+function triPt(id,f){var V=TRI_V[id];return [TRI_C[0]+(V[0]-TRI_C[0])*f,TRI_C[1]+(V[1]-TRI_C[1])*f]}
+function triEquilibrio(tri){
+  var m=(tri.ethos+tri.pathos+tri.logos)/3,w={},s=0;
+  TRI_IDS.forEach(function(id){w[id]=Math.exp((tri[id]-m)/14);s+=w[id]});
+  var x=0,y=0;TRI_IDS.forEach(function(id){x+=TRI_V[id][0]*w[id]/s;y+=TRI_V[id][1]*w[id]/s});
+  return [x,y];
+}
+function triSVG(tri,act){
+  var h='<svg viewBox="0 0 400 350" role="img" aria-label="Triángulo de Aristóteles: ethos '+tri.ethos+', pathos '+tri.pathos+', logos '+tri.logos+'">';
+  h+='<defs><radialGradient id="tri-g"><stop offset="0" stop-color="#F2B84B" stop-opacity=".55"/><stop offset="1" stop-color="#F2B84B" stop-opacity=".15"/></radialGradient></defs>';
+  [.25,.5,.75,1].forEach(function(f){h+='<polygon points="'+TRI_IDS.map(function(id){return triPt(id,f).map(function(n){return n.toFixed(1)}).join(',')}).join(' ')+'" fill="none" stroke="#ffffff" stroke-opacity="'+(f===1?.28:.09)+'" stroke-width="'+(f===1?1.5:1)+'"/>'});
+  TRI_IDS.forEach(function(id){var V=TRI_V[id];h+='<line x1="'+TRI_C[0]+'" y1="'+TRI_C[1]+'" x2="'+V[0]+'" y2="'+V[1]+'" stroke="#fff" stroke-opacity=".08"/>'});
+  var pts=TRI_IDS.map(function(id){return triPt(id,Math.max(.04,tri[id]/100)).map(function(n){return n.toFixed(1)}).join(',')}).join(' ');
+  h+='<polygon class="tri-area" points="'+pts+'" fill="url(#tri-g)" stroke="#F2B84B" stroke-width="2.2" stroke-linejoin="round" style="transform-origin:'+TRI_C[0]+'px '+TRI_C[1]+'px"/>';
+  var b=triEquilibrio(tri);
+  h+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="14" fill="#fff" opacity=".12"/><circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="6" fill="#fff"/>'+
+     '<text x="'+b[0].toFixed(1)+'" y="'+(b[1]+24).toFixed(1)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#d6d0c0" letter-spacing=".5">tu equilibrio</text>';
+  var lab={ethos:[200,26,'Ethos · carácter'],pathos:[62,336,'Pathos · emoción'],logos:[338,336,'Logos · razón']};
+  TRI_IDS.forEach(function(id){
+    var V=TRI_V[id],L=lab[id],c=PRUEBAS[id].c;
+    h+='<g class="vx'+(act===id?' on':'')+'" data-p="'+id+'" tabindex="0" role="button" aria-label="'+esc(PRUEBAS[id].n)+' '+tri[id]+'">'+
+       '<circle class="h" cx="'+V[0]+'" cy="'+V[1]+'" r="31" fill="none" stroke="#F2B84B" stroke-width="2" opacity="0"/>'+
+       '<circle cx="'+V[0]+'" cy="'+V[1]+'" r="23" fill="#0B0F1E" stroke="'+c+'" stroke-width="2.5"/>'+
+       '<text x="'+V[0]+'" y="'+(V[1]+6)+'" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#fff">'+tri[id]+'</text>'+
+       '<text x="'+L[0]+'" y="'+L[1]+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="'+c+'" letter-spacing=".6">'+L[2]+'</text>'+
+       '<circle cx="'+V[0]+'" cy="'+V[1]+'" r="40" fill="transparent"/></g>';
+  });
+  return h+'</svg>';
+}
+function triLectura(tri){
+  var ids=TRI_IDS.slice().sort(function(a,b){return tri[b]-tri[a]}),dom=ids[0],deb=ids[2],sp=tri[dom]-tri[deb];
+  var RIESGO={ethos:'Si te apoyas solo en tu carácter, el público te sigue por confianza, pero puede no entender del todo el porqué.',
+    pathos:'La emoción sin razones se evapora: la gente se conmueve hoy y olvida mañana.',
+    logos:'La razón sin emoción convence la mente, pero no siempre mueve los pies.'};
+  if(sp<8)return {t:'Un triángulo equilibrado',p:'Tus tres pruebas están parejas (diferencia de '+sp+' puntos). Es el ideal clásico: te creen, les importa y tiene sentido. '+(tri[dom]>=70?'Además, el nivel es alto: tu reto es mantenerlo en escenarios difíciles.':'Ahora el reto es subir las tres a la vez; la forma ya está, falta tamaño.')};
+  return {t:'Tu prueba dominante es '+PRUEBAS[dom].n+' ('+minus(PRUEBAS[dom].sub)+')',
+    p:PRUEBAS[dom].alto+' '+RIESGO[dom]+' La que más luz necesita es '+PRUEBAS[deb].n+' ('+minus(PRUEBAS[deb].sub)+', '+tri[deb]+'): '+minus(PRUEBAS[deb].bajo)};
+}
+function triActivar(id){
+  if(!PRUEBAS[id]||!PERFIL)return;triActivar.act=id;
+  document.querySelectorAll('.vx').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-p')===id)});
+  document.querySelectorAll('.tri-tabs button').forEach(function(b){var on=b.getAttribute('data-p')===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  var P=PRUEBAS[id],v=PERFIL.tri[id],box=$('tri-txt');if(!box)return;
+  box.innerHTML='<h3>'+P.n+' · '+P.sub+' <span class="tag '+banda(v)+'">'+v+'</span></h3><p>'+esc(P.d)+'</p><p><b>En ti:</b> '+esc(v>=65?P.alto:P.bajo)+'</p>';
+}
+
+/* =====================================================================
+   INFORME
+   ===================================================================== */
+var SECCIONES=[['l-escenario','Escenario'],['l-resumen','Resumen'],['l-retorica','Retórica'],['l-arquetipo','Arquetipo'],['l-sim','Simulador'],['l-dims','Dimensiones'],['l-charla','Tu charla'],['l-plan','Plan 21 días'],['l-biblio','Biblioteca'],['l-compartir','Compartir']];
+function hoyTxt(){var f=new Date(fecha||Date.now());if(isNaN(f.getTime()))f=new Date();try{return f.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){return f.toDateString()}}
+function barraDim(id,P){var d=P.dims[id];return '<div class="bm"><span class="bm-l"><i style="background:'+DIMS[id].c+';box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>'+esc(DIMS[id].corto)+'</span><span class="bm-b"><i style="width:'+d.v+'%;background:'+colorV(d.v)+'"></i></span><span class="bm-n" style="color:'+colorV(d.v)+'">'+d.v+'</span></div>'}
+function fraseContexto(P){
+  var c=CONTEXTOS[persona.contexto]||CONTEXTOS.otro,f=FRECUENCIAS[persona.frecuencia],a=AUDIENCIAS[persona.audiencia],y=ANOS[persona.anos];
+  var t='Hablas '+c.dond;
+  if(f)t+=', '+minus(f);
+  if(a)t+=', '+(persona.audiencia==='camara'?'sobre todo frente a cámara':'normalmente ante '+minus(a).replace(/ \(.*\)$/,'')+' ('+a.replace(/^.*\(/,'').replace(')','')+')');
+  if(y)t+=', y llevas '+minus(y)+' haciéndolo';
+  return t+'.';
+}
+function lecturaGeneral(P){
+  var a=P.dims[P.orden[0]],b=P.dims[P.debil[0]],t='';
+  t+='Tu reflector más brillante es '+DIMS[a.id].n.toLowerCase()+' ('+a.v+'), y el que más luz necesita es '+DIMS[b.id].n.toLowerCase()+' ('+b.v+'). ';
+  if(P.rango<=15)t+='Tu perfil es parejo: no hay grandes huecos, así que crecerás subiendo todo el escenario a la vez. ';
+  else if(P.rango>=35)t+='Hay mucha distancia entre tu mejor y tu peor dimensión: es una gran oportunidad, porque subir la más baja cambia mucho cómo te percibe el público. ';
+  else t+='La diferencia entre ambos es moderada: si trabajas tus dos dimensiones más bajas, tu índice y tu nivel suben rápido. ';
+  var yr=persona.anos;
+  if((yr==='menos1'||yr==='1a3')&&P.indice>=64)t+='Para el tiempo que llevas hablando en público, es un resultado notable.';
+  else if(yr==='10mas'&&P.indice<64)t+='Con tu experiencia, es probable que tengas hábitos muy instalados; este informe te ayuda a revisarlos con ojos nuevos.';
+  else if(persona.frecuencia==='casi'||persona.frecuencia==='anual')t+='Como hablas con poca frecuencia, la práctica regular será tu mejor acelerador.';
+  else t+='Como hablas con frecuencia, tienes laboratorio de sobra: cada charla puede ser un ensayo deliberado.';
+  return t;
+}
+function informe(P){
+  var h='',nom=persona.nombre||'Tu',ctx=CONTEXTOS[persona.contexto]||CONTEXTOS.otro,A=ARQ[P.arq];
+  /* ---- portada / escenario ---- */
+  h+='<section id="l-escenario" class="portada"><div class="pt-marca"><i></i>Hostify Tests · Test insignia de oratoria</div>'+
+     '<div class="pt-cab"><div><div class="pt-fecha">'+esc(hoyTxt())+'</div><h1>'+esc(nom)+', <em>este es tu escenario</em></h1>'+
+     '<p class="pt-sub">Cada reflector es una de tus ocho dimensiones: su brillo muestra tu puntaje. El público llena la sala según tu índice de oratoria.</p></div>'+
+     '<div class="pt-ind"><div class="n"><span data-cuenta="'+P.indice+'" data-final="'+P.indice+'">'+P.indice+'</span><small>/100</small></div><div><div class="l">Índice de oratoria</div><div class="nv">'+esc(P.nivel.n)+'</div></div></div></div>'+
+     '<div class="escena" id="escena">'+escenarioSVG(P.v,P.indice,{pid:'e',anim:true,aria:'Tu escenario: ocho reflectores según tus dimensiones'})+'</div>'+
+     '<p class="pt-ley"><span class="no-imp">Toca un reflector para ver qué significa y cómo encenderlo más. · </span>Tu público ocupa '+Math.round(SILLAS.length*P.indice/100)+' de '+SILLAS.length+' butacas.</p>'+
+     '<div class="ley-focos">'+DIM_IDS.map(function(id){return '<button type="button" class="lf" data-id="'+id+'" style="--c:'+DIMS[id].c+'"><i></i><span>'+esc(DIMS[id].corto)+'</span><b>'+P.dims[id].v+'</b></button>'}).join('')+'</div>'+
+     '<div class="panel-foco no-imp" id="panel-foco" aria-live="polite"></div>'+
+     '<div class="pt-datos"><div>Arquetipo<b>'+esc(A.n)+'</b></div><div>Contexto<b>'+esc(ctx.n)+'</b></div><div>Fortaleza principal<b>'+esc(DIMS[P.orden[0]].n)+'</b></div><div>Por crecer<b>'+esc(DIMS[P.debil[0]].n)+'</b></div></div></section>';
+
+  h+='<nav class="lnav no-imp" id="lnav" aria-label="Secciones del informe"><div class="lnav-in">'+SECCIONES.map(function(s,i){return '<a href="#'+s[0]+'" data-sec="'+s[0]+'"'+(i===0?' class="on"':'')+'>'+s[1]+'</a>'}).join('')+'</div></nav>';
+
+  /* ---- resumen ---- */
+  h+='<section id="l-resumen" class="card sec"><div class="eyebrow">Resumen</div><h2 class="h-grande">'+esc(P.nivel.n)+' · '+P.indice+' de 100</h2>';
+  h+='<div class="niveles">'+NIVELES.map(function(n,i){return '<div class="'+(i<=P.nivIdx?'on':'')+(i===P.nivIdx?' aqui':'')+'"></div>'}).join('')+'</div>'+
+     '<div class="niveles-t">'+NIVELES.map(function(n,i){return '<span class="'+(i===P.nivIdx?'on':'')+'">'+esc(n.n)+'<br>'+n.min+(i<NIVELES.length-1?'–'+(NIVELES[i+1].min-1):'–100')+'</span>'}).join('')+'</div>';
+  h+='<p style="margin-top:1rem">'+esc(P.nivel.d)+'</p><p class="suave">'+esc(fraseContexto(P))+' '+esc(lecturaGeneral(P))+'</p>';
+  h+='<div class="barras">'+P.orden.map(function(id){return barraDim(id,P)}).join('')+'</div>';
+  h+='<div class="dos"><div class="rc rc-f"><div class="rc-et">Tus reflectores más brillantes</div><ul>'+P.orden.slice(0,3).map(function(id){return '<li><span>'+esc(DIMS[id].n)+'</span><b>'+P.dims[id].v+'</b></li>'}).join('')+'</ul></div>'+
+     '<div class="rc rc-d"><div class="rc-et">Donde falta luz</div><ul>'+P.debil.slice(0,3).map(function(id){return '<li><span>'+esc(DIMS[id].n)+'</span><b>'+P.dims[id].v+'</b></li>'}).join('')+'</ul></div></div>';
+  if(P.brechas.length){
+    h+='<div class="bl azul"><h3>Lo que crees de ti frente a lo que eliges en el escenario</h3><p>En '+esc(lista(P.brechas.map(function(id){return DIMS[id].n.toLowerCase()})))+', tu autopercepción es claramente más alta que tus decisiones en las situaciones. No es un error: es común pensar «yo hago esto» y, bajo presión, hacer otra cosa. Esa distancia es justo lo que se entrena.</p></div>';
+  }
+  h+='<div class="bl"><h3>Para tu escenario: '+esc(ctx.n.toLowerCase())+'</h3><p>'+esc(ctx.foco)+'</p></div><ul class="lista">'+ctx.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
+  h+='</section>';
+
+  /* ---- retórica ---- */
+  var tl=triLectura(P.tri),canOrd=CANONES.slice().sort(function(a,b){return P.can[b.id]-P.can[a.id]});
+  h+='<section id="l-retorica" class="card sec"><div class="eyebrow">Retórica clásica</div><h2 class="h-grande">Tu triángulo de Aristóteles</h2>'+
+     '<p class="suave">Aristóteles enseñó que un discurso convence por tres caminos: el carácter de quien habla (ethos), la emoción del público (pathos) y la razón del mensaje (logos). Tu triángulo muestra cuánto de cada uno usas y hacia dónde se inclina tu equilibrio.<span class="no-imp"> Toca un vértice.</span></p>'+
+     '<div class="tri-wrap"><div class="tri-box" id="tri-box">'+triSVG(P.tri,'ethos')+'</div><div><div class="tri-tabs no-imp">'+TRI_IDS.map(function(id){return '<button type="button" data-p="'+id+'" aria-pressed="false"><small>'+PRUEBAS[id].n+'</small><b>'+P.tri[id]+'</b></button>'}).join('')+'</div>'+
+     '<div class="tri-txt no-imp" id="tri-txt"></div>'+
+     '<div class="solo-imp">'+TRI_IDS.map(function(id){var v=P.tri[id];return '<p><b>'+PRUEBAS[id].n+' · '+PRUEBAS[id].sub+' ('+v+').</b> '+esc(v>=65?PRUEBAS[id].alto:PRUEBAS[id].bajo)+'</p>'}).join('')+'</div></div></div>'+
+     '<div class="bl"><h3>'+esc(tl.t)+'</h3><p>'+esc(tl.p)+'</p></div>';
+  h+='<h3 class="h3">Los cinco cánones de la retórica</h3><p class="suave">Los maestros latinos dividieron el oficio del orador en cinco tareas. Este es tu perfil en cada una.</p>';
+  h+=CANONES.map(function(c){var v=P.can[c.id],mk=c.id===canOrd[0].id?' <span class="tag alto">tu canon fuerte</span>':(c.id===canOrd[4].id?' <span class="tag bajo">por entrenar</span>':'');
+    return '<div class="canon"><div class="canon-n"><b>'+c.lat+'</b><small>'+c.n+'</small></div><div class="canon-c"><div class="canon-r"><i style="width:'+v+'%"></i></div><small>'+esc(c.d)+mk+'</small></div><div class="canon-v">'+v+'</div></div>'}).join('');
+  h+='</section>';
+
+  /* ---- arquetipo ---- */
+  var A2=ARQ[P.arq2];
+  h+='<section id="l-arquetipo" class="card sec"><div class="eyebrow">Tu arquetipo de orador</div><h2 class="h-grande">Así te recuerda el público</h2>'+
+     '<p class="suave">Tu arquetipo sale de la forma de tu perfil: qué dimensiones brillan más que las demás. No es una caja: es tu estilo natural, el punto de partida para crecer.</p>'+
+     '<div class="arq"><svg class="arq-sim" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#F2B84B" stroke-width="2"/><path d="M50 12 L60 42 L90 42 L66 60 L75 90 L50 72 L25 90 L34 60 L10 42 L40 42Z" fill="#F2B84B"/></svg>'+
+     '<div class="k">Tu arquetipo</div><h3>'+esc(A.n)+'</h3><div class="lema">'+esc(A.lema)+'</div><p>'+esc(A.d)+'</p><p style="color:#bdb8aa;font-size:.92rem">'+esc(A.estilo)+'</p>'+
+     '<div class="arq3"><div><b>Tu fuerza</b>'+esc(A.fuerza)+'</div><div><b>Tu riesgo</b>'+esc(A.riesgo)+'</div><div><b>Tu siguiente paso</b>'+esc(A.consejo)+'</div></div></div>'+
+     '<p style="margin-top:1rem"><b>Tu segundo estilo: '+esc(A2.n)+'</b> <i>('+esc(minus(A2.lema).replace(/\.$/,''))+')</i>. '+esc(A2.d)+'</p>';
+  var aff=ARQ_IDS.map(function(a){return {a:a,v:Math.max(4,Math.min(98,Math.round(50+P.arqSc[a]*2.2)))}});
+  aff.push({a:'integral',v:Math.max(4,Math.min(98,Math.round(100-P.rango*2.2-Math.max(0,75-P.indice)*1.2)))});
+  aff.sort(function(x,y){return y.v-x.v});
+  h+='<h3 class="h3">Tu afinidad con cada estilo</h3><div class="arq-otros">'+aff.map(function(o){return '<div class="ao'+(o.a===P.arq?' yo':'')+'"><b>'+esc(ARQ[o.a].n)+'</b>'+esc(ARQ[o.a].lema)+'<div class="m"><i style="width:'+o.v+'%"></i></div></div>'}).join('')+'</div>';
+  h+='</section>';
+
+  /* ---- simulador ---- */
+  h+='<section id="l-sim" class="card sec sim"><div class="eyebrow">Simulador</div><h2 class="h-grande">Si subes esta habilidad…</h2>'+
+     '<p class="suave no-imp">Mueve los reflectores y mira cómo cambian tu escenario, tu índice, tu nivel y tu arquetipo. Es la forma más rápida de decidir qué entrenar primero.</p>'+
+     '<div class="sim-grid no-imp"><div><div class="sim-esc" id="sim-esc"></div><div class="sim-res" id="sim-res"></div></div>'+
+     '<div><div class="sim-pre"><button type="button" onclick="simPreset(\'debiles\')">Mis 2 más débiles +15</button><button type="button" onclick="simPreset(\'todo\')">Todo +10</button><button type="button" onclick="simPreset(\'igualar\')">Igualar la más baja</button><button type="button" onclick="simPreset(\'reset\')">Restablecer</button></div>'+
+     '<div id="sim-sl">'+DIM_IDS.map(function(id){var v=P.dims[id].v;return '<div class="sl"><label for="sl-'+id+'"><i style="background:'+DIMS[id].c+'"></i>'+esc(DIMS[id].corto)+'</label><input type="range" id="sl-'+id+'" min="0" max="100" step="1" value="'+v+'" data-id="'+id+'" style="--c:'+DIMS[id].c+';--p:'+v+'%"><output id="so-'+id+'">'+v+'</output></div>'}).join('')+'</div>'+
+     '</div></div><div class="sim-txt no-imp" id="sim-txt"></div>'+simEstatico(P)+'</section>';
+
+  /* ---- dimensiones ---- */
+  h+='<section id="l-dims" class="card sec"><div class="eyebrow">Lectura profunda</div><h2 class="h-grande">Tus ocho reflectores, uno por uno</h2>'+
+     '<p class="suave">Abre cada dimensión para ver qué significa, cómo estás, qué ganas y qué te puede hacer tropezar, técnicas concretas, un ejercicio y frases para practicar.</p>';
+  DIM_IDS.forEach(function(id){h+=detalleDim(id,P)});
+  h+='</section>';
+
+  /* ---- constructor de charla ---- */
+  var ch=charla||{};
+  h+='<section id="l-charla" class="card sec"><div class="eyebrow">Constructor</div><h2 class="h-grande">Tu próxima charla, ya estructurada</h2>'+
+     '<p class="suave no-imp">Escribe tu tema y tu público. La estructura se arma sola y se adapta a tus dimensiones más débiles y a tu contexto. Todo ocurre en tu dispositivo.</p>'+
+     '<div class="cons-form no-imp"><div class="campo ancho"><label class="lab" for="ch-tema">Tema de tu charla</label><input type="text" id="ch-tema" maxlength="120" placeholder="Ej.: cómo cuidar las finanzas del hogar" value="'+esc(ch.tema||'')+'"></div>'+
+     '<div class="campo ancho"><label class="lab" for="ch-pub">Tu público</label><input type="text" id="ch-pub" maxlength="100" placeholder="Ej.: padres jóvenes de la comunidad" value="'+esc(ch.publico||'')+'"></div>'+
+     '<div class="campo"><label class="lab" for="ch-min">Duración</label><select id="ch-min">'+[5,10,20,30,45,60].map(function(m){return '<option value="'+m+'"'+(Number(ch.min||20)===m?' selected':'')+'>'+m+' minutos</option>'}).join('')+'</select></div>'+
+     '<div class="campo"><label class="lab" for="ch-obj">Objetivo principal</label><select id="ch-obj">'+[['persuadir','Persuadir: que decidan algo'],['informar','Informar: que entiendan algo'],['inspirar','Inspirar: que se muevan'],['ensenar','Enseñar: que sepan hacer algo']].map(function(o){return '<option value="'+o[0]+'"'+((ch.obj||'persuadir')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div></div>'+
+     '<div class="cons-out" id="cons-out"></div>'+
+     '<div class="btns no-imp"><button type="button" class="btn oro" onclick="copiarCharla(this)">Copiar estructura</button></div></section>';
+
+  /* ---- plan ---- */
+  h+='<section id="l-plan" class="card sec"><div class="eyebrow">Entrenamiento</div><h2 class="h-grande">Tu plan de 21 días</h2>'+
+     '<p class="suave">Diez a quince minutos al día. Tres días están dedicados a tus dimensiones por crecer: '+esc(lista(P.debil.slice(0,3).map(function(id){return DIMS[id].corto.toLowerCase()})))+'. Marca cada día cuando lo completes; tu avance se guarda en este dispositivo.</p>'+
+     '<div class="plan-prog no-imp"><div class="barra"><span id="plan-barra"></span></div><b id="plan-n"></b></div><div id="plan-dias">'+planHTML(P)+'</div></section>';
+
+  /* ---- biblioteca ---- */
+  h+='<section id="l-biblio" class="card sec"><div class="eyebrow">Biblioteca del orador</div><h2 class="h-grande">Lecturas para seguir creciendo</h2>'+
+     '<p class="suave">Ordenadas según tu perfil y tu contexto: arriba, las que más te pueden aportar hoy.</p>'+biblioHTML(P)+
+     '<div class="aviso-final">Hostify no tiene afiliación con los autores ni con las editoriales de estos libros. Este test está inspirado en la tradición de la retórica y en estas lecturas, pero no reproduce su contenido: todas las preguntas, textos y ejercicios son originales.</div></section>';
+
+  /* ---- compartir + cierre ---- */
+  h+='<section id="l-compartir" class="card no-imp"><div class="eyebrow">Comparte tu escenario</div><div class="compartir"><img id="tarjeta" alt="Imagen de tu resultado para compartir">'+
+     '<div><h2>Tu escenario, listo para publicar</h2><p>Una imagen de 1080 × 1350 con tu escenario encendido, tu índice, tu nivel, tu arquetipo y tu triángulo. Solo muestra lo bueno; el resto del informe se queda contigo.</p>'+
+     '<div class="btns"><button class="btn" type="button" onclick="compartir()">Compartir</button><button class="btn sec" type="button" onclick="descargar()">Descargar imagen</button></div></div></div>'+
+     '<div class="btns" style="margin-top:1.4rem;border-top:1px solid var(--linea);padding-top:1.2rem"><button class="btn oro" type="button" onclick="imprimir()">Descargar PDF</button><button class="btn sec" type="button" onclick="copiarResumen(this)">Copiar resumen</button><button class="btn sec" type="button" onclick="reiniciar()">Responder de nuevo</button></div>'+
+     '<p class="suave" style="font-size:.82rem;margin-top:.6rem">Para el PDF, elige «Guardar como PDF» en el destino de impresión y activa «Gráficos de fondo» para conservar el escenario.</p></section>';
+  h+='<div class="firma"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="#F2B84B" stroke-opacity=".6"/><rect x="20" y="10" width="8" height="16" rx="4" fill="#F2B84B"/><path d="M15 22 a9 9 0 0 0 18 0" fill="none" stroke="#F2B84B" stroke-width="2"/><line x1="24" y1="31" x2="24" y2="37" stroke="#F2B84B" stroke-width="2"/><line x1="18" y1="37" x2="30" y2="37" stroke="#F2B84B" stroke-width="2"/></svg>'+
+     '<div><b>Creado por Michael Colmenares</b><span>Coach y conferencista con más de diez años hablando en público. Este test nace de esa experiencia en escenarios, salas y auditorios.</span></div></div>'+
+     '<p class="pie">Hostify Tests · Test insignia de oratoria · '+esc(hoyTxt())+'<br>Herramienta de autoconocimiento y entrenamiento. No es un diagnóstico psicológico ni una evaluación profesional certificada.</p>';
+  return h;
+}
+
+function detalleDim(id,P){
+  var D=DIMS[id],d=P.dims[id],b=d.banda,brecha=P.brechas.indexOf(id)>=0;
+  var h='<div class="dm" data-dim="'+id+'" id="dm-'+id+'" style="--c:'+D.c+'"><button type="button" class="dm-cab" aria-expanded="false" onclick="alternar(this)">'+
+    '<span class="bolita"><i></i></span><h3>'+esc(D.n)+'<small>'+esc(D.raiz)+'</small></h3><span class="v" style="color:'+colorV(d.v)+'">'+d.v+'</span><span class="fl">▾</span></button><div class="dm-body">';
+  h+='<div class="dm-meta"><span><span class="tag '+b+'">'+BANDA_LBL[b]+'</span></span><span>Autopercepción <b>'+(d.p1==null?'—':d.p1)+'</b></span><span>En situaciones <b>'+(d.p2==null?'—':d.p2)+'</b></span>'+(id===P.orden[0]?'<span><b>Tu reflector más brillante</b></span>':'')+(id===P.debil[0]?'<span><b>Tu prioridad de entrenamiento</b></span>':'')+'</div>';
+  h+='<div class="def"><b>Qué mide.</b> '+esc(D.def)+'</div>';
+  h+='<h4>Tu lectura</h4><p>'+esc(D[b])+'</p>';
+  if(brecha)h+='<p class="suave">Te ves más fuerte aquí de lo que muestran tus decisiones en las situaciones ('+d.p1+' frente a '+d.p2+'). Practica en escenarios reales, no solo en teoría.</p>';
+  h+='<div class="dos-t"><div class="f"><b>Cuando brilla</b>'+esc(D.fuerza)+'</div><div class="t"><b>La trampa</b>'+esc(D.trampa)+'</div></div>';
+  h+='<h4>Técnicas para encenderla</h4><div class="tecs">'+D.tecs.map(function(t){return '<div class="tec"><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div>'}).join('')+'</div>';
+  h+='<div class="ejercicio"><b>Ejercicio de la semana</b>'+esc(D.ej)+'</div>';
+  h+='<h4>Frases para practicar</h4>'+D.frases.map(function(f){return '<div class="frase">'+esc(f)+'</div>'}).join('');
+  return h+'</div></div>';
+}
+function alternar(btn,abrir){var dm=btn.closest('.dm'),on=abrir!=null?abrir:!dm.classList.contains('abierta');dm.classList.toggle('abierta',on);btn.setAttribute('aria-expanded',on)}
+function abrirDim(id){
+  var el=$('dm-'+id);if(!el)return;alternar(el.querySelector('.dm-cab'),true);
+  var nav=$('lnav'),y=el.getBoundingClientRect().top+window.pageYOffset-((nav?nav.offsetHeight:0)+12);
+  window.scrollTo({top:Math.max(0,y),behavior:REDUCIR?'auto':'smooth'});
+  el.classList.add('destello');clearTimeout(abrirDim.t);abrirDim.t=setTimeout(function(){el.classList.remove('destello')},1800);
+}
+
+/* ---------- panel del reflector ---------- */
+function mostrarFoco(id){
+  if(!PERFIL||!DIMS[id])return;
+  var svg=$('e-svg'),pan=$('panel-foco');if(!pan)return;
+  if(mostrarFoco.act===id&&pan.classList.contains('ver')){cerrarFoco();return}
+  mostrarFoco.act=id;
+  if(svg){svg.classList.add('enf');svg.querySelectorAll('.foco').forEach(function(g){g.classList.toggle('sel',g.getAttribute('data-id')===id)})}
+  document.querySelectorAll('.lf').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-id')===id)});
+  var D=DIMS[id],d=PERFIL.dims[id],t=D.tecs[0];
+  pan.innerHTML='<div class="pf-cab"><h3><small>'+esc(D.raiz)+'</small>'+esc(D.n)+'</h3><div class="pf-n">'+d.v+'<small>/100</small></div></div>'+
+    '<p>'+esc(D[d.banda])+'</p><div class="pf-t"><b>Para encenderla más:</b> '+esc(t.t)+'. '+esc(t.d)+'</div>'+
+    '<div class="btns"><button type="button" class="btn oro chico" onclick="abrirDim(\''+id+'\')">Leer lectura completa</button><button type="button" class="btn claro chico" onclick="cerrarFoco()">Cerrar</button></div>';
+  pan.classList.add('ver');
+}
+function cerrarFoco(){
+  mostrarFoco.act=null;var svg=$('e-svg'),pan=$('panel-foco');
+  if(svg){svg.classList.remove('enf');svg.querySelectorAll('.foco').forEach(function(g){g.classList.remove('sel')})}
+  document.querySelectorAll('.lf').forEach(function(b){b.classList.remove('sel')});
+  if(pan)pan.classList.remove('ver');
+}
+
+/* =====================================================================
+   SIMULADOR
+   ===================================================================== */
+function simDerivar(vals){
+  var b=PERFIL,dp=vals.prep-b.v.prep,sub={inv:b.sub.inv+dp,elo:b.sub.elo+dp,mem:b.sub.mem+dp};
+  return derivar(vals,sub);
+}
+function simPintar(){
+  if(!SIM||!$('sim-res'))return;
+  var b=PERFIL,D=simDerivar(SIM),di=D.indice-b.indice;
+  $('sim-esc').innerHTML=escenarioSVG(SIM,D.indice,{pid:'s',aria:'Escenario simulado',sinNombres:true});
+  DIM_IDS.forEach(function(id){var sl=$('sl-'+id),o=$('so-'+id),v=SIM[id],dd=v-b.v[id];
+    if(sl){sl.value=v;sl.style.setProperty('--p',v+'%')}
+    if(o)o.innerHTML=v+(dd?'<small style="color:'+(dd>0?'#7fe0b0':'#ff9b8a')+'">'+(dd>0?'+':'')+dd+'</small>':'');});
+  var cambN=D.nivIdx!==b.nivIdx,cambA=D.arq!==b.arq;
+  $('sim-res').innerHTML='<div><small>Índice</small><b>'+D.indice+'</b><em style="color:'+(di>0?'#7fe0b0':(di<0?'#ff9b8a':'#9a99a8'))+'">'+(di>0?'+':'')+(di||'±0')+'</em></div>'+
+    '<div><small>Nivel</small><b class="txt">'+esc(D.nivel.n)+'</b>'+(cambN?'<em style="color:#F2B84B">'+(D.nivIdx>b.nivIdx?'¡subes!':'bajas')+'</em>':'')+'</div>'+
+    '<div><small>Arquetipo</small><b class="txt">'+esc(ARQ[D.arq].n)+'</b>'+(cambA?'<em style="color:#F2B84B">cambia</em>':'')+'</div>';
+  var mov=DIM_IDS.filter(function(id){return SIM[id]!==b.v[id]}),t='';
+  if(!mov.length){
+    var sig=NIVELES[b.nivIdx+1];
+    var fal=sig?sig.min-b.indice:0;
+    t=sig?'Para llegar a <b>'+esc(sig.n)+'</b> ('+sig.min+') tu índice necesita subir <b>'+fal+' puntos</b>: el equivalente a +'+fal+' en cada dimensión, o +'+(fal*2)+' en cuatro de ellas. Empieza por '+esc(DIMS[b.debil[0]].corto.toLowerCase())+' y '+esc(DIMS[b.debil[1]].corto.toLowerCase())+', donde más margen tienes. Mueve los reflectores para probar.':'Ya estás en el nivel más alto. Prueba qué pasa con tu arquetipo si fortaleces otras dimensiones.';
+  }else{
+    t='Si '+lista(mov.map(function(id){return '<b>'+esc(DIMS[id].corto.toLowerCase())+'</b> pasa de '+b.v[id]+' a '+SIM[id]}))+', tu índice va de '+b.indice+' a <b>'+D.indice+'</b>';
+    t+=cambN?' y '+(D.nivIdx>b.nivIdx?'subes':'bajas')+' a <b>'+esc(D.nivel.n)+'</b>.':', y te mantienes en '+esc(D.nivel.n)+'.';
+    if(cambA)t+=' Tu estilo dominante cambia de '+esc(ARQ[b.arq].n)+' a <b>'+esc(ARQ[D.arq].n)+'</b>.';
+    var tc=TRI_IDS.filter(function(p){return Math.abs(D.tri[p]-b.tri[p])>=3}).map(function(p){var x=D.tri[p]-b.tri[p];return PRUEBAS[p].n+' '+(x>0?'+':'')+x});
+    if(tc.length)t+=' En tu triángulo: '+esc(tc.join(', '))+'.';
+  }
+  $('sim-txt').innerHTML=t;
+}
+function simPreset(k){
+  var b=PERFIL;if(!b)return;
+  DIM_IDS.forEach(function(id){SIM[id]=b.v[id]});
+  if(k==='debiles')b.debil.slice(0,2).forEach(function(id){SIM[id]=Math.min(100,b.v[id]+15)});
+  if(k==='todo')DIM_IDS.forEach(function(id){SIM[id]=Math.min(100,b.v[id]+10)});
+  if(k==='igualar')SIM[b.debil[0]]=b.v[b.orden[0]];
+  simPintar();
+}
+function simEstatico(P){
+  var vals={};DIM_IDS.forEach(function(id){vals[id]=P.v[id]});
+  P.debil.slice(0,2).forEach(function(id){vals[id]=Math.min(100,vals[id]+15)});
+  var D=derivar(vals,{inv:P.sub.inv,elo:P.sub.elo,mem:P.sub.mem});
+  return '<div class="solo-imp"><p>Si subes 15 puntos tus dos dimensiones más débiles ('+esc(DIMS[P.debil[0]].n.toLowerCase())+' y '+esc(DIMS[P.debil[1]].n.toLowerCase())+'), tu índice pasa de '+P.indice+' a <b>'+D.indice+'</b>'+
+    (D.nivIdx!==P.nivIdx?' y subes al nivel <b>'+esc(D.nivel.n)+'</b>':' (nivel '+esc(D.nivel.n)+')')+'. Tu arquetipo sería '+esc(ARQ[D.arq].n)+'. En la versión interactiva puedes probar cualquier combinación.</p></div>';
+}
+
+/* =====================================================================
+   CONSTRUCTOR DE CHARLA (plantillas, sin IA)
+   ===================================================================== */
+var OBJ={
+ persuadir:{n:'persuadir',idea:'Propongo que ___, porque ___.',puntos:[['El problema','Qué está en juego para {P} si nada cambia. Una cifra con su significado o un caso concreto.'],['La propuesta','Qué propones y cómo funciona, en pasos simples. Aquí va tu historia o caso real.'],['La prueba','Resultados, testimonios o datos verificables, y tu respuesta a la objeción más fuerte.']]},
+ informar:{n:'informar',idea:'Lo más importante que deben saber sobre {T} es ___.',puntos:[['Qué es','Explica {T} en palabras simples, como se lo dirías a un amigo inteligente que no es experto.'],['Por qué importa','Qué cambia para {P} cuando entienden esto. Aquí va tu historia o ejemplo.'],['Cómo se usa','Un ejemplo práctico, paso a paso, que puedan aplicar.']]},
+ inspirar:{n:'inspirar',idea:'Es posible ___, y empieza por ___.',puntos:[['Dónde estábamos','La dificultad real, sin adornos: lo que se vive hoy entre {P}.'],['El giro','La historia que lo cambia todo: alguien que encontró otro camino.'],['Lo que es posible','La visión concreta de cómo se ve el cambio, y el primer paso.']]},
+ ensenar:{n:'enseñar',idea:'Al terminar, podrán ___ con {T}.',puntos:[['El concepto','La idea clave en una frase y una imagen que la explique.'],['El ejemplo','Un caso del mundo de {P}. Aquí va tu historia.'],['La práctica','Un ejercicio corto para que lo hagan ahí mismo.']]}
+};
+var TIP_DEBIL={
+ seg:'Memoriza palabra por palabra tus primeras tres frases: son tu ancla contra los nervios.',
+ pres:'Marca en tu guion dónde harás pausas de tres segundos: antes de la idea central y antes del llamado.',
+ clar:'Si una parte no ayuda a tu idea central, sácala, aunque te guste.',
+ hist:'Empieza tu historia en una escena concreta (cuándo, dónde, quién) y dedica tiempo a la tensión antes del giro.',
+ pers:'Nombra tú la objeción antes de que alguien la piense, y cierra con un pedido concreto y con fecha.',
+ con:'Incluye una pregunta al público en los primeros tres minutos y un ejemplo con su vocabulario.',
+ cred:'Cuenta en una frase cómo llegaste a saber lo que sabes; vale más que cualquier título.',
+ prep:'Ensáyala tres veces en voz alta con cronómetro; en el segundo ensayo, grábate.'
+};
+function generarCharla(P,c){
+  c=c||{};var T=(c.tema||'').trim(),PU=(c.publico||'').trim(),min=Number(c.min)||20,O=OBJ[c.obj]||OBJ.persuadir,ctx=CONTEXTOS[persona.contexto]||CONTEXTOS.otro;
+  var tT=T?'«'+T+'»':'[tu tema]',tP=PU||'[tu público]',deb=P.debil.slice(0,2),bl=[],txt=[];
+  function r(s){return s.replace(/\{T\}/g,tT).replace(/\{P\}/g,tP)}
+  function m(f){var x=Math.max(.5,Math.round(min*f*2)/2);return (x%1?x.toFixed(1).replace('.',','):x)+' min'}
+  function add(t,mins,h4,p,hueco,tips){bl.push({t:t,m:mins,h:h4,p:p,hu:hueco,tips:tips||[]})}
+  function tipsDe(ids){return ids.filter(function(id){return deb.indexOf(id)>=0}).map(function(id){return {d:id,t:TIP_DEBIL[id]}})}
+  add('1',m(.1),'Apertura que engancha','Elige una: una pregunta que tu público ('+tP+') se hace en silencio, un dato sorprendente sobre '+tT+' seguido de «esto significa que…», o una escena: «Era [momento], en [lugar], cuando…». '+ctx.apertura,'Mi apertura: ___',tipsDe(['seg','con']));
+  add('2',m(.05),'Tu idea central (el hilo conductor)','Una sola frase, de máximo 15 palabras, que todo lo demás va a sostener. Dila al inicio y repítela al final.',r(O.idea),tipsDe(['clar']));
+  var f3=[.2,.22,.2];
+  O.puntos.forEach(function(pt,i){add(String(3+i),m(f3[i]),'Punto '+(i+1)+': '+pt[0],r(pt[1]),'Mi punto '+(i+1)+': ___',i===1?tipsDe(['hist']):(i===2?tipsDe(['pers','prep']):[]))});
+  add('★','dentro del punto 2','Tu historia','Escena (cuándo, dónde, quién) → tensión (qué estaba en juego) → giro (qué cambió) → lección en una frase que conecte con tu idea central. Máximo un 20 % del tiempo.','Mi historia: ___',deb.indexOf('hist')>=0?[]:[]);
+  if(c.obj==='persuadir'||deb.indexOf('pers')>=0)add('?','1 min','Objeción anticipada','Responde antes de que alguien la piense, empezando por lo que tiene de razón.','«Sé que algunos estarán pensando ___. Tienen razón en ___; por eso ___.»',[]);
+  if(min>=20||deb.indexOf('con')>=0||persona.contexto==='educacion')add('↔','2–3 min','Momento de interacción','Una pregunta a mano alzada, un minuto para comentar con quien tienen al lado o un ejemplo que te den ellos. Cambia la energía de la sala.','Mi pregunta al público: ___',[]);
+  if(ctx.extra)add('✦','',ctx.extra.t,ctx.extra.p,ctx.extra.h||'___',[]);
+  add('6',m(.1),'Cierre y llamado a la acción','Vuelve a la imagen o pregunta de tu apertura, repite tu idea central y pide una acción concreta, pequeña y con fecha.','«Esta semana, les pido ___.»',tipsDe(['pers']));
+  if(min>=10)add('+',m(.13),'Preguntas o margen','Deja este tiempo para preguntas o como colchón. Las charlas casi siempre duran más en vivo que en el ensayo.','',[]);
+  var antes=deb.map(function(id){return DIMS[id].tecs[0].t+': '+DIMS[id].tecs[0].d});
+  antes.push('Ensáyala completa en voz alta: debe durar unos '+Math.max(1,Math.round(min*.9))+' minutos en el ensayo, para tener margen en vivo.');
+  var tit=T?'«'+T+'»':'Tu próxima charla';
+  var h='<div class="cons-tit">'+esc(tit)+'</div><div class="cons-meta">Para '+esc(tP)+' · '+min+' minutos · objetivo: '+O.n+' · contexto: '+esc(ctx.n.toLowerCase())+'</div>';
+  txt.push(tit.toUpperCase(),'Para '+tP+' · '+min+' minutos · objetivo: '+O.n,'');
+  bl.forEach(function(b){
+    h+='<div class="bloq"><div class="t">'+esc(b.t)+(b.m?'<small>'+esc(b.m)+'</small>':'')+'</div><div><h4>'+esc(b.h)+'</h4><p>'+esc(b.p)+'</p>'+(b.hu?'<span class="hueco">'+esc(b.hu)+'</span>':'')+
+       b.tips.map(function(x){return '<span class="tipx"><b>Para ti ('+esc(DIMS[x.d].corto.toLowerCase())+'):</b> '+esc(x.t)+'</span>'}).join('')+'</div></div>';
+    txt.push((b.t+'. '+b.h+(b.m?' ('+b.m+')':'')).toUpperCase(),b.p+(b.hu?'\n→ '+b.hu:'')+b.tips.map(function(x){return '\n• Para ti: '+x.t}).join(''),'');
+  });
+  h+='<div class="bloq"><div class="t">✓<small>antes de subir</small></div><div><h4>Tu lista antes de subir</h4><ul class="lista">'+antes.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul></div></div>';
+  txt.push('ANTES DE SUBIR');antes.forEach(function(a){txt.push('• '+a)});
+  txt.push('','Hecho con el test insignia de oratoria de Hostify Tests · '+SITIO);
+  return {html:h,txt:txt.join('\n')};
+}
+function charlaPintar(){
+  if(!PERFIL||!$('cons-out'))return;
+  var g=generarCharla(PERFIL,charla);$('cons-out').innerHTML=g.html;charlaPintar.txt=g.txt;
+}
+function charlaLeer(){
+  charla={tema:($('ch-tema').value||'').slice(0,120),publico:($('ch-pub').value||'').slice(0,100),min:Number($('ch-min').value)||20,obj:$('ch-obj').value||'persuadir'};
+  charlaPintar();clearTimeout(charlaLeer.t);charlaLeer.t=setTimeout(guardarSilencio,400);
+}
+function copiarCharla(b){copiarTexto(charlaPintar.txt||'',b,'Copiar estructura')}
+
+/* =====================================================================
+   PLAN 21 DÍAS
+   ===================================================================== */
+function planDias(P){
+  var out=[],k=0,n=0;
+  PLAN.forEach(function(sem,si){
+    sem.dias.forEach(function(dd,di){
+      n++;var html=dd[1],dim=dd[0],foco=false;
+      if(dd[0]===null&&/dimensión por crecer/.test(dd[1])){var id=P.debil[k++]||P.debil[0];dim=id;foco=true;html='<b>Día de '+esc(DIMS[id].corto.toLowerCase())+'.</b> '+esc(EJ_DIA[id])}
+      out.push({n:n,s:si,html:html,dim:dim,foco:foco});
+    });
+  });
+  return out;
+}
+function planHTML(P){
+  var dias=planDias(P),h='';
+  PLAN.forEach(function(sem,si){
+    h+='<div class="semana"><h3>'+esc(sem.s)+'</h3><p>'+esc(sem.sub)+'</p>';
+    dias.filter(function(d){return d.s===si}).forEach(function(d){
+      var ok=!!plan['d'+d.n];
+      h+='<button type="button" class="dia'+(ok?' ok':'')+'" data-d="'+d.n+'" aria-pressed="'+ok+'" onclick="marcarDia('+d.n+')"><u>'+(ok?'✓':'')+'</u><em>Día '+d.n+'</em><span>'+d.html+(d.foco?'<span class="foco-d">tu foco</span>':'')+'</span></button>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+function marcarDia(n){
+  plan['d'+n]=!plan['d'+n];if(!plan['d'+n])delete plan['d'+n];
+  var b=document.querySelector('.dia[data-d="'+n+'"]');
+  if(b){var ok=!!plan['d'+n];b.classList.toggle('ok',ok);b.setAttribute('aria-pressed',ok);b.querySelector('u').textContent=ok?'✓':''}
+  planProgreso();guardarSilencio();
+}
+function planProgreso(){var n=Object.keys(plan).filter(function(k){return plan[k]}).length;if($('plan-barra'))$('plan-barra').style.width=Math.round(n/21*100)+'%';if($('plan-n'))$('plan-n').textContent=n+' de 21'}
+
+/* =====================================================================
+   BIBLIOTECA
+   ===================================================================== */
+function biblioHTML(P){
+  var ig=persona.contexto==='iglesia';
+  var libs=LIBROS.map(function(l,i){
+    var s=0;l.d.forEach(function(id,k){s+=(100-P.v[id])*(k===0?1:.6)});s=s/l.d.length;
+    if(l.iglesia)s+=ig?45:-30;
+    return {l:l,s:s,i:i};
+  }).sort(function(a,b){return b.s-a.s||a.i-b.i});
+  var col=['#1c2550','#3a1f4a','#123a3a','#4a1f22','#2a2f12'];
+  function uno(o,k){
+    var l=o.l,para=l.d.filter(function(id){return P.debil.slice(0,3).indexOf(id)>=0})[0];
+    return '<div class="libro"><i style="--lc:'+col[k%col.length]+'"></i><div><b>'+esc(l.t)+'</b>'+(k<3?'<span class="para">'+(para?'para tu '+esc(DIMS[para].corto.toLowerCase()):(l.iglesia&&ig?'para tu contexto':'recomendado'))+'</span>':'')+
+      (l.a?'<div class="au">'+esc(l.a)+'</div>':'')+'<p>'+esc(l.p)+'</p></div></div>';
+  }
+  return '<div class="lib-top"><div class="lib-et">Empieza por aquí</div>'+libs.slice(0,3).map(uno).join('')+'</div><div class="libros">'+libs.slice(3).map(function(o,k){return uno(o,k+3)}).join('')+'</div>';
+}
+
+/* =====================================================================
+   TERMINAR, NAVEGACIÓN, CONTADORES
+   ===================================================================== */
+function terminar(){
+  var P=calcular(R);PERFIL=P;
+  if(!fecha)fecha=new Date().toISOString();
+  $('test').style.display='none';$('intro').style.display='none';$('hero').style.display='none';
+  var r=$('resultado');r.innerHTML='<div class="lect">'+informe(P)+'</div>';r.style.display='block';
+  guardar(true);window.scrollTo(0,0);
+  montar();
+}
+function montar(){
+  var P=PERFIL;
+  SIM={};DIM_IDS.forEach(function(id){SIM[id]=P.v[id]});simPintar();
+  triActivar('ethos');charlaPintar();planProgreso();
+  ['ch-tema','ch-pub'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',charlaLeer)});
+  ['ch-min','ch-obj'].forEach(function(id){var el=$(id);if(el)el.addEventListener('change',charlaLeer)});
+  document.querySelectorAll('#sim-sl input[type=range]').forEach(function(sl){sl.addEventListener('input',function(){SIM[sl.getAttribute('data-id')]=Number(sl.value);simPintar()})});
+  var nav=$('lnav');
+  if(nav)nav.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a)return;e.preventDefault();
+    var el=$(a.getAttribute('data-sec'));if(!el)return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-(el.id==='l-escenario'?12:nav.offsetHeight+4);
+    window.scrollTo({top:Math.max(0,y),behavior:REDUCIR?'auto':'smooth'});
+  });
+  espiar.act=null;espiar();contadores();
+  try{window._tarjeta=dibujarTarjeta(P);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){if(window.console)console.error(err)}
+}
+function espiar(){
+  var nav=$('lnav');if(!nav||$('resultado').style.display==='none')return;
+  var act=SECCIONES[0][0],lim2=nav.offsetHeight+40;
+  SECCIONES.forEach(function(s){var el=$(s[0]);if(el&&el.getBoundingClientRect().top<lim2)act=s[0]});
+  if(act===espiar.act)return;espiar.act=act;
+  var inn=nav.querySelector('.lnav-in');
+  nav.querySelectorAll('a').forEach(function(a){var on=a.getAttribute('data-sec')===act;a.classList.toggle('on',on);
+    if(on&&inn.scrollWidth>inn.clientWidth){var l=a.offsetLeft-inn.clientWidth/2+a.offsetWidth/2;try{inn.scrollTo({left:l,behavior:REDUCIR?'auto':'smooth'})}catch(e){inn.scrollLeft=l}}});
+}
+window.addEventListener('scroll',function(){if(espiar.raf)return;espiar.raf=requestAnimationFrame(function(){espiar.raf=0;espiar()})},{passive:true});
+function contadores(){
+  if(REDUCIR||!window.requestAnimationFrame)return;
+  document.querySelectorAll('[data-cuenta]').forEach(function(el){
+    var fin=parseFloat(el.getAttribute('data-cuenta')),t0=null,dur=1500;if(!isFinite(fin))return;
+    function paso2(ts){if(t0==null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);if(k<1){el.textContent=String(Math.round(fin*e));requestAnimationFrame(paso2)}else el.textContent=el.getAttribute('data-final')}
+    requestAnimationFrame(paso2);
+  });
+}
+function finalizarContadores(){document.querySelectorAll('[data-cuenta]').forEach(function(el){el.textContent=el.getAttribute('data-final')})}
+function imprimir(){finalizarContadores();cerrarFoco();window.print()}
+window.addEventListener('beforeprint',function(){finalizarContadores()});
+
+/* clics y teclado en reflectores, leyenda y vértices */
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var f=t.closest('#e-svg .foco')||t.closest('.lf');if(f){mostrarFoco(f.getAttribute('data-id'));return}
+  var v=t.closest('.vx')||t.closest('.tri-tabs button');if(v){triActivar(v.getAttribute('data-p'))}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target;if(!t||!t.closest)return;
+  var f=t.closest('#e-svg .foco');if(f){e.preventDefault();mostrarFoco(f.getAttribute('data-id'));return}
+  var v=t.closest('.vx');if(v){e.preventDefault();triActivar(v.getAttribute('data-p'))}
+});
+
+/* =====================================================================
+   IMAGEN PARA COMPARTIR (1080 × 1350, dibujada en canvas)
+   ===================================================================== */
+function dibujarTarjeta(P){
+  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',SF='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,serif){x.font=(peso||400)+' '+px+'px '+(serif?SF:F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  function rgba(hex,a){var n=parseInt(hex.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05070f');g.addColorStop(.5,'#0B0F1E');g.addColorStop(1,'#141b3c');x.fillStyle=g;x.fillRect(0,0,W,H);
+  var M=80;
+  x.save();x.translate(M+10,92);x.rotate(Math.PI/4);x.fillStyle='#F2B84B';x.fillRect(-9,-9,18,18);x.restore();
+  fuente(26,600);espacio(6);x.fillStyle='#cfc9b8';x.fillText('HOSTIFY TESTS · TEST INSIGNIA DE ORATORIA',M+38,102);
+  fuente(28,700);espacio(5);x.fillStyle='#F2B84B';x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI ESCENARIO').slice(0,46),M,166);espacio(0);
+  /* escenario */
+  var ox=M,oy=200,sw=W-2*M,sh=560,sx=sw/800;
+  x.save();redondo(ox,oy,sw,sh,28);x.clip();
+  var pg=x.createLinearGradient(0,oy,0,oy+sh);pg.addColorStop(0,'#0d1328');pg.addColorStop(1,'#04060c');x.fillStyle=pg;x.fillRect(ox,oy,sw,sh);
+  var hg=x.createRadialGradient(ox+sw/2,oy+300*sx,10,ox+sw/2,oy+300*sx,420*sx);hg.addColorStop(0,'rgba(242,184,75,'+(.05+.2*P.indice/100).toFixed(3)+')');hg.addColorStop(1,'rgba(242,184,75,0)');x.fillStyle=hg;x.fillRect(ox,oy,sw,sh);
+  function X(v){return ox+v*sx}function Y(v){return oy+(v-40)*sx}
+  var fg=x.createLinearGradient(0,Y(318),0,Y(432));fg.addColorStop(0,'#3b2b1f');fg.addColorStop(1,'#1a110b');x.fillStyle=fg;
+  x.beginPath();x.moveTo(X(130),Y(318));x.lineTo(X(670),Y(318));x.lineTo(X(792),Y(432));x.lineTo(X(8),Y(432));x.closePath();x.fill();
+  x.fillStyle='#0a0d18';x.beginPath();x.arc(X(400),Y(256),14*sx,0,Math.PI*2);x.fill();
+  x.beginPath();x.moveTo(X(366),Y(304));x.bezierCurveTo(X(366),Y(282),X(380),Y(274),X(400),Y(274));x.bezierCurveTo(X(420),Y(274),X(434),Y(282),X(434),Y(304));x.closePath();x.fill();
+  var pd=x.createLinearGradient(X(348),0,X(452),0);pd.addColorStop(0,'#1a120d');pd.addColorStop(.5,'#3e2c20');pd.addColorStop(1,'#1a120d');x.fillStyle=pd;
+  x.beginPath();x.moveTo(X(356),Y(298));x.lineTo(X(444),Y(298));x.lineTo(X(452),Y(396));x.lineTo(X(348),Y(396));x.closePath();x.fill();
+  x.globalCompositeOperation='lighter';
+  DIM_IDS.forEach(function(id,i){
+    var t=P.v[id]/100,c=DIMS[id].c,gg=focoGeo(i),rw=24+30*t,a=.1+.7*Math.pow(t,1.15);
+    var lg=x.createLinearGradient(X(gg.fx),Y(76),X(gg.tx),Y(gg.ty));lg.addColorStop(0,rgba(c,.95*a));lg.addColorStop(.65,rgba(c,.38*a));lg.addColorStop(1,rgba(c,.22*a));
+    x.fillStyle=lg;x.beginPath();x.moveTo(X(gg.fx-7),Y(77));x.lineTo(X(gg.fx+7),Y(77));x.lineTo(X(gg.tx+rw),Y(gg.ty));x.lineTo(X(gg.tx-rw),Y(gg.ty));x.closePath();x.fill();
+    x.save();x.translate(X(gg.tx),Y(gg.ty));x.scale(1,.26);var rg=x.createRadialGradient(0,0,0,0,0,rw*1.15*sx);rg.addColorStop(0,rgba(c,.9*(.2+.8*t)));rg.addColorStop(1,rgba(c,0));x.fillStyle=rg;x.beginPath();x.arc(0,0,rw*1.15*sx,0,Math.PI*2);x.fill();x.restore();
+    var lr=x.createRadialGradient(X(gg.fx),Y(78),0,X(gg.fx),Y(78),(8+16*t)*sx);lr.addColorStop(0,rgba(c,.9*(.3+.7*t)));lr.addColorStop(1,rgba(c,0));x.fillStyle=lr;x.beginPath();x.arc(X(gg.fx),Y(78),(8+16*t)*sx,0,Math.PI*2);x.fill();
+  });
+  x.globalCompositeOperation='source-over';
+  x.fillStyle='#120c08';x.fillRect(X(0),Y(432),sw,10*sx);x.fillStyle='rgba(242,184,75,.45)';x.fillRect(X(0),Y(432),sw,1.2);
+  var tg=x.createLinearGradient(0,oy,0,Y(60));tg.addColorStop(0,'#5a1522');tg.addColorStop(1,'#8c2a3a');x.fillStyle=tg;
+  x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(800),Y(0));x.lineTo(X(800),Y(30));for(var k=8;k>0;k--)x.quadraticCurveTo(X(k*100-50),Y(54),X((k-1)*100),Y(30));x.closePath();x.fill();
+  var cg=x.createLinearGradient(X(0),0,X(78),0);cg.addColorStop(0,'#2e0911');cg.addColorStop(1,'#7a1f2e');x.fillStyle=cg;
+  x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(78),Y(0));x.bezierCurveTo(X(64),Y(120),X(72),Y(290),X(44),Y(442));x.lineTo(X(0),Y(442));x.closePath();x.fill();
+  var cg2=x.createLinearGradient(X(722),0,X(800),0);cg2.addColorStop(0,'#7a1f2e');cg2.addColorStop(1,'#2e0911');x.fillStyle=cg2;
+  x.beginPath();x.moveTo(X(800),Y(0));x.lineTo(X(722),Y(0));x.bezierCurveTo(X(736),Y(120),X(728),Y(290),X(756),Y(442));x.lineTo(X(800),Y(442));x.closePath();x.fill();
+  x.fillStyle='#1b2038';x.fillRect(X(70),Y(52),660*sx,6*sx);
+  DIM_IDS.forEach(function(id,i){var gg=focoGeo(i),v=P.v[id];x.fillStyle='#20263f';x.fillRect(X(gg.fx-12),Y(59),24*sx,15*sx);
+    fuente(Math.round(24*sx),700,true);x.textAlign='center';x.fillStyle=v>=50?'#fff':'#a9a6b3';x.fillText(String(v),X(gg.fx),Y(114));
+    fuente(Math.round(11*sx),600);espacio(.5);x.fillStyle='#d6cfbd';x.fillText(DIMS[id].corto.toUpperCase(),X(gg.fx),Y(i%2?150:132));espacio(0)});
+  x.textAlign='left';
+  var sg=x.createLinearGradient(0,Y(442),0,Y(560));sg.addColorStop(0,'#0a0d1a');sg.addColorStop(1,'#04060c');x.fillStyle=sg;x.fillRect(X(0),Y(442),sw,118*sx);
+  var llenas=Math.round(SILLAS.length*P.indice/100);
+  SILLAS.forEach(function(s){var z=s.s*sx,cx=X(s.x),cy=Y(s.y);
+    if(s.k<llenas){x.fillStyle='#0b0e1c';x.strokeStyle='rgba(242,184,75,.42)';x.lineWidth=1.3;
+      x.beginPath();x.moveTo(cx-14*z,cy+8*z);x.quadraticCurveTo(cx-14*z,cy-8*z,cx,cy-8*z);x.quadraticCurveTo(cx+14*z,cy-8*z,cx+14*z,cy+8*z);x.closePath();x.fill();x.stroke();
+      x.beginPath();x.arc(cx,cy-16*z,8*z,0,Math.PI*2);x.fill();x.stroke();}
+    else{x.fillStyle='#131830';redondo(cx-11*z,cy-10*z,22*z,16*z,5*z);x.fill()}});
+  x.restore();
+  x.strokeStyle='rgba(242,184,75,.25)';x.lineWidth=2;redondo(ox,oy,sw,sh,28);x.stroke();
+  /* índice */
+  var y=oy+sh+160;fuente(180,600,true);x.fillStyle='#fff';x.fillText(String(P.indice),M-6,y);
+  var wn=x.measureText(String(P.indice)).width;fuente(44,400,true);x.fillStyle='#9a99a8';x.fillText('/100',M+wn+6,y);
+  var cx2=M+wn+150;fuente(22,700);espacio(4);x.fillStyle='#a9a8b6';x.fillText('ÍNDICE DE ORATORIA',cx2,y-112);espacio(0);
+  fuente(52,600,true);x.fillStyle='#F2B84B';var nv=P.nivel.n;if(x.measureText(nv).width>W-M-cx2){fuente(42,600,true)}x.fillText(nv,cx2,y-54);
+  fuente(36,400,true);x.fillStyle='#e8e2d2';x.fillText('Arquetipo: '+ARQ[P.arq].n,cx2,y-4);
+  /* triángulo */
+  var by=y+44,bw=(W-2*M-2*24)/3;
+  TRI_IDS.forEach(function(id,i){var bx=M+i*(bw+24);x.fillStyle='rgba(255,255,255,.06)';redondo(bx,by,bw,120,24);x.fill();x.strokeStyle='rgba(255,255,255,.1)';x.lineWidth=1.5;x.stroke();
+    fuente(56,600,true);x.fillStyle=PRUEBAS[id].c;var nt=String(P.tri[id]);x.fillText(nt,bx+28,by+70);var nw=x.measureText(nt).width;
+    fuente(28,400,true);x.fillStyle='#b9b6c4';x.fillText(minus(PRUEBAS[id].sub).replace(/^(tu|su) /,''),bx+28+nw+14,by+68);
+    fuente(21,700);espacio(4);x.fillStyle='#b9b6c4';x.fillText(PRUEBAS[id].n.toUpperCase(),bx+28,by+102);espacio(0)});
+  var fy=by+120+64;fuente(22,700);espacio(4);x.fillStyle='#F2B84B';x.fillText('MIS REFLECTORES MÁS BRILLANTES',M,fy);espacio(0);
+  var cw=(W-2*M-2*18)/3;
+  P.orden.slice(0,3).forEach(function(id,i){var bx=M+i*(cw+18),yy=fy+22;x.fillStyle='rgba(255,255,255,.05)';redondo(bx,yy,cw,78,39);x.fill();
+    x.fillStyle=DIMS[id].c;x.beginPath();x.arc(bx+38,yy+39,11,0,Math.PI*2);x.fill();
+    fuente(34,700,true);var tv=String(P.dims[id].v),tw=x.measureText(tv).width;x.fillStyle='#F2B84B';x.fillText(tv,bx+cw-28-tw,yy+51);
+    var px=27,disp=cw-62-28-tw-12;fuente(px,600);while(x.measureText(DIMS[id].corto).width>disp&&px>18){px--;fuente(px,600)}
+    x.fillStyle='#fff';x.fillText(DIMS[id].corto,bx+62,yy+49)});
+  fuente(26,500);x.fillStyle='#9a99a8';x.fillText('¿Y tú? Enciende tu escenario en '+SITIO,M,H-48);
+  return cv;
+}
+function descargar(){if(!window._tarjeta)return;var a=document.createElement('a');a.download='mi-escenario-oratoria.png';a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){var f=null;try{f=new File([b],'mi-escenario-oratoria.png',{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:'Este es mi escenario de oratoria. ¿Y el tuyo? '+SITIO}).catch(function(){});else descargar()},'image/png');
+}
+function resumenTxt(){
+  var P=PERFIL;if(!P)return '';
+  var t='Mi escenario de oratoria (Hostify Tests)'+(persona.nombre?' · '+persona.nombre:'')+'\n';
+  t+='Índice de oratoria: '+P.indice+'/100 · Nivel: '+P.nivel.n+' · Arquetipo: '+ARQ[P.arq].n+'\n';
+  t+=DIM_IDS.map(function(id){return DIMS[id].corto+' '+P.dims[id].v}).join(' · ')+'\n';
+  t+='Ethos '+P.tri.ethos+' · Pathos '+P.tri.pathos+' · Logos '+P.tri.logos+'\n';
+  t+='Fortalezas: '+DIMS[P.orden[0]].n+' y '+DIMS[P.orden[1]].n+'. Por crecer: '+DIMS[P.debil[0]].n+' y '+DIMS[P.debil[1]].n+'.';
+  return t;
+}
+function copiarTexto(t,b,lbl){
+  function ok(){if(b){b.textContent='¡Copiado!';setTimeout(function(){b.textContent=lbl},1500)}}
+  function falla(){try{prompt('Copia el texto:',t)}catch(e){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,falla);else falla();
+}
+function copiarResumen(b){copiarTexto(resumenTxt(),b,'Copiar resumen')}
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  R={};paso=0;fecha=null;plan={};charla={};orden=nuevoOrden();PERFIL=null;
+  $('resultado').style.display='none';$('resultado').innerHTML='';$('intro').style.display='block';$('hero').style.display='';llenarForm();window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  pintarIntro();
+  var g=cargar();
+  if(!ordenValido(orden))orden=nuevoOrden();
+  llenarForm();
+  if(g&&persona.nombre){
+    var n=Object.keys(R).filter(function(k){return /^[as]\d+$/.test(k)}).length;
+    if(g.fin&&n===TOTAL)terminar();
+    else if(n){$('hero').style.display='none';$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>
