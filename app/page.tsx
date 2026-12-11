@@ -11,6 +11,7 @@ import TeamContactButton from '@/components/TeamContactButton'
 import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
 import Portada from '@/components/Portada'
+import Trayectoria from '@/components/Trayectoria'
 import { esNuevo, fechaLarga, proximos, publicados } from '@/lib/catalog'
 import { PASARELA, textosPrecio } from '@/lib/pricing'
 import { TONOS } from '@/lib/tonos'
@@ -112,6 +113,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Trayectoria />
 
         <BannerLanzamiento />
 
