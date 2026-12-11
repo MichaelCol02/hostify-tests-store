@@ -8,6 +8,7 @@ import Footer from '@/components/Footer'
 import { useAuth } from '@/components/AuthProvider'
 import { supabase } from '@/lib/supabase'
 import MisCodigosPase from '@/components/MisCodigosPase'
+import { registrarCompra } from '@/components/Medicion'
 
 function SuccessContent() {
   const params = useSearchParams()
@@ -88,6 +89,7 @@ function SuccessContent() {
       if (cancelled) return
       if (data) {
         setAdded(data.delta)
+        registrarCompra(referencia || sessionId || '', data.delta)
         refreshCredits()
         return
       }

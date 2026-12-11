@@ -4,6 +4,7 @@ import './globals.css'
 import { AuthProvider } from '@/components/AuthProvider'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import BarraCampana from '@/components/BarraCampana'
+import Medicion from '@/components/Medicion'
 import { CREDIT_PACKS, textosPrecio } from '@/lib/pricing'
 
 // Inter Tight stands in for Neue Montreal (brand display face, not freely licensed); Manrope is the brand body face.
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://hostifycol.netlify.app'),
   title: 'Hostify Tests — Conócete a ti y a los que amas',
   openGraph: { type: 'website', locale: 'es_CO', siteName: 'Hostify Tests' },
-  description: `Tests profundos para conocerte, amar mejor a tu pareja, criar con intención y liderar tu equipo. Resultado al terminar, con guía práctica y plan de 21 días. Desde ${textosPrecio(CREDIT_PACKS).porPersonaEquipo} por test.`,
+  description: `Tests profundos para conocerte, amar mejor a tu pareja, criar con intención y liderar tu equipo. Resultado al terminar, con guía práctica y plan de 21 días. Desde ${textosPrecio(CREDIT_PACKS).desde} por test, o ${textosPrecio(CREDIT_PACKS).porPersonaEquipo} por persona en el paquete Equipo.`,
 }
 
 export const viewport: Viewport = {
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="flex min-h-screen flex-col">{children}</div>
           <WhatsAppButton />
         </AuthProvider>
+        <Medicion />
       </body>
     </html>
   )
