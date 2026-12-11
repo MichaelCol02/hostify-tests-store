@@ -38,7 +38,7 @@ const CLIENTES = [
   { n: 'EFP', src: '/clientes/efp.jpg', w: 96, h: 30 },
 ]
 
-export default function Trayectoria() {
+export default function Trayectoria({ logos = true }: { logos?: boolean } = {}) {
   return (
     <section className="border-b border-black/[0.06] bg-white py-16 sm:py-20">
       <div className="container-x">
@@ -84,6 +84,8 @@ export default function Trayectoria() {
           </div>
         </div>
 
+        {logos && (
+          <>
         <div className="mt-16 text-center">
           <p className="eyebrow">Nuestra trayectoria</p>
           <h2 className="mt-3 text-3xl font-semibold leading-[1.1] sm:text-4xl">Empresas que han confiado en nuestro trabajo.</h2>
@@ -108,6 +110,8 @@ export default function Trayectoria() {
             </li>
           ))}
         </ul>
+          </>
+        )}
       </div>
     </section>
   )
