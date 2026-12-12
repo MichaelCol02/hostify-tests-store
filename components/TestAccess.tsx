@@ -6,6 +6,7 @@ import { useAuth } from './AuthProvider'
 import PricingCards from './PricingCards'
 import CouponForm from './CouponForm'
 import { CREDIT_PACKS, CONTEXTUAL_PACKS, packSolo } from '@/lib/pricing'
+import EnviarInforme from './EnviarInforme'
 import type { CatalogTest } from '@/lib/catalog'
 
 interface Attempt {
@@ -102,9 +103,12 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
             <p className="text-sm font-semibold">Test en curso</p>
             <p className="text-sm text-ink-400">Disponible hasta {until}</p>
           </div>
-          <a href={`/t/${attempt.attempt_id}`} target="_blank" rel="noopener noreferrer" className="btn-ghost px-4 py-2 text-sm">
-            Abrir en pantalla completa ↗
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <EnviarInforme intento={attempt.attempt_id} testId={testId} />
+            <a href={`/t/${attempt.attempt_id}`} target="_blank" rel="noopener noreferrer" className="btn-ghost px-4 py-2 text-sm">
+              Abrir en pantalla completa ↗
+            </a>
+          </div>
         </div>
         <iframe src={`/t/${attempt.attempt_id}`} title={testName} className="block h-[80vh] min-h-[640px] w-full bg-ink-100" allow="microphone; camera; fullscreen" />
       </div>
