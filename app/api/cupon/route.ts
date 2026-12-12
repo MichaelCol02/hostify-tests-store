@@ -8,7 +8,9 @@ const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}))
-  const codigo = typeof body.code === 'string' ? body.code.trim().toUpperCase() : ''
+  // El celular a veces le pone tilde a la primera letra (ÁREAS): se quita antes de buscar.
+  const codigo =
+    typeof body.code === 'string' ? body.code.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '').toUpperCase() : ''
   const correo = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
   // El test en cuya ficha se canjea: los códigos de lanzamiento solo sirven ahí.
   const testId = typeof body.testId === 'string' ? body.testId : null
