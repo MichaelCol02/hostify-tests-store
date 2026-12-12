@@ -9,6 +9,7 @@ import TestAccess from '@/components/TestAccess'
 import { CATALOG, estaPublicado, fechaLarga, getCatalogTest } from '@/lib/catalog'
 import { formatPrecio, getCheapestPerTest, getTestPrice, MONEDA } from '@/lib/pricing'
 import StickyBuyBar from '@/components/StickyBuyBar'
+import MuestraInforme from '@/components/MuestraInforme'
 import { marcaDe } from '@/lib/marcas'
 
 
@@ -145,6 +146,8 @@ export default function TestPage({ params }: { params: { id: string } }) {
         </section>
 
         <FichaHistoria test={test} />
+
+        <MuestraInforme id={test.id} aLaVenta={aLaVenta} />
 
         {test.video && (
           <section className="pb-16">
