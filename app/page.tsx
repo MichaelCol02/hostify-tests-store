@@ -12,6 +12,7 @@ import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
 import Portada from '@/components/Portada'
 import Trayectoria from '@/components/Trayectoria'
+import TresPuertas from '@/components/TresPuertas'
 import { esNuevo, fechaLarga, proximos, publicados } from '@/lib/catalog'
 import { PASARELA, textosPrecio } from '@/lib/pricing'
 import { TONOS } from '@/lib/tonos'
@@ -20,6 +21,8 @@ import { TONOS } from '@/lib/tonos'
 /** La oferta entra y sale por fecha, asi que la pagina se rehace sola cada 10
  *  minutos. Sin esto habria que publicar a mano el dia que empieza y el que termina. */
 export const revalidate = 600
+/** En la portada van pocos tests y bien elegidos; el catálogo completo vive en /tests. */
+const DESTACADOS = ['oratoria', 'lenguajes-amor-pareja', 'areas-vida', 'temperamento-hijo', 'apego', 'vendedor-alto-nivel']
 const PALABRAS = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince']
 
 // Los tres pasos, cada uno con el color de una familia de tests.
@@ -64,6 +67,10 @@ export default function Home() {
   const cuantos = PALABRAS[CATALOGO.length] ?? String(CATALOGO.length)
   const Cuantos = cuantos.charAt(0).toUpperCase() + cuantos.slice(1)
   const precio = textosPrecio()
+  const destacados = DESTACADOS.map((id) => CATALOGO.find((t) => t.id === id)).filter((t): t is (typeof CATALOGO)[number] => !!t)
+  // Un lanzamiento reciente siempre se ve en la portada.
+  if (recien && !destacados.some((t) => t.id === recien.id)) destacados.splice(1, 0, recien)
+  const vitrina = destacados.slice(0, 5)
   return (
     <>
       <Header tone="dark" />
@@ -141,17 +148,35 @@ export default function Home() {
             <div className="max-w-2xl">
               <p className="eyebrow">Los tests</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
-                {Cuantos} miradas.
+                ¿Para quién es?
                 <br />
-                <span className="text-ink-400">Un mismo propósito.</span>
+                <span className="text-ink-400">Empieza por tu puerta.</span>
               </h2>
             </div>
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {CATALOGO.map((test, i) => (
+            <div className="mt-14">
+              <TresPuertas />
+            </div>
+
+            <div className="mt-24 flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="eyebrow">Los más elegidos</p>
+                <h3 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Por dónde empieza la mayoría.</h3>
+              </div>
+              <Link href="/tests" className="text-sm font-semibold text-brand-deep hover:underline">
+                Ver los {CATALOGO.length} tests →
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {vitrina.map((test, i) => (
                 <div key={test.id} className={i === 0 ? 'md:col-span-2 lg:col-span-2' : ''}>
                   <TestCard test={test} featured={i === 0} />
                 </div>
               ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link href="/tests" className="btn-dark px-7 py-3.5 text-base">
+                Ver los {CATALOGO.length} tests
+              </Link>
             </div>
             {siguiente && (
               <Link

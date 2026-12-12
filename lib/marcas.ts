@@ -72,7 +72,7 @@ export const MARCAS: Record<string, Marca> = {
     profundo: '#06102A',
     lineas: [
       { t: 'test especializado', f: 'serif', s: 6, i: true, ls: 0.08 },
-      { t: 'VENDEDOR', f: 'anton', s: 13 },
+      { t: 'VENDEDOR', f: 'anton', s: 12 },
       { t: 'de alto nivel', f: 'script', s: 8 },
     ],
   },
@@ -84,7 +84,7 @@ export const MARCAS: Record<string, Marca> = {
     profundo: '#070C20',
     lineas: [
       { t: 'test especializado', f: 'serif', s: 6, i: true, ls: 0.08 },
-      { t: 'TU CARÁCTER', f: 'anton', s: 14 },
+      { t: 'TU CARÁCTER', f: 'anton', s: 11.5 },
       { t: 'según Gaston Berger', f: 'script', s: 8 },
     ],
   },
