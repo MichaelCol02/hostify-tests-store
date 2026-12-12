@@ -101,6 +101,9 @@ input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
 .pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
 @media(max-width:600px){.grid2,.contraste{grid-template-columns:1fr}.escala button{font-size:.68rem;padding:.6rem .1rem}.card{padding:1.25rem 1.05rem}}
 @media print{.hero,.no-imprimir,.guardado{display:none!important}body,html{background:#fff}.card,.guia{break-inside:avoid}.res-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Al imprimir, sin degradados translúcidos: el PDF del celular los pinta opacos y tapan el informe. */
+@media print{.hero{background:linear-gradient(135deg,#120d1c 0%,#241838 55%,#45306e 100%)!important}}
 </style>
 </head>
 <body>

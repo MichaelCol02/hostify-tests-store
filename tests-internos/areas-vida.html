@@ -422,6 +422,11 @@ select{width:100%;font-size:.96rem;padding:.75rem .9rem;border:1.5px solid var(-
  .sim-lista{grid-template-columns:1fr 1fr}
  .pie{margin-top:6mm}
 }
+
+/* Al imprimir, sin degradados translúcidos: el PDF del celular los pinta opacos y tapan el informe. */
+@media print{/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,#061710 0%,#0C2818 50%,#1a5230 100%)!important}/* ---------- resultado ---------- */
+.portada{background:linear-gradient(165deg,#06160d 0%,#0C2818 48%,#174a2c 100%)!important}}
 </style>
 </head>
 <body>

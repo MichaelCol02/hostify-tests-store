@@ -620,6 +620,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
  .ia-cierre{margin-top:4mm;padding:3mm 0}
  .ava{box-shadow:none!important;border:2px solid var(--tc)}
 }
+
+/* Al imprimir, sin degradados translúcidos: el PDF del celular los pinta opacos y tapan el informe. */
+@media print{/* ---------- hero ---------- */
+.hero{background:linear-gradient(165deg,#05070f 0%,#0B0F1E 50%,#161d3d 100%)!important}/* ---------- informe: portada / escenario ---------- */
+.portada{background:linear-gradient(180deg,#070a15 0%,#0B0F1E 55%,#111733 100%)!important}/* ---------- arquetipo ---------- */
+.arq{background:linear-gradient(160deg,#0B0F1E,#18204a)!important}.esp{background:linear-gradient(165deg,#0B0F1E,#1a2148)!important}/* ---------- análisis con IA ---------- */
+.ia-cta{background:linear-gradient(165deg,#0B0F1E,#18204a)!important}.ia-carga{background:linear-gradient(170deg,#070a15,#141b3c)!important}.ia-firma{background:linear-gradient(170deg,#070a15,#141b3c)!important}}
 </style>
 </head>
 <body>

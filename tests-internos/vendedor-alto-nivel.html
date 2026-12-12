@@ -171,6 +171,10 @@ input[type=text]:focus,select:focus{outline:2px solid var(--azul);border-color:t
  h2,h3,h4{break-after:avoid}
  .pie{margin-top:8mm}
 }
+
+/* Al imprimir, sin degradados translúcidos: el PDF del celular los pinta opacos y tapan el informe. */
+@media print{.hero{background:linear-gradient(160deg,#08122a 0%,#0d1b3a 55%,#1a3170 100%)!important}/* ---------- informe ---------- */
+.portada{background:linear-gradient(165deg,#070f24 0%,#0d1b3a 50%,#18306a 100%)!important}}
 </style>
 </head>
 <body>

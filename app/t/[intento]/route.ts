@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { cookieInvitacion, firmaValida, firmarInvitacion, invitacionValida, nombreCookie } from '@/lib/intento'
 import { esRecurso } from '@/lib/productos'
-import { conContexto, PREFIJO_INTERNO, testInterno } from '@/lib/tests-internos'
+import { conContexto, conImpresion, PREFIJO_INTERNO, testInterno } from '@/lib/tests-internos'
 
 /** Veces que un mismo crédito puede abrir su test. Alcanza de sobra para una
  *  recarga, una pantalla completa y un regreso al día siguiente; no alcanza
@@ -95,6 +95,8 @@ export async function GET(req: NextRequest, { params }: { params: { intento: str
       invitacion: dueno ? `${req.nextUrl.origin}/t/${intento}?p=${firmarInvitacion(intento)}` : null,
     })
   }
+
+  if (interno) html = conImpresion(html)
 
   const res = new NextResponse(html, {
     status: 200,

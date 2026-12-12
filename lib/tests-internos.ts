@@ -74,3 +74,27 @@ export function conContexto(html: string, contexto: Record<string, unknown>) {
   const etiqueta = `<script>window.HOSTIFY=${JSON.stringify(contexto).replace(/</g, '\\u003c')}</script>`
   return html.includes('</head>') ? html.replace('</head>', `${etiqueta}</head>`) : etiqueta + html
 }
+
+/** Imprimir desde dentro de la tienda (el test va en un iframe) sale mal en el
+ *  celular: el PDF corta o deforma el informe. Si el test está en un iframe,
+ *  «Descargar PDF» abre el mismo test en pantalla completa y allí imprime. */
+const IMPRESION = `<script>(function(){
+  if (window.self !== window.top) {
+    var original = window.print.bind(window);
+    window.print = function () {
+      var w = null;
+      try { w = window.open(location.pathname + location.search + '#imprimir', '_blank'); } catch (e) {}
+      if (!w) original();
+    };
+    return;
+  }
+  if (location.hash !== '#imprimir') return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (typeof window.imprimir === 'function') window.imprimir(); else window.print(); }, 1800);
+  });
+})();</script>`
+
+export function conImpresion(html: string) {
+  return html.includes('</head>') ? html.replace('</head>', `${IMPRESION}</head>`) : IMPRESION + html
+}
