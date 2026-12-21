@@ -11,6 +11,7 @@ import { formatPrecio, getCheapestPerTest, getTestPrice, MONEDA } from '@/lib/pr
 import StickyBuyBar from '@/components/StickyBuyBar'
 import MuestraInforme from '@/components/MuestraInforme'
 import { marcaDe } from '@/lib/marcas'
+import { tiempoAbierto } from '@/lib/acceso'
 
 
 /** La oferta entra y sale por fecha, asi que la pagina se rehace sola cada 10
@@ -52,7 +53,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
       q: '¿Cuánto cuesta este test?',
       a: `${formatPrecio(precio)} ${MONEDA}${test.people > 1 ? ', e incluye a las dos personas' : ''}. Si compras varios de una vez, el precio por test baja hasta ${formatPrecio(getCheapestPerTest())}.`,
     },
-    { q: '¿Cuánto tiempo tengo para responderlo?', a: 'Al comenzar, el test queda abierto 24 horas. Puedes cerrar la ventana y volver sin gastar otro crédito.' },
+    { q: '¿Cuánto tiempo tengo para responderlo?', a: `Al comenzar, el test queda abierto ${tiempoAbierto(test.id)}. Puedes cerrar la ventana y volver sin gastar otro crédito.` },
     { q: '¿Qué recibo al terminar?', a: test.deliver },
     { q: '¿Para quién es este test?', a: test.idealFor },
   ]

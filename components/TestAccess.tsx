@@ -7,6 +7,7 @@ import PricingCards from './PricingCards'
 import CouponForm from './CouponForm'
 import { CREDIT_PACKS, CONTEXTUAL_PACKS, packSolo } from '@/lib/pricing'
 import EnviarInforme from './EnviarInforme'
+import { diasDeAcceso, tiempoAbierto } from '@/lib/acceso'
 import type { CatalogTest } from '@/lib/catalog'
 
 interface Attempt {
@@ -27,12 +28,15 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
   const pedirPermiso = useCallback(async (attemptId: string) => {
     const { data } = await supabase.auth.getSession()
     const token = data.session?.access_token
-    if (!token) return
-    await fetch('/api/abrir', {
+    if (!token) return null
+    const res = await fetch('/api/abrir', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ attemptId }),
     }).catch(() => null)
+    // El servidor puede haber dado más tiempo que las 24 horas de siempre.
+    const d = res?.ok ? await res.json().catch(() => null) : null
+    return typeof d?.expira === 'string' ? (d.expira as string) : null
   }, [])
 
   const loadAttempt = useCallback(async () => {
@@ -42,8 +46,8 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
       setError('No pudimos verificar tu acceso. Recarga la página.')
     } else {
       const activo = (data as Attempt[])?.[0] ?? null
-      if (activo) await pedirPermiso(activo.attempt_id)
-      setAttempt(activo)
+      const expira = activo && (await pedirPermiso(activo.attempt_id))
+      setAttempt(activo && { ...activo, expires_at: expira ?? activo.expires_at })
     }
     setChecking(false)
   }, [testId, pedirPermiso])
@@ -71,8 +75,8 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
       await refreshCredits()
     } else {
       const abierto = (data as Attempt[])?.[0] ?? null
-      if (abierto) await pedirPermiso(abierto.attempt_id)
-      setAttempt(abierto)
+      const expira = abierto && (await pedirPermiso(abierto.attempt_id))
+      setAttempt(abierto && { ...abierto, expires_at: expira ?? abierto.expires_at })
       await refreshCredits()
     }
     setRedeeming(false)
@@ -91,7 +95,10 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
   }
 
   if (attempt) {
-    const until = new Date(attempt.expires_at).toLocaleString('es-CO', { weekday: 'short', hour: 'numeric', minute: '2-digit' })
+    const until = new Date(attempt.expires_at).toLocaleString(
+      'es-CO',
+      diasDeAcceso(testId) ? { day: 'numeric', month: 'long' } : { weekday: 'short', hour: 'numeric', minute: '2-digit' }
+    )
     return (
       <div className="overflow-hidden rounded-4xl bg-white shadow-lift ring-1 ring-black/[0.05]">
         <div className="flex flex-col gap-3 border-b border-black/[0.06] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -149,7 +156,7 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
           Tienes {credits} {credits === 1 ? 'crédito' : 'créditos'}.
         </h2>
         <p className="mx-auto mt-3 max-w-md text-[15px] text-ink-500">
-          Comenzar usa {cost === 1 ? 'un crédito' : `${cost} créditos`} y deja el test abierto durante 24 horas, aunque
+          Comenzar usa {cost === 1 ? 'un crédito' : `${cost} créditos`} y deja el test abierto durante {tiempoAbierto(testId)}, aunque
           cierres la ventana.
           {people > 1 && ' Alcanza para que respondan las dos personas.'}
         </p>

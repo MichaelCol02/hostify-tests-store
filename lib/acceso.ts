@@ -1,0 +1,16 @@
+/** Casi todos los tests quedan abiertos 24 horas. Los que incluyen un trabajo
+ *  largo después del resultado (escribir un libro, seguir una ruta) necesitan
+ *  más días y más aperturas. */
+const LARGOS: Record<string, { dias: number; aperturas: number }> = {
+  'areas-vida': { dias: 90, aperturas: 300 },
+}
+
+export const diasDeAcceso = (testId: string | null | undefined) => (testId ? LARGOS[testId]?.dias : undefined)
+
+export const aperturasDe = (testId: string | null | undefined) => (testId ? LARGOS[testId]?.aperturas : undefined)
+
+/** Cómo se le dice a la persona: «24 horas» o «90 días». */
+export function tiempoAbierto(testId: string) {
+  const dias = diasDeAcceso(testId)
+  return dias ? `${dias} días` : '24 horas'
+}

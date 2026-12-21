@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { firmarIntento, nombreCookie } from '@/lib/intento'
+import { diasDeAcceso } from '@/lib/acceso'
 
 /** Entrega el permiso para ver un test ya pagado: comprueba que el intento sea
  *  de quien lo pide y deja una cookie firmada en ESE navegador. Sin ella,
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
 
   const { data: intento } = await supabaseAdmin
     .from('test_attempts')
-    .select('id, user_id, expires_at')
+    .select('id, user_id, test_id, started_at, expires_at')
     .eq('id', attemptId)
     .maybeSingle()
 
@@ -33,10 +34,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'intento_ajeno' }, { status: 403 })
   }
 
-  const quedan = Math.floor((new Date(intento.expires_at).getTime() - Date.now()) / 1000)
-  if (quedan <= 0) return NextResponse.json({ error: 'vencido' }, { status: 410 })
+  if (new Date(intento.expires_at).getTime() <= Date.now()) {
+    return NextResponse.json({ error: 'vencido' }, { status: 410 })
+  }
 
-  const res = NextResponse.json({ listo: true, expira: intento.expires_at })
+  // La base abre todo por 24 horas; los tests largos se extienden aquí, contando
+  // desde que se empezó. Nunca revive uno vencido ni acorta uno que dura más.
+  let expira: string = intento.expires_at
+  const dias = diasDeAcceso(intento.test_id)
+  if (dias) {
+    const hasta = new Date(intento.started_at).getTime() + dias * 86_400_000
+    if (hasta > new Date(expira).getTime() + 60_000) {
+      const nueva = new Date(hasta).toISOString()
+      const { error } = await supabaseAdmin.from('test_attempts').update({ expires_at: nueva }).eq('id', attemptId)
+      if (error) console.error(`No se pudo extender ${attemptId}: ${error.message}`)
+      else expira = nueva
+    }
+  }
+  const quedan = Math.floor((new Date(expira).getTime() - Date.now()) / 1000)
+
+  const res = NextResponse.json({ listo: true, expira })
   res.cookies.set(nombreCookie(attemptId), firmarIntento(attemptId), {
     httpOnly: true,
     secure: true,

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { cookieInvitacion, firmaValida, firmarInvitacion, invitacionValida, nombreCookie } from '@/lib/intento'
 import { esRecurso } from '@/lib/productos'
+import { aperturasDe, tiempoAbierto } from '@/lib/acceso'
 import { conContexto, conImpresion, PREFIJO_INTERNO, testInterno } from '@/lib/tests-internos'
 
 /** Veces que un mismo crédito puede abrir su test. Alcanza de sobra para una
@@ -52,7 +53,7 @@ export async function GET(req: NextRequest, { params }: { params: { intento: str
   if (new Date(fila.expires_at).getTime() <= Date.now()) {
     return respuesta(
       'Se acabó el tiempo',
-      'Cada test queda abierto 24 horas desde que lo empiezas. Abre uno nuevo desde tu panel.',
+      `Este test queda abierto ${tiempoAbierto(fila.test_id)} desde que lo empiezas. Abre uno nuevo desde tu panel.`,
       410
     )
   }
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest, { params }: { params: { intento: str
   // compra al cerrar la pestaña, no para responder el test veinte veces.
   // Un recurso comprado es otra cosa: se consulta, y se consulta muchas veces.
   const { data: veces } = await supabaseAdmin.rpc('store_registrar_apertura', { p_attempt: intento })
-  const maximo = testInterno(url)?.pareja ? APERTURAS_MAXIMAS * 2 : APERTURAS_MAXIMAS
+  const maximo = aperturasDe(fila.test_id) ?? (testInterno(url)?.pareja ? APERTURAS_MAXIMAS * 2 : APERTURAS_MAXIMAS)
   if (!esRecurso(fila.test_id) && typeof veces === 'number' && veces > maximo) {
     return respuesta(
       'Este test ya se usó',

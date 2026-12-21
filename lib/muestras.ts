@@ -59,8 +59,8 @@ export const MUESTRAS: Record<string, Muestra[]> = {
     },
     {
       "src": "/informes/areas-vida/3.jpg",
-      "alt": "Ruta personal con una fortaleza para usar, Carácter, y una debilidad para trabajar, Salud física, con su explicación",
-      "pie": "Por dónde empezar: tu palanca y tu raíz"
+      "alt": "El libro de la vida de Laura, «Dale la cara a la colina», con su árbol en la portada, 2 de 12 capítulos escritos y el índice por partes",
+      "pie": "El libro de tu vida: 12 capítulos para construirla"
     }
   ],
   "asertividad": [

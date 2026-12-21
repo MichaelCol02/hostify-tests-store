@@ -427,6 +427,129 @@ select{width:100%;font-size:.96rem;padding:.75rem .9rem;border:1.5px solid var(-
 @media print{/* ---------- hero ---------- */
 .hero{background:linear-gradient(160deg,#061710 0%,#0C2818 50%,#1a5230 100%)!important}/* ---------- resultado ---------- */
 .portada{background:linear-gradient(165deg,#06160d 0%,#0C2818 48%,#174a2c 100%)!important}}
+
+/* ---------- cómo construyes ---------- */
+.escalera{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:1.2rem 0}
+.escalon{text-align:center;font-size:.84rem;line-height:1.3;border-radius:14px;padding:.6rem .2rem}
+.escalon b{display:block;margin-top:.5rem}
+.escalon.roto{background:#fbece6}
+.escalon em{display:block;font-style:normal;font-size:.72rem;font-weight:700;color:#a8442a;margin-top:.15rem}
+.esc-v{font-family:var(--serif);font-size:1.35rem;font-weight:700}
+.esc-b{height:120px;width:44px;max-width:70%;margin:.3rem auto 0;border-radius:10px;background:rgba(12,40,24,.07);display:flex;align-items:flex-end;overflow:hidden}
+.esc-b i{display:block;width:100%;border-radius:10px}
+
+/* ---------- el libro ---------- */
+.cta-libro{display:grid;grid-template-columns:132px 1fr;gap:1.6rem;align-items:center;background:var(--orosuave);border:1px solid #ecdcb3;border-radius:22px;padding:1.5rem;margin-bottom:1.1rem}
+.cta-libro p{font-size:.95rem}
+.mini-libro,.tomo-in{background:linear-gradient(150deg,#123a22,#07190f);color:#fff;border-radius:4px 12px 12px 4px;border-left:7px solid var(--oro);box-shadow:0 18px 30px -16px rgba(12,40,24,.7)}
+.mini-libro{aspect-ratio:3/4.2;padding:.9rem .7rem;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--serif);overflow:hidden}
+.mini-libro span{font-size:1.02rem;line-height:1.2;overflow-wrap:anywhere}
+.mini-libro i{font-size:.72rem;color:var(--menta);font-style:normal}
+#libro{max-width:760px;margin:0 auto}
+.lb-barra{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:rgba(251,249,245,.95);padding:.5rem 0;margin-bottom:.6rem;border-bottom:1px solid var(--linea)}
+.lb-barra span{font-family:var(--serif);font-size:.95rem;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-volver{background:none;border:0;font-weight:600;min-height:44px;padding:0 .4rem 0 0;color:var(--bosque);flex:none}
+.lb-tapa{display:grid;grid-template-columns:230px 1fr;gap:2rem;align-items:center;background:linear-gradient(165deg,#06160d,#0C2818 48%,#174a2c);color:#fff;border-radius:26px;padding:2rem;margin-bottom:1.1rem}
+.lb-tapa h2{color:#fff;font-size:1.75rem}
+.lb-tapa p{color:#cfdcd3}
+.tomo{perspective:900px}
+.tomo-in{transform:rotateY(-14deg);transform-origin:left;aspect-ratio:3/4.3;padding:1.2rem 1rem 1rem;display:flex;flex-direction:column;text-align:center;border-top:1px solid rgba(232,184,74,.35);border-bottom:1px solid rgba(232,184,74,.35);border-right:1px solid rgba(232,184,74,.35)}
+.tomo-in small{font-size:.68rem;color:var(--oro);font-weight:600}
+.tomo-in b{font-family:var(--serif);font-size:1.3rem;line-height:1.15;margin-top:.4rem;font-weight:600;overflow-wrap:anywhere}
+.tomo-arbol{flex:1;min-height:0;display:flex;justify-content:center;margin:.4rem 0}
+.tomo-arbol svg{height:100%;width:auto;max-width:100%}
+.tomo-in i{font-style:normal;font-size:.85rem;color:var(--menta)}
+.lb-prog{height:7px;background:rgba(255,255,255,.14);border-radius:9px;overflow:hidden;margin:1rem 0 .4rem}
+.lb-prog span{display:block;height:100%;background:var(--oro)}
+.lb-n{font-size:.88rem}
+.btn.lb-claro{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);box-shadow:none;color:#fff}
+.lb-parte{font-size:1.1rem;margin:1.6rem 0 .3rem}
+.lb-parte small{font-family:var(--sans);font-weight:400;font-size:.82rem;color:var(--suave);margin-left:.3rem}
+.lb-fila{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea2);padding:.75rem 0;min-height:60px}
+.lb-fila:hover .lb-t b{text-decoration:underline;text-underline-offset:3px}
+.lb-num{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700}
+.lb-t{flex:1;min-width:0;line-height:1.3}
+.lb-t b{font-family:var(--serif);font-size:1.08rem;font-weight:600;display:block}
+.lb-t small{color:var(--suave);font-size:.82rem}
+.lb-fila em{font-style:normal;font-size:.78rem;font-weight:700;flex:none}
+.lb-e{font-size:.8rem;color:var(--suave);flex:none;min-width:64px;text-align:right}
+.lb-cab{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem;font-weight:600;margin-bottom:.5rem}
+.lb-cab span:last-child{color:var(--suave);font-weight:400}
+.lb-pasos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;margin:1rem 0 1.4rem}
+.lb-pasos button{background:none;border:0;border-top:3px solid var(--linea);padding:.55rem .1rem;font-size:.78rem;font-weight:600;color:var(--suave);min-height:48px;text-align:left}
+.lb-pasos i{font-style:normal;margin-right:.25rem}
+.lb-pasos .ok{border-color:var(--verde)}
+.lb-pasos .on{color:var(--bosque);border-color:var(--oro)}
+.lb-cuerpo{min-height:300px}
+.lb-cuerpo h3{font-size:1.3rem;line-height:1.3;color:var(--bosque2);margin-bottom:.5rem}
+.lb-cuerpo h3.h3{font-size:1.12rem}
+.hoja .cta{background-position:0 .7rem}
+.hoja .cta,.hoja input[type=text]{font-family:var(--serif);font-size:1.05rem}
+.ideas{margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.ideas small{width:100%;font-size:.82rem;color:var(--suave)}
+.idea{background:var(--mentasuave);border:1px solid #cfe6d8;border-radius:14px;padding:.55rem .85rem;font-size:.88rem;text-align:left;min-height:44px;line-height:1.35}
+.idea:hover{border-color:var(--verde)}
+.idea s{color:var(--suave)}
+.frase{display:grid;grid-template-columns:auto 1fr;gap:.6rem .8rem;align-items:center;margin:.8rem 0}
+.frase span{font-family:var(--serif);font-size:1.08rem}
+.manif p{font-family:var(--serif);font-size:1.25rem;line-height:1.45;margin:1.2rem 0}
+.manif small{display:block;font-family:var(--sans);font-size:.8rem;font-weight:700}
+.ritual{margin-left:1.3rem}.ritual li{margin:.35rem 0}
+.meses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.mes{background:#f7f3e6;border-radius:16px;padding:.9rem}
+.mes small{font-weight:700;color:var(--oro2)}
+.mes p{font-size:.88rem;margin:.6rem 0 0}
+.enlace{background:none;border:0;color:var(--verde2);font-weight:600;font-size:.88rem;text-align:left;padding:.6rem 0 0;min-height:44px}
+.rej-m{font-size:.82rem;font-weight:700;color:var(--suave);margin:.8rem 0 .3rem}
+.rej{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.rej button,.rej span{aspect-ratio:1;border:1.5px solid var(--linea);border-radius:10px;background:#fff;font-size:.82rem;color:var(--suave);display:flex;align-items:center;justify-content:center;padding:0;max-height:54px;width:100%}
+.rej .on{background:var(--verde2);border-color:var(--verde2);color:#fff}
+.medita{position:fixed;inset:0;z-index:100;background:#07190f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem;text-align:center}
+.medita p{font-family:var(--serif);font-size:1.4rem;min-height:3.6rem;max-width:420px}
+.aro{width:190px;height:190px;position:relative;display:flex;align-items:center;justify-content:center}
+.aro i{position:absolute;inset:0;border-radius:50%;background:#1c5534;animation:respira 10s ease-in-out infinite}
+.aro b{position:relative;font-family:var(--serif);font-size:2rem}
+@keyframes respira{0%,100%{transform:scale(.6)}45%,55%{transform:scale(1)}}
+#libro-imp{display:none}
+@media(max-width:760px){
+ .lb-tapa{grid-template-columns:1fr;padding:1.6rem 1.2rem}
+ .tomo{max-width:200px;margin:0 auto}
+ .meses{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .cta-libro{grid-template-columns:84px 1fr;gap:1rem;padding:1.1rem;align-items:start}
+ .mini-libro span{font-size:.8rem}.mini-libro i{font-size:.62rem}
+ .lb-pasos{grid-template-columns:repeat(6,auto);gap:.35rem}
+ .lb-pasos button{font-size:.68rem;padding-right:0}
+ .lb-pasos i{display:block}
+ .lb-e{min-width:0}
+ .lb-fila em{display:none}
+ .rej{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .escalon{font-size:.72rem}
+}
+@media print{
+ #libro{display:none!important}
+ .escalon{break-inside:avoid}
+ body.imp-libro #resultado{display:none!important}
+ body.imp-libro #libro-imp{display:block}
+ .li-tapa{height:296mm;background:linear-gradient(165deg,#06160d,#0C2818 48%,#174a2c);color:#fff;text-align:center;padding:40mm 20mm 25mm;display:flex;flex-direction:column;break-after:page}
+ .li-tapa small{color:#E8B84A;font-size:12pt}
+ .li-tapa h1{font-size:36pt;line-height:1.1;margin-top:6mm}
+ .li-tapa b{font-family:var(--serif);font-size:16pt;font-weight:500}
+ .li-arbol{flex:1;display:flex;align-items:center;justify-content:center}
+ .li-arbol svg{height:125mm;width:auto}
+ .li-p{break-after:page;font-family:var(--serif)}
+ .li-p:last-child{break-after:auto}
+ .li-p small{font-family:var(--sans);font-size:9pt;color:#56655c}
+ .li-p h2{font-size:23pt;margin:1mm 0 6mm}
+ .li-p h4{font-size:11pt;color:#1c5534;margin:4.5mm 0 1mm}
+ .li-p p{font-size:12pt;line-height:1.55;white-space:pre-wrap;margin:0 0 2mm;orphans:3;widows:3}
+ .li-p blockquote{border-left:3px solid;padding:1mm 0 1mm 5mm;font-size:15pt;font-style:italic;line-height:1.4;margin-bottom:5mm;white-space:pre-wrap}
+ .li-p ul{margin-left:5mm;font-size:12pt;line-height:1.9}
+ .li-ded{padding-top:80mm;text-align:center;font-style:italic}
+ .li-man p{font-size:14pt;margin-bottom:4mm;break-inside:avoid}
+ .rej{gap:1.2mm}.rej span{max-height:12mm;aspect-ratio:auto;height:11mm}
+}
 </style>
 </head>
 <body>
@@ -437,12 +560,12 @@ select{width:100%;font-size:.96rem;padding:.75rem .9rem;border:1.5px solid var(-
       <div class="marca"><i></i>Hostify Tests · Desarrollo personal</div>
       <div class="sello">Nueva versión</div>
       <h1>Las 12 áreas <em>de tu vida</em></h1>
-      <p>Un escaneo profundo y honesto de tu vida, leída como un árbol: lo que te sostiene por dentro, lo que te mantiene en pie, las personas con las que caminas y lo que produces y disfrutas. Al final recibes un mapa interactivo y una ruta de autocoaching.</p>
+      <p>Un escaneo profundo y honesto de tu vida, leída como un árbol: lo que te sostiene por dentro, lo que te mantiene en pie, las personas con las que caminas y lo que produces y disfrutas. Al final recibes tu mapa y escribes el libro de tu vida: doce capítulos para pasar de lo que imaginas a lo que construyes.</p>
       <div class="chips">
         <span><b>12</b>áreas</span>
-        <span><b>49</b>preguntas</span>
-        <span><b>12–15</b>min</span>
-        <span><b>Mapa</b>interactivo</span>
+        <span><b>59</b>preguntas</span>
+        <span><b>15–20</b>min</span>
+        <span><b>Tu libro</b>en 12 capítulos</span>
       </div>
     </div>
     <div class="hero-arbol" id="hero-arbol" aria-hidden="true"></div>
@@ -465,7 +588,8 @@ select{width:100%;font-size:.96rem;padding:.75rem .9rem;border:1.5px solid var(-
         <li><span>4</span><div>Cuánto <b>deseas invertir</b> para mejorarla, de 1 a 10.</div></li>
       </ol>
     </div>
-    <p class="suave">Al final no recibes un puntaje, sino un mapa: qué área está sosteniendo tus problemas, qué fortaleza puede empujarla, qué patrones aparecen y una ruta de autocoaching. Responde con lo que es cierto hoy, no con lo que te gustaría que fuera.</p>
+    <p>Después, diez afirmaciones cortas descubren en qué paso se te rompe lo que te propones: el porqué, la imagen, la creencia, la estrategia o el sistema.</p>
+    <p class="suave">Al final no recibes solo un puntaje, sino un mapa: qué área está sosteniendo tus problemas, qué fortaleza puede empujarla y qué patrones aparecen. Con ese mapa escribes tu libro, tu manifiesto y tu ruta de 90 días. Responde con lo que es cierto hoy, no con lo que te gustaría que fuera.</p>
     <div class="campo">
       <label class="lab" for="nombre">Tu nombre</label>
       <input type="text" id="nombre" placeholder="Nombre y apellido" autocomplete="name" maxlength="60" onkeydown="if(event.key==='Enter')empezar()">
@@ -499,6 +623,8 @@ select{width:100%;font-size:.96rem;padding:.75rem .9rem;border:1.5px solid var(-
 </div>
 
 <div id="resultado" class="lect" style="display:none;"></div>
+<div id="libro" style="display:none;"></div>
+<div id="libro-imp"></div>
 
 </main>
 <div class="guardado" id="guardado">Guardado</div>
@@ -1210,7 +1336,7 @@ function coachGuardar(id, k, v){
 var SITIO = 'hostifycol.netlify.app';
 var CLAVE = 'hostify_areas_vida_v1';
 var paso = 0, R = {}, persona = {nombre:''}, fecha = null, dirPaso = 1;
-var TOTAL = AREAS.length + 1;   // 12 áreas + la pregunta de intuición
+var TOTAL = AREAS.length + 2;   // 12 áreas + cómo construyes + la pregunta de intuición
 var PERFIL = null, CUR = null, SIM_D = 3, SIM_ID = null;
 var REDUCIR = false;
 try{ REDUCIR = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -1514,7 +1640,8 @@ function pintar(){
 }
 
 function claves(i){
-  if(i >= AREAS.length) return ['intuicion'];
+  if(i === AREAS.length) return PASOS.reduce(function(r,p){ return r.concat('k_'+p.id+'1','k_'+p.id+'2'); }, []);
+  if(i > AREAS.length) return ['intuicion'];
   var id = AREAS[i].id;
   return ['inv_'+id, 'e1_'+id, 'e2_'+id, 'des_'+id];
 }
@@ -1557,6 +1684,15 @@ function pintarPregunta(){
     h += item('e2_'+a.id, 3, '¿Qué tan cierto es para ti?', esc(a.ev2), '', escala('e2_'+a.id, 5));
     h += item('des_'+a.id, 4, 'Tu deseo', '¿Cuánto deseas invertir en esta área para mejorarla?', 'No lo que deberías, sino lo que de verdad quieres en esta temporada.',
               escala('des_'+a.id, 10, ['1 · no es prioridad ahora','10 · quiero invertir mucho más']));
+  } else if(paso === AREAS.length){
+    box.style.setProperty('--gc', '#1f7a47');
+    h = '<div class="q-cab"><div class="dim"><span class="dim-p" style="background:var(--verde)"></span>Cómo construyes</div></div>'+
+        '<h2 class="preg">De la idea a la realidad</h2>'+
+        '<p class="def">Todo lo que se construye pasa por cinco pasos: un porqué, una imagen, una creencia, una estrategia y un sistema. Estas diez afirmaciones muestran en cuál se te rompe lo que te propones.</p>';
+    PASOS.forEach(function(p, i){
+      h += item('k_'+p.id+'1', i*2+1, '¿Qué tan cierto es para ti?', esc(p.a), '', escala('k_'+p.id+'1', 5));
+      h += item('k_'+p.id+'2', i*2+2, '¿Qué tan cierto es para ti?', esc(p.b), '', escala('k_'+p.id+'2', 5));
+    });
   } else {
     box.style.setProperty('--gc', '#b4800f');
     h = '<div class="q-cab"><div class="dim"><span class="dim-p" style="background:var(--oro)"></span>Última pregunta</div></div>'+
@@ -1590,7 +1726,7 @@ function pintarLado(){
   var tope = primeraIncompleta(), h = '';
   for(var i=0; i<TOTAL; i++){
     var ok = completo(i), act = i===paso, puede = i <= tope, a = AREAS[i];
-    var nom = a ? a.n : 'Tu intuición';
+    var nom = a ? a.n : (i===AREAS.length ? 'Cómo construyes' : 'Tu intuición');
     h += '<button type="button" class="pt'+(a?'':' star')+(ok?' ok':'')+(act?' act':'')+(i===2||i===5||i===8||i===11?' sep':'')+'"'+
          (a?' style="--c:'+GRUPOS[a.g].c+'"':'')+' aria-label="'+esc(nom)+(ok?' · completa':'')+'" title="'+esc(nom)+'"'+
          (puede && !act ? ' onclick="irA('+i+')"' : ' disabled')+'></button>';
@@ -1599,7 +1735,7 @@ function pintarLado(){
   $('paso').innerHTML = paso < AREAS.length
     ? '<b>Área '+(paso+1)+' de '+AREAS.length+'</b><span>'+n+' completas</span>'
     : '<b>Casi terminas</b><span>12 completas</span>';
-  $('barra').style.width = Math.round((n + (completo(TOTAL-1)?1:0))/TOTAL*100)+'%';
+  $('barra').style.width = Math.round((n + (completo(TOTAL-2)?1:0) + (completo(TOTAL-1)?1:0))/TOTAL*100)+'%';
 }
 function irA(i){
   if(i > primeraIncompleta()) return;
@@ -1629,7 +1765,7 @@ function elegir(k, v){
     if(it && !it.classList.contains('hecho')){ it.classList.add('hecho'); var ic = it.querySelector('.it-t i'); if(ic) ic.textContent = '✓'; }
   }
   actualizarBotones();
-  if(paso >= AREAS.length){ pintarLado(); return; }
+  if(paso === TOTAL-1){ pintarLado(); return; }
   if(!antes && completo(paso)){
     pintarLado();
     var p0 = paso;
@@ -1676,10 +1812,10 @@ function terminar(desdeCarga){
 }
 
 function reiniciar(){
-  if(!confirm('¿Borrar tus respuestas y empezar de nuevo? Tus notas de autocoaching se conservan en este dispositivo.')) return;
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo? Tu libro y tus notas de autocoaching se conservan en este dispositivo.')) return;
   try{ localStorage.removeItem(CLAVE); }catch(e){}
   R = {}; paso = 0; fecha = null; PERFIL = null; CUR = null;
-  $('resultado').style.display = 'none'; $('resultado').innerHTML = '';
+  $('resultado').style.display = 'none'; $('resultado').innerHTML = ''; $('libro').style.display = 'none';
   $('test').style.display = 'none'; $('intro').style.display = 'block'; $('hero').style.display = '';
   $('nombre').value = persona.nombre || '';
   window.scrollTo(0,0);
@@ -1794,8 +1930,9 @@ function kpiL(final, l, extra, pre, suf, dec){
 }
 function fmtK(v, dec){ return dec ? fmt(v) : String(Math.round(v)); }
 
-var SECCIONES = [['l-arbol','Tu árbol'],['l-resumen','Resumen'],['l-ruta','Tu ruta'],['l-patrones','Patrones'],['l-sim','Efecto dominó'],['l-areas','Las 12 áreas'],['l-coach','Autocoaching']];
+var SECCIONES = [['l-arbol','Tu árbol'],['l-resumen','Resumen'],['l-ruta','Tu ruta'],['l-construir','Cómo construyes'],['l-patrones','Patrones'],['l-sim','Efecto dominó'],['l-areas','Las 12 áreas'],['l-coach','Autocoaching']];
 
+function respuestasDe(){ return R; }
 function renderLectura(P, nombre, modo){
   CUR = {P:P, nombre:nombre, modo:modo};
   var R = P.raiz, PL = P.palanca, h = '';
@@ -1824,8 +1961,9 @@ function renderLectura(P, nombre, modo){
        '<div class="pt-grupos">'+ORDEN_GRUPOS.map(function(g){ return '<span><i style="background:'+COL_ARBOL[g].os+'"></i>'+GRUPOS[g].n+' · '+fmt(P.G[g])+'</span>'; }).join('')+'</div>'+
        '<p class="pt-ley no-imp">Toca una raíz, una hebra del tronco, una rama o un fruto para abrir esa área.</p></div></div></section>';
 
+  h += ctaLibro();
   h += '<nav class="lnav no-imp" id="lnav" aria-label="Secciones del informe"><div class="lnav-in">'+
-       SECCIONES.map(function(s, i){ return '<a href="#'+s[0]+'" data-sec="'+s[0]+'"'+(i===0?' class="on"':'')+'>'+s[1]+'</a>'; }).join('')+'</div></nav>';
+       SECCIONES.filter(function(s){ return s[0]!=='l-construir' || !window.HOSTIFY_SOLO_INFORME || construye(respuestasDe()); }).map(function(s, i){ return '<a href="#'+s[0]+'" data-sec="'+s[0]+'"'+(i===0?' class="on"':'')+'>'+s[1]+'</a>'; }).join('')+'</div></nav>';
 
   /* ---- resumen ---- */
   h += '<section id="l-resumen" class="card sec"><div class="eyebrow">Resumen</div>'+
@@ -1920,6 +2058,8 @@ function renderLectura(P, nombre, modo){
        (PL?'<p style="margin-top:.6rem">Apóyate en <b>'+esc(AREA[PL].c.toLowerCase())+'</b>: '+esc((function(t){ return t.charAt(0).toLowerCase()+t.slice(1); })(AREA[PL].palanca.split('. ').slice(1).join('. ')))+'</p>'
           :'<p style="margin-top:.6rem">Y no lo hagas solo(a): cuéntale a una persona de confianza que empezaste, y pídele que te pregunte cómo vas al final de la semana.</p>')+'</div>';
   h += '</section>';
+
+  h += htmlConstruir(respuestasDe());
 
   /* ---- patrones ---- */
   h += '<section id="l-patrones" class="card sec"><div class="eyebrow">Patrones</div><h2 class="h-grande">Lo que aparece al leer las áreas juntas</h2>'+
@@ -2268,7 +2408,13 @@ function contadores(){
   });
 }
 function finalizarContadores(){ document.querySelectorAll('[data-cuenta]').forEach(function(el){ el.textContent = el.getAttribute('data-final'); }); }
-function imprimir(){ finalizarContadores(); coachImp(); window.print(); }
+function imprimir(){
+  var libro = false;
+  if(window.self === window.top){ try{ libro = localStorage.getItem('areasvida_imprimir')==='libro'; localStorage.removeItem('areasvida_imprimir'); }catch(e){} }
+  else { try{ localStorage.removeItem('areasvida_imprimir'); }catch(e){} }
+  modoImpresion(libro ? 'libro' : null);
+  finalizarContadores(); coachImp(); window.print();
+}
 window.addEventListener('beforeprint', function(){ finalizarContadores(); coachImp(); });
 
 /* Nodos del árbol: clic o teclado abren el detalle del área */
@@ -2343,9 +2489,458 @@ function copiarResumen(btn){
 }
 
 /* =====================================================================
+   CÓMO CONSTRUYES · en qué paso se rompe lo que te propones
+   ===================================================================== */
+var PASOS = [
+ {id:'por', n:'Por qué', v:'Darle un porqué',
+  a:'Cuando me propongo algo importante, puedo decir en una frase por qué lo quiero, y esa razón es mía.',
+  b:'Me pongo metas porque toca, porque otros las tienen o porque empieza el año.',
+  bajo:'Arrancas sin una razón propia. Cuando la meta se pone difícil no hay nada que la sostenga, y la vida se encarga de darte un porqué para no hacerlo.',
+  ruta:'Antes de tu próxima meta, pregúntate «¿y eso por qué me importa?» cinco veces seguidas. Quédate con la respuesta que te mueva por dentro.',
+  alto:'Sabes por qué quieres lo que quieres. Esa razón es la que te levanta cuando se acaba la emoción.'},
+ {id:'ima', n:'Imaginar', v:'Verlo antes de vivirlo',
+  a:'Puedo cerrar los ojos y ver con detalle la vida que quiero: dónde estoy, con quién y qué hago un día normal.',
+  b:'Cuando pienso en mi futuro, todo se ve borroso o lo primero que aparece es lo que puede salir mal.',
+  bajo:'Tienes ganas, pero no una imagen. No puedes llegar a un lugar que no conoces: sin una escena clara, cualquier camino parece bueno.',
+  ruta:'Un minuto al día, con los ojos cerrados, mira un martes cualquiera de la vida que quieres. Un martes, no el día del triunfo.',
+  alto:'Ves con claridad a dónde vas. Todo lo que se construye existió primero en la imaginación de alguien.'},
+ {id:'cre', n:'Creer', v:'Cambiar la creencia',
+  a:'En el fondo creo que soy capaz de lo que quiero, y que puedo recibirlo sin culpa.',
+  b:'Una voz interna me repite que no es para mí, que no alcanzo o que ya es tarde.',
+  bajo:'Quieres una cosa y crees otra, y casi siempre gana lo que crees. Ese es el leño que vienes cargando.',
+  ruta:'Escribe la frase exacta que te dice esa voz, pregúntate de quién la aprendiste y busca un hecho de tu vida que la contradiga.',
+  alto:'Tu creencia juega a tu favor. Cuando algo sale mal, lo lees como un tropiezo y no como una sentencia.'},
+ {id:'est', n:'Estrategia', v:'Decidir el cómo',
+  a:'Para mi meta principal ya decidí cómo la voy a lograr y a qué le voy a decir que no.',
+  b:'Tengo muchas ideas, pero cambio de plan o no termino de escoger un camino.',
+  bajo:'Tienes motivo y visión, pero demasiados caminos abiertos. Lo que no se escoge, no avanza.',
+  ruta:'Escoge una sola vía para los próximos 30 días y escribe tres cosas a las que les vas a decir que no mientras tanto.',
+  alto:'Sabes escoger. Tener un camino definido te ahorra la energía que otros gastan en dudar.'},
+ {id:'sis', n:'Sistema', v:'Repetir un paso pequeño',
+  a:'Tengo un hábito pequeño, con hora y lugar, que hice la mayoría de los días de las últimas 4 semanas.',
+  b:'Dependo de la motivación: cuando se va, dejo de hacerlo.',
+  bajo:'Lo tienes claro y lo has decidido, pero vive en tu cabeza y no en tu agenda. Te falta un paso tan pequeño que no necesite ganas.',
+  ruta:'Reduce el hábito a dos minutos y pégalo a algo que ya haces todos los días. No se trata de lograrlo todo ya, sino de dar un paso hoy.',
+  alto:'Tienes un sistema. Por eso avanzas incluso en los días en que no tienes ganas.'}
+];
+function construye(resp){
+  var S = {}, ok = true;
+  PASOS.forEach(function(p){
+    var a = Number(resp['k_'+p.id+'1']), b = Number(resp['k_'+p.id+'2']);
+    if(!(a>=1) || !(b>=1)){ ok = false; return; }
+    S[p.id] = r1(1 + ((a-1) + (5-b)) / 8 * 9);
+  });
+  if(!ok) return null;
+  /* En un empate gana el paso anterior: es el que sostiene al siguiente. */
+  var min = PASOS[0], max = PASOS[0];
+  PASOS.forEach(function(p){ if(S[p.id] < S[min.id]) min = p; if(S[p.id] > S[max.id]) max = p; });
+  return {S:S, min:min, max:max, parejo: S[max.id]-S[min.id] < 1, prom:r1(media(PASOS.map(function(p){ return S[p.id]; })))};
+}
+function htmlConstruir(resp){
+  var C = construye(resp), h = '<section id="l-construir" class="card sec'+(C?'':' no-imp')+'"><div class="eyebrow">Cómo construyes</div>';
+  if(!C){
+    if(window.HOSTIFY_SOLO_INFORME) return '';
+    return h + '<h2 class="h-grande">¿En qué paso se te rompen las metas?</h2>'+
+      '<p>Esta parte es nueva. Diez afirmaciones cortas muestran si lo que te frena es el porqué, la visión, la creencia, la estrategia o el sistema. Lo que ya respondiste se conserva.</p>'+
+      '<div class="btns"><button class="btn" onclick="paso=AREAS.length;mostrarTest()">Responder las 10 que faltan →</button></div></section>';
+  }
+  h += '<h2 class="h-grande">'+(C.parejo ? 'Tus cinco pasos van parejos' : 'Lo que te propones se rompe en: '+C.min.n.toLowerCase())+'</h2>'+
+       '<p class="suave">Todo lo que se construye pasa por cinco pasos, en este orden. El resultado se debilita en el escalón más bajo.</p><div class="escalera">';
+  PASOS.forEach(function(p, i){
+    var v = C.S[p.id], b = banda(v), es = !C.parejo && p.id===C.min.id;
+    h += '<div class="escalon'+(es?' roto':'')+'"><div class="esc-v">'+fmt(v)+'</div><div class="esc-b"><i style="height:'+Math.round(v*10)+'%;background:'+b.c+'"></i></div>'+
+         '<b>'+(i+1)+'. '+p.n+'</b>'+(es?'<em>aquí se rompe</em>':'')+'</div>';
+  });
+  h += '</div>';
+  if(C.parejo && C.prom >= UMBRAL_ALTO) h += '<div class="bloque"><h3>Sabes construir</h3><p>Ningún paso se queda atrás. Tu tarea ahora es escoger bien en qué área usar esa capacidad.</p></div>';
+  else {
+    h += '<div class="bloque paso2"><h3>'+(C.parejo?'Empieza por aquí: ':'Tu punto de quiebre: ')+C.min.v.toLowerCase()+'</h3><p>'+esc(C.min.bajo)+'</p><p style="margin-top:.6rem"><b>Qué hacer:</b> '+esc(C.min.ruta)+'</p></div>';
+    if(!C.parejo) h += '<div class="bloque"><h3>Tu paso más fuerte: '+C.max.v.toLowerCase()+'</h3><p>'+esc(C.S[C.max.id] >= UMBRAL_ALTO ? C.max.alto : 'Es el que tienes más desarrollado hoy. Apóyate en él mientras fortaleces los demás.')+'</p></div>';
+  }
+  return h + '</section>';
+}
+
+/* =====================================================================
+   EL LIBRO DE TU VIDA
+   Doce capítulos guiados, manifiesto y ruta de 90 días. Se guarda solo en
+   este equipo, con una llave aparte: el botón «Enviar mi informe» no lo toca.
+   ===================================================================== */
+var LIB = {
+esp:{t:'Aquello que me sostiene', pq:'¿Por qué quieres una relación viva con Dios, y no solo una costumbre?',
+ es:'Es una mañana tranquila y acabas de tener un momento real con Dios. ¿Dónde estás? ¿Qué le dijiste? ¿Cómo entras a tu día?',
+ cr:[['Dios está decepcionado de mí','Puedo acercarme hoy, tal como estoy'],['No tengo tiempo para esto','Lo que me sostiene merece el primer lugar'],['Eso es para gente más espiritual que yo','La fe es una relación, y la mía puede crecer']],
+ et:['Apartar un momento fijo cada mañana','Caminar con un grupo pequeño','Llevar un diario de oración'],
+ mi:[['apagar la alarma','leer un pasaje corto antes de mirar el celular'],['servirme el café','dar gracias por tres cosas concretas'],['acostarme','escribir una frase de lo que aprendí de Dios hoy']],
+ ob:['me levanto tarde','lo hago cinco minutos en el almuerzo'], de:'Camino con Dios todos los días. No es una obligación: es la fuente de la que vivo.'},
+pro:{t:'Para qué estoy aquí', pq:'¿Por qué importa que tú, y no otra persona, viva tu vida con propósito?',
+ es:'Han pasado cinco años y alguien te da las gracias porque tu vida cambió la suya. ¿Quién es? ¿Qué hiciste por esa persona?',
+ cr:[['Ya es tarde para descubrirlo','Todo lo que he vivido es material para lo que viene'],['El propósito es para gente especial','Mi historia le sirve a alguien'],['Primero resuelvo lo urgente','Lo importante también tiene un lugar en mi semana']],
+ et:['Escribir mi propósito en 25 palabras y decidir con él','Servir dos horas a la semana en lo que me apasiona','Pedirle a un mentor que me ayude a ver mi rumbo'],
+ mi:[['abrir la agenda','leer mi propósito en voz alta'],['terminar de almorzar','anotar qué de hoy me acercó a mi propósito'],['cerrar el domingo','escoger lo más importante de la semana']],
+ ob:['la semana se llena de urgencias','protejo una sola hora, la del sábado en la mañana'], de:'Sé para qué estoy aquí. Mis decisiones de cada día le abren camino a mi propósito.'},
+car:{t:'La persona que soy cuando nadie mira', pq:'¿Por qué quieres ser alguien que cumple lo que promete, empezando por ti?',
+ es:'Alguien que te conoce hace años habla de ti y no sabe que lo escuchas. Dice que eres una persona de palabra. ¿Qué ejemplo cuenta?',
+ cr:[['Yo soy así, no puedo cambiar','Mi carácter se forma con lo que repito'],['Nunca termino lo que empiezo','Hoy termino una cosa pequeña'],['Poner límites es ser mala persona','Un límite claro también es amor']],
+ et:['Prometer menos y cumplir todo','Rendirle cuentas a una persona cada semana','Tener una regla no negociable'],
+ mi:[['levantarme','tender la cama como primera promesa cumplida del día'],['decir que sí a algo','anotarlo con fecha'],['cenar','revisar qué prometí hoy y qué cumplí']],
+ ob:['fallo un día','continúo al siguiente, sin reiniciar la cuenta'], de:'Mi palabra vale. Cumplo lo que prometo, aun cuando nadie me ve.'},
+emo:{t:'Hacer las paces con lo que siento', pq:'¿Por qué quieres responder con calma en lugar de reaccionar?',
+ es:'Llega esa conversación que antes te sacaba de casillas. Esta vez respiras. ¿Qué dices? ¿Cómo queda el ambiente después?',
+ cr:[['Sentir es de débiles','Sentir me da información; yo decido qué hago con ella'],['Soy explosivo(a) y ya','Puedo aprender a hacer una pausa'],['Si lo hablo, empeora','Lo que se nombra pesa menos']],
+ et:['Aprender a hacer una pausa antes de responder','Hablar con un profesional o un consejero','Escribir lo que siento antes de hablarlo'],
+ mi:[['sentir el primer enojo','respirar lento tres veces antes de hablar'],['cepillarme los dientes en la noche','nombrar la emoción que más pesó hoy'],['parquear al llegar a casa','quedarme un minuto en silencio antes de entrar']],
+ ob:['reacciono mal','pido perdón ese mismo día'], de:'Siento sin que lo que siento me gobierne. Hay calma en mi forma de responder.'},
+sal:{t:'El cuerpo que me lleva', pq:'¿Por qué quieres cuidar tu cuerpo? ¿Para quién y para qué necesitas esa energía?',
+ es:'Te despiertas con energía un día cualquiera. ¿Cómo se siente tu cuerpo? ¿Qué puedes hacer hoy que antes te costaba?',
+ cr:[['No tengo disciplina para esto','Diez minutos sí los puedo cumplir'],['Cuidarme es egoísmo','Cuidarme es cuidar a los que amo'],['Ya empezaré el lunes','Mi cuerpo empieza hoy, con un paso']],
+ et:['Ir al gimnasio tres veces por semana','Caminar todos los días a la misma hora','Ordenar primero mi sueño'],
+ mi:[['levantarme','ponerme los tenis y caminar diez minutos'],['despertar','tomar un vaso de agua'],['cenar','dejar el celular cargando fuera del cuarto']],
+ ob:['llueve o llego cansado(a)','camino diez minutos dentro de la casa'], de:'Cuido el cuerpo que me fue dado. Tengo energía para lo que amo y para los que amo.'},
+int:{t:'La mente que sigue creciendo', pq:'¿Por qué quieres seguir aprendiendo? ¿Qué se abre si dominas un tema?',
+ es:'Alguien te busca para preguntarte por un tema que hoy apenas conoces. ¿Cuál es? ¿Qué le explicas con seguridad?',
+ cr:[['No soy bueno(a) para estudiar','Aprendo a mi ritmo, y aprendo de verdad'],['Ya se me pasó la edad','Mi experiencia me hace aprender mejor'],['No me queda tiempo','Veinte páginas a la semana ya me cambian']],
+ et:['Escoger un solo tema para los próximos 90 días','Tomar un curso y terminarlo','Leer un libro al mes y aplicar una idea'],
+ mi:[['sentarme a desayunar','leer dos páginas'],['subirme al transporte','escuchar diez minutos de un tema'],['terminar de leer','escribir una idea que voy a aplicar']],
+ ob:['pierdo el hilo varios días','retomo con una sola página'], de:'Mi mente sigue creciendo. Lo que aprendo, lo aplico y lo comparto.'},
+fam:{t:'La casa que estoy construyendo', pq:'¿Por qué quieres una familia unida? ¿Qué no quieres que se repita?',
+ es:'Es domingo y tu familia está junta en la mesa. ¿Quiénes están? ¿De qué se ríen? ¿Qué se respira en esa casa?',
+ cr:[['En mi familia siempre ha sido así','La historia de mi familia puede cambiar conmigo'],['Trabajo por ellos, con eso basta','Mi presencia también es provisión'],['Lo que pasó no tiene arreglo','Puedo dar el primer paso, aunque no controle el resto']],
+ et:['Tener una comida a la semana sin pantallas','Sanar una conversación pendiente','Crear una tradición propia'],
+ mi:[['llegar a casa','saludar a cada uno antes de mirar el celular'],['cenar','preguntar qué fue lo mejor del día'],['despertar el domingo','llamar a un familiar que está lejos']],
+ ob:['llego sin paciencia','lo digo con honestidad y pido diez minutos'], de:'En mi casa hay presencia, respeto y risa. Lo que se rompió puede empezar a sanar conmigo.'},
+amo:{t:'Amar y dejarme amar', pq:'¿Por qué quieres vivir un amor sano, en pareja o contigo?',
+ es:'Es una noche sencilla y te sientes en paz con la forma en que amas y te aman. ¿Qué está pasando? ¿Qué ya no hace falta demostrar?',
+ cr:[['Si me conocen de verdad, se van','Puedo mostrarme como soy, poco a poco y con quien lo cuida'],['Tengo que ganarme el amor','Soy digno(a) de amor sin tener que demostrarlo'],['Todos terminan fallando','Puedo confiar con sabiduría, sin cerrar el corazón']],
+ et:['Tener una cita semanal, con mi pareja o conmigo','Decir lo que necesito sin reproches','Cerrar lo que quedó abierto con alguien del pasado'],
+ mi:[['despertar','decir algo que valoro de mi pareja o de mí'],['acostarnos, o acostarme','dejar la pantalla y conversar u orar cinco minutos'],['tener una discusión','volver a hablarlo antes de 24 horas']],
+ ob:['me cierro o me pongo a la defensiva','digo «necesito un momento, pero vuelvo»'], de:'Amo con verdad y me dejo amar. No tengo que demostrar nada para merecer un amor sano.'},
+soc:{t:'Las personas con las que corro', pq:'¿Por qué importa con quién corres esta carrera?',
+ es:'Celebras algo importante y miras alrededor. ¿Quiénes están ahí? ¿Qué han vivido juntos?',
+ cr:[['Prefiero solo(a), la gente falla','Hay carreras que solo se logran en equipo'],['No quiero molestar','Pedir ayuda también acerca'],['Ya es difícil hacer amigos','Una amistad empieza con una invitación']],
+ et:['Acercarme a alguien que ya subió mi colina','Reunirme con amigos una vez al mes','Tomar distancia de un entorno que me resta'],
+ mi:[['almorzar','escribirle a una persona para saber cómo está'],['recibir una buena noticia','contársela a alguien'],['planear mi semana','agendar un café con alguien que me suma']],
+ ob:['me da pena escribir','mando un mensaje de una sola línea'], de:'Corro acompañado(a). Escojo con quién camino y también soy buena compañía.'},
+prf:{t:'El trabajo de mis manos', pq:'¿Por qué quieres crecer en tu trabajo? ¿A quién le sirve?',
+ es:'Es lunes y tienes ganas de trabajar. ¿Qué haces? ¿Con quién? ¿Qué problema resuelves?',
+ cr:[['No estoy preparado(a)','Me preparo mientras avanzo'],['Hay gente mejor que yo','Lo que yo aporto tiene un valor propio'],['Mi trabajo no me define, así que da igual','La excelencia también habla de quién soy']],
+ et:['Desarrollar la habilidad que más me abriría puertas','Pedir la oportunidad que he estado esperando','Construir algo propio en paralelo'],
+ mi:[['prender el computador','hacer primero la tarea más importante, 25 minutos'],['terminar la jornada','anotar un logro del día'],['almorzar los viernes','escribirle a un contacto de mi profesión']],
+ ob:['me lleno de tareas ajenas','protejo los primeros 25 minutos del día'], de:'Mi trabajo sirve, crece y deja huella. Uso mis dones con excelencia.'},
+fin:{t:'Administrar lo que se me confía', pq:'¿Por qué quieres orden en tus finanzas? ¿Qué te permitiría hacer o dar?',
+ es:'Revisas tus cuentas y sientes paz. ¿Qué ves en ellas? ¿Qué decisión puedes tomar hoy sin miedo?',
+ cr:[['El dinero siempre me falta','Administro bien lo que hoy tengo'],['Soy malo(a) con la plata','Es una habilidad, y la estoy aprendiendo'],['Querer más es ambición mala','Puedo prosperar con integridad y ser generoso(a)']],
+ et:['Hacer un presupuesto y revisarlo cada semana','Salir primero de la deuda más pequeña','Separar un porcentaje fijo apenas me pagan'],
+ mi:[['hacer una compra','anotarla en el momento'],['recibir un pago','separar el ahorro antes de gastar'],['desayunar el sábado','revisar mis cuentas diez minutos']],
+ ob:['quiero comprar por impulso','espero 24 horas antes de decidir'], de:'Administro con sabiduría lo que tengo. El dinero me sirve; yo no le sirvo a él.'},
+cal:{t:'Aprender a disfrutar', pq:'¿Por qué quieres disfrutar tu vida ahora, y no solo cuando todo esté resuelto?',
+ es:'Es una tarde libre y no sientes culpa. ¿Dónde estás? ¿Qué hueles, qué escuchas? ¿Quién está contigo?',
+ cr:[['Descansar es perder el tiempo','El descanso también construye'],['Cuando tenga plata, voy a disfrutar','Hay algo que puedo disfrutar hoy'],['No me lo he ganado','El descanso no es un premio: es parte del diseño']],
+ et:['Proteger un día de descanso a la semana','Retomar algo que me gustaba','Planear una experiencia al mes'],
+ mi:[['almorzar','salir cinco minutos sin celular'],['terminar el trabajo del viernes','agendar algo que disfrute el fin de semana'],['acostarme','recordar el mejor momento del día']],
+ ob:['siento culpa por parar','me recuerdo que descansar también es parte del plan'], de:'Disfruto la vida que estoy construyendo. Descanso sin culpa y agradezco lo que ya está aquí.'}
+};
+var CAP_PASOS = ['Por qué','Imagina','Cree','Estrategia','Sistema','Declara'];
+var L = null, VL = {v:'indice', id:null, p:0}, MED = null;
+
+function claveLibro(){ return 'areasvida_libro_'+String(persona.nombre||'anon').replace(/\W/g,'').slice(0,24); }
+function libroCargar(){
+  try{ L = JSON.parse(localStorage.getItem(claveLibro())||'null'); }catch(e){ L = null; }
+  if(!L || typeof L !== 'object') L = {};
+  L.caps = L.caps || {}; L.dias = L.dias || {};
+  if(!L.foco && PERFIL) L.foco = focoSugerido();
+}
+function libroGuardar(){
+  var ok = true;
+  try{ localStorage.setItem(claveLibro(), JSON.stringify(L)); }catch(e){ ok = false; }
+  var g = $('guardado'); g.textContent = ok ? 'Guardado' : 'No se pudo guardar en este equipo';
+  g.classList.add('ver'); clearTimeout(guardar.t); guardar.t = setTimeout(function(){ g.classList.remove('ver'); }, ok ? 1000 : 4000);
+}
+function cap(id){ return L.caps[id] || (L.caps[id] = {}); }
+function lleno(x){ return !!(x && String(x).trim()); }
+function capEstado(id){
+  var c = L.caps[id]; if(!c) return 0;
+  if(['pq','es','nu','et','mi'].every(function(k){ return lleno(c[k]); })) return 2;
+  return Object.keys(c).some(function(k){ return lleno(c[k]); }) ? 1 : 0;
+}
+function escritos(){ return AREAS.filter(function(a){ return capEstado(a.id)===2; }); }
+/* Tres capítulos para 90 días: la raíz, y las dos con más brecha después de ella. */
+function focoSugerido(){
+  var r = [PERFIL.raiz];
+  AREAS.slice().sort(function(a,b){ return PERFIL.A[b.id].brecha - PERFIL.A[a.id].brecha; }).forEach(function(a){ if(r.length<3 && r.indexOf(a.id)<0) r.push(a.id); });
+  return r;
+}
+function numCap(id){ for(var i=0;i<AREAS.length;i++) if(AREAS[i].id===id) return i+1; }
+function tituloLibro(){ return lleno(L.titulo) ? L.titulo : 'El libro de mi vida'; }
+
+function abrirLibro(id){
+  libroCargar();
+  $('resultado').style.display = 'none'; $('libro').style.display = 'block';
+  VL = id ? {v:'cap', id:id, p:0} : {v:'indice', id:null, p:0};
+  libroPintar();
+}
+function cerrarLibro(){
+  $('libro').style.display = 'none'; $('resultado').style.display = 'block';
+  var b = $('cta-libro'); if(b) b.outerHTML = ctaLibro();
+  window.scrollTo(0,0);
+}
+function irLibro(v, id, p){ VL = {v:v, id:id||null, p:p||0}; libroPintar(); }
+
+function ctaLibro(){
+  if(window.HOSTIFY_SOLO_INFORME) return '';
+  libroCargar();
+  var n = escritos().length, algo = AREAS.some(function(a){ return capEstado(a.id); });
+  return '<section class="cta-libro no-imp" id="cta-libro"><div class="mini-libro" aria-hidden="true"><span>'+esc(tituloLibro())+'</span><i>'+esc(persona.nombre)+'</i></div><div>'+
+    '<div class="eyebrow">El siguiente nivel</div><h2>Ya tienes el mapa. Ahora escribe el libro.</h2>'+
+    '<p>Doce capítulos guiados, uno por área. En cada uno: tu porqué, lo que imaginas, lo que vas a creer, tu estrategia y tu sistema. Al final tienes tu libro, tu manifiesto y tu ruta de 90 días.</p>'+
+    '<button class="btn oro" onclick="abrirLibro()">'+(algo ? 'Seguir escribiendo · '+n+' de 12' : 'Empezar mi libro →')+'</button></div></section>';
+}
+
+/* ---------- piezas ---------- */
+function campoL(ruta, valor, ph, filas){
+  return '<textarea class="cta" rows="'+(filas||3)+'" data-l="'+ruta+'" placeholder="'+esc(ph)+'" aria-label="'+esc(ph)+'">'+esc(valor||'')+'</textarea>';
+}
+function lineaL(ruta, valor, ph){ return '<input type="text" maxlength="160" data-l="'+ruta+'" placeholder="'+esc(ph)+'" aria-label="'+esc(ph)+'" value="'+esc(valor||'')+'">'; }
+function ideas(lista, tit){
+  return '<div class="ideas"><small>'+(tit||'Ideas para empezar')+'</small>'+lista.map(function(x, i){ return '<button type="button" class="idea" data-idea="'+i+'">'+x+'</button>'; }).join('')+'</div>';
+}
+
+function libroPintar(){
+  var h = '<div class="lb-barra"><button type="button" class="lb-volver" data-ir="'+(VL.v==='indice'?'salir':'indice')+'">← '+(VL.v==='indice'?'Mi informe':'Índice')+'</button><span>'+esc(tituloLibro())+'</span></div>';
+  h += {indice:vIndice, inicio:vInicio, cap:vCap, fin:vFin, manifiesto:vManifiesto, ruta:vRuta}[VL.v]();
+  $('libro').innerHTML = h;
+  if(VL.v==='manifiesto') pintarFondo();
+  window.scrollTo(0,0);
+}
+
+function vIndice(){
+  var n = escritos().length, h = '';
+  h += '<section class="lb-tapa"><div class="tomo"><div class="tomo-in"><small>El libro de mi vida</small><b>'+esc(lleno(L.titulo)?L.titulo:'Sin título todavía')+'</b><div class="tomo-arbol">'+tomoArbol()+'</div><i>'+esc(persona.nombre)+'</i></div></div>'+
+       '<div class="lb-tx"><h2>El libro más importante que vas a escribir</h2>'+
+       '<p>Manifestar no es desear y esperar. Es ver con claridad, creer distinto y construir todos los días.</p>'+
+       '<div class="lb-prog"><span style="width:'+Math.round(n/12*100)+'%"></span></div><p class="lb-n"><b>'+n+' de 12</b> capítulos escritos</p>'+
+       '<div class="btns"><button class="btn oro" data-ir="'+(lleno(L.titulo)||n?'cap':'inicio')+'" data-id="'+siguienteCap()+'">'+(lleno(L.titulo)||n?(n===12?'Releer mis capítulos':'Escribir el siguiente'):'Ponerle título')+' →</button>'+
+       '<button class="btn lb-claro" onclick="imprimirLibro()">Descargar mi libro (PDF)</button></div></div></section>';
+  h += '<section class="card"><p class="suave">Escríbelo a tu ritmo: un capítulo al día está bien. Con tres capítulos ya puedes empezar tu ruta de 90 días. Todo queda guardado solo en este dispositivo y nadie más lo lee. <b>Descarga el PDF cada vez que avances</b>, para no perderlo si cambias de equipo.</p>';
+  h += fila('inicio', null, '', 'Prólogo', 'Título, dedicatoria y el capítulo que ya viví', lleno(L.prologo)?2:(lleno(L.titulo)||lleno(L.dedic)?1:0), '#0C2818');
+  ORDEN_GRUPOS.forEach(function(g, k){
+    var G = GRUPOS[g];
+    h += '<h3 class="lb-parte" style="color:'+G.c+'">Parte '+['uno','dos','tres','cuatro'][k]+' · '+G.n+' <small>'+G.sub+'</small></h3>';
+    AREAS.filter(function(a){ return a.g===g; }).forEach(function(a){
+      var m = a.id===PERFIL.raiz ? 'Empieza aquí' : (a.id===PERFIL.palanca ? 'Tu fortaleza' : '');
+      h += fila('cap', a.id, numCap(a.id), LIB[a.id].t, a.n+' · nivel '+fmt(PERFIL.A[a.id].niv), capEstado(a.id), G.c, m);
+    });
+  });
+  h += '<h3 class="lb-parte">Para cerrar</h3>'+
+       fila('fin', null, '', 'Epílogo', 'Una carta desde dentro de cinco años', lleno(L.carta)?2:0, '#0C2818')+
+       fila('manifiesto', null, '', 'Mi manifiesto', 'Tus declaraciones juntas y tu fondo de pantalla', declaraciones().length?1:0, '#9a6e12', '', declaraciones().length+' declaraciones')+
+       fila('ruta', null, '', 'Mi ruta de 90 días', 'Tres capítulos, un paso diario', diasHechos()?1:0, '#9a6e12', '', diasHechos()+' de 90 días');
+  return h+'</section>';
+}
+function tomoArbol(){ var v = {}; AREAS.forEach(function(a){ v[a.id] = capEstado(a.id)===2 ? 8.7 : 3; }); return arbolSVG({v:v, oscuro:true, aria:'Tu árbol crece con cada capítulo'}).replace(/tabindex="0" role="button"/g,''); }
+function siguienteCap(){
+  var orden = [PERFIL.raiz].concat(L.foco||[], AREAS.map(function(a){ return a.id; }));
+  for(var i=0;i<orden.length;i++) if(capEstado(orden[i])!==2) return orden[i];
+  return AREAS[0].id;
+}
+function fila(v, id, num, t, sub, est, col, marca, txt){
+  return '<button type="button" class="lb-fila" data-ir="'+v+'"'+(id?' data-id="'+id+'"':'')+'><span class="lb-num" style="'+(est===2?'background:'+col+';color:#fff;border-color:'+col:'color:'+col+';border-color:'+col+'66')+'">'+(num||'❧')+'</span>'+
+    '<span class="lb-t"><b>'+esc(t)+'</b><small>'+esc(sub)+'</small></span>'+(marca?'<em style="color:'+col+'">'+marca+'</em>':'')+
+    '<span class="lb-e">'+(txt||['En blanco','A medias','Escrito'][est])+'</span></button>';
+}
+
+function vInicio(){
+  return '<section class="card hoja"><div class="eyebrow">Prólogo</div><h2 class="h-grande">Antes del primer capítulo</h2>'+
+    '<h3 class="h3">¿Cómo se llama tu libro?</h3>'+lineaL('titulo', L.titulo, 'El título de tu vida de aquí en adelante')+
+    ideas(['Lo que sí construí','Dale la cara a la colina','Raíces profundas','Volver a empezar'].map(esc))+
+    '<h3 class="h3">¿A quién se lo dedicas?</h3>'+campoL('dedic', L.dedic, 'Para…', 2)+
+    '<h3 class="h3">El capítulo que ya viviste</h3><p class="suave">¿Qué momento de tu historia te hizo quien eres hoy? Cuéntalo sin adornos: lo que pasó y lo que aprendiste.</p>'+campoL('prologo', L.prologo, 'Todo empezó cuando…', 6)+
+    '<h3 class="h3">La colina que tienes enfrente</h3><p class="suave">Lo que más te cuesta hoy. Nombrarlo es darle la cara.</p>'+campoL('colina', L.colina, 'Mi colina es…', 2)+
+    '<h3 class="h3">El leño que vas a soltar</h3><p class="suave">Una carga que ya no quieres llevar: una culpa, una voz, una expectativa que no es tuya.</p>'+campoL('leno', L.leno, 'Hoy suelto…', 2)+
+    '<h3 class="h3">Quién corre contigo</h3>'+campoL('quien', L.quien, 'Nombres de las personas que te acompañan y de quien te pedirá cuentas', 2)+
+    '<div class="btns"><button class="btn" data-ir="cap" data-id="'+siguienteCap()+'">Ir al capítulo que más necesito →</button></div></section>';
+}
+
+function vCap(){
+  var id = VL.id, a = AREA[id], G = GRUPOS[a.g], X = LIB[id], c = cap(id), o = PERFIL.A[id], p = VL.p, k = 'caps.'+id+'.';
+  var h = '<section class="card hoja" style="border-top:5px solid '+G.c+'"><div class="lb-cab"><span style="color:'+G.c+'">Capítulo '+numCap(id)+' · '+esc(a.n)+'</span><span>Hoy: '+fmt(o.niv)+' · Deseo: '+o.des+'</span></div>'+
+    '<h2 class="h-grande">'+esc(X.t)+'</h2><div class="lb-pasos" role="group" aria-label="Pasos del capítulo">'+
+    CAP_PASOS.map(function(n, i){ return '<button type="button" class="'+(i===p?'on':'')+(pasoHecho(c,i)?' ok':'')+'" data-ir="cap" data-id="'+id+'" data-p="'+i+'"'+(i===p?' aria-current="step"':'')+'><i>'+(i+1)+'</i>'+n+'</button>'; }).join('')+'</div><div class="lb-cuerpo">';
+  if(p===0) h += '<h3>'+esc(X.pq)+'</h3><p class="suave">Si no le das un porqué, la vida te da un porqué para no hacerlo. Escribe la razón que te mueve de verdad, no la que suena bien.</p>'+campoL(k+'pq', c.pq, 'Lo quiero porque…', 5);
+  if(p===1) h += '<h3>Míralo antes de vivirlo</h3><p>'+esc(X.es)+'</p><button type="button" class="btn sec" data-med="'+id+'">Cerrar los ojos un minuto</button>'+
+    '<p class="suave" style="margin-top:1rem">Ahora escríbelo en presente, como si ya estuvieras ahí. Mientras más detalles, mejor.</p>'+campoL(k+'es', c.es, 'Estoy en…', 6);
+  if(p===2) h += '<h3>¿Qué tendrías que dejar de creer?</h3><p class="suave">Las creencias son la estructura con la que venimos. Si cambias lo que crees, cambias lo que haces.</p>'+
+    '<label class="lab">La creencia que suelto</label>'+campoL(k+'vi', c.vi, 'Siempre me he dicho que…', 2)+
+    '<label class="lab" style="margin-top:.9rem">La creencia que escojo</label>'+campoL(k+'nu', c.nu, 'Desde hoy escojo creer que…', 2)+
+    ideas(X.cr.map(function(x){ return '<s>'+esc(x[0])+'</s> → '+esc(x[1]); }),'¿Te suena alguna? Tócala')+
+    '<label class="lab" style="margin-top:.9rem">Una prueba real de que la nueva es cierta</label>'+campoL(k+'pr', c.pr, 'Una vez, en mi vida, sí pude…', 2);
+  if(p===3) h += '<h3>¿Cómo lo vas a hacer?</h3><p class="suave">Escoge un solo camino.</p>'+campoL(k+'et', c.et, 'Mi estrategia es…', 2)+ideas(X.et.map(esc))+
+    '<h3 class="h3">Prepárate para el tropiezo</h3><p class="suave">Imaginar solo el triunfo no alcanza. Decide desde ya qué harás cuando aparezca el obstáculo.</p>'+
+    '<div class="frase"><span>Si</span>'+lineaL(k+'ob', c.ob, X.ob[0])+'<span>entonces</span>'+lineaL(k+'en', c.en, X.ob[1])+'</div>';
+  if(p===4) h += '<h3>Un paso tan pequeño que no necesite ganas</h3><p class="suave">Pégalo a algo que ya haces todos los días.</p>'+
+    '<div class="frase"><span>Después de</span>'+lineaL(k+'an', c.an, X.mi[0][0])+'<span>voy a</span>'+lineaL(k+'mi', c.mi, X.mi[0][1])+'</div>'+
+    ideas(X.mi.map(function(x){ return 'Después de '+esc(x[0])+', voy a '+esc(x[1]); }))+
+    '<label class="lab" style="margin-top:1rem">Mi paso de hoy</label>'+campoL(k+'ho', c.ho, 'Lo que hago hoy mismo, antes de dormir', 2);
+  if(p===5) h += '<h3>Tu declaración</h3><p class="suave">Una o dos frases, en presente, que puedas leer en voz alta cada mañana. Tiene que sonar a ti.</p>'+campoL(k+'de', c.de, 'Escribe tu declaración', 4)+
+    ideas([esc(X.de)].concat(lleno(c.nu)?[esc(c.nu)]:[]),'Puedes partir de aquí');
+  h += '</div><div class="nav"><button type="button" class="btn sec" data-ir="'+(p?'cap':'indice')+'" data-id="'+id+'" data-p="'+(p-1)+'">← '+(p?'Atrás':'Índice')+'</button>';
+  h += p<5 ? '<button type="button" class="btn" data-ir="cap" data-id="'+id+'" data-p="'+(p+1)+'">'+CAP_PASOS[p+1]+' →</button>'
+           : '<button type="button" class="btn oro" data-ir="indice">Guardar capítulo ✓</button>';
+  return h+'</div></section>';
+}
+function pasoHecho(c, i){ return lleno(c[['pq','es','nu','et','mi','de'][i]]); }
+
+function vFin(){
+  var y = new Date().getFullYear()+5;
+  return '<section class="card hoja"><div class="eyebrow">Epílogo</div><h2 class="h-grande">Una carta desde '+y+'</h2>'+
+    '<p>Han pasado cinco años. Eres la persona que escribió este libro y lo cumplió, un paso a la vez. Escríbele a quien eres hoy.</p>'+
+    '<ul class="pregs"><li>¿Qué fue lo que más te costó, y cómo lo atravesaste?</li><li>¿Qué soltaste en el camino?</li><li>¿Por qué valió la pena empezar hoy?</li></ul>'+
+    campoL('carta', L.carta, 'Querido(a) '+persona.nombre.split(' ')[0]+':', 12)+
+    '<div class="btns"><button class="btn" data-ir="manifiesto">Ver mi manifiesto →</button></div></section>';
+}
+
+function declaraciones(){ return AREAS.filter(function(a){ return L.caps[a.id] && lleno(L.caps[a.id].de); }).map(function(a){ return {a:a, t:L.caps[a.id].de}; }); }
+function vManifiesto(){
+  var D = declaraciones(), h = '<section class="card hoja"><div class="eyebrow">Mi manifiesto</div><h2 class="h-grande">Esto es lo que creo y lo que construyo</h2>';
+  if(!D.length) return h+'<p>Tu manifiesto se arma solo, con la declaración que cierra cada capítulo. Todavía no has escrito ninguna.</p><div class="btns"><button class="btn" data-ir="cap" data-id="'+siguienteCap()+'">Escribir mi primer capítulo →</button></div></section>';
+  h += '<div class="manif">'+D.map(function(d){ return '<p><small style="color:'+GRUPOS[d.a.g].c+'">'+esc(d.a.c)+'</small>'+esc(d.t)+'</p>'; }).join('')+'</div></section>';
+  h += '<section class="card"><h2>Tu ritual de cinco minutos</h2><ol class="ritual"><li><b>Agradece</b> por tres cosas concretas.</li><li><b>Lee</b> tu manifiesto en voz alta.</li><li><b>Imagina</b> un minuto la escena de tu capítulo del mes.</li><li><b>Decide</b> tu paso de hoy.</li><li><b>Hazlo</b> y márcalo en tu ruta.</li></ol></section>';
+  return h+'<section class="card"><h2>Llévalo en tu celular</h2><div class="compartir"><img id="fondo" alt="Fondo de pantalla con tu declaración" style="aspect-ratio:1080/1920"><div><label class="lab" for="fondo-sel">Declaración</label><select id="fondo-sel" onchange="pintarFondo()">'+
+    D.map(function(d){ var pref = (L.foco||[])[0]; return '<option value="'+d.a.id+'"'+(d.a.id===pref?' selected':'')+'>'+esc(d.a.n)+'</option>'; }).join('')+'</select><div class="btns"><button class="btn oro" onclick="descargarFondo()">Descargar fondo de pantalla</button></div></div></div></section>';
+}
+function pintarFondo(){
+  var s = $('fondo-sel'); if(!s) return;
+  var a = AREA[s.value], W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), SF = '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif', F = '-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  var g = x.createLinearGradient(0,0,W*.4,H); g.addColorStop(0,'#06160d'); g.addColorStop(.5,'#0C2818'); g.addColorStop(1,'#174a2c'); x.fillStyle = g; x.fillRect(0,0,W,H);
+  var v = {}; AREAS.forEach(function(q){ v[q.id] = 8.7; });
+  arbolCanvas(x, {v:v, oscuro:true}, (W-ARB_W*1.3)/2, 1120, 1.3);
+  var t = String(cap(a.id).de).replace(/\s+/g,' ').trim(), px = 74, ls;
+  do{ px -= 4; x.font = '600 '+px+'px '+SF; ls = []; var l = '';
+    t.split(' ').forEach(function(w){ var z = l ? l+' '+w : w; if(x.measureText(z).width > W-200 && l){ ls.push(l); l = w; } else l = z; }); ls.push(l);
+  } while(ls.length*px*1.3 > 520 && px > 26);
+  /* El reloj del celular ocupa el primer tercio: el texto empieza debajo. */
+  x.textAlign = 'center'; x.fillStyle = '#E8B84A'; x.font = '700 28px '+F; x.fillText(a.n.toUpperCase(), W/2, 560);
+  x.fillStyle = '#fff'; x.font = '600 '+px+'px '+SF; ls.forEach(function(q,i){ x.fillText(q, W/2, 560+px*1.1+30+i*px*1.3); });
+  window._fondo = cv; $('fondo').src = cv.toDataURL('image/png');
+}
+function descargarFondo(){ if(!window._fondo) return; var a = document.createElement('a'); a.download = 'mi-declaracion.png'; a.href = window._fondo.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
+
+function diasHechos(){ return Object.keys(L.dias).filter(function(k){ return L.dias[k]; }).length; }
+function vRuta(){
+  var h = '<section class="card hoja"><div class="eyebrow">Mi ruta de 90 días</div><h2 class="h-grande">Tres capítulos, un paso diario</h2>'+
+    '<p class="suave">No se construyen doce áreas a la vez. Cada mes suma un capítulo, sin soltar el anterior.</p><div class="meses">';
+  [0,1,2].forEach(function(i){
+    var id = L.foco[i], c = L.caps[id]||{};
+    h += '<div class="mes"><small>Mes '+(i+1)+'</small><select data-foco="'+i+'" aria-label="Capítulo del mes '+(i+1)+'">'+AREAS.map(function(a){ return '<option value="'+a.id+'"'+(a.id===id?' selected':'')+'>'+esc(a.n)+'</option>'; }).join('')+'</select>'+
+      (lleno(c.mi) ? '<p>'+(lleno(c.an)?'Después de '+esc(c.an)+', voy a ':'Voy a ')+esc(c.mi)+'.</p>' : '<button type="button" class="enlace" data-ir="cap" data-id="'+id+'" data-p="4">Escribir mi paso diario →</button>')+'</div>';
+  });
+  h += '</div><h3 class="h3"><span id="dias-n">'+diasHechos()+'</span> de 90 días</h3><p class="suave">Marca cada día que diste tu paso. Si fallas uno, continúas al siguiente: no se reinicia.</p>'+rejilla(true);
+  return h+'<div class="bloque"><h3>Cada domingo, tres preguntas</h3><p>¿Qué paso sí di? ¿Qué me frenó? ¿Qué ajusto para que sea más fácil esta semana?</p></div></section>';
+}
+function rejilla(viva){
+  var h = '';
+  for(var m=0;m<3;m++){
+    h += '<div class="rej-m">Mes '+(m+1)+'</div><div class="rej">';
+    for(var d=m*30+1; d<=m*30+30; d++) h += viva ? '<button type="button" class="'+(L.dias[d]?'on':'')+'" data-dia="'+d+'" aria-pressed="'+!!L.dias[d]+'" aria-label="Día '+d+'">'+d+'</button>' : '<span class="'+(L.dias[d]?'on':'')+'">'+d+'</span>';
+    h += '</div>';
+  }
+  return h;
+}
+
+/* ---------- un minuto con los ojos cerrados ---------- */
+function meditar(id){
+  var f = ['Respira lento. Suelta los hombros.','Imagina el lugar. ¿Qué ves alrededor?','¿Quién está contigo? ¿Qué escuchas?','¿Cómo se siente tu cuerpo ahí?','Quédate un momento. Agradece.'], s = 60, box = document.createElement('div');
+  box.className = 'medita'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','Un minuto para imaginar');
+  box.innerHTML = '<div class="aro"><i></i><b id="med-s">60</b></div><p id="med-t" aria-live="polite">'+f[0]+'</p><button type="button" class="btn lb-claro">Terminar</button>';
+  document.body.appendChild(box);
+  var foco = document.activeElement, b = box.querySelector('button'); b.focus();
+  function fin(){ clearInterval(MED); document.removeEventListener('keydown', tecla); box.remove(); var t = document.querySelector('[data-l="caps.'+id+'.es"]'); if(t) t.focus(); else if(foco) foco.focus(); }
+  function tecla(e){ if(e.key==='Escape') fin(); if(e.key==='Tab'){ e.preventDefault(); b.focus(); } }
+  b.onclick = fin; document.addEventListener('keydown', tecla);
+  MED = setInterval(function(){ s--; if(s<=0){ $('med-s').textContent = '✓'; $('med-t').textContent = 'Abre los ojos. Escribe lo que viste.'; b.textContent = 'Escribirlo'; clearInterval(MED); return; }
+    $('med-s').textContent = s; if(s%12===0) $('med-t').textContent = f[Math.min(4, 5-s/12)]; }, 1000);
+}
+
+/* ---------- eventos ---------- */
+function libroPoner(ruta, v){ var p = ruta.split('.'); if(p.length===3) cap(p[1])[p[2]] = v; else L[p[0]] = v; clearTimeout(libroPoner.t); libroPoner.t = setTimeout(libroGuardar, 350); }
+function escribirEn(ruta, v){
+  var el = document.querySelector('[data-l="'+ruta+'"]'); if(!el) return;
+  if(lleno(el.value) && el.value!==v && !confirm('¿Reemplazar lo que ya escribiste?')) return false;
+  el.value = v; libroPoner(ruta, v); return true;
+}
+function montarLibro(){
+  var box = $('libro');
+  box.addEventListener('input', function(e){ var r = e.target.getAttribute('data-l'); if(r) libroPoner(r, e.target.value); });
+  box.addEventListener('change', function(e){
+    var i = e.target.getAttribute('data-foco'); if(i===null) return;
+    var otro = L.foco.indexOf(e.target.value); if(otro>=0) L.foco[otro] = L.foco[i];   // se intercambian, para no repetir
+    L.foco[i] = e.target.value; libroGuardar(); libroPintar();
+  });
+  box.addEventListener('click', function(e){
+    var t = e.target.closest('[data-ir],[data-idea],[data-med],[data-dia]'); if(!t) return;
+    if(t.hasAttribute('data-med')) return meditar(t.getAttribute('data-med'));
+    if(t.hasAttribute('data-dia')){
+      var d = t.getAttribute('data-dia'); if(L.dias[d]) delete L.dias[d]; else L.dias[d] = 1;
+      t.classList.toggle('on', !!L.dias[d]); t.setAttribute('aria-pressed', !!L.dias[d]); $('dias-n').textContent = diasHechos(); libroGuardar(); return;
+    }
+    if(t.hasAttribute('data-idea')){
+      var n = +t.getAttribute('data-idea'), k = 'caps.'+VL.id+'.', X = LIB[VL.id];
+      if(VL.v==='inicio') escribirEn('titulo', t.textContent);
+      else if(VL.p===2){ if(escribirEn(k+'vi', X.cr[n][0])!==false) escribirEn(k+'nu', X.cr[n][1]); }
+      else if(VL.p===3) escribirEn(k+'et', X.et[n]);
+      else if(VL.p===4){ if(escribirEn(k+'an', X.mi[n][0])!==false) escribirEn(k+'mi', X.mi[n][1]); }
+      else if(VL.p===5) escribirEn(k+'de', t.textContent);
+      return;
+    }
+    clearTimeout(libroPoner.t); libroGuardar();
+    var v = t.getAttribute('data-ir');
+    if(v==='salir') return cerrarLibro();
+    irLibro(v, t.getAttribute('data-id'), Math.max(0, Number(t.getAttribute('data-p'))||0));
+  });
+}
+
+/* ---------- el libro impreso ---------- */
+function imprimirLibro(){
+  try{ localStorage.setItem('areasvida_imprimir','libro'); }catch(e){}
+  libroGuardar(); modoImpresion('libro');
+  /* Dentro de la tienda, window.print abre una pestaña nueva que lee la marca de arriba. */
+  window.print();
+  if(window.self === window.top){ try{ localStorage.removeItem('areasvida_imprimir'); }catch(e){} }
+}
+function modoImpresion(m){
+  document.body.classList.toggle('imp-libro', m==='libro');
+  if(m==='libro'){ libroCargar(); $('libro-imp').innerHTML = libroImpreso(); }
+}
+window.addEventListener('afterprint', function(){ modoImpresion(null); });
+function libroImpreso(){
+  function b(t, x){ return lleno(x) ? '<h4>'+t+'</h4><p>'+esc(x)+'</p>' : ''; }
+  var h = '<section class="li-tapa"><small>El libro de mi vida</small><h1>'+esc(tituloLibro())+'</h1><div class="li-arbol">'+tomoArbol()+'</div><b>'+esc(persona.nombre)+'</b></section>';
+  if(lleno(L.dedic)) h += '<section class="li-p li-ded"><p>'+esc(L.dedic)+'</p></section>';
+  if(['prologo','colina','leno','quien'].some(function(k){ return lleno(L[k]); }))
+    h += '<section class="li-p"><small>Prólogo</small><h2>El capítulo que ya viví</h2>'+(lleno(L.prologo)?'<p>'+esc(L.prologo)+'</p>':'')+b('La colina que tengo enfrente', L.colina)+b('El leño que suelto', L.leno)+b('Quién corre conmigo', L.quien)+'</section>';
+  var falta = [];
+  AREAS.forEach(function(a){
+    var c = L.caps[a.id]||{}, G = GRUPOS[a.g];
+    if(!capEstado(a.id)){ falta.push(a); return; }
+    h += '<section class="li-p"><small style="color:'+G.c+'">'+G.n+' · Capítulo '+numCap(a.id)+' · '+esc(a.n)+'</small><h2>'+esc(LIB[a.id].t)+'</h2>'+
+      (lleno(c.de)?'<blockquote style="border-color:'+G.c+'">'+esc(c.de)+'</blockquote>':'')+
+      b('Mi porqué', c.pq)+b('Lo que veo', c.es)+b('Lo que dejo de creer', c.vi)+b('Lo que escojo creer', c.nu)+b('La prueba', c.pr)+b('Mi estrategia', c.et)+
+      (lleno(c.ob)&&lleno(c.en)?'<h4>Si aparece el obstáculo</h4><p>Si '+esc(c.ob)+', entonces '+esc(c.en)+'.</p>':'')+
+      (lleno(c.mi)?'<h4>Mi sistema</h4><p>'+(lleno(c.an)?'Después de '+esc(c.an)+', voy a ':'Voy a ')+esc(c.mi)+'.</p>':'')+b('Mi primer paso', c.ho)+'</section>';
+  });
+  if(falta.length) h += '<section class="li-p"><small>En construcción</small><h2>Capítulos por escribir</h2><ul>'+falta.map(function(a){ return '<li><b>'+numCap(a.id)+'. '+esc(LIB[a.id].t)+'</b> · '+esc(a.n)+'</li>'; }).join('')+'</ul></section>';
+  if(lleno(L.carta)) h += '<section class="li-p"><small>Epílogo</small><h2>Una carta desde el futuro</h2><p>'+esc(L.carta)+'</p></section>';
+  var D = declaraciones();
+  if(D.length) h += '<section class="li-p li-man"><small>Para leer en voz alta</small><h2>Mi manifiesto</h2>'+D.map(function(d){ return '<p>'+esc(d.t)+'</p>'; }).join('')+'</section>';
+  h += '<section class="li-p"><small>90 días</small><h2>Mi ruta</h2>'+L.foco.map(function(id,i){ var c = L.caps[id]||{}; return '<p><b>Mes '+(i+1)+' · '+esc(AREA[id].n)+':</b> '+(lleno(c.mi)?(lleno(c.an)?'después de '+esc(c.an)+', voy a ':'voy a ')+esc(c.mi)+'.':'______________________________')+'</p>'; }).join('')+rejilla(false)+'</section>';
+  return h;
+}
+
+/* =====================================================================
    ARRANQUE
    ===================================================================== */
 (function(){
+  montarLibro();
   pintarIntro();
   var g = cargar();
   if(g && persona.nombre){

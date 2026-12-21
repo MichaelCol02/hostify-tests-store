@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
   const interno = testInterno(`interno:${registro.testId}`)
   if (!interno) return new NextResponse('Este test ya no existe.', { status: 404 })
 
-  const memoria = `<script>(function(){var m=${JSON.stringify(registro.estado ?? {}).replace(/</g, '\\u003c')};
+  const memoria = `<script>window.HOSTIFY_SOLO_INFORME=true;(function(){var m=${JSON.stringify(registro.estado ?? {}).replace(/</g, '\\u003c')};
 var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},
 removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};
 try{Object.defineProperty(window,'localStorage',{value:s,configurable:true})}catch(e){}})();</script>`
