@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { BUCKET, vistaValida } from '@/lib/informes'
-import { conContexto, testInterno } from '@/lib/tests-internos'
+import { conContexto, conVista, testInterno } from '@/lib/tests-internos'
 
 /** Muestra un informe recibido, dibujado por el mismo test. Las respuestas se
  *  cargan en una memoria aparte, así no tocan los tests de quien lo abre. */
@@ -27,6 +27,7 @@ try{Object.defineProperty(window,'localStorage',{value:s,configurable:true})}cat
 
   let html = interno.html
   if (interno.pareja) html = conContexto(html, { pareja: true, invitado: false, invitacion: null })
+  html = conVista(html)
   html = html.includes('<head>') ? html.replace('<head>', `<head>${memoria}`) : memoria + html
 
   return new NextResponse(html, {

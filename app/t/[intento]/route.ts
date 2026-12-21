@@ -8,7 +8,8 @@ import { conContexto, conImpresion, PREFIJO_INTERNO, testInterno } from '@/lib/t
 /** Veces que un mismo crédito puede abrir su test. Alcanza de sobra para una
  *  recarga, una pantalla completa y un regreso al día siguiente; no alcanza
  *  para pasar el teléfono por toda la familia. */
-const APERTURAS_MAXIMAS = 8
+// Cada PDF (práctico o profundo) abre el test en otra pestaña y cuenta como una vez.
+const APERTURAS_MAXIMAS = 12
 
 /** Sirve el test desde la tienda. El navegador nunca ve dónde vive de verdad:
  *  el servidor lo trae y lo entrega. Los tests son un solo archivo sin

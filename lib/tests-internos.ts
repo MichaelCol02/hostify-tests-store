@@ -26,6 +26,7 @@ import cincoGrandes from '@/tests-internos/cinco-grandes.html'
 import fortalezasCaracter from '@/tests-internos/fortalezas-caracter.html'
 import inteligenciaEmocional from '@/tests-internos/inteligencia-emocional.html'
 import donesMotivacionales from '@/tests-internos/dones-motivacionales.html'
+import { VISTA_INFORME } from '@/lib/vista-informe'
 
 interface TestInterno {
   html: string
@@ -79,22 +80,33 @@ export function conContexto(html: string, contexto: Record<string, unknown>) {
  *  celular: el PDF corta o deforma el informe. Si el test está en un iframe,
  *  «Descargar PDF» abre el mismo test en pantalla completa y allí imprime. */
 const IMPRESION = `<script>(function(){
+  window.__hzPrint = window.print.bind(window);
   if (window.self !== window.top) {
-    var original = window.print.bind(window);
+    var original = window.__hzPrint;
     window.print = function () {
       var w = null;
-      try { w = window.open(location.pathname + location.search + '#imprimir', '_blank'); } catch (e) {}
+      // Imprime la versión que la persona está viendo: práctica o profunda.
+      var v = typeof window.HOSTIFY_VISTA === 'function' ? window.HOSTIFY_VISTA() : 'profundo';
+      try { w = window.open(location.pathname + location.search + '#imprimir-' + v, '_blank'); } catch (e) {}
       if (!w) original();
     };
     return;
   }
-  if (location.hash !== '#imprimir') return;
+  if (location.hash.indexOf('#imprimir') !== 0) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   window.addEventListener('load', function () {
     setTimeout(function () { if (typeof window.imprimir === 'function') window.imprimir(); else window.print(); }, 1800);
   });
 })();</script>`
 
+/** La vista va antes que la impresión: tiene que leer en el enlace qué
+ *  versión imprimir antes de que la impresión lo limpie. */
 export function conImpresion(html: string) {
-  return html.includes('</head>') ? html.replace('</head>', `${IMPRESION}</head>`) : IMPRESION + html
+  const extra = VISTA_INFORME + IMPRESION
+  return html.includes('</head>') ? html.replace('</head>', `${extra}</head>`) : extra + html
+}
+
+/** Solo el selector práctico / profundo, para ver un informe recibido. */
+export function conVista(html: string) {
+  return html.includes('</head>') ? html.replace('</head>', `${VISTA_INFORME}</head>`) : VISTA_INFORME + html
 }
