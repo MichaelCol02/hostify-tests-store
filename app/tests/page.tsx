@@ -4,6 +4,9 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import TestCard from '@/components/TestCard'
 import CatalogoFiltrable from '@/components/CatalogoFiltrable'
+import Elegidor from '@/components/Elegidor'
+import Top10 from '@/components/Top10'
+import { datosReales } from '@/lib/datos-reales'
 import { proximos, publicados } from '@/lib/catalog'
 import { formatPrecio, getCheapestPerTest, getTestPrice } from '@/lib/pricing'
 
@@ -16,7 +19,8 @@ export const metadata: Metadata = {
   description: 'Tests para conocerte, amar mejor a tu pareja, criar con intención y liderar tu equipo.',
 }
 
-export default function TestsPage() {
+export default async function TestsPage() {
+  const datos = await datosReales()
   return (
     <>
       <Header />
@@ -36,8 +40,18 @@ export default function TestsPage() {
           </div>
         </section>
 
-        <section className="pb-28">
+        {/* Antes del catálogo completo, dos atajos para no perderse entre tantos. */}
+        <section className="pb-10 pt-6">
+          <div className="container-x space-y-10">
+            <Elegidor />
+            <Top10 datos={datos} />
+          </div>
+        </section>
+
+        <section id="todos" className="scroll-mt-20 pb-28 pt-10">
           <div className="container-x">
+            <p className="eyebrow">El catálogo completo</p>
+            <h2 className="mb-8 mt-3 text-3xl font-semibold leading-tight sm:text-4xl">Todos los tests, por tema.</h2>
             <CatalogoFiltrable />
           </div>
         </section>
