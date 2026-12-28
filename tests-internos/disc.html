@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostify DISC · Perfil conductual</title>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⬇⬇⬇  LO ÚNICO QUE HAY QUE EDITAR  ⬇⬇⬇
+
+   Abre este archivo con el Bloc de notas, reemplaza PEGA_AQUI_TU_URL por la
+   URL /exec de tu Google Apps Script (deja las comillas), guarda y sube el
+   archivo a Netlify. Nada más.
+   ═══════════════════════════════════════════════════════════════════════════ */
+window.HOSTIFY_DISC_URL = "https://script.google.com/macros/s/AKfycbwklNHjJ0f4P84Qlzehp1Qqh3VyXitHbTA7E5wDcE2yA0BBVTSE4M3KlBJ1SAUrC3Mo/exec";
+
+/* Enlaces de compra de Lemon Squeezy. Déjalos vacíos si solo repartes códigos
+   de cortesía: entonces el test funciona por invitación y no muestra precios. */
+window.HOSTIFY_COMPRAR_TEST   = "";
+window.HOSTIFY_COMPRAR_EQUIPO = "";
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================================
+   HOSPITALITY INTELLIGENCE INDEX  ·  by HOSTIFY
+   Sistema visual construido sobre el Manual de Marca Hostify v1.0
+   ---------------------------------------------------------------------------
+   Paleta, tipografía y proporciones tomadas del manual. Los únicos valores
+   que NO están en el manual son los grises intermedios de interfaz
+   (--gris, --linea), derivados de Graphite y Light Gray porque una interfaz
+   necesita más escalones que una identidad impresa.
+   =========================================================================== */
+
+/* --- TIPOGRAFÍA PRINCIPAL --------------------------------------------------
+   El manual especifica Neue Montreal (Pangram Pangram, licencia comercial).
+   No está disponible en Google Fonts. Si tienes los archivos de la licencia,
+   colócalos en una carpeta fuentes/ y descomenta este bloque: la sustituta
+   sale de la ecuación sin tocar nada más.
+
+@font-face { font-family: 'Neue Montreal'; src: url('fuentes/NeueMontreal-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('fuentes/NeueMontreal-Medium.woff2')  format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('fuentes/NeueMontreal-Bold.woff2')    format('woff2'); font-weight: 700; font-display: swap; }
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* ---- Paleta oficial Hostify ---- */
+  --naranja:        #FF6B2C;   /* HOSTIFY ORANGE · PANTONE 1585 C */
+  --naranja-deep:   #D94D1A;   /* ORANGE DEEP    · PANTONE 1665 C */
+  --charcoal:       #111111;   /* CHARCOAL       · PANTONE Black 6 C */
+  --graphite:       #2A2A2A;   /* GRAPHITE       · PANTONE 425 C */
+  --gris-claro:     #F5F5F5;   /* LIGHT GRAY     · PANTONE 663 C */
+  --blanco:         #FFFFFF;
+
+  /* ---- Escalones de interfaz derivados ---- */
+  --gris:           #7A7A7A;   /* texto secundario */
+  --gris-medio:     #A8A8A8;
+  --linea:          #E6E6E6;
+  --naranja-suave:  #FFF2EC;   /* fondo de avisos */
+  --naranja-tinte:  #FFA575;
+
+  /* ---- Degradado principal del manual ---- */
+  --degradado: linear-gradient(135deg, #FF6B2C 0%, #D94D1A 46%, #1A1A1A 100%);
+  --degradado-oscuro: linear-gradient(155deg, #2A2A2A 0%, #111111 70%);
+
+  --sombra: 0 1px 2px rgba(17,17,17,.04), 0 8px 24px rgba(17,17,17,.06);
+  --sombra-alta: 0 2px 6px rgba(17,17,17,.08), 0 20px 50px rgba(17,17,17,.14);
+  --radio: 16px;
+  --radio-sm: 10px;
+
+  /* Neue Montreal cuando esté licenciada; Space Grotesk mientras tanto */
+  --titular: 'Neue Montreal', 'Space Grotesk', -apple-system, 'Segoe UI', sans-serif;
+  --texto: 'Manrope', -apple-system, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--gris-claro);
+  color: var(--charcoal);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.625;              /* Manrope Regular 16/26 del manual */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Escala tipográfica del manual: H1 36/44 -1% · H2 28/36 -1% · H3 20/28 */
+h1, h2, h3 { font-family: var(--titular); margin: 0; }
+h1 { font-size: 2.25rem; line-height: 1.222; letter-spacing: -.01em; font-weight: 700; }
+h2 { font-size: 1.75rem; line-height: 1.286; letter-spacing: -.01em; font-weight: 500; }
+h3 { font-size: 1.25rem; line-height: 1.4;   letter-spacing: 0;      font-weight: 500; }
+p { margin: 0 0 .8em; }
+a { color: var(--naranja-deep); }
+small, .small { font-size: .75rem; line-height: 1.5; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+.wrap-ancho { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+/* --- Marca ----------------------------------------------------------------
+   El isotipo va como SVG inline en cada HTML (busca <!-- ISOTIPO HOSTIFY -->).
+   Si tienes el SVG oficial vectorizado, reemplaza ese bloque y nada más.
+   ------------------------------------------------------------------------- */
+.marca { display: flex; align-items: center; gap: 11px; }
+.marca-iso { width: 34px; height: 34px; flex: 0 0 34px; display: block; }
+.marca-nombre {
+  font-family: var(--titular);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: var(--charcoal);
+}
+.marca-nombre .fy { color: var(--naranja); }
+.marca-divisor { width: 1px; height: 30px; background: var(--linea); margin: 0 4px; }
+.marca-bajada { font-size: .78rem; line-height: 1.35; color: var(--gris); max-width: 130px; }
+.marca-producto {
+  font-family: var(--titular);
+  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gris); font-weight: 500;
+}
+/* Versión sobre fondo oscuro */
+.oscuro .marca-nombre { color: #fff; }
+.oscuro .marca-bajada, .oscuro .marca-producto { color: rgba(255,255,255,.62); }
+.oscuro .marca-divisor { background: rgba(255,255,255,.2); }
+
+/* --- Superficies ---------------------------------------------------------- */
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 26px;
+}
+.card + .card { margin-top: 18px; }
+
+.etiqueta {
+  font-family: var(--titular);
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gris); font-weight: 500;
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 13px; border-radius: 999px;
+  font-size: .74rem; font-weight: 600; letter-spacing: .01em;
+  background: var(--gris-claro); border: 1px solid var(--linea); color: var(--graphite);
+}
+.pill-naranja { background: var(--naranja-suave); border-color: #FFD5C2; color: var(--naranja-deep); }
+
+/* --- Botones -------------------------------------------------------------- */
+.btn {
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--texto); font-size: .92rem; font-weight: 600;
+  padding: 13px 28px; border-radius: 999px;
+  background: var(--charcoal); color: #fff;
+  transition: transform .12s ease, opacity .12s ease, background .12s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--graphite); }
+.btn:disabled { opacity: .32; cursor: not-allowed; transform: none; }
+.btn-naranja { background: var(--naranja); }
+.btn-naranja:hover:not(:disabled) { background: var(--naranja-deep); }
+.btn-linea { background: transparent; color: var(--charcoal); border: 1.5px solid var(--linea); }
+.btn-linea:hover:not(:disabled) { border-color: var(--charcoal); background: transparent; }
+.btn-sm { padding: 9px 18px; font-size: .82rem; }
+
+/* --- Formularios ---------------------------------------------------------- */
+label.campo { display: block; margin-bottom: 14px; }
+label.campo span {
+  display: block; font-size: .76rem; font-weight: 600;
+  letter-spacing: .02em; color: var(--graphite); margin-bottom: 6px;
+}
+input[type=text], input[type=email], select, textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--linea); border-radius: var(--radio-sm);
+  font-family: var(--texto); font-size: .95rem; color: var(--charcoal);
+  background: var(--blanco);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--naranja);
+  box-shadow: 0 0 0 3px rgba(255,107,44,.12);
+}
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* --- Barra de progreso ---------------------------------------------------- */
+.progreso-barra { height: 3px; background: var(--linea); border-radius: 999px; overflow: hidden; }
+.progreso-barra i { display: block; height: 100%; background: var(--naranja); transition: width .35s ease; }
+
+/* --- Medidores ------------------------------------------------------------ */
+.medidor { margin-bottom: 15px; }
+.medidor-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.medidor-nombre { font-size: .88rem; font-weight: 600; }
+.medidor-valor { font-family: var(--titular); font-size: 1.15rem; font-weight: 700; }
+.medidor-riel { height: 8px; background: var(--gris-claro); border-radius: 999px; overflow: hidden; border: 1px solid var(--linea); }
+.medidor-riel i { display: block; height: 100%; border-radius: 999px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.medidor-nota { font-size: .78rem; color: var(--gris); margin-top: 4px; }
+
+/* --- Tabla ---------------------------------------------------------------- */
+table.tabla { width: 100%; border-collapse: collapse; font-size: .87rem; }
+table.tabla th {
+  font-family: var(--titular);
+  text-align: left; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gris); font-weight: 500; padding: 10px; border-bottom: 1.5px solid var(--linea);
+  white-space: nowrap; cursor: pointer; user-select: none;
+}
+table.tabla th:hover { color: var(--naranja-deep); }
+table.tabla td { padding: 11px 10px; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+table.tabla tbody tr:hover { background: var(--gris-claro); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* --- Avisos --------------------------------------------------------------- */
+.aviso {
+  border-left: 3px solid var(--naranja);
+  background: var(--naranja-suave); border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+  padding: 13px 16px; font-size: .87rem; margin-bottom: 12px;
+}
+.aviso.alta { border-left-color: var(--naranja-deep); background: #FDEDE7; }
+.aviso b { display: block; margin-bottom: 3px; font-weight: 700; }
+
+/* --- Pie de marca --------------------------------------------------------- */
+footer.pie { background: var(--charcoal); color: #fff; padding: 34px 0; margin-top: 20px; }
+footer.pie .pie-grid { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+footer.pie .pie-texto { flex: 1; min-width: 260px; border-left: 1px solid rgba(255,255,255,.16); padding-left: 26px; }
+footer.pie .pie-lema {
+  font-family: var(--titular); font-weight: 700; font-size: .82rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--naranja); margin-bottom: 4px;
+}
+footer.pie p { font-size: .84rem; color: rgba(255,255,255,.72); margin: 0; }
+footer.pie .pie-legal { font-size: .72rem; color: rgba(255,255,255,.42); margin-top: 6px; }
+footer.pie .pie-web {
+  font-family: var(--titular); font-weight: 500; font-size: .88rem;
+  color: var(--naranja); text-decoration: none; letter-spacing: .02em;
+}
+@media (max-width: 640px) {
+  footer.pie .pie-texto { border-left: 0; padding-left: 0; }
+}
+
+/* --- Impresión ------------------------------------------------------------ */
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+
+</style>
+<style>
+/* --- ajustes propios del instrumento DISC (el resto viene del manual) --- */
+.wrap-test{max-width:720px;margin:0 auto;padding:0 20px 80px;}
+.topbar{position:sticky;top:0;background:var(--gris-claro);padding:14px 0 10px;z-index:60;}
+.topbar .marca{margin-bottom:10px;}
+.plabel{display:flex;justify-content:space-between;font-family:var(--titular);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:6px;}
+h1{font-size:2.1rem;}
+.lead{font-size:1.05rem;color:var(--graphite);margin-bottom:18px;}
+.bloque{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:18px;margin-bottom:14px;box-shadow:var(--sombra);}
+.bloque .enun{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-family:var(--titular);color:var(--gris);margin-bottom:12px;}
+.tet-cab{display:grid;grid-template-columns:1fr 62px 62px;gap:6px;align-items:end;margin-bottom:6px;}
+.tet-cab span{font-family:var(--titular);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);text-align:center;}
+.tet-fila{display:grid;grid-template-columns:1fr 62px 62px;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--linea);}
+.tet-txt{font-size:.93rem;line-height:1.35;}
+.marca-btn{height:38px;border-radius:10px;border:1.5px solid var(--linea);background:#fff;cursor:pointer;font-size:1rem;color:var(--gris-medio);transition:.12s;display:flex;align-items:center;justify-content:center;}
+.marca-btn:hover{border-color:var(--gris-medio);}
+.marca-btn.on-mas{background:var(--naranja);border-color:var(--naranja);color:#fff;font-weight:700;}
+.marca-btn.on-menos{background:var(--graphite);border-color:var(--graphite);color:#fff;font-weight:700;}
+.likert-fila{padding:12px 0;border-top:1px solid var(--linea);}
+.likert-fila:first-child{border-top:0;}
+.likert-q{font-size:.94rem;line-height:1.4;margin-bottom:9px;}
+.lk-row{display:flex;gap:6px;}
+.lk{flex:1;height:42px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;font-family:var(--titular);font-size:.95rem;font-weight:500;color:var(--gris-medio);cursor:pointer;transition:.12s;}
+.lk:hover{border-color:var(--gris-medio);}
+.lk.sel{background:var(--naranja);border-color:var(--naranja);color:#fff;font-weight:700;}
+.lk-lbl{display:flex;justify-content:space-between;font-size:.66rem;color:var(--gris-medio);margin-top:5px;}
+.acciones{display:flex;gap:10px;margin-top:18px;}
+.acciones .btn{flex:1;}
+.nota{font-size:.78rem;line-height:1.55;color:var(--gris);}
+.cita{border-left:3px solid var(--naranja);padding:12px 16px;background:var(--naranja-suave);border-radius:0 var(--radio-sm) var(--radio-sm) 0;font-size:.92rem;margin:14px 0;}
+.spin{width:42px;height:42px;border:3px solid var(--linea);border-top-color:var(--naranja);border-radius:50%;margin:30px auto;animation:sp 1s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.centro{text-align:center;}
+
+/* --- resultado --- */
+.hero{background:var(--degradado);color:#fff;border-radius:var(--radio);padding:30px 26px;margin-bottom:16px;}
+.hero .k{font-family:var(--titular);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;}
+.hero h2{font-size:2rem;font-weight:700;margin:6px 0 4px;color:#fff;}
+.hero .lema{font-size:1.05rem;opacity:.9;font-style:italic;}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.hero .tag{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;font-size:.72rem;font-family:var(--titular);letter-spacing:.08em;text-transform:uppercase;}
+.letras4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0;}
+.letra-card{border-radius:var(--radio-sm);padding:12px 8px;text-align:center;color:#fff;}
+.letra-card .l{font-family:var(--titular);font-size:1.6rem;font-weight:700;line-height:1;}
+.letra-card .v{font-family:var(--titular);font-size:1.15rem;font-weight:700;margin-top:3px;}
+.letra-card .n{font-size:.64rem;opacity:.85;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.med{margin-bottom:13px;}
+.med-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;}
+.med-top b{font-weight:600;}
+.med-riel{height:9px;background:var(--gris-claro);border:1px solid var(--linea);border-radius:999px;overflow:hidden;margin-top:4px;position:relative;}
+.med-riel i{display:block;height:100%;border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1);}
+.med-riel .u{position:absolute;top:0;bottom:0;left:60%;border-left:1.5px dashed rgba(17,17,17,.25);}
+.lista{list-style:none;padding:0;margin:0;}
+.lista li{font-size:.92rem;line-height:1.55;padding-left:16px;position:relative;margin-bottom:7px;}
+.lista li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:2px;background:var(--naranja);}
+.dosCol{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:640px){.dosCol{grid-template-columns:1fr;gap:14px;}.letras4{grid-template-columns:repeat(2,1fr);}}
+.rolfila{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--linea);}
+.rolfila:first-child{border-top:0;}
+.rolfila .nom{flex:1;font-size:.9rem;font-weight:600;}
+.rolfila .nom small{display:block;font-weight:400;color:var(--gris);font-size:.78rem;line-height:1.4;margin-top:2px;}
+.rolfila .pun{font-family:var(--titular);font-size:1.2rem;font-weight:700;width:46px;text-align:right;}
+.seccion-tit{font-family:var(--titular);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja-deep);margin:26px 0 10px;font-weight:500;}
+@media print{
+  .no-print{display:none!important;}
+  .topbar{position:static;}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .letra-card,.med-riel i{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .card,.bloque{break-inside:avoid;box-shadow:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap-test" id="app"></div>
+
+<footer class="pie no-print">
+  <div class="wrap pie-grid">
+    <div class="marca oscuro">
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs><linearGradient id="hgPie" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient></defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#hgPie)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+    </div>
+    <div class="pie-texto">
+      <div class="pie-lema">Impulsamos la hospitalidad.</div>
+      <p>Conectamos personas. Impulsamos hoteles. Transformamos experiencias.</p>
+      <p class="pie-legal">Hostify DISC · versión <span id="verPie"></span> · Instrumento propio sobre el modelo DISC de dominio público (Marston, 1928)</p>
+    </div>
+    <a class="pie-web" href="https://www.hostify.co" target="_blank" rel="noopener">www.hostify.co</a>
+  </div>
+</footer>
+
+
+<script>
+/* ===== datos-disc.js ===== */
+/* ===========================================================================
+   HOSTIFY DISC · Banco de contenido
+   Perfil conductual y dinámica de equipos.
+   ---------------------------------------------------------------------------
+   Instrumento propio. El modelo DISC de cuatro ejes es de dominio público
+   (William Moulton Marston, "Emotions of Normal People", 1928). Los 96
+   descriptores, las 40 afirmaciones, las lecturas y los patrones de este
+   archivo son redacción original de Hostify: no se ha copiado ningún
+   cuestionario comercial existente.
+   ---------------------------------------------------------------------------
+   Cargar con <script src="datos-disc.js"><\/script> ANTES del resto.
+   =========================================================================== */
+
+const VERSION_DISC = "1.0";
+
+/* ---------------------------------------------------------------------------
+   LOS CUATRO EJES
+   eje1: hacia dónde empuja (activo / reservado)
+   eje2: qué mira primero  (tarea / personas)
+   --------------------------------------------------------------------------- */
+const LETRAS = {
+  D: { letra:"D", nombre:"Determinación", apodo:"Impulso",
+       col:"#D94D1A", eje1:"activo",    eje2:"tarea",
+       lema:"Resuelve.",
+       corto:"Empuja, decide y va al resultado. Le incomoda la lentitud." },
+  I: { letra:"I", nombre:"Influencia",   apodo:"Conexión",
+       col:"#E8952B", eje1:"activo",    eje2:"personas",
+       lema:"Conecta.",
+       corto:"Convence, entusiasma y mueve gente. Le incomoda el silencio." },
+  S: { letra:"S", nombre:"Serenidad",    apodo:"Sostén",
+       col:"#3E7C6A", eje1:"reservado", eje2:"personas",
+       lema:"Sostiene.",
+       corto:"Acompaña, estabiliza y aguanta el ritmo. Le incomoda el conflicto." },
+  C: { letra:"C", nombre:"Corrección",   apodo:"Criterio",
+       col:"#2E5C8A", eje1:"reservado", eje2:"tarea",
+       lema:"Verifica.",
+       corto:"Analiza, ordena y cuida el estándar. Le incomoda la improvisación." }
+};
+const LS = ["D","I","S","C"];
+
+/* ---------------------------------------------------------------------------
+   24 TÉTRADAS DE ELECCIÓN FORZADA  ·  fuente IPSATIVA
+   Cada bloque trae un descriptor por letra, en orden D, I, S, C.
+   La persona marca uno como MÁS y otro como MENOS.
+
+   Por qué los descriptores no llevan sujeto conjugado ("Directo, va al punto"
+   y no "Voy directo al punto"): así el mismo bloque sirve para autoevaluación
+   y para 360° sin tener que escribir dos versiones de cada frase.
+
+   Los cuatro descriptores de un bloque están emparejados en deseabilidad
+   social — ninguno es "la respuesta buena". Eso es lo que obliga a elegir de
+   verdad y lo que impide el perfil inflado.
+   --------------------------------------------------------------------------- */
+const TETRADAS = [
+  ["Directo, va al punto",              "Expresivo, se le nota",             "Paciente, no se afana",                "Exacto, verifica antes"],
+  ["Decidido, resuelve rápido",         "Persuasivo, convence",              "Sereno, no se altera",                 "Metódico, sigue el orden"],
+  ["Competitivo",                       "Sociable",                          "Leal",                                 "Riguroso"],
+  ["Toma el mando",                     "Levanta el ánimo",                  "Sostiene el ritmo",                    "Cuida el estándar"],
+  ["Arriesgado",                        "Optimista",                         "Constante",                            "Cauto"],
+  ["Exigente con el resultado",         "Cálido con la gente",               "Disponible para quien lo necesite",    "Estricto con el detalle"],
+  ["Impaciente con las vueltas",        "Incómodo en el silencio",           "Evita el enfrentamiento",              "Rechaza la improvisación"],
+  ["Firme al hablar",                   "Animado al hablar",                 "Suave al hablar",                      "Medido al hablar"],
+  ["Prefiere dirigir",                  "Prefiere inspirar",                 "Prefiere servir",                      "Prefiere analizar"],
+  ["Rompe lo que no funciona",          "Le da la vuelta con optimismo",     "Lo sostiene mientras se arregla",      "Encuentra dónde falló"],
+  ["Avanza sin toda la información",    "Confía en su lectura de la gente",  "No cambia lo que ya funciona",         "No avanza sin datos"],
+  ["Independiente",                     "Entusiasta",                        "Considerado",                          "Perfeccionista"],
+  ["Presiona para que se cumpla",       "Motiva para que se cumpla",         "Ayuda para que se cumpla",             "Supervisa para que se cumpla"],
+  ["Le molesta que le digan cómo",      "Le molesta que lo ignoren",         "Le molesta que lo apuren",             "Le molesta que le exijan sin explicarle"],
+  ["Resuelve",                          "Conecta",                           "Acompaña",                             "Ordena"],
+  ["Reta lo establecido",               "Anima al grupo",                    "Cuida el clima",                       "Cuida la norma"],
+  ["Audaz",                             "Encantador",                        "Estable",                              "Prudente"],
+  ["Opina aunque no le pregunten",      "Habla con cualquiera",              "Habla cuando le preguntan",            "Habla cuando está seguro"],
+  ["Enfocado en la meta",               "Enfocado en las personas",          "Enfocado en el equipo",                "Enfocado en el método"],
+  ["Bajo presión se pone duro",         "Bajo presión habla de más",         "Bajo presión se calla",                "Bajo presión se encierra en el detalle"],
+  ["Quiere que se decida ya",           "Quiere que se hable",               "Quiere que nadie salga lastimado",     "Quiere que se haga bien"],
+  ["Lo mide el resultado",              "Lo mide el reconocimiento",         "Lo mide la confianza que genera",      "Lo mide la calidad"],
+  ["Franco, a veces brusco",            "Efusivo, a veces disperso",         "Amable, a veces indeciso",             "Correcto, a veces frío"],
+  ["Asume el control si nadie lo hace", "Rompe el hielo si nadie lo hace",   "Sostiene al grupo si nadie lo hace",   "Pone la lupa si nadie lo hace"]
+];
+
+/* ---------------------------------------------------------------------------
+   40 AFIRMACIONES LIKERT  ·  fuente NORMATIVA
+   [letra, invertida, texto "yo", texto "él/ella"]
+
+   Por qué existen además de las tétradas: la elección forzada es ipsativa
+   —reparte 24 puntos entre cuatro letras— y por construcción no permite
+   comparar a una persona con otra. Sirve para saber qué letra domina DENTRO
+   de alguien, no si su D es más alta que la D de su compañero. Para un panel
+   de equipo eso no alcanza. Estas 40 afirmaciones dan la altura comparable.
+
+   Dos por letra están invertidas: estar de acuerdo indica MENOS de esa letra.
+   Sirven para detectar a quien se califica alto en todo.
+   --------------------------------------------------------------------------- */
+const LIKERT = [
+  /* --- D --- */
+  ["D",false,"Tomo decisiones difíciles sin darles muchas vueltas.","Toma decisiones difíciles sin darles muchas vueltas."],
+  ["D",false,"Cuando algo se estanca, yo soy quien lo empuja.","Cuando algo se estanca, es quien lo empuja."],
+  ["D",false,"Me siento cómodo cargando con la responsabilidad final.","Se siente cómodo cargando con la responsabilidad final."],
+  ["D",false,"Digo lo que pienso aunque incomode.","Dice lo que piensa aunque incomode."],
+  ["D",false,"Me atrae más lo difícil que lo seguro.","Le atrae más lo difícil que lo seguro."],
+  ["D",false,"Me impaciento cuando las cosas van lentas.","Se impacienta cuando las cosas van lentas."],
+  ["D",false,"Discuto de frente cuando no estoy de acuerdo.","Discute de frente cuando no está de acuerdo."],
+  ["D",false,"Prefiero arrancar y corregir sobre la marcha.","Prefiere arrancar y corregir sobre la marcha."],
+  ["D",true ,"Prefiero que sea otro quien tome la decisión final.","Prefiere que sea otro quien tome la decisión final."],
+  ["D",true ,"Evito los enfrentamientos aunque tenga la razón.","Evita los enfrentamientos aunque tenga la razón."],
+
+  /* --- I --- */
+  ["I",false,"Hago conversación con facilidad en cualquier ambiente.","Hace conversación con facilidad en cualquier ambiente."],
+  ["I",false,"Se me nota el entusiasmo cuando algo me gusta.","Se le nota el entusiasmo cuando algo le gusta."],
+  ["I",false,"Puedo lograr que alguien cambie de opinión.","Logra que la gente cambie de opinión."],
+  ["I",false,"Me carga de energía estar rodeado de gente.","Se carga de energía estando rodeado de gente."],
+  ["I",false,"Le pongo color a lo que cuento.","Le pone color a lo que cuenta."],
+  ["I",false,"Me importa caer bien.","Le importa caer bien."],
+  ["I",false,"Me defiendo bien cuando me toca hablar en público sin preparación.","Se defiende bien hablando en público sin preparación."],
+  ["I",false,"Prefiero resolverlo hablando que por escrito.","Prefiere resolver hablando que por escrito."],
+  ["I",true ,"En grupos grandes prefiero quedarme callado.","En grupos grandes prefiere quedarse callado."],
+  ["I",true ,"Me cuesta mostrar lo que siento.","Le cuesta mostrar lo que siente."],
+
+  /* --- S --- */
+  ["S",false,"Termino lo que empiezo aunque deje de ser interesante.","Termina lo que empieza aunque deje de ser interesante."],
+  ["S",false,"La gente me busca cuando necesita que la escuchen.","La gente lo busca cuando necesita que la escuchen."],
+  ["S",false,"Prefiero un ritmo parejo a los picos de intensidad.","Prefiere un ritmo parejo a los picos de intensidad."],
+  ["S",false,"Soy leal a las personas con las que trabajo.","Es leal a las personas con las que trabaja."],
+  ["S",false,"Me acomodo a lo que el grupo necesita.","Se acomoda a lo que el grupo necesita."],
+  ["S",false,"Tengo paciencia con quien va más lento.","Tiene paciencia con quien va más lento."],
+  ["S",false,"Rara vez pierdo la calma.","Rara vez pierde la calma."],
+  ["S",false,"Si algo funciona, prefiero no moverlo.","Si algo funciona, prefiere no moverlo."],
+  ["S",true ,"Me aburro rápido de la rutina.","Se aburre rápido de la rutina."],
+  ["S",true ,"Me desespera esperar a que los demás se pongan de acuerdo.","Se desespera esperando a que los demás se pongan de acuerdo."],
+
+  /* --- C --- */
+  ["C",false,"Reviso mi trabajo más de una vez antes de entregarlo.","Revisa su trabajo más de una vez antes de entregarlo."],
+  ["C",false,"Me incomoda entregar algo con errores.","Le incomoda entregar algo con errores."],
+  ["C",false,"Antes de decidir busco datos.","Antes de decidir busca datos."],
+  ["C",false,"Sigo el procedimiento aunque nadie me esté mirando.","Sigue el procedimiento aunque nadie lo esté mirando."],
+  ["C",false,"Noto detalles que a otros se les pasan.","Nota detalles que a otros se les pasan."],
+  ["C",false,"Prefiero tener razones antes que opiniones.","Prefiere tener razones antes que opiniones."],
+  ["C",false,"Necesito que las reglas sean claras.","Necesita que las reglas sean claras."],
+  ["C",false,"Planifico antes de arrancar.","Planifica antes de arrancar."],
+  ["C",true ,"Entrego rápido aunque quede algún cabo suelto.","Entrega rápido aunque quede algún cabo suelto."],
+  ["C",true ,"Me aburren los procedimientos y las listas de chequeo.","Le aburren los procedimientos y las listas de chequeo."]
+];
+
+/* ---------------------------------------------------------------------------
+   PREGUNTAS ABIERTAS  ·  fuente de EVIDENCIA (la lee la IA)
+   Son situacionales a propósito: preguntan por hechos, no por autoimagen.
+   --------------------------------------------------------------------------- */
+const ABIERTAS = [
+  "Cuéntame una situación de trabajo reciente en la que hubo presión de verdad. ¿Qué hiciste tú, paso a paso?",
+  "Describe un desacuerdo que hayas tenido con alguien del equipo. ¿Cómo lo manejaste y cómo terminó?",
+  "¿Qué tipo de persona te saca de quicio en el trabajo? Sé concreto: ¿qué hace exactamente?",
+  "¿Qué parte de tu trabajo haces por obligación y no porque te salga natural?",
+  "Si tu equipo te describiera en una frase cuando tú no estás presente, ¿qué crees que dirían?",
+  "¿Qué necesitas de un jefe para dar lo mejor de ti? ¿Y qué te apaga?"
+];
+
+const ABIERTAS_360 = [
+  "¿Cómo se comporta esta persona cuando hay presión de verdad? Da un ejemplo concreto.",
+  "¿Qué es lo que más cuesta al trabajar con ella? Sé honesto, es confidencial."
+];
+
+
+/* ---------------------------------------------------------------------------
+   CARGOS · solo id y nombre.
+   El perfil que exige cada puesto (ideal, pesos, riesgos) vive SOLO en el
+   backend: es contenido del producto y no tiene por qué viajar al navegador.
+   --------------------------------------------------------------------------- */
+const ROLES_PUBLICOS = [
+  {id:"recepcion", n:"Recepción · Front desk"},
+  {id:"reservas", n:"Reservas y contact center"},
+  {id:"housekeeping", n:"Ama de llaves · Housekeeping"},
+  {id:"ayb-servicio", n:"Alimentos y Bebidas · servicio"},
+  {id:"cocina", n:"Cocina y producción"},
+  {id:"ventas", n:"Ventas y cuentas corporativas"},
+  {id:"eventos", n:"Eventos, bodas y banquetes"},
+  {id:"mantenimiento", n:"Mantenimiento e infraestructura"},
+  {id:"gerencia-op", n:"Gerencia de operaciones"},
+  {id:"admin", n:"Administración y contabilidad"},
+  {id:"experiencia", n:"Experiencia del huésped · conserjería"},
+  {id:"revenue", n:"Revenue, canales y e-commerce"}
+];
+
+</script>
+<script>
+/* La configuración vive en config.js, que NO se empaqueta: queda como archivo
+   suelto para poder cambiar la URL con el Bloc de notas y volver a subir, sin
+   reconstruir nada. */
+/* Anulación de administrador: permite probar una URL desde la propia pantalla
+   de bloqueo, sin volver a publicar. Vale SOLO para este navegador — por eso
+   la pantalla lo dice y se muestra un aviso permanente mientras esté activa. */
+const URL_ADMIN = (()=>{ try{ return localStorage.getItem("disc_url_admin")||""; }catch(e){ return ""; } })();
+const APPS_SCRIPT_URL = URL_ADMIN || window.HOSTIFY_DISC_URL || "PEGA_AQUI_TU_URL";
+const COMPRAR_TEST    = window.HOSTIFY_COMPRAR_TEST   || "";
+const COMPRAR_EQUIPO  = window.HOSTIFY_COMPRAR_EQUIPO || "";
+const HAY_TIENDA      = !!(COMPRAR_TEST && COMPRAR_EQUIPO);
+
+const SIN_BACKEND = APPS_SCRIPT_URL.indexOf("PEGA_AQUI") !== -1;
+const TET_POR_PAG = 4, LK_POR_PAG = 10;
+const PAG_TET = Math.ceil(TETRADAS.length/TET_POR_PAG);
+const PAG_LK  = Math.ceil(LIKERT.length/LK_POR_PAG);
+/* LS ("D","I","S","C") ya viene de datos-disc.js — no lo redeclares aquí. */
+
+/* Parámetros del enlace:  ?c=CODIGO  precarga el código
+                           ?ev=Nombre entra en modo 360 sobre esa persona     */
+const URLP = new URLSearchParams(location.search);
+
+let S = {
+  etapa:"cargando", modo: URLP.get("ev") ? "360" : "auto",
+  codigo: (URLP.get("c")||"").trim().toUpperCase(), licencia:null,
+  nombre:"", rolActual:"", equipo:"", email:"",
+  evaluado:(URLP.get("ev")||"").trim(), relacion:"",
+  ordenTet:[], ordenLk:[], barajaOpc:{},
+  mas:{}, menos:{}, likert:{}, abiertas:{},
+  pagina:0, token:"", bloques:null, restantes:null, error:"", t0:0, segundos:null,
+  errorBackend:""
+};
+
+/* ---------- utilidades ---------- */
+const esc = s => (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function baraja(n, semilla){
+  const a=[...Array(n).keys()]; let s=semilla||987654321;
+  for(let i=n-1;i>0;i--){ s=(s*1103515245+12345)&0x7fffffff; const j=s%(i+1); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+const semilla = t => { let h=17; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))&0x7fffffff; return h||17; };
+/* Token único por intento. Si se cae la red al final, el reintento devuelve el
+   mismo informe sin volver a cobrar el crédito. */
+function nuevoToken(){
+  return "t-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+}
+async function api(cuerpo){
+  const r = await fetch(APPS_SCRIPT_URL, {method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(cuerpo)});
+  return await r.json();
+}
+
+/* ---------- borrador local ---------- */
+const claveB = () => "disc_"+(S.modo==="360"?"360_":"")+(S.nombre||"anon").replace(/[^a-zA-Z0-9]/g,"").slice(0,30);
+function guardar(){ try{ localStorage.setItem(claveB(), JSON.stringify(S)); }catch(e){} }
+function cargar(nombre, modo){
+  try{ const v=localStorage.getItem("disc_"+(modo==="360"?"360_":"")+nombre.replace(/[^a-zA-Z0-9]/g,"").slice(0,30));
+       return v?JSON.parse(v):null; }catch(e){ return null; }
+}
+
+/* ---------- armazón ---------- */
+const app = document.getElementById("app");
+document.getElementById("verPie").textContent = VERSION_DISC;
+
+function progreso(){
+  const m={intro:0, tetradas:5, likert:45, abiertas:78, analizando:95, resultado:100, gracias:100};
+  let p=m[S.etapa]||0;
+  if(S.etapa==="tetradas") p = 5  + (S.pagina/PAG_TET)*40;
+  if(S.etapa==="likert")   p = 45 + (S.pagina/PAG_LK)*33;
+  if(S.etapa==="abiertas") p = 78 + (S.pagina/listaAbiertas().length)*17;
+  return Math.round(p);
+}
+function marcaSVG(id){
+  return `<svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+    <defs><linearGradient id="${id}" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient></defs>
+    <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+    <path d="M11 27.5 L29 12.5" stroke="url(#${id})" stroke-width="8.6" stroke-linecap="round"/>
+    <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/></svg>`;
+}
+function topbar(sub){
+  return `<div class="topbar">
+    <div class="marca">${marcaSVG("hgTop")}
+      <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+      <div class="marca-divisor"></div>
+      <div class="marca-producto">DISC</div></div>
+    <div class="progreso-barra"><i style="width:${progreso()}%"></i></div>
+    <div class="plabel"><span>Perfil conductual</span><span>${sub||""}</span></div>
+    ${URL_ADMIN?`<div class="aviso alta" style="margin:8px 0 0;font-size:.76rem;">
+      <b>Modo administrador en este navegador</b>Estás usando una URL de prueba guardada localmente.
+      Los demás siguen viendo el test bloqueado hasta que la pongas dentro del archivo publicado.</div>`:""}
+  </div>`;
+}
+const listaAbiertas = () => S.modo==="360" ? ABIERTAS_360 : ABIERTAS;
+function render(){
+  ({cargando:vCargando, bloqueado:vBloqueado, intro:vIntro, tetradas:vTetradas,
+    likert:vLikert, abiertas:vAbiertas, analizando:vAnalizando, error:vError,
+    resultado:vResultado, gracias:vGracias}[S.etapa]||vIntro)();
+  window.scrollTo(0,0);
+}
+
+/* ====================== ARRANQUE Y COMPROBACIÓN DEL SERVIDOR ======================
+   El informe lo arma el servidor, así que sin servidor no hay test posible.
+   Se comprueba ANTES de mostrar la primera pregunta: dejar que alguien responda
+   veinte minutos para avisarle al final es la peor forma de fallar que hay.   */
+function vCargando(){
+  app.innerHTML = `${topbar("")}
+  <div class="centro" style="padding:70px 0;"><div class="spin"></div>
+    <p class="nota">Preparando el test…</p></div>`;
+}
+
+function vBloqueado(){
+  app.innerHTML = `${topbar("NO DISPONIBLE")}
+  <div class="etiqueta" style="margin-top:22px;">Perfil conductual y dinámica de equipos</div>
+  <h1>El test no está<br>disponible ahora.</h1>
+  <div class="card" style="border-left:4px solid var(--naranja-deep);margin-top:18px;">
+    <h3>No empieces todavía</h3>
+    <p style="margin-top:10px;">Este test genera tu informe en el servidor, y en este momento no hay conexión con él.
+    Si respondieras ahora, perderías el tiempo: al terminar no podríamos entregarte nada.</p>
+    <p style="margin-top:10px;"><b>Avísale a quien te compartió el enlace</b> y vuelve a intentarlo más tarde. Tus respuestas anteriores, si alcanzaste a empezar, siguen guardadas en este navegador.</p>
+  </div>
+  <div class="card" style="margin-top:14px;">
+    <div class="etiqueta">Si tú administras este test</div>
+    <p class="nota" style="margin-top:6px;">${SIN_BACKEND
+      ? "El archivo publicado todavía tiene <code>PEGA_AQUI_TU_URL</code>. Ábrelo con el Bloc de notas, reemplázalo por tu URL <code>/exec</code> y vuelve a subirlo."
+      : "No hubo respuesta del servidor. "+esc(S.errorBackend||"")+" Revisa que la implementación del Apps Script esté activa y con acceso «Cualquier persona»."}</p>
+    <label class="campo" style="margin-top:12px;"><span>Probar una URL ahora mismo</span>
+      <input type="text" id="inUrlAdmin" placeholder="https://script.google.com/macros/s/.../exec"
+             value="${esc(URL_ADMIN)}"></label>
+    <button class="btn btn-linea btn-sm" onclick="probarUrl()" id="btnProbar">Probar esta URL</button>
+    ${URL_ADMIN?`<button class="btn btn-linea btn-sm" style="margin-left:8px;" onclick="olvidarUrl()">Olvidarla</button>`:""}
+    <div id="resUrl" style="margin-top:10px;"></div>
+    <p class="nota" style="margin-top:10px;"><b>Ojo:</b> esto solo arregla <u>tu</u> navegador, para que puedas comprobar que el servidor quedó bien. Para que funcione para todos hay que poner la URL dentro del archivo y volver a publicarlo.</p>
+  </div>
+  <button class="btn btn-linea" style="width:100%;margin-top:16px;" onclick="location.reload()">Volver a intentar</button>`;
+}
+
+window.probarUrl = async function(){
+  const u=(document.getElementById("inUrlAdmin").value||"").trim();
+  const caja=document.getElementById("resUrl"), btn=document.getElementById("btnProbar");
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){
+    caja.innerHTML=`<div class="aviso alta"><b>Esa URL no tiene la forma correcta</b>Debe empezar por <code>https://script.google.com/macros/s/</code> y terminar en <code>/exec</code> — sin barra ni nada después.</div>`;
+    return;
+  }
+  btn.disabled=true; btn.textContent="Probando…";
+  try{
+    const r=await fetch(u,{method:"GET"});
+    const j=await r.json();
+    if(!j || !j.ok) throw new Error((j&&j.error)||"respondió sin confirmar");
+    try{ localStorage.setItem("disc_url_admin", u); }catch(e){}
+    caja.innerHTML=`<div class="aviso"><b>El servidor responde bien</b>Recargando…</div>`;
+    setTimeout(()=>location.reload(), 900);
+  }catch(e){
+    btn.disabled=false; btn.textContent="Probar esta URL";
+    caja.innerHTML=`<div class="aviso alta"><b>No respondió</b>${esc(e.message||String(e))}.<br><br>
+      Casi siempre es una de tres: la implementación no quedó con acceso «Cualquier persona»,
+      no autorizaste el script la primera vez, o copiaste la URL que termina en <code>/dev</code>
+      en vez de la de <code>/exec</code>.</div>`;
+  }
+};
+window.olvidarUrl = function(){
+  try{ localStorage.removeItem("disc_url_admin"); }catch(e){}
+  location.reload();
+};
+
+async function arrancar(){
+  if(SIN_BACKEND){ S.etapa="bloqueado"; render(); return; }
+  render();                                   // muestra "preparando…"
+  try{
+    const r = await fetch(APPS_SCRIPT_URL, {method:"GET"});
+    const j = await r.json();
+    if(!j || !j.ok) throw new Error((j && j.error) || "el servidor respondió sin confirmar");
+  }catch(e){
+    S.errorBackend = e.message || String(e);
+    S.etapa = "bloqueado"; render(); return;
+  }
+  S.etapa = "intro"; render();
+}
+
+/* ====================== INTRO + PUERTA DE ACCESO ====================== */
+function vIntro(){
+  const es360 = S.modo==="360";
+  app.innerHTML = `${topbar("INICIO")}
+  <div class="etiqueta" style="margin-top:22px;">Perfil conductual y dinámica de equipos</div>
+  <h1>Cómo trabajas,<br>y con quién chocas.</h1>
+  <p class="lead">Cuatro registros de conducta: <b>Determinación</b>, <b>Influencia</b>, <b>Serenidad</b> y <b>Corrección</b>.
+  Nadie es uno solo. Este test mide en qué proporción los usas, cuál sale bajo presión y qué pasa cuando te sientan al lado de alguien distinto.</p>
+
+  <div class="cita">No hay perfiles buenos ni malos. Lo que en una persona es fortaleza, en otra es el punto ciego que le cuesta el puesto. Lo útil no es la letra: es saber qué hacer con ella.</div>
+
+  <div class="bloque">
+    <div class="enun">¿Qué vas a hacer?</div>
+    <div class="acciones" style="margin-top:0;">
+      <button class="btn ${!es360?'btn-naranja':'btn-linea'}" onclick="setModo('auto')">Evaluarme a mí</button>
+      <button class="btn ${es360?'btn-naranja':'btn-linea'}" onclick="setModo('360')">Evaluar a otra persona</button>
+    </div>
+    ${es360?`<p class="nota" style="margin-top:12px;">La persona evaluada no verá quién dijo qué. Su informe muestra el promedio de todos los que la evaluaron, comparado con su autoevaluación. <b>Evaluar a otra persona no cuesta ni consume créditos.</b></p>`:""}
+  </div>
+
+  ${es360 ? "" : `
+  <div class="bloque" id="bloqueAcceso">
+    <div class="enun">Tu código de acceso</div>
+    <input type="text" id="inCodigo" value="${esc(S.codigo)}" placeholder="HD-XXXXX-XXXXX"
+           style="text-transform:uppercase;letter-spacing:.06em;font-family:var(--titular);">
+    <div id="estadoCodigo" style="margin-top:10px;"></div>
+    <p class="nota" style="margin-top:10px;">Te llegó por correo al comprar. Si te lo dio tu empresa o un consultor, es el mismo para todo el equipo.</p>
+    <details style="margin-top:14px;">
+      <summary style="cursor:pointer;font-size:.86rem;font-weight:600;color:var(--naranja-deep);">No tengo código todavía</summary>
+      ${!HAY_TIENDA ? `<p class="nota" style="margin-top:12px;">Por ahora el acceso es solo por invitación. Escríbenos a
+        <a href="https://www.hostify.co" target="_blank" rel="noopener">hostify.co</a> y te compartimos uno.</p>` : `
+      <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="card" style="padding:16px;">
+          <div class="etiqueta">Un test</div>
+          <div style="font-family:var(--titular);font-size:1.7rem;font-weight:700;margin:4px 0;">5 USD</div>
+          <p class="nota">Tu perfil completo, una vez. El informe queda tuyo y lo puedes descargar en PDF.</p>
+          <a class="btn btn-linea btn-sm" style="display:block;text-align:center;margin-top:10px;text-decoration:none;" href="${COMPRAR_TEST}" target="_blank" rel="noopener">Comprar</a>
+        </div>
+        <div class="card" style="padding:16px;border-color:var(--naranja);">
+          <div class="etiqueta" style="color:var(--naranja-deep);">Plan equipo</div>
+          <div style="font-family:var(--titular);font-size:1.7rem;font-weight:700;margin:4px 0;">10 USD<span style="font-size:.9rem;font-weight:400;color:var(--gris);">/mes</span></div>
+          <p class="nota">Hasta 6 tests al mes con el mismo código. Repártelo en tu equipo y desbloquea el panel de dinámica de grupo.</p>
+          <a class="btn btn-naranja btn-sm" style="display:block;text-align:center;margin-top:10px;text-decoration:none;" href="${COMPRAR_EQUIPO}" target="_blank" rel="noopener">Suscribirme</a>
+        </div>
+      </div>
+      <p class="nota" style="margin-top:10px;">El código llega al correo apenas se confirma el pago. Si no aparece, revisa spam.</p>`}
+    </details>
+  </div>`}
+
+  <div class="bloque">
+    <label class="campo"><span>Tu nombre y apellido</span>
+      <input type="text" id="inNombre" value="${esc(S.nombre)}" placeholder="Nombre y apellido"></label>
+    ${es360 ? `
+    <label class="campo"><span>¿A quién vas a evaluar?</span>
+      <input type="text" id="inEval" value="${esc(S.evaluado)}" placeholder="Nombre de la persona"></label>
+    <label class="campo"><span>Tu relación con esa persona</span>
+      <input type="text" id="inRel" value="${esc(S.relacion)}" placeholder="Jefe, par, reporte directo, otra área…"></label>`
+    : `
+    <label class="campo"><span>Tu correo</span>
+      <input type="text" id="inEmail" value="${esc(S.email)}" placeholder="Para poder reenviarte el informe"></label>
+    <label class="campo"><span>Tu cargo actual</span>
+      <select id="inRol">
+        <option value="">— Selecciona (opcional) —</option>
+        ${ROLES_PUBLICOS.map(r=>`<option value="${r.id}" ${S.rolActual===r.id?"selected":""}>${r.n}</option>`).join("")}
+        <option value="otro" ${S.rolActual==="otro"?"selected":""}>Otro / no está en la lista</option>
+      </select></label>
+    <label class="campo"><span>Empresa o equipo</span>
+      <input type="text" id="inEquipo" value="${esc(S.equipo)}" placeholder="Para agrupar los resultados en el panel"></label>`}
+  </div>
+
+  <p class="nota">≈ ${es360?"9–12":"16–20"} minutos · ${TETRADAS.length} bloques de elección + ${LIKERT.length} afirmaciones${es360?" + 2 preguntas":" + 6 preguntas abiertas"}. Se guarda solo por si tienes que salir a mitad de camino.</p>
+  <p class="nota" style="margin-top:8px;"><b>Responde rápido y sin estrategia.</b> Hay afirmaciones redactadas al revés: el test detecta a quien se califica bien en todo, y ese resultado deja de servir.</p>
+  <button class="btn btn-naranja" style="width:100%;margin-top:16px;" onclick="empezar()" id="btnEmpezar">Empezar</button>`;
+
+  const ic = document.getElementById("inCodigo");
+  if(ic){
+    ic.addEventListener("input", ()=>{ S.codigo = ic.value.trim().toUpperCase(); document.getElementById("estadoCodigo").innerHTML=""; });
+    ic.addEventListener("blur", comprobarCodigo);
+    if(S.codigo) comprobarCodigo();
+  }
+}
+window.setModo = m => { S.modo=m; render(); };
+
+async function comprobarCodigo(){
+  const caja = document.getElementById("estadoCodigo");
+  if(!caja || !S.codigo || SIN_BACKEND) return;
+  caja.innerHTML = `<p class="nota">Comprobando…</p>`;
+  try{
+    const r = await api({accion:"validar", codigo:S.codigo});
+    S.licencia = r.ok ? r : null;
+    caja.innerHTML = r.ok
+      ? `<div class="aviso"><b>${esc(r.nombreTipo)} · código activo</b>
+         Te ${r.restantes===1?"queda 1 test":"quedan "+r.restantes+" tests"} de ${r.total}${r.vence?" · vigente hasta el "+r.vence:""}.</div>`
+      : `<div class="aviso alta"><b>Este código no sirve</b>${esc(r.error)}</div>`;
+  }catch(e){
+    caja.innerHTML = `<div class="aviso alta"><b>No se pudo comprobar</b>Revisa tu conexión e inténtalo otra vez.</div>`;
+  }
+}
+
+window.empezar = async function(){
+  const n=(document.getElementById("inNombre").value||"").trim();
+  if(!n){ alert("Escribe tu nombre para empezar."); return; }
+  S.nombre=n;
+
+  if(S.modo==="360"){
+    S.evaluado=(document.getElementById("inEval").value||"").trim();
+    S.relacion=(document.getElementById("inRel").value||"").trim();
+    if(!S.evaluado){ alert("Escribe el nombre de la persona que vas a evaluar."); return; }
+  }else{
+    S.rolActual=document.getElementById("inRol").value||"";
+    S.equipo=(document.getElementById("inEquipo").value||"").trim();
+    S.email=(document.getElementById("inEmail").value||"").trim();
+    S.codigo=(document.getElementById("inCodigo").value||"").trim().toUpperCase();
+    if(!S.codigo){ alert("Necesitas un código de acceso para hacer el test."); return; }
+    const btn=document.getElementById("btnEmpezar");
+    btn.disabled=true; btn.textContent="Comprobando código…";
+    const r = await api({accion:"validar", codigo:S.codigo});
+    btn.disabled=false; btn.textContent="Empezar";
+    if(!r.ok){ await comprobarCodigo(); return; }
+    S.licencia = r;
+  }
+
+  const d=cargar(n,S.modo);
+  if(d && ["intro","cargando","bloqueado","resultado","gracias"].indexOf(d.etapa)===-1){
+    if(confirm("Encontramos un test tuyo a medias. ¿Continuar donde lo dejaste?")){
+      const codigo=S.codigo, lic=S.licencia;
+      S=Object.assign(S,d); S.codigo=codigo; S.licencia=lic; S.errorBackend="";
+      /* Si quedó colgado en el análisis (por ejemplo porque el servidor estaba
+         caído la vez pasada), hay que relanzarlo: si no, se queda mirando el
+         spinner para siempre. El token es el mismo, así que no se cobra de nuevo. */
+      if(S.etapa==="analizando" || S.etapa==="error"){
+        S.etapa="analizando"; render(); correr(); return;
+      }
+      render(); return;
+    }
+  }
+  const sem = semilla(n+S.modo);
+  S.ordenTet = baraja(TETRADAS.length, sem);
+  S.ordenLk  = baraja(LIKERT.length, sem+7);
+  S.barajaOpc = {};
+  TETRADAS.forEach((_,bi)=>{ S.barajaOpc[bi] = baraja(4, sem+bi*13+1); });
+  S.token = nuevoToken();
+  S.t0 = Date.now();
+  S.etapa="tetradas"; S.pagina=0; guardar(); render();
+};
+
+/* ====================== TÉTRADAS ====================== */
+function vTetradas(){
+  const ini=S.pagina*TET_POR_PAG, fin=Math.min(ini+TET_POR_PAG, TETRADAS.length);
+  const sujeto = S.modo==="360" ? esc(S.evaluado) : "ti";
+  let h = `${topbar(`BLOQUE ${S.pagina+1} / ${PAG_TET}`)}
+  <h2 style="margin-top:20px;">¿Qué describe más y qué describe menos a ${sujeto}?</h2>
+  <p class="nota" style="margin:8px 0 16px;">En cada bloque marca <b>una</b> opción en MÁS y <b>otra distinta</b> en MENOS. Ninguna respuesta es la correcta: las cuatro son buenas cualidades.</p>`;
+  for(let k=ini;k<fin;k++){
+    const bi=S.ordenTet[k], orden=S.barajaOpc[bi];
+    h += `<div class="bloque"><div class="enun">Bloque ${k+1} de ${TETRADAS.length}</div>
+      <div class="tet-cab"><span></span><span>Más</span><span>Menos</span></div>
+      ${orden.map(oi=>{
+        const esMas = S.mas[bi]===oi, esMenos = S.menos[bi]===oi;
+        return `<div class="tet-fila">
+          <div class="tet-txt">${TETRADAS[bi][oi]}</div>
+          <button class="marca-btn ${esMas?'on-mas':''}" onclick="marcar(${bi},${oi},'mas')" aria-label="Más">${esMas?"✓":""}</button>
+          <button class="marca-btn ${esMenos?'on-menos':''}" onclick="marcar(${bi},${oi},'menos')" aria-label="Menos">${esMenos?"✓":""}</button>
+        </div>`;
+      }).join("")}</div>`;
+  }
+  const faltan = S.ordenTet.slice(ini,fin).filter(bi=>S.mas[bi]===undefined||S.menos[bi]===undefined).length;
+  h += `<div class="acciones">
+    ${S.pagina>0?`<button class="btn btn-linea" onclick="pagTet(-1)">Atrás</button>`:""}
+    <button class="btn btn-naranja" onclick="pagTet(1)" ${faltan?"disabled":""}>
+      ${faltan?`Faltan ${faltan} bloque${faltan>1?"s":""}`:(S.pagina<PAG_TET-1?"Siguiente":"Continuar")}</button></div>`;
+  app.innerHTML=h;
+}
+window.marcar = function(bi,oi,tipo){
+  if(tipo==="mas"){
+    if(S.menos[bi]===oi) delete S.menos[bi];
+    if(S.mas[bi]===oi) delete S.mas[bi]; else S.mas[bi]=oi;
+  }else{
+    if(S.mas[bi]===oi) delete S.mas[bi];
+    if(S.menos[bi]===oi) delete S.menos[bi]; else S.menos[bi]=oi;
+  }
+  guardar(); const y=window.scrollY; vTetradas(); window.scrollTo(0,y);
+};
+window.pagTet = function(d){
+  S.pagina+=d;
+  if(S.pagina>=PAG_TET){ S.etapa="likert"; S.pagina=0; }
+  if(S.pagina<0){ S.pagina=0; }
+  guardar(); render();
+};
+
+/* ====================== LIKERT ====================== */
+function vLikert(){
+  const ini=S.pagina*LK_POR_PAG, fin=Math.min(ini+LK_POR_PAG, LIKERT.length);
+  const sujeto = S.modo==="360" ? esc(S.evaluado) : "ti";
+  let h = `${topbar(`AFIRMACIONES ${S.pagina+1} / ${PAG_LK}`)}
+  <h2 style="margin-top:20px;">¿Qué tan cierto es esto de ${sujeto}?</h2>
+  <div class="cita" style="margin:12px 0 16px;">
+    <b>1</b> no va conmigo · <b>2</b> rara vez · <b>3</b> depende de la situación ·
+    <b>4</b> casi siempre · <b>5</b> es muy mío<br><br>
+    Si tu respuesta honesta es <b>«depende de lo que convenga»</b>, marca 3. Es una
+    respuesta válida y el test sabe leerla: la parte de elección forzada no admite
+    «depende», así que tu perfil sale igual. No fuerces un 4 para no parecer tibio.</div>
+  <div class="bloque">`;
+  for(let k=ini;k<fin;k++){
+    const i=S.ordenLk[k], it=LIKERT[i], sel=S.likert[i];
+    h += `<div class="likert-fila"><div class="likert-q">${k+1}. ${S.modo==="360"?it[3]:it[2]}</div>
+      <div class="lk-row">${[1,2,3,4,5].map(v=>
+        `<button class="lk ${sel===v?'sel':''}" onclick="setLk(${i},${v})">${v}</button>`).join("")}</div>
+      <div class="lk-lbl"><span>No va conmigo</span><span>Depende</span><span>Es muy mío</span></div></div>`;
+  }
+  h += `</div>`;
+  const faltan = S.ordenLk.slice(ini,fin).filter(i=>!S.likert[i]).length;
+  h += `<div class="acciones">
+    <button class="btn btn-linea" onclick="pagLk(-1)">Atrás</button>
+    <button class="btn btn-naranja" onclick="pagLk(1)" ${faltan?"disabled":""}>
+      ${faltan?`Faltan ${faltan}`:(S.pagina<PAG_LK-1?"Siguiente":"Continuar")}</button></div>`;
+  app.innerHTML=h;
+}
+window.setLk = function(i,v){ S.likert[i]=v; guardar(); const y=window.scrollY; vLikert(); window.scrollTo(0,y); };
+window.pagLk = function(d){
+  S.pagina+=d;
+  if(S.pagina<0){ S.etapa="tetradas"; S.pagina=PAG_TET-1; }
+  else if(S.pagina>=PAG_LK){ S.etapa="abiertas"; S.pagina=0; }
+  guardar(); render();
+};
+
+/* ====================== ABIERTAS ====================== */
+function vAbiertas(){
+  const L=listaAbiertas(), i=S.pagina;
+  app.innerHTML = `${topbar(`PREGUNTA ${i+1} / ${L.length}`)}
+  <h2 style="margin-top:20px;">${L[i]}</h2>
+  <p class="nota" style="margin:10px 0 14px;">Escribe con hechos y nombres concretos. Esta parte la lee la IA y es la que corrige el resultado cuando la autoevaluación no coincide con lo que la persona realmente hace.</p>
+  <div class="bloque"><textarea id="ta" rows="7" placeholder="Tu respuesta…">${esc(S.abiertas[i]||"")}</textarea>
+  <p class="nota" style="margin-top:8px;">Tres líneas como mínimo. Si la dejas vacía, el informe sale con dos fuentes en vez de tres.</p></div>
+  <div class="acciones">
+    <button class="btn btn-linea" onclick="pagAb(-1)">Atrás</button>
+    <button class="btn btn-naranja" onclick="pagAb(1)">${i<L.length-1?"Siguiente":(S.modo==="360"?"Enviar":"Ver mi informe")}</button></div>`;
+  const ta=document.getElementById("ta");
+  ta.addEventListener("input", ()=>{ S.abiertas[i]=ta.value; guardar(); });
+}
+window.pagAb = function(d){
+  const ta=document.getElementById("ta"); if(ta) S.abiertas[S.pagina]=ta.value;
+  S.pagina+=d;
+  const L=listaAbiertas();
+  if(S.pagina<0){ S.etapa="likert"; S.pagina=PAG_LK-1; guardar(); render(); return; }
+  if(S.pagina>=L.length){ S.etapa="analizando"; guardar(); render(); correr(); return; }
+  guardar(); render();
+};
+
+/* ====================== ENVÍO Y ANÁLISIS ====================== */
+function vAnalizando(){
+  app.innerHTML = `${topbar("ANALIZANDO")}
+  <div class="centro" style="padding:50px 0;">
+    <div class="spin"></div>
+    <h2>${S.modo==="360" ? "Guardando tu evaluación" : "Cruzando las tres fuentes"}</h2>
+    <p class="nota" style="margin-top:10px;">${S.modo==="360" ? "Un momento" : "Elección forzada · afirmaciones · lo que escribiste"}</p>
+    <p class="nota" style="margin-top:16px;">Puede tomar hasta medio minuto. No cierres esta pantalla.</p>
+  </div>`;
+}
+
+function vError(){
+  app.innerHTML = `${topbar("ALGO FALLÓ")}
+  <div class="card" style="margin-top:26px;border-left:4px solid var(--naranja-deep);">
+    <h3>No se pudo generar tu informe</h3>
+    <p style="margin-top:10px;">${esc(S.error)}</p>
+    <p class="nota" style="margin-top:12px;"><b>No perdiste nada.</b> Tus respuestas están guardadas en este navegador y tu crédito tampoco se gastó: cada intento lleva una marca única, así que al reintentar el sistema reconoce que es el mismo test y no cobra otra vez.</p>
+    <button class="btn btn-naranja" style="width:100%;margin-top:14px;" onclick="reintentar()">Reintentar ahora</button>
+    <button class="btn btn-linea" style="width:100%;margin-top:10px;" onclick="descargarRespuestas()">Guardar mis respuestas en un archivo</button>
+    <p class="nota" style="margin-top:12px;">Si el problema sigue, cierra esta pestaña y vuelve más tarde con el <b>mismo nombre y el mismo código</b>: el test te va a ofrecer continuar donde quedaste. Guardar el archivo es solo por si borras los datos del navegador.</p>
+  </div>`;
+}
+window.reintentar = function(){ S.etapa="analizando"; render(); correr(); };
+
+/* Salvavidas: si la persona limpia el navegador o cambia de equipo, este
+   archivo le permite no haber perdido veinte minutos de trabajo. */
+window.descargarRespuestas = function(){
+  const copia = {
+    guardadoEl:new Date().toISOString(), version:VERSION_DISC,
+    token:S.token, codigo:S.codigo, modo:S.modo, nombre:S.nombre, email:S.email,
+    rol:S.rolActual, equipo:S.equipo, evaluado:S.evaluado, relacion:S.relacion,
+    segundos:S.segundos, mas:S.mas, menos:S.menos, likert:S.likert, abiertas:S.abiertas
+  };
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(copia,null,1)],{type:"application/json"}));
+  a.download="hostify-disc-"+(S.nombre||"respuestas").replace(/[^a-zA-Z0-9]/g,"-").toLowerCase()+".json";
+  a.click();
+};
+
+async function correr(){
+  S.segundos = S.t0 ? Math.round((Date.now()-S.t0)/1000) : null;
+
+  /* Ya no debería llegarse aquí sin backend —arrancar() bloquea el test antes
+     de la primera pregunta—, pero si alguien reanuda un borrador viejo de la
+     época en que sí se podía empezar, se le explica en vez de dejarlo colgado. */
+  if(SIN_BACKEND){
+    S.error = "Este enlace no está conectado a su servidor, así que no se puede generar el informe. Avísale a quien te lo compartió: tus respuestas quedan guardadas y se pueden enviar apenas lo arregle.";
+    S.etapa="error"; guardar(); render(); return;
+  }
+
+  const carga = {
+    token:S.token, codigo:S.codigo, modo:S.modo,
+    nombre:S.nombre, email:S.email, rol:S.rolActual, equipo:S.equipo,
+    evaluado:S.evaluado, relacion:S.relacion, segundos:S.segundos,
+    mas:S.mas, menos:S.menos, likert:S.likert, abiertas:S.abiertas
+  };
+
+  try{
+    if(S.modo==="360"){
+      const r = await api(Object.assign({accion:"guardar360"}, carga));
+      if(!r.ok){ S.error=r.error||"No se pudo guardar."; S.etapa="error"; guardar(); render(); return; }
+      S.etapa="gracias"; guardar(); render(); return;
+    }
+    const r = await api(Object.assign({accion:"informe"}, carga));
+    if(!r.ok){ S.error=r.error||"No se pudo generar el informe."; S.etapa="error"; guardar(); render(); return; }
+    S.bloques   = r.bloques;
+    S.restantes = r.restantes;
+    S.etapa     = "resultado";
+    try{ localStorage.removeItem(claveB()); }catch(e){}
+    render();
+  }catch(e){
+    S.error = "Se perdió la conexión con el servidor. " + (e.message||"");
+    S.etapa="error"; guardar(); render();
+  }
+}
+
+/* ====================== GRACIAS (360) ====================== */
+function vGracias(){
+  app.innerHTML = `${topbar("LISTO")}
+  <div class="centro" style="padding:44px 0;">
+    <div class="etiqueta">Evaluación registrada</div>
+    <h1 style="margin:10px 0;">Gracias, ${esc(S.nombre.split(" ")[0])}</h1>
+    <p class="lead">Tu lectura sobre ${esc(S.evaluado)} quedó guardada de forma confidencial.</p>
+    <div class="cita" style="text-align:left;">Nadie va a ver quién dijo qué. ${esc(S.evaluado)} recibirá el promedio de todas las evaluaciones junto a su autoevaluación, para ver dónde coinciden y dónde no. Esa diferencia suele ser la parte más útil del ejercicio.</div>
+    <button class="btn btn-linea no-print" onclick="location.reload()">Evaluar a otra persona</button>
+  </div>`;
+}
+
+/* ====================== INFORME ======================
+   El navegador NO interpreta nada: el servidor manda una lista de bloques y
+   aquí solo se saben pintar los tipos. Toda la biblioteca de lecturas, los
+   patrones y los perfiles de cargo se quedan en el backend.               */
+const COLOR = {D:"#D94D1A", I:"#E8952B", S:"#3E7C6A", C:"#2E5C8A"};
+const NOMBRE_LETRA = {D:"Determinación", I:"Influencia", S:"Serenidad", C:"Corrección"};
+
+function graficoDoble(natural, adaptado){
+  const W=100, H=190, pad=26, cols=LS.length;
+  const x = i => pad + i*((W-pad*1.2)/(cols-1));
+  const y = v => H-14 - (v/100)*(H-34);
+  const pts = p => LS.map((L,i)=>`${x(i)},${y(p[L])}`).join(" ");
+  const puntos = (p,color,relleno) => LS.map((L,i)=>
+    `<circle cx="${x(i)}" cy="${y(p[L])}" r="3.4" fill="${relleno?color:'#fff'}" stroke="${color}" stroke-width="2"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:420px;display:block;margin:0 auto;" role="img" aria-label="Perfil natural y adaptado">
+    ${[0,25,50,75,100].map(v=>`<line x1="${pad-6}" y1="${y(v)}" x2="${W-6}" y2="${y(v)}" stroke="#E6E6E6" stroke-width=".6"/>
+      <text x="${pad-9}" y="${y(v)+2.4}" font-size="5" fill="#A8A8A8" text-anchor="end" font-family="Manrope,sans-serif">${v}</text>`).join("")}
+    <line x1="${pad-6}" y1="${y(60)}" x2="${W-6}" y2="${y(60)}" stroke="#FF6B2C" stroke-width=".7" stroke-dasharray="2 2"/>
+    ${LS.map((L,i)=>`<text x="${x(i)}" y="${H-3}" font-size="8" font-weight="700" fill="${COLOR[L]}" text-anchor="middle" font-family="Space Grotesk,sans-serif">${L}</text>`).join("")}
+    <polyline points="${pts(adaptado)}" fill="none" stroke="#A8A8A8" stroke-width="1.6" stroke-dasharray="4 2.5" stroke-linejoin="round"/>
+    <polyline points="${pts(natural)}"  fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+    ${puntos(adaptado,"#A8A8A8",false)}
+    ${puntos(natural,"#111111",true)}
+  </svg>`;
+}
+function medidor(L, v){
+  return `<div class="med"><div class="med-top">
+      <b>${L} · ${NOMBRE_LETRA[L]}</b><span style="font-family:var(--titular);font-weight:700;">${v}</span></div>
+    <div class="med-riel"><i style="width:${Math.max(3,v)}%;background:${COLOR[L]}"></i><span class="u"></span></div></div>`;
+}
+const parrafos = p => (Array.isArray(p)?p:[p]).filter(Boolean).map(x=>`<p style="margin-top:10px;">${x}</p>`).join("");
+
+function pintarBloque(b){
+  switch(b.tipo){
+    case "seccion":
+      return `<div class="seccion-tit">${b.t}</div>`;
+
+    case "hero":
+      return `<div class="hero">
+        <div class="k">Tu patrón conductual</div>
+        <h2>${b.patron}</h2><div class="lema">“${b.lema}”</div>
+        <div class="tags">
+          <span class="tag">Dominante: ${b.dom} · ${b.domNombre}</span>
+          <span class="tag">Confianza ${b.conf}</span>
+          <span class="tag">${b.fuentes} fuentes</span></div></div>
+        <p class="nota" style="margin-bottom:18px;">${b.confTexto}</p>`;
+
+    case "letras":
+      return `<div class="letras4">${LS.map(L=>`<div class="letra-card" style="background:${COLOR[L]}">
+        <div class="l">${L}</div><div class="v">${b.valores[L]}</div>
+        <div class="n">${NOMBRE_LETRA[L]}</div></div>`).join("")}</div>`;
+
+    case "texto":
+      return `<div class="card">${b.t?`<h3>${b.t}</h3>`:""}${parrafos(b.p)}</div>`;
+
+    case "listas":
+      return `<div class="card"><div class="dosCol">${b.cols.map(c=>
+        `<div><div class="etiqueta" ${c.destacar?'style="color:var(--naranja-deep);"':''}>${c.t}</div>
+         <ul class="lista" style="margin-top:8px;">${c.items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
+
+    case "lista":
+      return `<div class="card">${b.t?`<h3>${b.t}</h3>`:""}${b.nota?`<p class="nota" style="margin:8px 0 0;">${b.nota}</p>`:""}
+        <ul class="lista" style="margin-top:12px;">${b.items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+
+    case "grafico":
+      return `<div class="card"><h3>Lo que muestras y lo que eres</h3>
+        <p class="nota" style="margin:8px 0 14px;">${b.nota}</p>${graficoDoble(b.natural, b.adaptado)}</div>`;
+
+    case "medidores":
+      return `<div class="card"><div class="dosCol">${b.cols.map(c=>
+        `<div><div class="etiqueta">${c.t}</div>${c.filas.map(f=>medidor(f.L, f.v)).join("")}</div>`).join("")}</div></div>`;
+
+    case "aviso":
+      return `<div class="card" style="padding:0;border:0;box-shadow:none;background:transparent;">
+        <div class="aviso ${b.nivel==="alto"?"alta":""}"><b>${b.t||""}</b>${b.p}</div></div>`;
+
+    case "cita":
+      return `<div class="cita">${b.p}</div>`;
+
+    case "roles":
+      return `<div class="card"><h3>${b.t}</h3>
+        <p class="nota" style="margin:8px 0 14px;">${b.nota}</p>
+        ${b.actual?`<div class="aviso ${b.actual.alerta?"alta":""}">
+          <b>Tu cargo actual: ${b.actual.n} — ajuste ${b.actual.v}/100</b>${b.actual.p}</div>`:""}
+        <div class="etiqueta" style="margin:16px 0 6px;">Los tres puestos donde mejor calza</div>
+        ${b.mejores.map(x=>`<div class="rolfila"><div class="nom">${x.n}<small>${x.sub}</small></div>
+          <div class="pun" style="color:${x.v>=70?'var(--naranja-deep)':'var(--gris)'}">${x.v}</div></div>`).join("")}
+        <div class="etiqueta" style="margin:16px 0 6px;">Los dos donde más le costaría</div>
+        ${b.peores.map(x=>`<div class="rolfila"><div class="nom">${x.n}<small>${x.sub}</small></div>
+          <div class="pun" style="color:var(--gris-medio)">${x.v}</div></div>`).join("")}</div>`;
+
+    default:
+      return "";
+  }
+}
+
+function vResultado(){
+  const saldo = S.restantes;
+  app.innerHTML = `${topbar("INFORME")}
+  <div class="etiqueta" style="margin-top:20px;">${esc(S.nombre)}</div>
+  ${S.bloques.map(pintarBloque).join("")}
+  <div class="no-print" style="margin-top:22px;">
+    <button class="btn btn-naranja" style="width:100%;" onclick="window.print()">Descargar mi informe en PDF</button>
+    <button class="btn btn-linea" style="width:100%;margin-top:10px;" onclick="pedir360()">Pedir que me evalúen (360°)</button>
+    ${saldo!==null&&saldo!==undefined?`<p class="nota" style="margin-top:14px;text-align:center;">
+      ${saldo>0 ? `Te ${saldo===1?"queda 1 test":"quedan "+saldo+" tests"} con este código.`
+                : `Este era tu último test con este código.`}</p>`:""}
+    <p class="nota" style="margin-top:10px;text-align:center;">Una autoevaluación dice cómo te ves. El 360° dice cómo te viven. La diferencia entre las dos es donde está el trabajo real.</p>
+    <div class="aviso" style="margin-top:16px;"><b>Guarda este informe ahora</b>
+      Descárgalo en PDF antes de cerrar. Esta página no se puede volver a abrir: tu crédito ya se usó.</div>
+  </div>`;
+}
+
+window.pedir360 = function(){
+  const base = location.origin + location.pathname;
+  const link = base + "?ev=" + encodeURIComponent(S.nombre) + (S.codigo?"&c="+encodeURIComponent(S.codigo):"");
+  const txt = `Hola, estoy haciendo mi perfil conductual DISC y me sirve mucho tu lectura honesta sobre cómo trabajo.\n\nEntra a este enlace y responde: te toma unos 10 minutos, no te cuesta nada y es confidencial — yo veo el promedio, no quién dijo qué.\n\n${link}`;
+  if(navigator.share) navigator.share({title:"Evaluación 360° · Hostify DISC", text:txt}).catch(()=>{});
+  else navigator.clipboard.writeText(txt)
+        .then(()=>alert("Mensaje copiado. Pégalo en WhatsApp o correo."))
+        .catch(()=>prompt("Copia este texto:", txt));
+};
+
+arrancar();
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=7117dc46-0f6e-4629-b221-08acaf76f3b3
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi relación con el dinero</title>
+<style>
+:root{
+ --tinta:#12211f; --p:#0d5c4d; --p2:#0a4a3e; --oro:#b8860b;
+ --crema:#FBF9F5; --linea:#e6e0d6; --suave:#6b6259;
+ --rojo:#c0392b; --ambar:#c47f0a; --verde:#1e8449;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--crema);
+ color:var(--tinta);line-height:1.65;-webkit-text-size-adjust:100%;}
+.wrap{max-width:780px;margin:0 auto;padding:1.6rem 1.1rem 4rem;}
+
+header{text-align:center;padding-bottom:1.3rem;border-bottom:3px solid var(--p);margin-bottom:1.8rem;}
+header h1{font-size:clamp(1.5rem,4.5vw,2rem);color:var(--p);line-height:1.2;margin-bottom:.35rem;}
+header p{color:var(--suave);font-size:.95rem;}
+
+.card{background:#fff;border-radius:14px;padding:1.7rem;box-shadow:0 2px 14px rgba(0,0,0,.06);margin-bottom:1.3rem;}
+h2{font-size:1.3rem;color:var(--p);margin-bottom:.5rem;line-height:1.3;}
+p{margin-bottom:.9rem;}
+.suave{color:var(--suave);font-size:.92rem;}
+
+/* progreso */
+.barra{height:6px;background:#e9e3d9;border-radius:4px;overflow:hidden;margin-bottom:.5rem;}
+.barra span{display:block;height:100%;background:var(--p);width:0;transition:width .35s;}
+.paso{font-size:.8rem;color:#a99f95;text-align:center;margin-bottom:1.3rem;letter-spacing:.03em;}
+
+/* pregunta */
+.dim{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--oro);font-weight:700;margin-bottom:.3rem;}
+.preg{font-size:1.28rem;font-weight:700;color:var(--p);line-height:1.3;margin-bottom:.35rem;}
+.ayuda{color:var(--suave);font-size:.94rem;margin-bottom:1.3rem;}
+
+.op{display:flex;gap:.85rem;align-items:flex-start;width:100%;text-align:left;
+ background:#fdfcfa;border:1.5px solid var(--linea);border-radius:11px;padding:.85rem .95rem;
+ margin-bottom:.6rem;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s;}
+.op:hover{border-color:var(--p);background:#fff;}
+.op.sel{border-color:var(--p);background:#f2f8f6;box-shadow:0 0 0 2px rgba(13,92,77,.12);}
+.op .num{flex:none;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;
+ justify-content:center;font-size:.8rem;font-weight:700;color:#fff;margin-top:.1rem;}
+.op .txt strong{display:block;font-size:1rem;line-height:1.3;margin-bottom:.12rem;}
+.op .txt span{font-size:.88rem;color:var(--suave);line-height:1.5;}
+
+.nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap;}
+.btn{padding:.8rem 1.6rem;border:none;border-radius:9px;font-family:inherit;font-size:.96rem;
+ font-weight:700;cursor:pointer;background:var(--p);color:#fff;}
+.btn:disabled{background:#cfc9c0;cursor:not-allowed;}
+.btn.sec{background:#fff;color:#4a443d;border:1.5px solid var(--linea);}
+
+input[type=text],input[type=email]{width:100%;font-family:inherit;font-size:1rem;padding:.8rem .9rem;
+ border:1.5px solid var(--linea);border-radius:9px;background:#fdfcfa;color:var(--tinta);}
+input:focus{outline:none;border-color:var(--p);background:#fff;}
+label.lab{display:block;font-size:.86rem;font-weight:600;margin-bottom:.35rem;}
+.campo{margin-bottom:.9rem;}
+
+/* resultado */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem;margin:1.3rem 0;}
+.res-c{border-radius:12px;padding:1.1rem;border:1.5px solid;}
+.res-c .et{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;opacity:.75;}
+.res-c .nm{font-size:1.5rem;font-weight:700;line-height:1.15;margin:.3rem 0 .1rem;}
+.res-c .ds{font-size:.85rem;line-height:1.5;}
+.res-c .bd{display:inline-block;margin-top:.5rem;font-size:.72rem;font-weight:700;
+ padding:.16rem .6rem;border-radius:11px;background:rgba(255,255,255,.75);}
+
+.bloque{border-left:4px solid var(--p);background:#f4f9f7;border-radius:0 10px 10px 0;
+ padding:1.1rem 1.2rem;margin:1.1rem 0;}
+.bloque h3{font-size:1.05rem;color:var(--p2);margin-bottom:.4rem;line-height:1.3;}
+.bloque p{margin-bottom:0;font-size:.95rem;}
+.bloque.paso{border-left-color:var(--oro);background:#fdf8ec;}
+.bloque.paso h3{color:#8a6508;}
+
+.escala{display:flex;gap:3px;margin-top:.7rem;}
+.escala i{flex:1;height:7px;border-radius:2px;background:#e9e3d9;}
+
+#salida{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;
+ padding:.7rem;border:1px solid var(--linea);border-radius:8px;margin-top:.7rem;}
+.aviso{background:#fdf6e3;border-left:4px solid var(--ambar);padding:.85rem 1rem;border-radius:7px;
+ font-size:.87rem;color:#7a5a2a;margin-top:1rem;}
+.guardado{position:fixed;bottom:14px;right:14px;background:#12211f;color:#fff;padding:.45rem .9rem;
+ border-radius:20px;font-size:.76rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;}
+.guardado.ver{opacity:.92;}
+@media print{.no-imp{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){.wrap{padding:1rem .75rem 3rem}.card{padding:1.15rem}.preg{font-size:1.12rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Mi relación con el dinero</h1>
+  <p>Tres preguntas · menos de cinco minutos</p>
+</header>
+
+<!-- INTRO -->
+<div id="intro" class="card">
+  <h2>Antes de empezar</h2>
+  <p>Son <strong>tres preguntas</strong>. Una sobre cómo piensas el dinero, otra sobre cómo estás hoy,
+  y otra sobre qué necesitas para avanzar.</p>
+  <p>No hay respuestas buenas ni malas, y no es un examen de si lo estás haciendo bien.
+  Es un mapa: sirve para saber desde dónde partes.</p>
+  <p class="suave">Responde con lo que es cierto hoy, no con lo que te gustaría que fuera.
+  Un resultado cómodo no le sirve a nadie.</p>
+  <div class="campo" style="margin-top:1.3rem;">
+    <label class="lab" for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" placeholder="Nombre y apellido" autocomplete="name">
+  </div>
+  <div class="campo">
+    <label class="lab" for="contacto">WhatsApp o correo <span class="suave" style="font-weight:400;">(opcional)</span></label>
+    <input type="text" id="contacto" placeholder="Por si quieres recibir tu resultado">
+  </div>
+  <div class="nav"><span></span>
+    <button class="btn" onclick="empezar()">Empezar</button></div>
+</div>
+
+<!-- PREGUNTAS -->
+<div id="test" style="display:none;">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso" id="paso"></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div id="resultado" style="display:none;"></div>
+
+</div>
+<div class="guardado" id="guardado">Guardado</div>
+
+<script>
+/* === contenido y motor, incrustados: este archivo funciona solo === */
+/* ====================================================================
+   TEST DE RELACIÓN CON EL DINERO · contenido
+   Las tres preguntas y sus nueve opciones, tal como fueron redactadas.
+   Este archivo lo comparten el test y el panel: se edita en un solo sitio.
+   ==================================================================== */
+
+var BANDAS = [
+  null,
+  {k:"roja",   n:"Atención",    c:"#c0392b", f:"#fdecea"},
+  {k:"ambar",  n:"En proceso",  c:"#c47f0a", f:"#fdf6e3"},
+  {k:"verde",  n:"Saludable",   c:"#1e8449", f:"#eaf5ee"}
+];
+// 1–3 → roja · 4–6 → ámbar · 7–9 → verde
+function bandaDe(v){ return v<=3 ? 1 : (v<=6 ? 2 : 3); }
+
+var DIMENSIONES = [
+ {
+  id:"mentalidad",
+  titulo:"Mentalidad",
+  pregunta:"¿Cómo pienso y me relaciono con el dinero?",
+  ayuda:"¿Cuál describe mejor tu relación actual con el dinero?",
+  // en esta dimensión la banda habla de la relación emocional con el dinero
+  leyenda:{1:"Relación tensa con el dinero",2:"Relación funcional",3:"Relación libre"},
+  opciones:[
+   {v:1, t:"Miedo",         d:"El dinero me preocupa mucho. Siento temor de que no alcance o de perderlo."},
+   {v:2, t:"Escasez",       d:"Casi siempre siento que el dinero no es suficiente, aunque tenga ingresos."},
+   {v:3, t:"Supervivencia", d:"El dinero entra y sale. Mi prioridad es cubrir las necesidades y llegar a fin de mes."},
+   {v:4, t:"Control",       d:"Tengo dinero, pero me cuesta gastarlo. Necesito sentir que todo está bajo control."},
+   {v:5, t:"Consumo",       d:"Me gusta gastar y disfrutar el dinero; a veces compro más de lo que debería."},
+   {v:6, t:"Ambición",      d:"El dinero representa crecimiento, éxito, metas y la posibilidad de tener más."},
+   {v:7, t:"Herramienta",   d:"Veo el dinero como un medio para alcanzar objetivos, ayudar a otros y construir futuro."},
+   {v:8, t:"Libertad",      d:"El dinero para mí significa tener libertad de decidir cómo vivir, trabajar, viajar o ayudar."},
+   {v:9, t:"Abundancia",    d:"Siento que el dinero es algo que puedo generar, administrar y multiplicar; no vivo desde el miedo."}
+  ]
+ },
+ {
+  id:"realidad",
+  titulo:"Realidad",
+  pregunta:"¿Cómo estoy financieramente hoy?",
+  ayuda:"¿Crees que hoy tus finanzas son saludables? ¿Cuál de estas razones describe mejor el porqué?",
+  leyenda:{1:"Finanzas bajo presión",2:"Finanzas en orden parcial",3:"Finanzas saludables"},
+  opciones:[
+   {v:1, t:"No son saludables",                          d:"Vivo con deudas, atrasos o problemas financieros que me generan estrés."},
+   {v:2, t:"Estoy sobreviviendo",                        d:"Mis ingresos alcanzan principalmente para cubrir lo básico y tengo poco o ningún margen."},
+   {v:3, t:"Gano, pero no sé a dónde se va",             d:"Tengo ingresos suficientes, pero no llevo un control claro de mis gastos."},
+   {v:4, t:"Tengo ingresos, pero muchas obligaciones",   d:"Puedo pagar mis cuentas, pero mis deudas, cuotas o compromisos consumen una parte importante de mis ingresos."},
+   {v:5, t:"Estoy relativamente bien",                   d:"Pago mis obligaciones y cubro mis necesidades, pero todavía me falta organización, ahorro o planificación."},
+   {v:6, t:"Tengo control",                              d:"Sé cuánto gano, cuánto gasto, cuánto debo y trato de tomar decisiones financieras conscientes."},
+   {v:7, t:"Tengo capacidad de ahorro",                  d:"Además de cubrir mis gastos, puedo ahorrar regularmente y tengo un fondo para imprevistos."},
+   {v:8, t:"Estoy construyendo patrimonio",              d:"Ahorro e invierto con objetivos claros y estoy haciendo crecer mi patrimonio."},
+   {v:9, t:"Tengo libertad financiera",                  d:"Mis finanzas me permiten tomar decisiones con tranquilidad, tengo respaldo, inversiones y el dinero no controla mis decisiones."}
+  ]
+ },
+ {
+  id:"necesidad",
+  titulo:"Necesidad",
+  pregunta:"¿Qué necesito trabajar para avanzar?",
+  ayuda:"¿Cuál es hoy tu mayor necesidad en relación con tus finanzas?",
+  // aquí la banda NO mide salud: mide en qué etapa está la necesidad
+  esEtapa:true,
+  leyenda:{1:"Necesidad de base",2:"Necesidad de orden",3:"Necesidad de proyección"},
+  opciones:[
+   {v:1, t:"Salir de las deudas",         d:"Necesito reducir o eliminar mis deudas porque están afectando mi tranquilidad y mi capacidad financiera."},
+   {v:2, t:"Aumentar mis ingresos",       d:"Necesito generar más dinero porque mis ingresos actuales no son suficientes para cubrir mis necesidades o alcanzar mis objetivos."},
+   {v:3, t:"Aprender a administrar",      d:"Necesito aprender a manejar mejor lo que gano: presupuesto, gastos, organización y control del dinero."},
+   {v:4, t:"Controlar mis gastos",        d:"Necesito dejar de gastar impulsivamente o identificar en qué se me está yendo el dinero."},
+   {v:5, t:"Crear un fondo de seguridad", d:"Necesito construir un ahorro que me permita enfrentar emergencias o imprevistos sin recurrir a deuda."},
+   {v:6, t:"Aprender a invertir",         d:"Necesito aprender cómo poner mi dinero a trabajar y tomar mejores decisiones de inversión."},
+   {v:7, t:"Construir patrimonio",        d:"Necesito desarrollar una estrategia de largo plazo para adquirir activos, aumentar mi patrimonio y asegurar mi futuro."},
+   {v:8, t:"Alcanzar libertad financiera",d:"Necesito organizar mis finanzas para que el dinero deje de ser una limitación y pueda tener mayor libertad para decidir sobre mi vida."},
+   {v:9, t:"Darle propósito a mi dinero", d:"Necesito definir para qué quiero el dinero: qué quiero construir, disfrutar, compartir o aportar con los recursos que tengo."}
+  ]
+ }
+];
+
+/* --- primer paso concreto según la necesidad elegida --- */
+var PRIMER_PASO = {
+ 1:{t:"Haz visible la deuda antes de atacarla.",
+    d:"Escribe en una sola hoja cada deuda con tres datos: a quién le debes, cuánto falta y qué interés paga. La mayoría de la gente descubre aquí que debía menos de lo que temía, o que una sola deuda pequeña con interés alto le estaba costando más que otra grande. Empieza por la de interés más alto, no por la más grande."},
+ 2:{t:"Antes de buscar más ingresos, mide qué vale una hora tuya.",
+    d:"Divide lo que ganaste el mes pasado entre las horas que trabajaste. Ese número decide todo lo demás: si vale la pena un segundo trabajo, si te conviene cobrar por proyecto, o si el problema no era el volumen sino el precio."},
+ 3:{t:"Registra treinta días sin cambiar nada.",
+    d:"No hagas presupuesto todavía. Solo anota cada gasto durante un mes, sin juzgarte ni corregirte. Administrar sin datos es adivinar. Al día treinta vas a saber qué recortar, y va a ser algo distinto de lo que hoy imaginas."},
+ 4:{t:"Separa el gasto que decides del que ya está decidido.",
+    d:"Divide tus gastos en dos columnas: los fijos que ya se comprometieron solos —arriendo, cuotas, suscripciones— y los que decides cada día. El descontrol casi nunca está donde uno cree: suele estar en la primera columna, que crece sin que nadie la revise."},
+ 5:{t:"Empieza por un mes, no por seis.",
+    d:"La meta clásica de seis meses de gastos paraliza a cualquiera. Apunta a un solo mes, en una cuenta aparte y difícil de tocar. Automatiza el traslado el mismo día que recibes ingreso, antes de gastar nada."},
+ 6:{t:"Ordena la casa antes de invertir.",
+    d:"Invertir con deudas de consumo activas es pagar 30% para ganar 10%. Antes del primer peso invertido: deuda cara liquidada y fondo de emergencia armado. Después, empieza con montos que no te quiten el sueño mientras aprendes."},
+ 7:{t:"Define para cuándo, no solo cuánto.",
+    d:"Patrimonio sin fecha es un deseo. Escribe tres objetivos con monto y año. La fecha decide el instrumento: lo que necesitas en dos años no se invierte igual que lo que necesitas en veinte."},
+ 8:{t:"Calcula tu número.",
+    d:"Libertad financiera es un número concreto: cuánto necesitas al mes para vivir, multiplicado por doce, dividido entre el rendimiento anual que esperas. Deja de ser una aspiración vaga y se vuelve una meta con distancia medible."},
+ 9:{t:"Escribe para qué es el dinero, antes de decidir cuánto.",
+    d:"Responde en una página: qué quiero construir, qué quiero disfrutar, qué quiero compartir. Quien no define el propósito termina persiguiendo una cifra que nunca se siente suficiente."}
+};
+
+/* ====================================================================
+   MOTOR · convierte tres respuestas en una lectura
+   No hay puntajes ocultos: las tres respuestas son el resultado.
+   Lo que aporta el motor es la relación entre ellas, que es donde
+   está lo que una sola pregunta no puede decir.
+   ==================================================================== */
+
+function opcionDe(dimId, v){
+  var d = DIMENSIONES.filter(function(x){ return x.id===dimId; })[0];
+  return d.opciones.filter(function(o){ return o.v===v; })[0];
+}
+
+/* --- brecha entre cómo piensa y cómo está --- */
+function lecturaBrecha(m, r){
+  var b = m - r;
+  if(b >= 3) return {
+    k:"adelante", t:"Tu manera de pensar el dinero va por delante de tu realidad",
+    d:"Ves el dinero con más apertura de la que hoy te permite tu situación. Eso no es un problema: "+
+      "es la dirección correcta, y significa que la mentalidad no es tu obstáculo. El riesgo es la "+
+      "frustración —vivir sintiendo que deberías estar más adelante— y el de tomar decisiones "+
+      "financieras con la cabeza de donde quieres estar y no de donde estás. Tu trabajo es de ejecución, no de mentalidad.",
+    v:b };
+  if(b <= -3) return {
+    k:"atras", t:"Estás mejor de lo que sientes",
+    d:"Tus números están por encima de la manera en que vives el dinero. Es más común de lo que parece, "+
+      "y suele venir de una historia anterior —una época de escasez, una deuda que ya pagaste, una casa "+
+      "donde el dinero era motivo de tensión— que sigue mandando aunque los hechos ya cambiaron. "+
+      "Aquí el trabajo no es ganar más: es dejar de administrar desde el miedo un presente que ya no lo justifica.",
+    v:b };
+  return {
+    k:"alineado", t:"Tu manera de pensar y tu realidad van a la par",
+    d:"Lo que sientes sobre el dinero coincide con lo que muestran tus números. Eso hace que las decisiones "+
+      "sean más limpias: no estás peleando contra una percepción distorsionada en ninguna dirección. "+
+      "Lo que avances de aquí en adelante depende de lo que hagas, no de cómo lo veas.",
+    v:b };
+}
+
+/* --- ¿la necesidad que eligió corresponde a donde está? --- */
+function lecturaCoherencia(r, n){
+  var b = n - r;
+  if(b >= 3) return {
+    k:"adelantada", t:"La necesidad que elegiste va por delante de tu etapa",
+    d:"Elegiste trabajar en algo que normalmente viene después de resolver lo que hoy tienes delante. "+
+      "No está mal apuntar alto, pero saltarse un escalón suele costar caro: casi siempre hay un paso "+
+      "previo más aburrido y más rentable." };
+  if(b <= -3) return {
+    k:"atrasada", t:"Tu necesidad apunta a algo más básico que tu situación actual",
+    d:"Tus finanzas están en mejor forma que la necesidad que señalaste. Puede ser prudencia —querer "+
+      "asegurar la base antes de avanzar— o puede ser que algo de esa etapa quedó sin cerrar. Vale "+
+      "revisar cuál de las dos es." };
+  return {
+    k:"coherente", t:"Tu necesidad corresponde con el momento en que estás",
+    d:"Lo que identificaste como tu mayor necesidad es exactamente lo que sigue en tu etapa. Eso es "+
+      "buena señal: sabes leer tu propia situación, y el siguiente paso no requiere descubrir nada, "+
+      "solo hacerlo." };
+}
+
+/* --- lectura completa de una persona --- */
+function leer(resp){
+  var m=+resp.mentalidad, r=+resp.realidad, n=+resp.necesidad;
+  return {
+    mentalidad:{v:m, banda:bandaDe(m), op:opcionDe("mentalidad",m)},
+    realidad:  {v:r, banda:bandaDe(r), op:opcionDe("realidad",r)},
+    necesidad: {v:n, banda:bandaDe(n), op:opcionDe("necesidad",n)},
+    brecha: lecturaBrecha(m,r),
+    coherencia: lecturaCoherencia(r,n),
+    paso: PRIMER_PASO[n],
+    // promedio solo de las dos dimensiones que sí miden salud
+    indice: Math.round(((m+r)/2)*10)/10
+  };
+}
+
+/* --- agregados para el panel --- */
+function resumen(filas){
+  var vivas = filas.filter(function(f){ return f.mentalidad && f.realidad && f.necesidad; });
+  function media(k){ return vivas.length ? vivas.reduce(function(s,f){ return s+(+f[k]); },0)/vivas.length : null; }
+  function conteo(k){ var c={}; for(var i=1;i<=9;i++) c[i]=0;
+    vivas.forEach(function(f){ c[+f[k]]++; }); return c; }
+  function bandas(k){ var b={1:0,2:0,3:0};
+    vivas.forEach(function(f){ b[bandaDe(+f[k])]++; }); return b; }
+
+  var brechas = vivas.map(function(f){ return (+f.mentalidad)-(+f.realidad); });
+  var adelante = brechas.filter(function(x){ return x>=3; }).length;
+  var atras    = brechas.filter(function(x){ return x<=-3; }).length;
+
+  return {
+    n: vivas.length,
+    medias:  {mentalidad:media("mentalidad"), realidad:media("realidad"), necesidad:media("necesidad")},
+    conteos: {mentalidad:conteo("mentalidad"), realidad:conteo("realidad"), necesidad:conteo("necesidad")},
+    bandas:  {mentalidad:bandas("mentalidad"), realidad:bandas("realidad"), necesidad:bandas("necesidad")},
+    brecha: {
+      media: brechas.length ? brechas.reduce(function(s,x){return s+x;},0)/brechas.length : null,
+      adelante: adelante, atras: atras, alineados: vivas.length-adelante-atras
+    }
+  };
+}
+
+
+</script>
+<script>
+/* Pega aquí la URL /exec de tu Apps Script para que las respuestas se guarden solas. */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbxGpjEExoNp4u-56a5V-DKZXRvq_unmm7C56W6fMLqzw1YsCtkR5j6_YVldIIu_QcB4_A/exec";
+var WHATSAPP = "573183397530";
+var CORREO   = "michael2colmenares@gmail.com";
+
+var R={}, paso=0, persona={};
+var CLAVE="finanzas_borrador";
+
+try{ var g=JSON.parse(localStorage.getItem(CLAVE)||"{}");
+     if(g.R){ R=g.R; persona=g.persona||{}; } }catch(e){}
+
+function guardar(){
+  try{ localStorage.setItem(CLAVE, JSON.stringify({R:R,persona:persona})); }catch(e){}
+  var g=document.getElementById('guardado'); g.classList.add('ver');
+  clearTimeout(window._t); window._t=setTimeout(function(){g.classList.remove('ver');},1100);
+}
+
+function empezar(){
+  persona.nombre=document.getElementById('nombre').value.trim();
+  persona.contacto=document.getElementById('contacto').value.trim();
+  if(!persona.nombre){ alert('Escribe tu nombre para continuar.'); return; }
+  guardar();
+  document.getElementById('intro').style.display='none';
+  document.getElementById('test').style.display='block';
+  pintar();
+}
+
+function colorBanda(v){ return BANDAS[bandaDe(v)].c; }
+
+function pintar(){
+  try{ pintarPregunta(); }
+  catch(e){
+    // sin esto, un fallo dejaba la tarjeta vacía y nadie sabía por qué
+    document.getElementById('pregunta').innerHTML =
+      '<h2>No pude cargar la pregunta</h2>'+
+      '<p>Recarga la página. Si sigue igual, avísale a quien te compartió el enlace.</p>'+
+      '<p class="suave" style="font-size:.82rem;">Detalle técnico: '+esc(e.message)+'</p>';
+    console.error(e);
+  }
+}
+
+function pintarPregunta(){
+  var d=DIMENSIONES[paso];
+  var h='<div class="dim">'+d.titulo+'</div>'+
+        '<div class="preg">'+d.pregunta+'</div>'+
+        '<div class="ayuda">'+d.ayuda+'</div>';
+  d.opciones.forEach(function(o){
+    var sel = R[d.id]===o.v ? ' sel' : '';
+    h+='<button class="op'+sel+'" onclick="elegir(\''+d.id+'\','+o.v+')">'+
+       '<span class="num" style="background:'+colorBanda(o.v)+'">'+o.v+'</span>'+
+       '<span class="txt"><strong>'+o.t+'</strong><span>'+o.d+'</span></span></button>';
+  });
+  document.getElementById('pregunta').innerHTML=h;
+  document.getElementById('paso').textContent='Pregunta '+(paso+1)+' de '+DIMENSIONES.length;
+  document.getElementById('barra').style.width=Math.round((paso/DIMENSIONES.length)*100)+'%';
+  document.getElementById('atras').style.visibility = paso===0?'hidden':'visible';
+  var s=document.getElementById('sig');
+  s.disabled = !R[d.id];
+  s.textContent = paso===DIMENSIONES.length-1 ? 'Ver mi resultado' : 'Siguiente →';
+  window.scrollTo(0,0);
+}
+
+function elegir(dim,v){
+  R[dim]=v; guardar();
+  document.getElementById('sig').disabled=false;
+  var d=DIMENSIONES[paso];
+  var bs=document.querySelectorAll('#pregunta .op');
+  d.opciones.forEach(function(o,i){ bs[i].classList.toggle('sel', o.v===v); });
+  // avanza solo, pero deja ver la selección un instante
+  if(paso<DIMENSIONES.length-1) setTimeout(function(){ mover(1); }, 260);
+}
+
+function mover(x){
+  if(x>0 && paso===DIMENSIONES.length-1){ terminar(); return; }
+  paso=Math.max(0,Math.min(DIMENSIONES.length-1,paso+x));
+  pintar();
+}
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+function terminar(){
+  var L=leer(R);
+  document.getElementById('test').style.display='none';
+  var out=document.getElementById('resultado');
+
+  function tarjeta(et,x){
+    var B=BANDAS[x.banda];
+    return '<div class="res-c" style="border-color:'+B.c+';background:'+B.f+';">'+
+      '<div class="et" style="color:'+B.c+'">'+et+'</div>'+
+      '<div class="nm" style="color:'+B.c+'">'+x.op.t+'</div>'+
+      '<div class="ds">'+x.op.d+'</div>'+
+      '<div class="bd" style="color:'+B.c+'">'+x.v+' de 9</div>'+
+      '<div class="escala">'+[1,2,3,4,5,6,7,8,9].map(function(i){
+        return '<i style="background:'+(i<=x.v?B.c:'#e9e3d9')+'"></i>'; }).join('')+'</div>'+
+    '</div>';
+  }
+
+  var h='<div class="card">'+
+    '<h2>'+esc(persona.nombre)+', esto es lo que dijiste</h2>'+
+    '<p class="suave">Tus tres respuestas, tal cual. Debajo, lo que dicen al leerlas juntas.</p>'+
+    '<div class="res-grid">'+
+      tarjeta('Mentalidad', L.mentalidad)+
+      tarjeta('Realidad', L.realidad)+
+      tarjeta('Necesidad', L.necesidad)+
+    '</div>'+
+
+    '<div class="bloque"><h3>'+L.brecha.t+'</h3><p>'+L.brecha.d+'</p></div>'+
+    '<div class="bloque"><h3>'+L.coherencia.t+'</h3><p>'+L.coherencia.d+'</p></div>'+
+    '<div class="bloque paso"><h3>Por dónde empezar: '+L.paso.t+'</h3><p>'+L.paso.d+'</p></div>'+
+
+    '<p class="suave" style="margin-top:1.4rem;">Esto no es un diagnóstico financiero ni un consejo de '+
+    'inversión. Es un punto de partida para una conversación.</p>'+
+    '</div>';
+
+  h+='<div class="card no-imp"><h2>Guarda tu resultado</h2><p class="suave">'+
+     'Puedes imprimirlo, guardarlo en PDF o enviártelo.</p><div class="nav" style="justify-content:flex-start;">'+
+     '<button class="btn" onclick="window.print()">Imprimir o guardar PDF</button>'+
+     '<button class="btn sec" onclick="copiar(this)">Copiar</button></div>'+
+     '<div id="envio"></div></div>';
+
+  out.innerHTML=h; out.style.display='block';
+  window.scrollTo(0,0);
+  enviar(L);
+}
+
+function textoPlano(L){
+  return 'MI RELACIÓN CON EL DINERO\n'+persona.nombre+'\n'+new Date().toLocaleDateString('es-CO')+'\n\n'+
+   'MENTALIDAD: '+L.mentalidad.v+'/9 · '+L.mentalidad.op.t+'\n'+
+   'REALIDAD:   '+L.realidad.v+'/9 · '+L.realidad.op.t+'\n'+
+   'NECESIDAD:  '+L.necesidad.v+'/9 · '+L.necesidad.op.t+'\n\n'+
+   L.brecha.t.toUpperCase()+'\n'+L.brecha.d+'\n\n'+
+   L.coherencia.t.toUpperCase()+'\n'+L.coherencia.d+'\n\n'+
+   'POR DÓNDE EMPEZAR: '+L.paso.t+'\n'+L.paso.d+'\n';
+}
+
+function copiar(b){
+  var t=textoPlano(leer(R));
+  var ok=function(){ var o=b.textContent; b.textContent='Copiado ✓'; setTimeout(function(){b.textContent=o;},1500); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(ok);
+  else ok();
+}
+
+function enviar(L){
+  var reg={fecha:new Date().toISOString(), nombre:persona.nombre, contacto:persona.contacto||'',
+           mentalidad:R.mentalidad, realidad:R.realidad, necesidad:R.necesidad,
+           brecha:L.brecha.v, patron:L.brecha.k, coherencia:L.coherencia.k};
+  var zona=document.getElementById('envio');
+  if(ENDPOINT){
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(reg)})
+     .then(function(){ zona.innerHTML='<div class="aviso" style="background:#eaf5ee;border-left-color:#1e8449;color:#1e6b3c;">Tu respuesta quedó registrada. Gracias.</div>'; })
+     .catch(function(){ respaldo(zona,L); });
+  } else respaldo(zona,L);
+  try{ localStorage.removeItem(CLAVE); }catch(e){}
+}
+
+function respaldo(zona,L){
+  var t=textoPlano(L);
+  var wa='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
+  var mail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CORREO)+
+           '&su='+encodeURIComponent('Test de finanzas · '+persona.nombre)+'&body='+encodeURIComponent(t);
+  zona.innerHTML='<div class="aviso">El registro automático todavía no está conectado. '+
+    'Envía tu resultado para que quede contado:</div>'+
+    '<div class="nav" style="justify-content:flex-start;">'+
+    '<button class="btn sec" onclick="window.open(\''+wa+'\',\'_blank\')">Enviar por WhatsApp</button>'+
+    '<button class="btn sec" onclick="window.open(\''+mail+'\',\'_blank\')">Enviar por correo</button></div>'+
+    '<textarea id="salida" readonly>'+esc(t)+'</textarea>';
+}
+</script>
+</body>
+</html>
+

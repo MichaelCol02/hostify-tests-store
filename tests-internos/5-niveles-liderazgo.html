@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hostify · Los 5 Niveles de Liderazgo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================================
+   LOS 5 NIVELES DE LIDERAZGO  ·  by HOSTIFY
+   Sistema visual tomado del Manual de Marca Hostify v1.0, el mismo que usa
+   el Hospitality Intelligence Index.
+   Los nombres de clase son los que ya usaba el test: aquí solo cambia la piel,
+   no el marcado ni la lógica.
+   =========================================================================== */
+
+:root{
+  /* ---- Paleta oficial Hostify ---- */
+  --naranja:       #FF6B2C;   /* HOSTIFY ORANGE · PANTONE 1585 C */
+  --naranja-deep:  #D94D1A;   /* ORANGE DEEP    · PANTONE 1665 C */
+  --charcoal:      #111111;   /* CHARCOAL       · PANTONE Black 6 C */
+  --graphite:      #2A2A2A;   /* GRAPHITE       · PANTONE 425 C */
+  --gris-claro:    #F5F5F5;   /* LIGHT GRAY     · PANTONE 663 C */
+  --blanco:        #FFFFFF;
+
+  /* ---- Escalones de interfaz derivados ---- */
+  --gris:          #7A7A7A;
+  --gris-medio:    #A8A8A8;
+  --linea:         #E6E6E6;
+  --naranja-suave: #FFF2EC;
+
+  --sombra:      0 1px 2px rgba(17,17,17,.04), 0 8px 24px rgba(17,17,17,.06);
+  --sombra-alta: 0 2px 6px rgba(17,17,17,.08), 0 20px 50px rgba(17,17,17,.14);
+  --radio: 16px;
+  --radio-sm: 10px;
+
+  --titular: 'Neue Montreal','Space Grotesk',-apple-system,'Segoe UI',sans-serif;
+  --texto:   'Manrope',-apple-system,'Segoe UI',system-ui,sans-serif;
+
+  /* ---- Los 5 niveles: rampa gris -> naranja ----
+     La marca aparece justo cuando el liderazgo empieza a reproducirse (nivel 4). */
+  --n1: #A8A8A8;
+  --n2: #7A7A7A;
+  --n3: #2A2A2A;
+  --n4: #FF6B2C;
+  --n5: #D94D1A;
+  /* ---- La voz ---- */
+  --voz-pub: #FF6B2C;
+  --voz-peq: #2A2A2A;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  background:var(--gris-claro); color:var(--charcoal);
+  font-family:var(--texto); font-size:16px; line-height:1.625;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+h1,h2,h3,h4{font-family:var(--titular);}
+h1{font-size:2.25rem;line-height:1.222;letter-spacing:-.01em;font-weight:700;margin:.3rem 0 .6rem;}
+h1 .a{color:var(--naranja);}
+h2{font-size:1.55rem;line-height:1.286;letter-spacing:-.01em;font-weight:500;margin-bottom:.7rem;}
+h3{font-size:1.15rem;line-height:1.4;font-weight:500;margin-bottom:.45rem;}
+h4{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+p{margin:0 0 .8em;}
+a{color:var(--naranja-deep);}
+
+.wrap{max-width:720px;margin:0 auto;padding:1.2rem 1.1rem 3rem;}
+.wrap-ancho{max-width:1320px;margin:0 auto;padding:1.5rem 1.4rem 3rem;}
+.center{text-align:center;}
+
+/* --- Cabecera de marca ---------------------------------------------------- */
+header.top{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:60;}
+header.top .barra{max-width:1320px;margin:0 auto;padding:14px 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.marca{display:flex;align-items:center;gap:11px;}
+.marca-iso{width:32px;height:32px;flex:0 0 32px;display:block;}
+.marca-nombre{font-family:var(--titular);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--charcoal);}
+.marca-nombre .fy{color:var(--naranja);}
+.marca-producto{font-family:var(--titular);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:500;margin-top:3px;}
+.oscuro .marca-nombre{color:#fff;}
+.oscuro .marca-producto{color:rgba(255,255,255,.62);}
+
+/* --- Superficies ---------------------------------------------------------- */
+.card,.hoja{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:24px;margin-bottom:16px;}
+
+.badge,.etiqueta{font-family:var(--titular);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:500;display:block;}
+.nota{font-family:var(--texto);font-size:.78rem;letter-spacing:0;text-transform:none;color:var(--gris);line-height:1.5;}
+.serif{font-family:var(--texto);font-style:normal;color:var(--gris);}
+
+/* La "valla": frase que enmarca el sentido del test */
+.valla{
+  border:0;border-left:3px solid var(--naranja);
+  background:var(--naranja-suave);border-radius:0 var(--radio-sm) var(--radio-sm) 0;
+  padding:14px 18px;margin:14px 0;font-family:var(--texto);font-style:normal;
+  font-size:.95rem;line-height:1.55;color:var(--graphite);
+}
+
+/* Avisos y diagnósticos */
+.alerta{
+  border-left:3px solid var(--naranja);background:var(--naranja-suave);
+  border-radius:0 var(--radio-sm) var(--radio-sm) 0;padding:13px 16px;margin-bottom:12px;
+}
+.alerta h4{font-size:.9rem;font-weight:700;margin-bottom:3px;color:var(--charcoal);}
+.alerta p{font-size:.87rem;line-height:1.55;color:var(--graphite);margin:0;}
+.alerta p + p{margin-top:.4rem;}
+
+.chip,.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  font-family:var(--texto);font-size:.71rem;font-weight:600;letter-spacing:.01em;text-transform:none;
+  background:var(--gris-claro);border:1px solid var(--linea);color:var(--graphite);margin:.25rem .2rem 0 0;}
+.chip.warn{background:var(--naranja-suave);border-color:#FFD5C2;color:var(--naranja-deep);}
+.chip.ok{background:#EEF6F1;border-color:#CBE5D6;color:#2F6B4B;}
+
+/* --- Botones -------------------------------------------------------------- */
+.btn{
+  appearance:none;border:0;cursor:pointer;display:block;width:100%;
+  font-family:var(--texto);font-size:.94rem;font-weight:600;
+  padding:14px 28px;border-radius:999px;margin-top:.8rem;
+  background:var(--charcoal);color:#fff;
+  transition:transform .12s ease,background .12s ease,opacity .12s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:var(--graphite);}
+.btn:disabled{opacity:.32;cursor:not-allowed;transform:none;}
+.btn.amber,.btn-naranja{background:var(--naranja);color:#fff;}
+.btn.amber:hover:not(:disabled),.btn-naranja:hover:not(:disabled){background:var(--naranja-deep);}
+.btn.ghost,.btn-linea{background:transparent;color:var(--charcoal);border:1.5px solid var(--linea);font-weight:600;}
+.btn.ghost:hover:not(:disabled),.btn-linea:hover:not(:disabled){border-color:var(--charcoal);background:transparent;}
+.btn.full{display:block;width:100%;}
+.row2{display:flex;gap:.6rem;}
+
+/* --- Formularios ---------------------------------------------------------- */
+input[type=text],input[type=password],textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  font-family:var(--texto);font-size:.95rem;color:var(--charcoal);background:var(--blanco);
+}
+textarea{min-height:120px;resize:vertical;line-height:1.6;}
+input:focus,textarea:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(255,107,44,.12);}
+
+/* --- Progreso ------------------------------------------------------------- */
+.progress{position:sticky;top:0;background:var(--gris-claro);padding:.8rem 0 .6rem;z-index:50;}
+.pbar{height:3px;background:var(--linea);border-radius:999px;overflow:hidden;}
+.pfill{height:100%;background:var(--naranja);border-radius:999px;transition:width .35s ease;}
+.plabel{font-family:var(--titular);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gris);margin-top:.4rem;display:flex;justify-content:space-between;}
+
+/* --- Likert --------------------------------------------------------------- */
+.q{font-size:.97rem;font-weight:600;line-height:1.4;margin-bottom:.8rem;color:var(--charcoal);}
+.likert{display:flex;gap:.45rem;justify-content:space-between;}
+.lk{flex:1;aspect-ratio:1;max-width:58px;border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  background:var(--blanco);font-family:var(--titular);font-size:1rem;font-weight:600;color:var(--gris);
+  cursor:pointer;transition:.12s;}
+.lk:hover{border-color:var(--gris-medio);}
+.lk.sel{background:var(--naranja);border-color:var(--naranja);color:#fff;transform:scale(1.05);}
+.lk-lbl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--gris-medio);margin-top:.35rem;}
+
+/* --- Elección forzada ----------------------------------------------------- */
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  background:var(--blanco);padding:.75rem .9rem;font-size:.92rem;margin-bottom:.45rem;cursor:pointer;
+  transition:.12s;line-height:1.4;font-family:var(--texto);color:var(--charcoal);}
+.opt:hover{border-color:var(--gris-medio);}
+.opt.mas{background:var(--naranja-suave);border-color:var(--naranja);font-weight:700;color:var(--naranja-deep);}
+.opt.menos{background:var(--gris-claro);border-color:var(--gris-medio);color:var(--gris);text-decoration:line-through;}
+.fc-mode{display:flex;gap:.5rem;margin-bottom:.7rem;}
+.fcm{flex:1;padding:.55rem;border-radius:999px;border:1.5px solid var(--linea);background:var(--blanco);
+  font-family:var(--titular);font-size:.63rem;letter-spacing:.1em;cursor:pointer;color:var(--gris);text-transform:uppercase;}
+.fcm.on-mas{background:var(--naranja);border-color:var(--naranja);color:#fff;font-weight:700;}
+.fcm.on-menos{background:var(--graphite);border-color:var(--graphite);color:#fff;font-weight:700;}
+
+/* --- Medidores (barras de nivel y de voz) --------------------------------- */
+.bar-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;}
+.bar-name{width:126px;font-size:.84rem;font-weight:600;flex-shrink:0;line-height:1.2;color:var(--charcoal);}
+.bar-name small{display:block;font-family:var(--titular);font-size:.58rem;letter-spacing:.11em;
+  color:var(--gris);font-weight:500;text-transform:uppercase;margin-top:2px;}
+.bar-track{flex:1;height:10px;background:var(--gris-claro);border:1px solid var(--linea);
+  border-radius:999px;overflow:visible;position:relative;}
+.bar-fill{height:100%;border-radius:999px;display:block;position:relative;
+  transition:width .6s cubic-bezier(.2,.8,.2,1);font-size:0;}
+.bar-fill::after{
+  content:attr(data-v);font-family:var(--titular);font-size:.82rem;font-weight:700;
+  color:var(--charcoal);position:absolute;right:-2.6rem;top:50%;transform:translateY(-50%);
+}
+.umbral{position:absolute;top:-4px;bottom:-4px;left:70%;width:0;border-left:1.5px dashed var(--gris-medio);}
+
+/* --- Bloque de resultado -------------------------------------------------- */
+.res-nivel{color:#fff;border-radius:var(--radio);padding:32px 26px;margin-bottom:18px;text-align:center;
+  box-shadow:var(--sombra-alta);}
+.res-nivel .k{font-family:var(--titular);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;}
+.res-nivel h3{font-family:var(--titular);font-size:2rem;font-weight:700;margin:.35rem 0 .5rem;color:#fff;}
+.res-nivel p{font-size:.9rem;opacity:.85;line-height:1.55;margin:0;}
+.tag-conf{display:inline-block;border-radius:999px;padding:5px 15px;font-family:var(--titular);
+  font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-top:.9rem;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);}
+
+.lista{list-style:none;}
+.lista li{font-size:.9rem;line-height:1.55;padding-left:1.1rem;position:relative;margin-bottom:.4rem;color:var(--graphite);}
+.lista li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--naranja);}
+
+.spin{width:42px;height:42px;border:3px solid var(--linea);border-top-color:var(--naranja);
+  border-radius:50%;margin:1.6rem auto;animation:sp 1s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* --- Panel: navegación, métricas, tabla ----------------------------------- */
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.3rem 0;border-bottom:1px solid var(--linea);padding-bottom:.9rem;}
+nav button{padding:.5rem 1.1rem;border:1px solid var(--linea);background:var(--blanco);border-radius:999px;
+  font-family:var(--texto);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--gris);transition:.12s;}
+nav button:hover{color:var(--charcoal);border-color:var(--gris-medio);}
+nav button.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:.9rem;margin-bottom:1.1rem;}
+.stat{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio-sm);padding:1.1rem;text-align:center;box-shadow:var(--sombra);}
+.stat .n{font-family:var(--titular);font-size:2rem;font-weight:700;line-height:1;color:var(--charcoal);}
+.stat .l{font-size:.75rem;color:var(--gris);margin-top:.4rem;line-height:1.35;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:.8rem;}
+.p-card{background:var(--blanco);border:1px solid var(--linea);border-left-width:4px;border-radius:var(--radio-sm);
+  padding:.95rem;cursor:pointer;transition:.14s;box-shadow:var(--sombra);}
+.p-card:hover{transform:translateY(-2px);box-shadow:var(--sombra-alta);}
+.p-card .nm{font-weight:700;font-size:.94rem;line-height:1.25;}
+.p-card .rl{font-size:.75rem;color:var(--gris);margin-top:.15rem;}
+.p-card .lv{font-family:var(--titular);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.55rem;font-weight:600;}
+
+.escalera{display:flex;gap:.6rem;align-items:flex-end;margin:1.2rem 0;flex-wrap:wrap;}
+.pel{flex:1;min-width:158px;border-radius:var(--radio-sm) var(--radio-sm) 0 0;padding:1rem;color:#fff;}
+.pel .c{font-family:var(--titular);font-size:1.9rem;font-weight:700;line-height:1;}
+.pel .t{font-size:.82rem;font-weight:700;margin-top:.25rem;}
+.pel .s{font-family:var(--titular);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;opacity:.8;}
+.pel .gente{margin-top:.6rem;font-size:.75rem;line-height:1.5;opacity:.95;}
+
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{font-family:var(--titular);text-align:left;font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--gris);font-weight:500;padding:10px;border-bottom:1.5px solid var(--linea);white-space:nowrap;}
+td{padding:11px 10px;border-bottom:1px solid var(--linea);white-space:nowrap;}
+tbody tr:hover{background:var(--gris-claro);}
+.tabla-scroll{overflow-x:auto;}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+@media(max-width:760px){.split{grid-template-columns:1fr;}}
+.vacio{text-align:center;padding:3rem 1rem;color:var(--gris);}
+.d360{display:flex;gap:.6rem;align-items:center;font-size:.84rem;margin-bottom:.5rem;}
+.d360 .lbl{width:112px;font-weight:600;flex-shrink:0;}
+.d360 .val{font-family:var(--titular);font-weight:700;}
+.gap-pos{color:#2F6B4B;} .gap-neg{color:var(--naranja-deep);}
+
+/* --- Pie de marca --------------------------------------------------------- */
+footer.pie{background:var(--charcoal);color:#fff;padding:34px 0;margin-top:26px;}
+footer.pie .pie-grid{max-width:1320px;margin:0 auto;padding:0 1.4rem;display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
+footer.pie .pie-texto{flex:1;min-width:250px;border-left:1px solid rgba(255,255,255,.16);padding-left:26px;}
+footer.pie .pie-lema{font-family:var(--titular);font-weight:700;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+footer.pie p{font-size:.84rem;color:rgba(255,255,255,.72);margin:0;}
+footer.pie .pie-legal{font-size:.72rem;color:rgba(255,255,255,.42);margin-top:6px;}
+footer.pie .pie-web{font-family:var(--titular);font-weight:500;font-size:.88rem;color:var(--naranja);
+  text-decoration:none;letter-spacing:.02em;}
+@media(max-width:640px){footer.pie .pie-texto{border-left:0;padding-left:0;}}
+
+/* --- Impresión (la hoja de ruta se descarga en PDF) ----------------------- */
+@media print{
+  .noprint,.no-print,header.top,footer.pie,nav{display:none !important;}
+  /* El PDF de la hoja de ruta sale COMPLETO aunque en pantalla esté plegado */
+  #detalle,.detalle-extra{display:block !important;}
+  html,body{background:#fff;}
+  .wrap,.wrap-ancho{max-width:100%;padding:0;}
+  .card,.hoja{box-shadow:none;break-inside:avoid;border:1px solid #ddd;}
+  .res-nivel,.bar-fill,.pel{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <div class="barra">
+    <div class="marca">
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs><linearGradient id="hostifyGrad" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient></defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#hostifyGrad)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div>
+        <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+        <div class="marca-producto">Los 5 Niveles de Liderazgo</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ===== datos-niveles.js ===== */
+/* ============================================================
+   5 NIVELES DE LIDERAZGO · Banco de contenido
+   Compartido por el test y el dashboard.
+   Cargar con <script src="datos-niveles.js"><\/script> ANTES del resto.
+   ============================================================ */
+
+const NIVELES = {
+  1:{n:"Posición",  clave:"DERECHOS",     col:"#A8A8A8",
+     d:"La gente te sigue porque tiene que hacerlo. Tu autoridad viene del cargo, no de ti."},
+  2:{n:"Permiso",   clave:"RELACIONES",   col:"#7A7A7A",
+     d:"La gente te sigue porque quiere. Construiste confianza antes de pedir resultados."},
+  3:{n:"Producción",clave:"RESULTADOS",   col:"#2A2A2A",
+     d:"La gente te sigue por lo que has hecho por la organización. Contigo las cosas pasan."},
+  4:{n:"Desarrollo",clave:"REPRODUCCIÓN", col:"#FF6B2C",
+     d:"La gente te sigue por lo que has hecho por ellos. Tu producto ya no son tareas: son líderes."},
+  5:{n:"Pináculo",  clave:"RESPETO",      col:"#D94D1A",
+     d:"La gente te sigue por quién eres y lo que representas. Tu influencia excede tu organización."}
+};
+
+/* ---- 50 afirmaciones · [nivel, versión "yo", versión "él/ella" para 360] ---- */
+const ITEMS = [
+ [1,"Mi equipo me hace caso sin que yo mencione mi cargo.","Su equipo le hace caso sin que mencione su cargo.",1],
+ [1,"Considero a cada persona como alguien especial, no solo por su función.","Trata a cada persona como alguien especial, no solo por su función."],
+ [1,"Me entusiasma la parte de mi trabajo que consiste en liderar.","Se le nota que disfruta la parte de su trabajo que consiste en liderar."],
+ [1,"Uso mi posición para respaldar a mi gente, no para vigilarla.","Usa su posición para respaldar a su gente, no para vigilarla."],
+ [1,"Mi equipo está dispuesto a trabajar muy por encima de sus obligaciones.","Su equipo trabaja muy por encima de lo que se le exige.",1],
+ [1,"Sé que parte del liderazgo es tratar con los problemas de las personas, y lo asumo.","Asume los problemas de las personas como parte de su trabajo.",1],
+ [1,"Busco aprender sobre liderazgo: leo, pregunto, me formo.","Busca aprender sobre liderazgo: lee, pregunta, se forma."],
+ [1,"Pienso más en la visión general que en las posiciones que voy a lograr.","Piensa más en la visión general que en su propio ascenso."],
+ [1,"Uno de mis grandes enfoques es ayudar y estar junto a la gente de mi equipo.","Uno de sus grandes enfoques es estar junto a su gente."],
+ [1,"A la mayoría de personas les resulta fácil trabajar conmigo.","A la mayoría le resulta fácil trabajar con esta persona.",1],
+
+ [2,"Personas de otros equipos respetan mis opiniones y me piden consejo.","Gente de otros equipos respeta sus opiniones y le pide consejo."],
+ [2,"Reconozco a tiempo cuándo algo no es mi fuerte y lo digo.","Reconoce a tiempo cuándo algo no es su fuerte y lo dice."],
+ [2,"Me nace ayudar a la gente de mi equipo.","Le nace ayudar a la gente de su equipo."],
+ [2,"Soy muy consecuente y ecuánime con la gente de mi equipo.","Es consecuente y ecuánime con la gente de su equipo."],
+ [2,"Mis coequiperos saben que soy coherente entre lo que digo y lo que hago.","El equipo sabe que es coherente entre lo que dice y lo que hace.",1],
+ [2,"Tengo una relación cercana con cada persona de mi equipo.","Tiene una relación cercana con cada persona de su equipo.",1],
+ [2,"Mi equipo me trata con confianza y cercanía.","Su equipo lo/la trata con confianza y cercanía."],
+ [2,"Puedo corregir errores de manera directa y franca con los miembros del equipo.","Corrige errores de forma directa y franca, sin romper la relación.",1],
+ [2,"Creo que la gente necesita ánimo en su trabajo, y eso hago.","Da ánimo a la gente en su trabajo de forma constante."],
+ [2,"Me tomo el tiempo de relacionarme con cada uno de los miembros del equipo.","Se toma el tiempo de relacionarse con cada miembro del equipo.",1],
+
+ [3,"Alcanzo los objetivos y metas de mi cargo.","Alcanza los objetivos y metas de su cargo.",1],
+ [3,"Gente valiosa busca trabajar conmigo y con mi equipo.","Gente valiosa busca trabajar con él/ella y con su equipo."],
+ [3,"Las personas me ven como experto en mi rama y buscan aprender de mí.","Lo/la ven como experto en su rama y buscan aprender de él/ella."],
+ [3,"Me fijo metas propias, más allá de las que me ponen.","Se fija metas propias, más allá de las que le ponen."],
+ [3,"Mi rendimiento sube el nivel del equipo donde estoy.","Su rendimiento sube el nivel del equipo donde está.",1],
+ [3,"Entrego lo mejor de mí en todo lo que hago.","Entrega lo mejor de sí en todo lo que hace."],
+ [3,"Me siento cómodo con que otros vean cómo me desempeño y sigan mi ejemplo.","Su desempeño es un ejemplo que otros pueden seguir."],
+ [3,"Cuando aparece un problema difícil, me lo pasan a mí.","Cuando aparece un problema difícil, se lo pasan a él/ella.",1],
+ [3,"Ejecuto lo que me toca sin que tengan que recordármelo.","Ejecuta lo que le toca sin que tengan que recordárselo."],
+ [3,"Trabajo con métodos propios que me hacen rendir más.","Trabaja con métodos propios que lo hacen rendir más.",1],
+
+ [4,"Programo sesiones de capacitación para mi equipo.","Programa sesiones de capacitación para su equipo.",1],
+ [4,"Sostengo las sesiones de capacitación aunque haya trabajo pendiente.","Sostiene las sesiones de capacitación aunque haya trabajo pendiente."],
+ [4,"Tomo riesgos cediendo responsabilidades importantes a otros.","Cede responsabilidades importantes a otros, aunque implique riesgo.",1],
+ [4,"Paso buena parte de mi tiempo asesorando líderes prometedores.","Pasa buena parte de su tiempo asesorando líderes prometedores."],
+ [4,"Conozco muy bien las fortalezas y debilidades de las personas que lidero.","Conoce muy bien las fortalezas y debilidades de su gente.",1],
+ [4,"Individualizo la forma en que capacito, desarrollo y guío a mi equipo.","Individualiza la forma en que capacita y guía a cada persona."],
+ [4,"Dedico tiempo dirigido a los miembros de mayor capacidad del equipo.","Dedica tiempo dirigido a los miembros de mayor capacidad."],
+ [4,"Pruebo y pruebo hasta hallar el lugar adecuado para potenciar a cada persona.","Insiste hasta hallar el lugar donde cada persona rinde al máximo."],
+ [4,"Dedico tiempo a aconsejar o mentorear a alguien.","Dedica tiempo a aconsejar o mentorear a alguien.",1],
+ [4,"Se considera a mi equipo uno de los mejores entrenados de la organización.","Su equipo es de los mejor entrenados de la organización."],
+
+ [5,"Le pido cuentas a personas que me dieron permiso de hacerlo.","Les pide cuentas a personas que le dieron permiso de hacerlo."],
+ [5,"Uso mi influencia para inculcar valores a mi organización.","Usa su influencia para sembrar valores en la organización.",1],
+ [5,"Participo en las decisiones que definen el rumbo de la organización.","Participa en las decisiones que definen el rumbo de la organización."],
+ [5,"Formo líderes que a su vez están formando a otros.","Forma líderes que a su vez están formando a otros.",1],
+ [5,"Me reúno con un grupo pequeño de líderes con quienes comparto el camino.","Se reúne con un grupo pequeño de líderes con quienes comparte el camino."],
+ [5,"Lo que hago deja un impacto que otros notan y mencionan.","Lo que hace deja un impacto que otros notan y mencionan."],
+ [5,"Preparo a personas concretas para que puedan tomar mi lugar.","Prepara a personas concretas para que puedan tomar su lugar.",1],
+ [5,"Mi opinión pesa en espacios de fuera de mi organización.","Su opinión pesa en espacios de fuera de la organización.",1],
+ [5,"Me buscan de fuera de mi organización para pedirme consejo.","Lo/la buscan de fuera de la organización para pedirle consejo."],
+ [5,"Uso mi influencia y recursos para causas más grandes que yo y que la organización.","Usa su influencia y recursos para causas más grandes que él/ella y la organización."]
+];
+
+/* ---- 10 afirmaciones INVERTIDAS · 2 por nivel ----
+   Aquí estar de acuerdo significa estar MÁS ABAJO en ese nivel, no más arriba.
+   Se puntúan al revés (5 vale 1) y sirven para detectar a quien marca 5 en todo:
+   esa persona se contradice consigo misma y el test lo ve.
+   Mismo formato: [nivel, versión "yo", versión "él/ella"]                        */
+const ITEMS_INV = [
+ [1,"Cuando alguien no me hace caso, lo primero que pienso es que no respeta mi cargo.","Cuando alguien no le hace caso, asume que no le respetan el cargo."],
+ [1,"Prefiero que me consulten todo antes de que tomen decisiones por su cuenta.","Prefiere que le consulten todo antes de que decidan por su cuenta.",1],
+
+ [2,"Me cuesta saber qué está viviendo mi gente fuera del trabajo.","Le cuesta saber qué está viviendo su gente fuera del trabajo."],
+ [2,"Evito las conversaciones incómodas para no dañar la relación.","Evita las conversaciones incómodas para no dañar la relación.",1],
+
+ [3,"Mi equipo cumple las metas de forma irregular.","Su equipo cumple las metas de forma irregular.",1],
+ [3,"Resuelvo casi todo a punta de esfuerzo, sin un método propio.","Resuelve casi todo a punta de esfuerzo, sin un método propio."],
+
+ [4,"Prefiero resolverlo yo que gastar tiempo enseñándole a alguien.","Prefiere resolverlo él/ella que gastar tiempo enseñándole a alguien.",1],
+ [4,"Si hay mucho trabajo, la capacitación es lo primero que se cae de la agenda.","Cuando hay mucho trabajo, lo primero que cancela es la capacitación."],
+
+ [5,"Si yo saliera mañana, no hay nadie preparado para tomar mi lugar.","Si saliera mañana, no hay nadie preparado para tomar su lugar.",1],
+ [5,"Mi influencia se termina en los límites de mi organización.","Su influencia se termina en los límites de la organización."]
+];
+
+/* ============================================================
+   COMUNICACIÓN · dimensión aparte, NO es un sexto nivel
+   Maxwell mide influencia; esto mide la voz con que se ejerce. Son dos
+   habilidades distintas y mucha gente tiene una sin la otra.
+     pub = voz pública (hablar a muchos, presentar, capacitar)
+     peq = voz de equipo     (facilitar la reunión, el uno a uno, la conversación)
+   Formato: [dim, versión "yo", versión "él/ella", invertido]
+   ============================================================ */
+const COM = {
+  pub:{n:"Voz pública", col:"#FF6B2C",
+       d:"Hablarle a muchos: sostener la atención, que el mensaje se entienda y se recuerde."},
+  peq:{n:"Voz de equipo",       col:"#2A2A2A",
+       d:"Conducir la conversación de grupo: preguntar, abrir espacio, escuchar y que la gente se atreva a hablar."}
+};
+
+const ITEMS_COM = [
+ /* --- Voz de plataforma --- */
+ ["pub","Preparo con tiempo lo que voy a decir, no improviso sobre la marcha.","Prepara con tiempo lo que va a decir, no improvisa sobre la marcha.",false],
+ ["pub","Puedo sostener la atención de un grupo grande de principio a fin.","Sostiene la atención de un grupo grande de principio a fin.",false,1],
+ ["pub","La gente me repite después frases exactas de lo que dije.","La gente le repite después frases exactas de lo que dijo.",false],
+ ["pub","Cuento historias, no solo explico conceptos.","Cuenta historias, no solo explica conceptos.",false],
+ ["pub","Ajusto el mismo mensaje según quién me esté escuchando.","Ajusta el mismo mensaje según quién lo esté escuchando.",false,1],
+ ["pub","Sé cuándo terminar, aunque me quede material sin usar.","Sabe cuándo terminar, aunque le quede material sin usar.",false],
+ ["pub","Manejo los nervios cuando me paro al frente.","Maneja los nervios cuando se para al frente.",false],
+ ["pub","Me buscan para que hable o enseñe en espacios importantes.","Lo/la buscan para que hable o enseñe en espacios importantes.",false,1],
+ ["pub","Me extiendo más de lo que debería y se nota que el grupo se cansa.","Se extiende más de lo que debería y se nota que el grupo se cansa.",true],
+ ["pub","Subo a hablar sin haber preparado lo que voy a decir.","Sube a hablar sin haber preparado lo que va a decir.",true,1],
+
+ /* --- Voz de equipo --- */
+ ["peq","Hago preguntas en vez de dar respuestas.","Hace preguntas en vez de dar respuestas.",false,1],
+ ["peq","Noto quién no ha hablado y le abro espacio.","Nota quién no ha hablado y le abre espacio.",false,1],
+ ["peq","Manejo al que acapara la conversación sin dejarlo mal.","Maneja al que acapara la conversación sin dejarlo mal.",false],
+ ["peq","Sostengo el silencio sin apurarme a llenarlo.","Sostiene el silencio sin apurarse a llenarlo.",false],
+ ["peq","Evito que la conversación se vuelva un debate por ganar.","Evita que la conversación se vuelva un debate por ganar.",false],
+ ["peq","Cierro los encuentros con algo concreto que la gente se pueda llevar.","Cierra los encuentros con algo concreto que la gente se pueda llevar.",false],
+ ["peq","La gente se abre y cuenta cosas de verdad cuando yo facilito.","La gente se abre y cuenta cosas de verdad cuando él/ella facilita.",false],
+ ["peq","Escucho más de lo que hablo cuando estamos en grupo.","Escucha más de lo que habla cuando están en grupo.",false,1],
+ ["peq","Termino hablando yo la mayor parte del tiempo.","Termina hablando él/ella la mayor parte del tiempo.",true,1],
+ ["peq","Cuando se hace silencio, lo lleno rápido.","Cuando se hace silencio, lo llena rápido.",true]
+];
+
+/* ---- Lista unificada que ve la persona ----
+   Un solo espacio de índices para todo (test, motor y borradores).
+   dim: "nivel" cuenta para los 5 niveles de Maxwell; "pub"/"peq" para la voz.  */
+const TODOS_ITEMS =
+  ITEMS.map(it     => ({dim:"nivel", niv:it[0], yo:it[1], el:it[2], inv:false, corto:!!it[3]}))
+ .concat(ITEMS_INV.map(it => ({dim:"nivel", niv:it[0], yo:it[1], el:it[2], inv:true,  corto:!!it[3]})))
+ .concat(ITEMS_COM.map(it => ({dim:it[0],   niv:null,   yo:it[1], el:it[2], inv:it[3], corto:!!it[4]})));
+
+/* Índices de la versión corta y de los 4 bloques de elección forzada que la acompañan. */
+const IDX_CORTO = TODOS_ITEMS.map((it,i)=>it.corto?i:-1).filter(i=>i>=0);
+const FC_CORTO  = [0,3,5,7];
+
+/* ---- 8 bloques de elección forzada · una opción por nivel ---- */
+const FC = [
+ ["Cuando llega alguien nuevo a mi equipo, lo primero que hago es…",[
+  [1,"explicarle el organigrama, el horario y a quién le reporta"],
+  [2,"sentarme a conocerlo, saber quién es fuera del trabajo"],
+  [3,"mostrarle la meta y cómo la vamos a lograr"],
+  [4,"identificar su potencial y armarle un plan de crecimiento"],
+  [5,"contarle la historia y los valores que sostienen esta casa"]]],
+ ["Cuando alguien de mi equipo comete un error grave…",[
+  [1,"aplico lo que dice el manual"],
+  [2,"hablo con él en privado y primero pregunto cómo está"],
+  [3,"reviso qué falló en el proceso y lo corrijo rápido"],
+  [4,"lo convierto en la lección de formación del mes"],
+  [5,"asumo la responsabilidad delante de todos y lo formo aparte"]]],
+ ["Mi mayor satisfacción del último año fue…",[
+  [1,"que me confirmaran en el cargo o me dieran más autoridad"],
+  [2,"que el equipo se volviera un lugar donde la gente quiere estar"],
+  [3,"haber cumplido o superado la meta"],
+  [4,"ver a alguien que formé asumir un rol grande"],
+  [5,"que alguien de afuera me buscara por lo que construimos"]]],
+ ["Si mañana falto tres meses, mi equipo…",[
+  [1,"se detiene hasta que yo vuelva"],
+  [2,"se sostiene por el cariño, pero sin rumbo claro"],
+  [3,"cumple la meta porque el sistema ya está montado"],
+  [4,"sigue creciendo porque hay líderes formados"],
+  [5,"da un salto, porque ya no depende de mí para nada"]]],
+ ["Lo que más tiempo me consume en la semana es…",[
+  [1,"aprobar, autorizar y controlar"],
+  [2,"conversaciones uno a uno"],
+  [3,"ejecutar y resolver"],
+  [4,"capacitar, mentorear y hacer seguimiento"],
+  [5,"pensar el futuro y acompañar a otros líderes"]]],
+ ["Si le preguntara a mi equipo por qué me sigue, dirían…",[
+  [1,"\"porque es el jefe\""],
+  [2,"\"porque nos quiere y confiamos en él/ella\""],
+  [3,"\"porque con él/ella las cosas pasan\""],
+  [4,"\"porque nos hizo crecer\""],
+  [5,"\"por quién es\""]]],
+ ["Cuando hay que tomar una decisión impopular…",[
+  [1,"la comunico por el canal oficial y punto"],
+  [2,"hablo antes con los que más se van a ver afectados"],
+  [3,"explico el número y el porqué del resultado"],
+  [4,"la uso para enseñarle al equipo a decidir"],
+  [5,"la sostengo aunque me cueste capital personal"]]],
+ ["Lo que hoy más me frustra es…",[
+  [1,"que no me respeten la autoridad"],
+  [2,"la gente distante o desconectada"],
+  [3,"no alcanzar los números"],
+  [4,"no tener con quién delegar"],
+  [5,"que lo construido no trascienda"]]]
+];
+
+/* ---- Preguntas abiertas (alimentan a la IA) ---- */
+const ABIERTAS = [
+ "Cuéntame una decisión de liderazgo del último año de la que estés orgulloso. ¿Qué hiciste exactamente?",
+ "Nombra a alguien que hoy sea mejor líder por algo que tú hiciste. ¿Qué hiciste con esa persona?",
+ "¿Qué pasa en tu equipo cuando tú no estás?",
+ "Sé honesto: ¿por qué crees que la gente te sigue hoy?",
+ "¿Cuándo fue la última vez que alguien de tu equipo te dijo algo difícil de escuchar? ¿Qué pasó después?",
+ "Si tuvieras que dejar tu rol en un año, ¿quién lo tomaría y qué le falta?"
+];
+
+/* ---- Preguntas abiertas cortas para el evaluador 360 ---- */
+const ABIERTAS_360 = [
+ "¿Qué es lo mejor del liderazgo de esta persona? Sé concreto.",
+ "¿Qué es lo que más le está costando hoy como líder?"
+];
+
+/* ===== biblioteca-niveles.js ===== */
+/* ============================================================
+   5 NIVELES DE LIDERAZGO · Biblioteca de desarrollo
+   Contenido que alimenta la hoja de ruta personal y el plan del dashboard.
+   Cargar DESPUÉS de datos-niveles.js
+   ============================================================ */
+
+const BIBLIOTECA = {
+
+ 1:{
+  esencia:"El nivel 1 no es malo: es el piso. Todo líder empieza aquí porque alguien le dio un cargo. El problema no es estar en Posición, es quedarse. Aquí la gente te da lo mínimo: hace lo que dice su descripción de cargo y ni un gramo más.",
+  senales:[
+   "Necesitas mencionar tu cargo para que te hagan caso",
+   "La gente cumple horario, no compromiso",
+   "Cuando no estás, el trabajo se detiene",
+   "Te enteras de los problemas tarde y por terceros"
+  ],
+  techo:"Tu autoridad se acaba donde se acaba tu cargo. Si te quitan el título, no te queda nada.",
+  obj:[
+   "Dejar de apoyarse en el cargo para pedir las cosas",
+   "Conocer el nombre, la historia y la situación real de cada persona del equipo",
+   "Definir con claridad qué se espera de cada rol (para que nadie obedezca a ciegas)"
+  ],
+  hab:[
+   "Una conversación de 15 minutos con un miembro distinto del equipo cada semana",
+   "Antes de dar una orden, explicar el porqué",
+   "Llegar temprano y salir de último durante un mes: ganarse el derecho"
+  ],
+  lect:[
+   "Los 5 Niveles de Liderazgo · John C. Maxwell — capítulos 1 a 3",
+   "Las 21 Leyes Irrefutables del Liderazgo — Ley del Tope y Ley del Proceso"
+  ],
+  ejer:[
+   "Escribe los nombres de tu equipo de memoria y al lado algo personal de cada uno. Lo que no puedas llenar es tu tarea del mes.",
+   "Durante dos semanas, no uses tu cargo como argumento ni una sola vez. Anota qué se te dificultó."
+  ],
+  riesgos:[
+   "Confundir control con liderazgo: revisar todo, aprobar todo, no soltar nada",
+   "Tratar a la gente por su función y no por su nombre"
+  ],
+  puente:"Para pasar a Permiso: deja de administrar personas y empieza a conocerlas. La gente no te da permiso por lo que sabes, sino por cuánto le importas."
+ },
+
+ 2:{
+  esencia:"En Permiso la gente te sigue porque quiere. Construiste confianza y el trabajo se volvió agradable. Aquí aparece la energía del equipo — pero también la trampa: se puede querer mucho a un líder que no lleva a ninguna parte.",
+  senales:[
+   "La gente te busca para contarte lo que realmente pasa",
+   "Puedes corregir sin romper la relación",
+   "El ambiente del equipo mejoró desde que llegaste",
+   "Te piden consejo personas que no te reportan"
+  ],
+  techo:"Un equipo que se quiere pero no produce termina frustrado. El cariño sin resultados se vuelve complicidad.",
+  obj:[
+   "Sostener la relación mientras se sube el estándar",
+   "Aprender a tener conversaciones difíciles sin perder el vínculo",
+   "Convertir la confianza ganada en permiso para exigir"
+  ],
+  hab:[
+   "Un uno a uno mensual con cada persona, con agenda: cómo estás / cómo vamos / qué necesitas",
+   "Reconocer en público, corregir en privado — sin excepciones",
+   "Preguntar dos veces antes de opinar una"
+  ],
+  lect:[
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 4 (Permiso)",
+   "Conversaciones Cruciales · Patterson & Grenny",
+   "Las 21 Leyes Irrefutables — Ley de la Conexión"
+  ],
+  ejer:[
+   "Elige la conversación difícil que llevas tres meses evitando. Tenla esta semana.",
+   "Pídele a tres personas del equipo que te digan una cosa que deberías dejar de hacer. No te defiendas: escribe."
+  ],
+  riesgos:[
+   "Volverse el amigo que no puede exigir",
+   "Evitar el conflicto para no perder el cariño",
+   "Proteger a alguien que el equipo entero sabe que no está rindiendo"
+  ],
+  puente:"Para pasar a Producción: usa la confianza que ganaste para poner una meta incómoda y alcanzarla con ellos. La relación se prueba cuando se le pide algo."
+ },
+
+ 3:{
+  esencia:"En Producción la gente te sigue por lo que has hecho por la organización. Aquí se acaba la discusión: los resultados hablan. Este es el nivel donde nace la credibilidad real y donde la mayoría de líderes buenos se quedan estancados.",
+  senales:[
+   "Tu equipo cumple metas de forma consistente, no por rachas",
+   "Gente valiosa quiere trabajar contigo",
+   "Los problemas difíciles llegan a tu escritorio porque los resuelves",
+   "Tienes sistemas propios, no solo esfuerzo"
+  ],
+  techo:"Si tú eres el motor, el equipo crece hasta donde alcanza tu energía. El productor estrella se convierte en el cuello de botella.",
+  obj:[
+   "Documentar el sistema que hoy solo vive en tu cabeza",
+   "Delegar un resultado completo, no tareas sueltas",
+   "Empezar a medir el rendimiento del equipo, no el tuyo"
+  ],
+  hab:[
+   "Revisión semanal de indicadores con el equipo, no solo contigo",
+   "Cada vez que resuelvas algo difícil, escribir cómo lo hiciste",
+   "Bloquear 3 horas semanales que NO sean ejecución"
+  ],
+  lect:[
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 5 (Producción)",
+   "Ejecución · Bossidy & Charan",
+   "Las 21 Leyes Irrefutables — Ley del Gran Impulso"
+  ],
+  ejer:[
+   "Haz la lista de todo lo que solo tú puedes hacer. Táchale tres cosas y entrégaselas a alguien esta semana.",
+   "Escribe el manual de tu propio cargo. Si no existe, ese es el motivo por el que no puedes subir."
+  ],
+  riesgos:[
+   "Volverse indispensable y llamarlo liderazgo",
+   "Cancelar la formación porque 'hay mucho trabajo'",
+   "Medir el éxito por lo que produces tú y no por lo que produce el equipo"
+  ],
+  puente:"Para pasar a Desarrollo: cambia de producto. Tu producto deja de ser el resultado y pasa a ser la persona que produce el resultado."
+ },
+
+ 4:{
+  esencia:"En Desarrollo la gente te sigue por lo que has hecho por ellos. Aquí el liderazgo se multiplica: ya no sumas, reproduces. Es el nivel más costoso en tiempo y el único que sobrevive a tu salida.",
+  senales:[
+   "Tienes gente formada ocupando roles que antes hacías tú",
+   "La capacitación está en el calendario y no se cancela",
+   "Conoces las fortalezas de tu gente con nombre y detalle",
+   "Tu equipo es de los mejor entrenados de la organización"
+  ],
+  techo:"Puedes formar buenos ejecutores y aun así no formar líderes. La prueba es si los que formaste ya están formando a otros.",
+  obj:[
+   "Tener 3 personas con plan de desarrollo escrito y seguimiento mensual",
+   "Delegar autoridad, no solo trabajo (que decidan, no que consulten)",
+   "Formar a alguien capaz de reemplazarte"
+  ],
+  hab:[
+   "80/20 del tiempo con el 20% de mayor potencial",
+   "Nunca resolver lo que la otra persona puede resolver: devolver la pregunta",
+   "Una sesión de formación fija al mes, blindada en la agenda"
+  ],
+  lect:[
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 6 (Desarrollo de personas)",
+   "Desarrolle los Líderes que Están Alrededor de Usted · Maxwell",
+   "El Coach Ejecutivo · o cualquier material sólido de mentoría uno a uno"
+  ],
+  ejer:[
+   "Elige tres nombres. Escribe para cada uno: fortaleza, techo actual, próximo reto, fecha de revisión.",
+   "Delega esta semana una decisión que normalmente tomas tú. No la corrijas aunque la hagan distinto."
+  ],
+  riesgos:[
+   "Formar clones en vez de líderes",
+   "Retener talento por miedo a perderlo",
+   "Confundir dar instrucciones con desarrollar personas"
+  ],
+  puente:"Para pasar a Pináculo: forma líderes que formen líderes, y suelta el control del rumbo. El pináculo no se busca, se recibe — y toma años."
+ },
+
+ 5:{
+  esencia:"En Pináculo la gente te sigue por quién eres y lo que representas. Tu influencia ya no cabe en tu organización. Es el nivel más raro y no se alcanza por técnica: se alcanza por décadas de niveles 4 sostenidos.",
+  senales:[
+   "Los líderes que formaste están formando líderes",
+   "Te buscan de afuera para pedirte consejo",
+   "Hay dos o tres personas listas para tomar tu lugar",
+   "Usas tu influencia para causas más grandes que tu organización"
+  ],
+  techo:"El pináculo se pierde más rápido de lo que se gana. La única amenaza real a este nivel es creerse el nivel.",
+  obj:[
+   "Institucionalizar los valores para que sobrevivan sin ti",
+   "Definir y preparar la sucesión de forma explícita",
+   "Invertir influencia fuera: sector, gremio, ciudad, otras organizaciones"
+  ],
+  hab:[
+   "Un grupo pequeño de pares líderes que te digan la verdad",
+   "Alguien a quien le diste permiso de pedirte cuenta de tu vida",
+   "Mentoría regular a líderes que no te reportan"
+  ],
+  lect:[
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 7 (Pináculo)",
+   "Liderazgo de Nivel 5 · Jim Collins (Good to Great, cap. 2)",
+   "Las 21 Leyes Irrefutables — Ley del Legado"
+  ],
+  ejer:[
+   "Escribe tu plan de sucesión con nombres y fechas. Muéstraselo a alguien.",
+   "Identifica una causa más grande que tu organización y pon influencia real ahí este trimestre."
+  ],
+  riesgos:[
+   "Creer que ya llegaste y dejar de rendir cuentas",
+   "Rodearse solo de gente que aplaude",
+   "No soltar el rumbo a tiempo"
+  ],
+  puente:"El pináculo no tiene siguiente nivel: tiene legado. La pregunta deja de ser cuánto subes y pasa a ser a cuántos subiste."
+ }
+};
+
+/* ---- Diagnóstico de brechas: nivel alto sostenido sobre un nivel flojo ---- */
+const BRECHAS = {
+ "3sobre2":{
+  t:"Resultados sin relación",
+  d:"Produces por encima de lo que la gente te ha dado permiso. El equipo te obedece, pero no te sigue. Esto funciona hasta la primera crisis: cuando pidas esfuerzo extra, nadie va a poner el corazón.",
+  a:"Frena y construye nivel 2. Uno a uno con cada persona antes de la próxima meta grande."
+ },
+ "4sobre3":{
+  t:"Formación sin credibilidad",
+  d:"Estás capacitando a gente que no te ha visto producir. La enseñanza sin resultados propios se recibe como teoría.",
+  a:"Gánate el nivel 3: entrega un resultado difícil y visible antes de seguir formando."
+ },
+ "4sobre2":{
+  t:"Desarrollas sin conocer",
+  d:"Formas personas con las que no tienes vínculo real. El desarrollo se vuelve programa, no relación — y no cala.",
+  a:"Cierra el nivel 2 con los tres que estás formando: conócelos de verdad antes de exigirles crecimiento."
+ },
+ "5sobre4":{
+  t:"Influencia sin reproducción",
+  d:"Tienes reconocimiento externo, pero no líderes formados que formen líderes. Eso es fama, no pináculo — y no sobrevive a tu salida.",
+  a:"Vuelve al nivel 4 con nombres propios. Sin sucesión, la influencia se apaga contigo."
+ },
+ "5sobre3":{
+  t:"Reputación sin motor",
+  d:"Te reconocen afuera más de lo que produces adentro. Es la señal más común de un líder que vive de lo que fue.",
+  a:"Recupera resultados medibles en tu propio equipo este trimestre."
+ },
+ "2sobre1":{
+  t:"Cariño sin piso",
+  d:"El equipo te quiere, pero la estructura básica no está: roles confusos, expectativas sueltas, tú resolviendo todo.",
+  a:"Ordena el nivel 1: define qué se espera de cada rol y hazlo explícito."
+ }
+};
+
+/* ---- Textos de confianza ---- */
+const CONF_TXT = {
+ "ALTA":"Las tres fuentes del test coincidieron. Este resultado es sólido.",
+ "MEDIA":"Dos de las fuentes coincidieron. El resultado es confiable, pero conviene conversarlo.",
+ "A EXPLORAR":"Las fuentes no coincidieron. No tomes este resultado como etiqueta: tómalo como el inicio de una conversación."
+};
+
+/* ===== motor-niveles.js ===== */
+/* ============================================================
+   5 NIVELES DE LIDERAZGO · Motor de cálculo
+   Compuertas secuenciales + índices de validez + brechas.
+   Cargar DESPUÉS de datos-niveles.js y biblioteca-niveles.js
+   ============================================================ */
+
+const UMBRAL = 70;            // un nivel se considera consolidado en 70/100
+const NIVS = [1,2,3,4,5];
+
+/* --- normalizaciones --- */
+// Likert: 12 ítems por nivel (10 directos + 2 invertidos), escala 1-5 -> 0..100.
+// Los invertidos se puntúan al revés: responder 5 a "prefiero resolverlo yo que
+// enseñarle a alguien" son 1 punto de nivel 4, no 5.
+function normLikert(likert){
+  const suma={1:0,2:0,3:0,4:0,5:0}, cuenta={1:0,2:0,3:0,4:0,5:0};
+  TODOS_ITEMS.forEach((it,i)=>{
+    if(it.dim!=="nivel") return;              // la voz no cuenta para los niveles
+    const v=likert[i]; if(!v) return;
+    suma[it.niv] += it.inv ? (6-v) : v;
+    cuenta[it.niv]++;
+  });
+  const out={};
+  NIVS.forEach(L=>{
+    const c=cuenta[L]||1, max=c*5, min=c*1;
+    out[L]= Math.max(0, Math.min(100, (suma[L]-min)/(max-min)*100 ));
+  });
+  return out;
+}
+
+/* --- coherencia: ¿lo que dice de sí en positivo cuadra con lo que dice en negativo? ---
+   Para cada nivel comparamos el promedio de los ítems directos contra el promedio
+   de los invertidos (ya volteados). Si alguien responde con criterio, los dos números
+   se parecen. Si marcó 5 en todo, los directos dan 5 y los invertidos dan 1: la
+   discrepancia se va a 4 y queda al descubierto.
+   Devuelve la discrepancia promedio, de 0 (coherente) a 4 (imposible).            */
+function coherencia(likert){
+  const dir={}, inv={};
+  const grupos = NIVS.concat(["pub","peq"]);
+  grupos.forEach(g=>{ dir[g]=[]; inv[g]=[]; });
+  TODOS_ITEMS.forEach((it,i)=>{
+    const v=likert[i]; if(!v) return;
+    const g = it.dim==="nivel" ? it.niv : it.dim;
+    (it.inv ? inv : dir)[g].push(it.inv ? (6-v) : v);
+  });
+  const media = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+  const difs=[];
+  grupos.forEach(g=>{
+    const a=media(dir[g]), b=media(inv[g]);
+    if(a!==null && b!==null) difs.push(Math.abs(a-b));
+  });
+  return difs.length ? difs.reduce((x,y)=>x+y,0)/difs.length : 0;
+}
+
+/* --- COMUNICACIÓN: dos escalas independientes, 10 ítems cada una -> 0..100 --- */
+function normComunicacion(likert){
+  const suma={pub:0,peq:0}, cuenta={pub:0,peq:0};
+  TODOS_ITEMS.forEach((it,i)=>{
+    if(it.dim!=="pub" && it.dim!=="peq") return;
+    const v=likert[i]; if(!v) return;
+    suma[it.dim] += it.inv ? (6-v) : v;
+    cuenta[it.dim]++;
+  });
+  const out={};
+  ["pub","peq"].forEach(d=>{
+    const c=cuenta[d]||1;
+    out[d]= Math.max(0, Math.min(100, (suma[d]-c)/(c*5-c)*100 ));
+    out[d]= Math.round(out[d]*10)/10;
+  });
+  return out;
+}
+
+/* Lectura del perfil de voz, y su cruce con el nivel de liderazgo.
+   Aquí está lo útil: formar líderes (nivel 4) pasa en la conversación, no en una presentación. */
+const UMBRAL_VOZ = 65;
+// tercera=true devuelve los textos en tercera persona, para el panel del equipo.
+function lecturaVoz(com, nivel, tercera){
+  const p = com.pub >= UMBRAL_VOZ, q = com.peq >= UMBRAL_VOZ;
+  const T = !!tercera;
+  let perfil;
+  if(p && q)       perfil={k:"completa", t:"Voz completa",
+    d: T ? "Se mueve bien delante de muchos y en grupo pequeño. Es poco común: la mayoría tiene una de las dos."
+         : "Te mueves bien delante de muchos y en grupo pequeño. Es poco común: la mayoría tiene una de las dos."};
+  else if(p && !q) perfil={k:"solo_pub", t:"Voz pública sin voz de equipo",
+    d: T ? "Habla bien a muchos, pero el grupo pequeño se le vuelve monólogo. Multiplica el mensaje sin multiplicar personas."
+         : "Hablas bien a muchos, pero el grupo pequeño se te vuelve monólogo. Multiplicas el mensaje sin multiplicar personas."};
+  else if(!p && q) perfil={k:"solo_peq", t:"Voz de equipo sin voz pública",
+    d: T ? "En grupo pequeño la gente se abre con él/ella, pero su mensaje no escala más allá de los que ya lo conocen."
+         : "En grupo pequeño la gente se abre contigo, pero tu mensaje no escala más allá de los que te conocen."};
+  else             perfil={k:"ninguna", t: T?"Su liderazgo hoy no pasa por la palabra":"Tu liderazgo hoy no pasa por la palabra",
+    d: T ? "Ni hablar en público ni conducir el grupo son su fuerte todavía. No es un defecto: hoy influye por resultados o por vínculo, no por lo que dice."
+         : "Ni hablar en público ni conducir el grupo son tu fuerte todavía. No es un defecto: significa que hoy influyes por resultados o por vínculo, no por lo que dices."};
+
+  const cruces=[];
+  if(nivel>=4 && !q) cruces.push(T
+    ? "Está en un nivel que exige formar personas, y formar pasa en la conversación, no en una presentación. La voz de equipo es hoy su cuello de botella."
+    : "Estás en un nivel que exige formar personas, y formar pasa en la conversación, no en una presentación. La voz de equipo es hoy tu cuello de botella.");
+  if(nivel>=4 && q && !p) cruces.push(T
+    ? "Forma bien de cerca. Para que lo que enseña llegue más allá de su grupo, le falta la voz pública."
+    : "Formas bien de cerca. Para que lo que enseñas llegue más allá de tu grupo, te falta la voz pública.");
+  if(nivel<=2 && p) cruces.push(T
+    ? "Tiene voz antes que vínculo: lo escuchan desde el frente, pero todavía no ha consolidado la relación ni los resultados. Cuidado con que la exposición vaya más rápido que su carácter."
+    : "Tienes voz antes que vínculo: te escuchan desde el frente, pero todavía no has consolidado la relación ni los resultados. Cuidado con que la exposición vaya más rápido que tu carácter.");
+  if(nivel===3 && !p && !q) cruces.push(T
+    ? "Produce resultados sin apoyarse en la palabra. Para pasar a formar a otros va a necesitar al menos la voz de equipo."
+    : "Produces resultados sin apoyarte en la palabra. Para pasar a formar a otros vas a necesitar al menos la voz de equipo.");
+  return {perfil:perfil, cruces:cruces};
+}
+
+// Elección forzada: MÁS +2, MENOS -1 sobre 8 bloques -> puntos en [-8,+16].
+// OJO: esta fuente es IPSATIVA (zero-sum entre los 5 niveles): por construcción es
+// imposible puntuar alto en todos, pero el modelo de Maxwell espera exactamente eso
+// de un líder maduro (1-4 consolidados a la vez). Por eso NO se mapea a 0..100 lineal:
+// se recentra en 50 (= "no elegido" es neutro, no reprobado) con un swing acotado.
+// La FC aporta FORMA (qué nivel domina); la ALTURA la cargan las fuentes normativas.
+const FC_CENTRO = 50;
+function normFC(fcMas, fcMenos){
+  const p={1:0,2:0,3:0,4:0,5:0};
+  let respondidos=0;
+  FC.forEach((b,bi)=>{
+    const m=fcMas[bi], me=fcMenos[bi];
+    if(m===undefined && me===undefined) return;
+    respondidos++;
+    if(m!==undefined && b[1][m]) p[b[1][m][0]] += 2;
+    if(me!==undefined && b[1][me]) p[b[1][me][0]] -= 1;
+  });
+  // El swing se calcula sobre los bloques REALMENTE respondidos, no sobre los 8
+  // del banco: la versión corta usa 4 y con un swing fijo quedaría a media escala.
+  const maxPuntos = Math.max(1, respondidos*2);
+  const swing = 50/maxPuntos;
+  const out={};
+  NIVS.forEach(L=> out[L] = Math.max(0, Math.min(100, FC_CENTRO + p[L]*swing )) );
+  return out;
+}
+// Nivel dominante de una fuente (argmax). Se usa para medir acuerdo entre fuentes:
+// comparar nivelOperativo() entre fuentes no sirve, porque una fuente ipsativa casi
+// nunca pasa la compuerta y hundiría la confianza de todo perfil coherente.
+function nivelTop(p){
+  let mejor=1;
+  NIVS.forEach(L=>{ if((p[L]||0) > (p[mejor]||0)) mejor=L; });
+  return mejor;
+}
+
+/* --- DETALLE POR NIVEL (solo tiene sentido en la versión completa) ---------
+   Con 12 ítems por nivel se puede bajar del puntaje a la conducta concreta:
+   qué afirmaciones puntuaron más bajo dentro de ese nivel. Eso convierte un
+   "Permiso: 58" en tres cosas que se pueden empezar a hacer el lunes.
+   Devuelve los ítems ordenados de peor a mejor, ya con la puntuación volteada
+   en los invertidos para que "bajo" signifique siempre "aquí estás flojo".   */
+function detalleNivel(likert, L, cuantos){
+  const out=[];
+  TODOS_ITEMS.forEach((it,i)=>{
+    if(it.dim!=="nivel" || it.niv!==L) return;
+    const v=likert[i]; if(!v) return;
+    out.push({ i:i, texto:it.yo, inv:it.inv, valor: it.inv ? (6-v) : v });
+  });
+  out.sort((a,b)=>a.valor-b.valor);
+  return cuantos ? out.slice(0,cuantos) : out;
+}
+// Lo mismo para las dos escalas de voz.
+function detalleVoz(likert, dim, cuantos){
+  const out=[];
+  TODOS_ITEMS.forEach((it,i)=>{
+    if(it.dim!==dim) return;
+    const v=likert[i]; if(!v) return;
+    out.push({ i:i, texto:it.yo, inv:it.inv, valor: it.inv ? (6-v) : v });
+  });
+  out.sort((a,b)=>a.valor-b.valor);
+  return cuantos ? out.slice(0,cuantos) : out;
+}
+
+/* --- compuertas: nivel operativo a partir de un set de puntajes --- */
+// Devuelve 0 si ni siquiera el nivel 1 está consolidado.
+function nivelOperativo(p){
+  let n=0;
+  for(const L of NIVS){ if((p[L]||0) >= UMBRAL) n=L; else break; }
+  return n;
+}
+// Primer nivel por debajo del umbral = el que hay que conquistar
+function siguienteNivel(p){
+  for(const L of NIVS){ if((p[L]||0) < UMBRAL) return L; }
+  return 5;
+}
+
+/* --- brechas: nivel alto consolidado sobre un nivel inferior flojo --- */
+function detectarBrechas(p){
+  const out=[];
+  for(const alto of [5,4,3,2]){
+    if((p[alto]||0) < UMBRAL) continue;
+    for(let bajo=alto-1; bajo>=1; bajo--){
+      if((p[bajo]||0) < UMBRAL){
+        const k = alto+"sobre"+bajo;
+        if(BRECHAS[k]) out.push(Object.assign({alto:alto,bajo:bajo,delta:Math.round(p[alto]-p[bajo])}, BRECHAS[k]));
+      }
+    }
+  }
+  // la más severa primero
+  return out.sort((a,b)=>b.delta-a.delta).slice(0,2);
+}
+
+/* --- índices de validez del auto-reporte --- */
+function validez(likert, segundos){
+  const vals = TODOS_ITEMS.map((_,i)=>likert[i]).filter(v=>v);
+  const n = vals.length || 1;
+  const cincos = vals.filter(v=>v===5).length / n;
+  const unos   = vals.filter(v=>v===1).length / n;
+  const media  = vals.reduce((a,b)=>a+b,0)/n;
+  const varianza = vals.reduce((a,b)=>a+Math.pow(b-media,2),0)/n;
+  // moda: ¿cuántas respuestas son el valor más repetido?
+  const freq={}; vals.forEach(v=>freq[v]=(freq[v]||0)+1);
+  const modaPct = Math.max.apply(null, Object.values(freq)) / n;
+
+  const flags=[];
+  if(cincos > 0.55) flags.push({k:"inflacion", t:"Auto-evaluación inflada",
+    d:"Más de la mitad de tus respuestas fueron \"Siempre\". Es normal — casi todos nos calificamos alto. Toma el resultado como techo, no como piso."});
+  if(unos > 0.45) flags.push({k:"severidad", t:"Auto-evaluación severa",
+    d:"Te calificaste muy bajo de forma consistente. Si eres duro contigo, este resultado probablemente te subestima."});
+  if(modaPct > 0.80 || varianza < 0.25) flags.push({k:"plana", t:"Respuesta plana",
+    d:"Casi todas tus respuestas fueron iguales. Eso hace que el test no pueda diferenciar tus niveles."});
+  if(segundos && segundos < 240) flags.push({k:"rapido", t:"Muy rápido",
+    d:"Completaste el test en menos de 4 minutos. Vale la pena repetirlo con calma."});
+
+  // Coherencia: el único indicador que distingue al líder que de verdad está alto
+  // del que marcó todo alto. Se mira ANTES de creerle al puntaje.
+  const coh = coherencia(likert);
+  if(coh >= 2.0) flags.push({k:"incoherente", t:"Respuestas contradictorias",
+    d:"Te calificaste alto en afirmaciones que se contradicen entre sí. Por ejemplo, decir que mentoreas continuamente y a la vez que prefieres resolverlo tú antes que enseñarle a alguien. No podemos darte un nivel con estas respuestas."});
+  else if(coh >= 1.2) flags.push({k:"coherencia_baja", t:"Coherencia baja",
+    d:"Hay tensión entre cómo te calificaste en positivo y en negativo. El nivel que ves está ajustado hacia abajo por eso."});
+
+  return {cincos:cincos, unos:unos, media:media, varianza:varianza, modaPct:modaPct,
+          coherencia:coh, flags:flags};
+}
+
+/* --- cálculo maestro --- */
+// iaNiv: {1..5: 0-100} evidencia independiente de la IA, o null
+function calcular(estado, iaNiv, segundos){
+  const lk = normLikert(estado.likert);
+  const fc = normFC(estado.fcMas, estado.fcMenos);
+  const iaOK = iaNiv && NIVS.every(L=> typeof iaNiv[L]==="number");
+
+  // Pesos: las fuentes normativas (likert, IA) cargan la altura; la FC solo modula.
+  const final={};
+  NIVS.forEach(L=>{
+    final[L] = iaOK ? lk[L]*0.45 + fc[L]*0.20 + iaNiv[L]*0.35
+                    : lk[L]*0.70 + fc[L]*0.30;
+    final[L] = Math.round(final[L]*10)/10;
+  });
+
+  const v = validez(estado.likert, segundos);
+  let nivel = nivelOperativo(final);
+  const nivelBruto = nivel;
+
+  /* TOPE POR CONTRADICCIÓN.
+     Marcar 5 en las 50 afirmaciones directas garantizaba Nivel 5 sin la IA: al ser
+     todas "cosas buenas", el 5 indiscriminado maximizaba los cinco niveles a la vez.
+     El tope NO se aplica por responder alto —eso castigaría al líder excelente que
+     responde con honestidad—, sino solo cuando los ítems invertidos demuestran que
+     las respuestas se contradicen. Ese es el punto de tenerlos.                   */
+  let tope = null;
+  if(v.coherencia >= 2.0){ tope = 0; }              // no interpretable
+  else if(v.coherencia >= 1.2 && nivel > 1){ tope = nivel - 1; }
+  if(tope !== null && tope < nivel) nivel = tope;
+
+  const sig   = siguienteNivel(final);
+  const brechas = detectarBrechas(final);
+
+  // Confianza: ¿cuántas fuentes coinciden en el nivel DOMINANTE?
+  // (se compara por argmax, no por compuerta — ver nota en normFC)
+  const topFinal = nivelTop(final);
+  const tops = [nivelTop(lk), nivelTop(fc)]; if(iaOK) tops.push(nivelTop(iaNiv));
+  const coinc = tops.filter(t=>t===topFinal).length;
+  let conf;
+  if(iaOK) conf = coinc===3 ? "ALTA" : (coinc===2 ? "MEDIA" : "A EXPLORAR");
+  else     conf = coinc===2 ? "MEDIA" : "A EXPLORAR";      // sin IA el tope es MEDIA
+  // los flags de validez bajan la confianza un escalón
+  if(v.flags.some(f=>f.k==="plana" || f.k==="rapido" || f.k==="incoherente")) conf = "A EXPLORAR";
+  else if(v.flags.length && conf==="ALTA") conf = "MEDIA";
+
+  const com = normComunicacion(estado.likert);
+  const voz = lecturaVoz(com, nivel);
+  // Si las respuestas se contradicen, la voz tampoco es creíble: se muestra pero avisada.
+  voz.fiable = !v.flags.some(f=>f.k==="incoherente" || f.k==="plana");
+
+  return {
+    final:final, lk:lk, fc:fc, ia: iaOK ? iaNiv : null,
+    nivel:nivel, nivelBruto:nivelBruto, topado: nivel<nivelBruto,
+    siguiente:sig, brechas:brechas,
+    com:com, voz:voz,
+    conf:conf, validez:v, fuentes: iaOK?3:2
+  };
+}
+
+/* --- utilidades de presentación --- */
+function etiquetaNivel(n){
+  if(!n) return "Nivel 1 · en construcción";
+  return "Nivel "+n+" · "+NIVELES[n].n;
+}
+function colorNivel(n){ return NIVELES[n] ? NIVELES[n].col : "#7A7268"; }
+
+</script>
+<script>
+/* ⚠️ PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (ver apps-script-niveles.gs) */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5UVhNpO30PuVvg6zw-aPh36nla_wjSK661ibLxd2YEQvuLtukTPHnxnM99CZxnmDt/exec";
+
+const ESC = [" Nunca"," Rara vez"," A veces"," Casi siempre"," Siempre"];
+const POR_PAGINA = 10;
+
+/* --- VERSIÓN: se elige en la portada -----------------------------------
+   Un solo enlace para todo. La corta usa un subconjunto de 33 afirmaciones y
+   4 bloques de elección; comparten motor y lo único que cambia es qué ítems
+   se muestran. El parámetro ?v=corto sigue funcionando para preseleccionarla
+   desde el enlace, pero ya no hace falta.                                  */
+let ES_CORTO = new URLSearchParams(location.search).get("v") === "corto";
+let ITEMS_ACTIVOS, FC_ACTIVOS, TOTAL_PAG;
+function aplicarVersion(corto){
+  ES_CORTO      = !!corto;
+  ITEMS_ACTIVOS = ES_CORTO ? IDX_CORTO : TODOS_ITEMS.map((_,i)=>i);
+  FC_ACTIVOS    = ES_CORTO ? FC_CORTO  : FC.map((_,i)=>i);
+  TOTAL_PAG     = Math.ceil(ITEMS_ACTIVOS.length/POR_PAGINA);
+}
+
+let S = {
+  etapa:"intro", modo:"auto", corto:false, nombre:"", rol:"", correo:"", whatsapp:"", evaluado:"", relacion:"",
+  orden:[], likert:{}, fcMas:{}, fcMenos:{}, fcModo:{}, abiertas:{},
+  pagina:0, ia:null, iaError:false, resultado:null, t0:0
+};
+
+/* --- barajado estable (mezcla los 50 ítems para que no se agrupen por nivel) --- */
+function baraja(n, semilla){
+  const a=[...Array(n).keys()];
+  let s=semilla||123456789;
+  for(let i=n-1;i>0;i--){
+    s=(s*1103515245+12345)&0x7fffffff;
+    const j=s%(i+1);
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function semillaDe(txt){ let h=7; for(let i=0;i<txt.length;i++) h=(h*31+txt.charCodeAt(i))&0x7fffffff; return h||7; }
+
+S.corto = ES_CORTO;
+aplicarVersion(ES_CORTO);
+
+/* --- borrador local --- */
+function claveB(){ return "n5_"+(S.corto?"c_":"")+(S.modo==="360"?"360_":"")+(S.nombre||"anon").replace(/[^a-zA-Z0-9]/g,"").slice(0,30); }
+function guardar(){ try{ localStorage.setItem(claveB(), JSON.stringify(S)); }catch(e){} }
+function cargar(nombre, modo){
+  try{ const k="n5_"+(S.corto?"c_":"")+(modo==="360"?"360_":"")+nombre.replace(/[^a-zA-Z0-9]/g,"").slice(0,30);
+       const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; }
+}
+
+/* --- texto del ítem según modo --- */
+function textoItem(i){ const it=TODOS_ITEMS[i]; return S.modo==="360" ? it.el : it.yo; }
+
+/* --- render base --- */
+const app = document.getElementById("app");
+function progreso(){
+  const m={intro:0, likert:8, fc:60, abiertas:78, analizando:94, resultado:100, gracias:100};
+  let p=m[S.etapa]||0;
+  if(S.etapa==="likert") p = 8 + (S.pagina/TOTAL_PAG)*52;
+  if(S.etapa==="abiertas") p = 78 + (S.pagina/(listaAbiertas().length))*16;
+  return Math.round(p);
+}
+function header(sub){
+  return `<div class="progress"><div class="pbar"><div class="pfill" style="width:${progreso()}%"></div></div>
+  <div class="plabel"><span>5 NIVELES${ES_CORTO?" · CORTA":""}</span><span>${sub||""}</span></div></div>`;
+}
+function listaAbiertas(){
+  if(S.modo==="360") return ABIERTAS_360;
+  return ES_CORTO ? ABIERTAS.slice(0,2) : ABIERTAS;
+}
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+
+function render(){
+  const f = {intro:renderIntro, likert:renderLikert, fc:renderFC, abiertas:renderAbiertas,
+             analizando:renderAnalizando, resultado:renderResultado, gracias:renderGracias}[S.etapa];
+  if(f) f();
+  window.scrollTo(0,0);
+}
+
+/* ====== INTRO ====== */
+function renderIntro(){
+  const es360 = S.modo==="360";
+  app.innerHTML = `${header("INICIO")}
+  <div class="badge" style="margin-top:1rem;">Hostify · Evaluación de Liderazgo${ES_CORTO?" · versión corta":""}</div>
+  <h1>Los 5 <span class="a">Niveles</span> de Liderazgo</h1>
+  <p class="serif" style="font-size:1.05rem;color:var(--gris);margin-bottom:1rem;">
+    Cinco niveles sostienen a un líder: Posición, Permiso, Producción, Desarrollo y Pináculo. No se saltan — se suben, uno encima del otro. Este test te dice en cuál estás parado hoy.</p>
+  <div class="valla">Esta evaluación no te califica: te ubica. El nivel no dice cuánto vales — dice en qué punto del camino vas, y qué te falta para el siguiente.</div>
+  <p style="font-size:.92rem;line-height:1.6;color:var(--gris);margin-bottom:.4rem;">
+    Además de los cinco niveles vamos a mirar <b>tu voz</b>: cómo comunicas delante de muchos y cómo conduces una conversación de equipo. Son dos cosas distintas, y el liderazgo necesita las dos.</p>
+
+  ${APPS_SCRIPT_URL.indexOf("PEGA_AQUI")!==-1 ? `
+  <div class="card" style="border-left:3px solid var(--naranja-deep);">
+    <h3 style="color:var(--naranja-deep);">Modo de prueba</h3>
+    <p style="font-size:.88rem;line-height:1.55;color:var(--graphite);">
+      Este test todavía no está conectado a la base de datos: puedes hacerlo completo y ver tu
+      resultado, pero <b>no se va a guardar</b> y el análisis de las respuestas escritas no
+      va a correr. Si te lo compartieron para una evaluación real, avísale a quien te lo mandó.</p>
+  </div>` : ""}
+
+  <div class="card">
+    <div class="q">¿Qué vas a hacer?</div>
+    <button class="opt ${!es360?'mas':''}" onclick="setModo('auto')">Evaluarme a mí mismo</button>
+    <button class="opt ${es360?'mas':''}" onclick="setModo('360')">Evaluar a otro líder (360°)</button>
+  </div>
+
+  <div class="card">
+    <div class="q">¿Cuánto tiempo tienes?</div>
+    <button class="opt ${!ES_CORTO?'mas':''}" onclick="setVersion(false)">
+      <b>Completa</b> · 25–30 min<br>
+      <span style="font-size:.84rem;color:var(--gris);">El diagnóstico a fondo: baja al detalle de conductas concretas y es la única que puede llegar a confianza alta.</span>
+    </button>
+    <button class="opt ${ES_CORTO?'mas':''}" onclick="setVersion(true)">
+      <b>Corta</b> · 10–12 min<br>
+      <span style="font-size:.84rem;color:var(--gris);">Te ubica el nivel y la voz en la mitad de tiempo. Coincide con la completa en el 97% de los casos, pero da una lectura más gruesa.</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="q">Tu nombre</div>
+    <input type="text" id="inNombre" placeholder="Nombre y apellido" value="${esc(S.nombre)}">
+    ${es360 ? `
+    <div class="q" style="margin-top:.8rem;">¿A quién estás evaluando?</div>
+    <input type="text" id="inEval" placeholder="Nombre del líder" value="${esc(S.evaluado)}">
+    <div class="q" style="margin-top:.8rem;">Tu relación con esa persona</div>
+    <input type="text" id="inRel" placeholder="Jefe, par, reporte directo, cliente…" value="${esc(S.relacion)}">`
+    : `
+    <div class="q" style="margin-top:.8rem;">Tu rol (opcional)</div>
+    <input type="text" id="inRol" placeholder="Gerente, jefe de área, coordinador…" value="${esc(S.rol)}">
+    <div class="q" style="margin-top:.8rem;">Tu correo</div>
+    <input type="text" id="inCorreo" placeholder="nombre@empresa.com" value="${esc(S.correo)}">
+    <div class="q" style="margin-top:.8rem;">Tu WhatsApp (opcional)</div>
+    <input type="text" id="inWhats" placeholder="573185554390 — con código de país" value="${esc(S.whatsapp)}">
+    <p class="nota" style="margin-top:.5rem;">Los usamos para enviarte tu hoja de ruta y hacerte seguimiento. No se comparten con nadie más.</p>`}
+  </div>
+
+  <p class="nota">≈ ${ES_CORTO?"10–12":(es360?"15–18":"25–30")} minutos · ${ITEMS_ACTIVOS.length} afirmaciones + ${FC_ACTIVOS.length} elecciones + ${listaAbiertas().length} preguntas abiertas · tus respuestas se guardan solas: puedes salir y volver donde ibas</p>
+  ${ES_CORTO ? `<div class="alerta"><h4>Elegiste la versión corta</h4><p>No alcanza la confianza ALTA, no incluye el bloque de conductas concretas y la IA analiza 2 respuestas escritas en vez de 6. Puedes cambiar arriba si prefieres el diagnóstico completo.</p></div>` : ""}
+  <p class="nota" style="margin-top:.5rem;">Responde con criterio, no alto: hay afirmaciones redactadas al revés y el test detecta cuando alguien se califica bien en todo.</p>
+  <button class="btn amber" onclick="empezar()">Empezar</button>`;
+}
+window.setModo = function(m){ S.modo=m; render(); };
+window.setVersion = function(corto){ S.corto=!!corto; aplicarVersion(corto); render(); };
+
+window.empezar = function(){
+  const n=(document.getElementById("inNombre").value||"").trim();
+  if(!n){ alert("Escribe tu nombre para empezar."); return; }
+  S.nombre=n;
+  if(S.modo==="360"){
+    S.evaluado=(document.getElementById("inEval").value||"").trim();
+    S.relacion=(document.getElementById("inRel").value||"").trim();
+    if(!S.evaluado){ alert("Escribe el nombre de la persona que vas a evaluar."); return; }
+  } else {
+    S.rol=(document.getElementById("inRol").value||"").trim();
+    S.correo=(document.getElementById("inCorreo").value||"").trim();
+    S.whatsapp=(document.getElementById("inWhats").value||"").replace(/[^0-9]/g,"");
+    if(!S.correo || S.correo.indexOf("@")<1 || S.correo.indexOf(".")<0){
+      alert("Escribe un correo válido: ahí te llega tu hoja de ruta."); return;
+    }
+    if(S.whatsapp && S.whatsapp.length<10){
+      alert("El WhatsApp va con código de país y sin signos. Ejemplo: 573185554390"); return;
+    }
+  }
+  const d=cargar(n,S.modo);
+  if(d && d.etapa!=="intro" && d.etapa!=="resultado" && d.etapa!=="gracias"){
+    if(confirm("Encontramos un test tuyo a medias. ¿Continuar donde lo dejaste?")){
+      S=Object.assign(S,d);
+      aplicarVersion(S.corto);      // el borrador manda: si era corto, sigue corto
+      render(); return;
+    }
+  }
+  S.orden = baraja(ITEMS_ACTIVOS.length, semillaDe(n+S.modo)).map(k=>ITEMS_ACTIVOS[k]);
+  S.t0 = Date.now();
+  S.etapa="likert"; S.pagina=0; guardar(); render();
+};
+
+/* ====== LIKERT ====== */
+function renderLikert(){
+  const ini=S.pagina*POR_PAGINA, fin=Math.min(ini+POR_PAGINA, ITEMS_ACTIVOS.length);
+  const sujeto = S.modo==="360" ? S.evaluado : "ti";
+  let html = `${header(`${S.pagina+1} / ${TOTAL_PAG}`)}
+  <h2 style="margin-top:1rem;">¿Qué tan cierto es esto de ${S.modo==="360"?esc(S.evaluado):"ti"}?</h2>
+  <p class="nota" style="margin-bottom:1rem;">1 nunca · 5 siempre · responde rápido, la primera reacción suele ser la correcta</p>`;
+  for(let k=ini;k<fin;k++){
+    const i=S.orden[k], sel=S.likert[i];
+    html += `<div class="card"><div class="q">${k+1}. ${textoItem(i)}</div>
+    <div class="likert">${[1,2,3,4,5].map(v=>
+      `<button class="lk ${sel===v?'sel':''}" onclick="setLk(${i},${v})">${v}</button>`).join("")}</div>
+    <div class="lk-lbl"><span>Nunca</span><span>Siempre</span></div></div>`;
+  }
+  const faltan = S.orden.slice(ini,fin).filter(i=>!S.likert[i]).length;
+  html += `<div class="row2">
+    ${S.pagina>0?`<button class="btn ghost" onclick="pagLk(-1)">Atrás</button>`:""}
+    <button class="btn amber" onclick="pagLk(1)" ${faltan?"disabled":""}>
+      ${faltan? `Faltan ${faltan}` : (S.pagina<TOTAL_PAG-1?"Siguiente":"Continuar")}</button>
+  </div>`;
+  app.innerHTML = html;
+}
+window.setLk = function(i,v){
+  S.likert[i]=v; guardar();
+  const ini=S.pagina*POR_PAGINA, fin=Math.min(ini+POR_PAGINA, ITEMS_ACTIVOS.length);
+  const y=window.scrollY;
+  renderLikert(); window.scrollTo(0,y);
+};
+window.pagLk = function(d){
+  S.pagina+=d;
+  if(S.pagina>=TOTAL_PAG){ S.etapa="fc"; S.pagina=0; }
+  guardar(); render();
+};
+
+/* ====== ELECCIÓN FORZADA ====== */
+function renderFC(){
+  let html = `${header("ELECCIONES")}
+  <h2 style="margin-top:1rem;">Elige lo que más y lo que menos ${S.modo==="360"?"describe a "+esc(S.evaluado):"te describe"}</h2>
+  <p class="nota" style="margin-bottom:1rem;">En cada bloque marca una opción como MÁS y otra como MENOS. Aquí no hay respuestas buenas.</p>`;
+  FC_ACTIVOS.forEach((bi,pos)=>{
+    const b=FC[bi];
+    const modo=S.fcModo[bi]||"mas";
+    html += `<div class="card"><div class="q">${pos+1}. ${b[0]}</div>
+    <div class="fc-mode">
+      <button class="fcm ${modo==='mas'?'on-mas':''}" onclick="setFcModo(${bi},'mas')">MARCAR MÁS</button>
+      <button class="fcm ${modo==='menos'?'on-menos':''}" onclick="setFcModo(${bi},'menos')">MARCAR MENOS</button>
+    </div>
+    ${b[1].map((o,oi)=>{
+      const cl = S.fcMas[bi]===oi?"mas":(S.fcMenos[bi]===oi?"menos":"");
+      return `<button class="opt ${cl}" onclick="setFc(${bi},${oi})">${o[1]}</button>`;
+    }).join("")}</div>`;
+  });
+  const faltan = FC_ACTIVOS.filter(bi=>S.fcMas[bi]===undefined||S.fcMenos[bi]===undefined).length;
+  html += `<div class="row2">
+    <button class="btn ghost" onclick="volverLk()">Atrás</button>
+    <button class="btn amber" onclick="finFc()" ${faltan?"disabled":""}>${faltan?`Faltan ${faltan} bloques`:"Continuar"}</button>
+  </div>`;
+  app.innerHTML=html;
+}
+window.setFcModo = function(bi,m){ S.fcModo[bi]=m; const y=window.scrollY; renderFC(); window.scrollTo(0,y); };
+window.setFc = function(bi,oi){
+  const m=S.fcModo[bi]||"mas";
+  if(m==="mas"){ if(S.fcMenos[bi]===oi) delete S.fcMenos[bi]; S.fcMas[bi]=oi; S.fcModo[bi]="menos"; }
+  else{ if(S.fcMas[bi]===oi) delete S.fcMas[bi]; S.fcMenos[bi]=oi; S.fcModo[bi]="mas"; }
+  guardar(); const y=window.scrollY; renderFC(); window.scrollTo(0,y);
+};
+window.volverLk = function(){ S.etapa="likert"; S.pagina=TOTAL_PAG-1; render(); };
+window.finFc = function(){ S.etapa="abiertas"; S.pagina=0; guardar(); render(); };
+
+/* ====== PREGUNTAS ABIERTAS ====== */
+function renderAbiertas(){
+  const L=listaAbiertas(), i=S.pagina, q=L[i];
+  app.innerHTML = `${header(`ABIERTA ${i+1} / ${L.length}`)}
+  <h2 style="margin-top:1rem;">${q}</h2>
+  <p class="nota" style="margin-bottom:.8rem;">Escribe con detalle y con nombres propios. Esta parte la lee la IA y pesa el 30% del resultado.</p>
+  <div class="card"><textarea id="ta" placeholder="Tu respuesta…">${esc(S.abiertas[i]||"")}</textarea>
+  <p class="nota" style="margin-top:.5rem;">Mínimo recomendado: 3 líneas</p></div>
+  <div class="row2">
+    <button class="btn ghost" onclick="pagAb(-1)">Atrás</button>
+    <button class="btn amber" onclick="pagAb(1)">${i<L.length-1?"Siguiente":"Ver resultado"}</button>
+  </div>`;
+  const ta=document.getElementById("ta");
+  ta.addEventListener("input",()=>{ S.abiertas[i]=ta.value; guardar(); });
+}
+window.pagAb = function(d){
+  const ta=document.getElementById("ta"); if(ta) S.abiertas[S.pagina]=ta.value;
+  const L=listaAbiertas();
+  S.pagina+=d;
+  if(S.pagina<0){ S.etapa="fc"; S.pagina=0; guardar(); render(); return; }
+  if(S.pagina>=L.length){ S.etapa="analizando"; guardar(); render(); arrancarAnalisis(); return; }
+  guardar(); render();
+};
+
+/* ====== ANÁLISIS ====== */
+function renderAnalizando(){
+  app.innerHTML = `${header("ANALIZANDO")}
+  <div class="center" style="padding:3rem 0;">
+    <div class="spin"></div>
+    <h2>Cruzando las tres fuentes</h2>
+    <p class="serif" style="color:var(--gris);margin-top:.5rem;">Afirmaciones · elecciones · lo que escribiste</p>
+    <p class="nota" style="margin-top:1.2rem;">Esto toma unos segundos</p>
+  </div>`;
+}
+
+async function analizarIA(){
+  const L=listaAbiertas();
+  const textos = L.map((q,i)=>`P${i+1}: ${q}\nR: ${S.abiertas[i]||"(sin respuesta)"}`).join("\n\n");
+  const prompt = `Eres un evaluador experto en el modelo de los 5 Niveles de Liderazgo de John C. Maxwell.
+NIVELES:
+1 POSICIÓN (derechos): lidera por el cargo, control, autorización, cumplimiento de manual.
+2 PERMISO (relaciones): confianza, conocer a la gente, escuchar, conversaciones difíciles sin romper el vínculo.
+3 PRODUCCIÓN (resultados): metas cumplidas, sistemas propios, resolver problemas difíciles, credibilidad por desempeño.
+4 DESARROLLO (reproducción): forma personas con nombre propio, delega autoridad real, mentoría, plan de crecimiento para otros.
+5 PINÁCULO (respeto): formó líderes que forman líderes, sucesión preparada, influencia fuera de su organización, valores institucionalizados.
+
+REGLA CRÍTICA: puntúa EVIDENCIA, no intención. Una frase como "creo mucho en formar gente" sin un nombre, un hecho o un resultado concreto NO es evidencia de nivel 4. Sé estricto con los niveles 4 y 5: exigen hechos verificables.
+
+Devuelve SOLO este JSON, sin texto alrededor ni bloques de código:
+{"niveles":{"1":0-100,"2":0-100,"3":0-100,"4":0-100,"5":0-100},
+ "evidencia":"alta|media|baja",
+ "citas":["hasta 2 frases textuales de la persona que sustenten tu lectura"],
+ "observacion":"1 frase de síntesis, cálida pero honesta",
+ "senal_alerta":"1 frase con lo que más te preocupa de estas respuestas, o cadena vacía"}
+Los 5 números son INDEPENDIENTES (no suman 100): cada uno es qué tanta evidencia hay de ese nivel.
+
+RESPUESTAS DE ${S.modo==="360"? "UN EVALUADOR SOBRE "+S.evaluado : S.nombre}:
+${textos}`;
+
+  const r = await fetch(APPS_SCRIPT_URL, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({accion:"ia", prompt:prompt})
+  });
+  const data = await r.json();
+  if(!data.ok) throw new Error(data.error||"IA sin respuesta");
+  const clean = String(data.texto||"").replace(/```json|```/g,"").trim();
+  const j = JSON.parse(clean);
+  const niv={};
+  [1,2,3,4,5].forEach(L=> niv[L] = Math.max(0,Math.min(100, Number(j.niveles[String(L)])||0 )) );
+  return {niveles:niv, evidencia:j.evidencia||"media", citas:j.citas||[],
+          observacion:j.observacion||"", alerta:j.senal_alerta||""};
+}
+
+async function arrancarAnalisis(){
+  const hayTexto = listaAbiertas().some((_,i)=> (S.abiertas[i]||"").trim().length>20 );
+  if(hayTexto && APPS_SCRIPT_URL.indexOf("PEGA_AQUI")===-1){
+    try{ S.ia = await analizarIA(); S.iaError=false; }
+    catch(e){ S.ia=null; S.iaError=true; console.warn("IA no disponible:",e); }
+  } else { S.ia=null; S.iaError = !hayTexto ? false : true; }
+
+  const segundos = S.t0 ? Math.round((Date.now()-S.t0)/1000) : null;
+  S.resultado = calcular(S, S.ia?S.ia.niveles:null, segundos);
+  // Menos ítems = medida más gruesa. Se refleja en la confianza, no se disimula.
+  if(ES_CORTO && S.resultado.conf==="ALTA") S.resultado.conf = "MEDIA";
+  S.segundos = segundos;
+  await guardarFinal();
+  S.etapa = S.modo==="360" ? "gracias" : "resultado";
+  guardar(); render();
+}
+
+/* ====== GUARDADO ====== */
+async function guardarFinal(){
+  const r=S.resultado;
+  const registro = {
+    accion:"guardar", tipo:S.modo, version:(S.corto?"corta":"completa")+" v2", nombre:S.nombre, rol:S.rol,
+    correo:S.correo, whatsapp:S.whatsapp,
+    evaluado:S.evaluado, relacion:S.relacion,
+    fecha:new Date().toISOString(), segundos:S.segundos||null,
+    nivel:r.nivel, siguiente:r.siguiente, confianza:r.conf,
+    puntajes:r.final, likert_norm:r.lk, fc_norm:r.fc,
+    com_pub:r.com.pub, com_peq:r.com.peq, voz:r.voz.perfil.k,
+    // Separador ">" y NO "/": Google Sheets convierte "3/2" en una fecha (3-feb)
+    // y destruye el dato. "3>2" lo deja como texto.
+    brechas:r.brechas.map(b=>b.alto+">"+b.bajo),
+    validez:r.validez.flags.map(f=>f.k),
+    likert:S.likert, fcMas:S.fcMas, fcMenos:S.fcMenos,
+    abiertas:S.abiertas, ia:S.ia
+  };
+  if(APPS_SCRIPT_URL.indexOf("PEGA_AQUI")!==-1) return false;
+  try{
+    await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(registro)});
+    try{ localStorage.removeItem(claveB()); }catch(e){}
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ====== GRACIAS (modo 360) ====== */
+function renderGracias(){
+  app.innerHTML = `${header("LISTO")}
+  <div class="center" style="padding:2.5rem 0;">
+    <div class="badge">Evaluación 360° registrada</div>
+    <h1>Gracias, ${esc(S.nombre.split(" ")[0])}</h1>
+    <p class="serif" style="font-size:1.05rem;color:var(--gris);margin:1rem 0;">
+      Tu lectura sobre ${esc(S.evaluado)} quedó guardada de forma confidencial.</p>
+    <div class="valla">Los resultados 360° no se muestran al evaluador. Se promedian con los de otros y se le entregan a la persona junto a su autoevaluación.</div>
+    <button class="btn ghost noprint" onclick="location.reload()">Evaluar a otra persona</button>
+  </div>`;
+}
+
+/* ====== RESULTADO ====== */
+function barra(L, val, resaltar){
+  const N=NIVELES[L];
+  return `<div class="bar-row">
+    <div class="bar-name">${N.n}<small>NIVEL ${L} · ${N.clave}</small></div>
+    <div class="bar-track">
+      <div class="bar-fill" data-v="${Math.round(val)}" style="width:${Math.max(6,val)}%;background:${N.col};"></div>
+      <div class="umbral"></div>
+    </div></div>`;
+}
+
+function renderResultado(){
+  const r=S.resultado, n=r.nivel, sig=r.siguiente;
+  const N = n? NIVELES[n] : NIVELES[1];
+  const nombre = S.nombre.split(" ")[0];
+  const B = BIBLIOTECA[sig];
+
+  let html = `${header("RESULTADO")}
+  <div class="badge" style="margin-top:1rem;">${esc(S.nombre)}${S.rol?" · "+esc(S.rol):""}</div>
+  <h1 style="margin-bottom:.8rem;">Tu hoja de ruta</h1>
+
+  <div class="res-nivel" style="background:${n?N.col:'#7A7268'};">
+    <div class="k">TU NIVEL OPERATIVO</div>
+    <h3>${n? "Nivel "+n+" · "+N.n : "Nivel 1 en construcción"}</h3>
+    <p>${n? N.d : "El nivel de Posición todavía no está consolidado. No es un mal lugar: es el punto de partida de todo líder."}</p>
+    <div class="tag-conf">CONFIANZA ${r.conf} · ${r.fuentes} FUENTES</div>
+  </div>
+  <p class="nota" style="margin-bottom:1rem;">${CONF_TXT[r.conf]}</p>
+
+  <div class="valla">Tu nivel operativo no es tu puntaje más alto: es el más alto que tienes <b>consolidado sin dejar huecos abajo</b>. La línea punteada marca el umbral de 70.</div>
+
+  ${r.topado ? `<div class="alerta" style="border-left-color:var(--naranja-deep);">
+    <h4>Este resultado está ajustado hacia abajo</h4>
+    <p>Por puntaje habrías quedado en ${r.nivelBruto? "Nivel "+r.nivelBruto : "Nivel 1 en construcción"}, pero tus respuestas se contradicen entre sí:
+    te calificaste alto en afirmaciones positivas y también alto en las que dicen lo contrario.
+    Cuando eso pasa, el test no puede sostener el nivel más alto.</p>
+    <p style="margin-top:.4rem;">No es un castigo: es la señal de que conviene repetirlo con calma, o mejor, pedir la evaluación 360° y ver qué dice tu equipo.</p>
+  </div>`:""}
+
+  <div class="card">
+    <h3>Tu voz</h3>
+    <p class="nota" style="margin-bottom:.7rem;">Cómo comunicas delante de muchos y en grupo pequeño. Se mide aparte de los niveles: es la herramienta, no la altura.</p>
+    ${["pub","peq"].map(d=>`<div class="bar-row">
+      <div class="bar-name">${COM[d].n}<small>${d==="pub"?"A MUCHOS":"EN GRUPO"}</small></div>
+      <div class="bar-track">
+        <div class="bar-fill" data-v="${Math.round(r.com[d])}" style="width:${Math.max(6,r.com[d])}%;background:${COM[d].col};"></div>
+      </div></div>`).join("")}
+    ${r.voz.fiable ? `<div class="alerta" style="margin-top:.9rem;">
+      <h4>${r.voz.perfil.t}</h4>
+      <p>${r.voz.perfil.d}</p>
+    </div>
+    ${r.voz.cruces.map(c=>`<div class="alerta" style="border-color:${NIVELES[n||1].col};"><p>${c}</p></div>`).join("")}`
+    : `<div class="alerta" style="margin-top:.9rem;border-left-color:var(--naranja-deep);">
+      <h4>Estos dos números no son de fiar</h4>
+      <p>Tus respuestas salieron contradictorias o casi todas iguales, así que tampoco podemos leer bien tu voz. Pídele a tres personas la evaluación 360°: comunicar es justo lo que mejor se ve desde afuera.</p>
+    </div>`}
+  </div>
+
+  <div class="card">
+    <h3>Tus cinco niveles</h3>
+    ${[1,2,3,4,5].map(L=>barra(L, r.final[L], n)).join("")}
+    <p class="nota" style="margin-top:.6rem;">Afirmaciones ${r.ia?"40":"55"}% · Elecciones ${r.ia?"30":"45"}% ${r.ia?"· Análisis IA 30%":""}</p>
+  </div>`;
+
+  /* --- brechas --- */
+  if(r.brechas.length){
+    html += `<div class="card"><h3>Lo que hay que mirar de frente</h3>
+    ${r.brechas.slice(0,1).map(b=>`<div class="alerta" style="border-color:${NIVELES[b.alto].col};">
+      <h4>${b.t} <span style="font-family:'Geist Mono';font-size:.66rem;color:var(--gris);">N${b.alto} sobre N${b.bajo} · +${b.delta}</span></h4>
+      <p>${b.d}</p>
+      <p style="margin-top:.4rem;"><b>Qué hacer:</b> ${b.a}</p></div>`).join("")}
+    </div>`;
+  }
+
+  /* --- lectura de la IA --- */
+  if(r.ia && S.ia){
+    html += `<div class="card"><h3>Lo que dijeron tus palabras</h3>
+    <p style="font-size:.9rem;line-height:1.55;margin-bottom:.6rem;">${esc(S.ia.observacion)}</p>
+    ${S.ia.citas.length?`<div class="valla" style="margin:.6rem 0;">${S.ia.citas.map(c=>"“"+esc(c)+"”").join("<br><br>")}</div>`:""}
+    ${S.ia.alerta?`<div class="alerta"><h4>Señal de alerta</h4><p>${esc(S.ia.alerta)}</p></div>`:""}
+    <p class="nota" style="margin-top:.5rem;">Nivel de evidencia concreta en tus respuestas: ${String(S.ia.evidencia).toUpperCase()}</p>
+    </div>`;
+  } else if(S.iaError){
+    html += `<div class="card"><h3>Análisis de texto no disponible</h3>
+    <p style="font-size:.88rem;line-height:1.5;color:var(--graphite);">No se pudo correr el análisis de tus respuestas abiertas, así que este resultado salió con 2 de 3 fuentes. Por eso la confianza no puede ser ALTA.</p></div>`;
+  }
+
+  /* --- validez --- */
+  if(r.validez.flags.length){
+    html += `<div class="card"><h3>Cómo leer esto con honestidad</h3>
+    ${r.validez.flags.map(f=>`<div class="alerta"><h4>${f.t}</h4><p>${f.d}</p></div>`).join("")}</div>`;
+  }
+
+  /* --- hoja de ruta --- */
+  const cima = (n===5);
+  html += `<div class="hoja">
+    <div class="badge">${cima?"SOSTENER TU NIVEL":"TU PRÓXIMO NIVEL"}</div>
+    <h2 style="margin:.3rem 0 .5rem;color:${NIVELES[sig].col};">Nivel ${sig} · ${NIVELES[sig].n}</h2>
+    ${cima?`<p class="serif" style="color:var(--gris);margin-bottom:.6rem;">Tienes los cinco niveles consolidados. Aquí ya no se sube: se sostiene y se hereda.</p>`:""}
+    <p style="font-size:.92rem;line-height:1.55;margin-bottom:.9rem;">${B.esencia}</p>
+
+    <h3>Tus 3 objetivos de los próximos 90 días</h3>
+    <ul class="lista">${B.obj.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+    <h3 style="margin-top:.9rem;">Por dónde empezar</h3>
+    <ul class="lista"><li>${B.ejer[0]}</li></ul>
+
+    <div class="valla" style="margin-top:1rem;">${B.puente}</div>
+
+    <button class="btn ghost noprint" onclick="verDetalle()" id="btnDetalle">Ver el detalle completo</button>
+    <div id="detalle" style="display:none;">
+      <h3 style="margin-top:1.2rem;">Hábitos a instalar</h3>
+      <ul class="lista">${B.hab.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <h3 style="margin-top:.9rem;">Más ejercicios</h3>
+      <ul class="lista">${B.ejer.slice(1).map(x=>`<li>${x}</li>`).join("")}</ul>
+      <h3 style="margin-top:.9rem;">Lecturas</h3>
+      <ul class="lista">${B.lect.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <h3 style="margin-top:.9rem;">Cuidados</h3>
+      <ul class="lista">${B.riesgos.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>
+  </div>`;
+
+  /* --- DÓNDE EXACTAMENTE (solo versión completa) --------------------------
+     Con 12 ítems por nivel se puede bajar del puntaje a la conducta. Esto es
+     lo que la versión corta no puede dar. --------------------------------- */
+  if(!ES_CORTO){
+    const flojos = detalleNivel(S.likert, sig, 4).filter(x=>x.valor<=3);
+    const vozFloja = [["pub",r.com.pub],["peq",r.com.peq]]
+      .sort((a,b)=>a[1]-b[1])[0][0];
+    const detVoz = detalleVoz(S.likert, vozFloja, 3).filter(x=>x.valor<=3);
+    if(flojos.length || detVoz.length){
+      html += `<div class="card detalle-extra" style="display:none;">
+        <div class="badge">Dónde exactamente</div>
+        <h3 style="margin-top:.3rem;">Las conductas concretas detrás del número</h3>
+        <p class="nota" style="margin-bottom:.9rem;">Tu puntaje de Nivel ${sig} sale de ${detalleNivel(S.likert,sig).length} afirmaciones. Estas son las que respondiste más bajo: son el trabajo concreto, no una idea general.</p>
+        ${flojos.length ? `<ul class="lista">${flojos.map(x=>
+          `<li>${x.texto} <b style="color:var(--naranja-deep);">${x.valor}/5</b>${x.inv?' <span class="nota">(afirmación invertida)</span>':''}</li>`).join("")}</ul>`
+          : `<p style="font-size:.9rem;">En el Nivel ${sig} no hay ninguna conducta por debajo de 3. Lo que te falta es consistencia, no una brecha puntual.</p>`}
+        ${detVoz.length ? `<h3 style="margin-top:1.2rem;font-size:1rem;">En tu ${COM[vozFloja].n.toLowerCase()}</h3>
+          <ul class="lista">${detVoz.map(x=>
+          `<li>${x.texto} <b style="color:var(--naranja-deep);">${x.valor}/5</b>${x.inv?' <span class="nota">(afirmación invertida)</span>':''}</li>`).join("")}</ul>` : ""}
+      </div>`;
+    }
+  }
+
+  /* --- nivel actual: señales y techo --- */
+  if(n){
+    const A=BIBLIOTECA[n];
+    html += `<div class="card detalle-extra" style="display:none;"><h3>Dónde estás parado hoy · Nivel ${n}</h3>
+    <p style="font-size:.9rem;line-height:1.55;margin-bottom:.7rem;">${A.esencia}</p>
+    <h3 style="font-size:.9rem;">Señales de este nivel</h3>
+    <ul class="lista">${A.senales.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="alerta" style="margin-top:.8rem;"><h4>Tu techo si te quedas aquí</h4><p>${A.techo}</p></div>
+    </div>`;
+  }
+
+  html += `<div class="noprint">
+    <button class="btn amber" onclick="window.print()">Descargar mi hoja de ruta (PDF)</button>
+    <button class="btn ghost" onclick="compartir360()">Pedir una evaluación 360° de mí</button>
+    <p class="nota" style="margin-top:1rem;text-align:center;">Maxwell lo dice claro: el nivel lo define la gente que te sigue, no tú. Una autoevaluación es el comienzo, no el veredicto.</p>
+  </div>`;
+
+  app.innerHTML = html;
+}
+
+window.verDetalle = function(){
+  const d=document.getElementById("detalle");
+  const extras=[...document.querySelectorAll(".detalle-extra")];
+  const abierto = d && d.style.display==="block";
+  if(d) d.style.display = abierto ? "none" : "block";
+  extras.forEach(e=>e.style.display = abierto ? "none" : "block");
+  const b=document.getElementById("btnDetalle");
+  if(b) b.textContent = abierto ? "Ver el detalle completo" : "Ocultar el detalle";
+};
+
+window.compartir360 = function(){
+  const txt = `Hola, estoy haciendo la evaluación de los 5 Niveles de Liderazgo de Maxwell y me sirve mucho tu lectura honesta sobre mi liderazgo.\n\nEntra a este link, elige "Evaluar a otro líder (360°)" y pon mi nombre: ${S.nombre}\n\nToma unos 10 minutos y es confidencial: yo veo el promedio, no quién dijo qué.\n\n${location.href}`;
+  if(navigator.share){ navigator.share({title:"Evaluación 360°", text:txt}).catch(()=>{}); }
+  else { navigator.clipboard.writeText(txt).then(()=>alert("Mensaje copiado. Pégalo en WhatsApp o correo.")).catch(()=>prompt("Copia este texto:",txt)); }
+};
+
+/* ====== ARRANQUE ====== */
+render();
+</script>
+<footer class="pie no-print oscuro">
+  <div class="pie-grid">
+    <div class="marca">
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs><linearGradient id="hostifyGradPie" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient></defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#hostifyGradPie)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+    </div>
+    <div class="pie-texto">
+      <div class="pie-lema">Impulsamos la hospitalidad.</div>
+      <p>Conectamos personas. Impulsamos hoteles. Transformamos experiencias.</p>
+      <p class="pie-legal">Los 5 Niveles de Liderazgo · modelo de John C. Maxwell · instrumento de diagnóstico de liderazgo</p>
+    </div>
+    <a class="pie-web" href="https://www.hostify.co" target="_blank" rel="noopener">www.hostify.co</a>
+  </div>
+</footer>
+</body>
+</html>

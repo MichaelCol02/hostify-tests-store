@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { cookieInvitacion, firmaValida, firmarInvitacion, invitacionValida, nombreCookie } from '@/lib/intento'
 import { esRecurso } from '@/lib/productos'
+import { SITIO } from '@/lib/sitio'
 import { aperturasDe, tiempoAbierto } from '@/lib/acceso'
-import { conContexto, conImpresion, PREFIJO_INTERNO, testInterno } from '@/lib/tests-internos'
+import { conContexto, conImpresion, PREFIJO_INTERNO, testInterno, testTraido } from '@/lib/tests-internos'
 
 /** Veces que un mismo crédito puede abrir su test. Alcanza de sobra para una
  *  recarga, una pantalla completa y un regreso al día siguiente; no alcanza
@@ -77,7 +78,7 @@ export async function GET(req: NextRequest, { params }: { params: { intento: str
     return respuesta('Este enlace no es tuyo', 'Este test no es para dos personas. Pídele a quien lo compró que lo abra desde su panel.', 403)
   }
 
-  let html = interno?.html ?? null
+  let html = interno?.html ?? testTraido(fila.test_id)
   if (html === null) {
     if (url.startsWith(PREFIJO_INTERNO)) {
       return respuesta('No encontramos este test', 'Vuelve a tu panel y ábrelo desde ahí.', 404)
@@ -94,7 +95,7 @@ export async function GET(req: NextRequest, { params }: { params: { intento: str
       pareja: true,
       invitado: pareja,
       // Solo quien compró recibe el enlace para invitar.
-      invitacion: dueno ? `${req.nextUrl.origin}/t/${intento}?p=${firmarInvitacion(intento)}` : null,
+      invitacion: dueno ? `${SITIO}/t/${intento}?p=${firmarInvitacion(intento)}` : null,
     })
   }
 

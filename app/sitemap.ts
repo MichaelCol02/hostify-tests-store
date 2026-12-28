@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { publicados } from '@/lib/catalog'
+import { SITIO } from '@/lib/sitio'
 
-const BASE = 'https://hostifycol.netlify.app'
+const BASE = SITIO
 
 /** El mapa del sitio para Google: portada, catálogo, precios y cada test publicado. */
 export default function sitemap(): MetadataRoute.Sitemap {

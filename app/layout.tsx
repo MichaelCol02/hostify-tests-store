@@ -6,6 +6,7 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import BarraCampana from '@/components/BarraCampana'
 import Medicion from '@/components/Medicion'
 import Asesor from '@/components/Asesor'
+import { SITIO } from '@/lib/sitio'
 import { CREDIT_PACKS, textosPrecio } from '@/lib/pricing'
 
 // Inter Tight stands in for Neue Montreal (brand display face, not freely licensed); Manrope is the brand body face.
@@ -18,7 +19,7 @@ const script = Caveat({ subsets: ['latin'], weight: '700', variable: '--font-scr
 const archivo = Archivo_Black({ subsets: ['latin'], weight: '400', variable: '--font-archivo', display: 'swap' })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hostifycol.netlify.app'),
+  metadataBase: new URL(SITIO),
   title: 'Hostify Tests — Conócete a ti y a los que amas',
   openGraph: { type: 'website', locale: 'es_CO', siteName: 'Hostify Tests' },
   description: `Tests profundos para conocerte, amar mejor a tu pareja, criar con intención y liderar tu equipo. Resultado al terminar, con guía práctica y plan de 21 días. Desde ${textosPrecio(CREDIT_PACKS).desde} por test, o ${textosPrecio(CREDIT_PACKS).porPersonaEquipo} por persona en el paquete Equipo.`,

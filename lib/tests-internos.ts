@@ -26,6 +26,16 @@ import cincoGrandes from '@/tests-internos/cinco-grandes.html'
 import fortalezasCaracter from '@/tests-internos/fortalezas-caracter.html'
 import inteligenciaEmocional from '@/tests-internos/inteligencia-emocional.html'
 import donesMotivacionales from '@/tests-internos/dones-motivacionales.html'
+import t5Casas from '@/tests-internos/5-casas.html'
+import t5Heridas from '@/tests-internos/5-heridas.html'
+import t5NivelesLiderazgo from '@/tests-internos/5-niveles-liderazgo.html'
+import checkbox5Niveles from '@/tests-internos/checkbox-5-niveles.html'
+import disc from '@/tests-internos/disc.html'
+import eneagrama from '@/tests-internos/eneagrama.html'
+import eneagramaPareja from '@/tests-internos/eneagrama-pareja.html'
+import finanzas from '@/tests-internos/finanzas.html'
+import hii from '@/tests-internos/hii.html'
+import { SITIO_CORTO, SITIO_EN_LOS_TESTS } from '@/lib/sitio'
 import { VISTA_INFORME } from '@/lib/vista-informe'
 
 interface TestInterno {
@@ -67,7 +77,27 @@ export const PREFIJO_INTERNO = 'interno:'
 
 export function testInterno(url: string): TestInterno | null {
   if (!url.startsWith(PREFIJO_INTERNO)) return null
-  return TESTS[url.slice(PREFIJO_INTERNO.length)] ?? null
+  const t = TESTS[url.slice(PREFIJO_INTERNO.length)]
+  // La dirección escrita dentro del test (imagen para compartir, enlaces) es la actual.
+  return t ? { ...t, html: t.html.split(SITIO_EN_LOS_TESTS).join(SITIO_CORTO) } : null
+}
+
+/** Los tests que vivían en sitios aparte de Netlify. En store_tests conservan su
+ *  dirección vieja; la tienda ya entrega esta copia y no depende de aquellos sitios. */
+const TRAIDOS: Record<string, string> = {
+  '5-casas': t5Casas,
+  '5-heridas': t5Heridas,
+  '5-niveles-liderazgo': t5NivelesLiderazgo,
+  'checkbox-5-niveles': checkbox5Niveles,
+  'disc': disc,
+  'eneagrama': eneagrama,
+  'eneagrama-pareja': eneagramaPareja,
+  'finanzas': finanzas,
+  'hii': hii,
+}
+
+export function testTraido(testId: string): string | null {
+  return TRAIDOS[testId] ?? null
 }
 
 /** Le cuenta al test, antes de que cargue, si es para dos y quién lo abre. */

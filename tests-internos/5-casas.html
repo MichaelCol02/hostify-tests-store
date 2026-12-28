@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Descubre tu Casa · Living Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#FAF7F2;--tinta:#0F0F0F;--cobre:#B08D57;--ambar:#D9802B;--rojo:#7A2A1F;--linea:#D4CFC5;--verde:#3d5a3d;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Geist',sans-serif;background:var(--crema);color:var(--tinta);min-height:100vh;}
+.wrap{max-width:640px;margin:0 auto;padding:1.2rem 1.1rem 5rem;}
+.badge{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.22em;color:var(--ambar);text-transform:uppercase;}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:.4rem 0 .5rem;}
+h1 .a{color:var(--ambar);}
+h2{font-size:1.15rem;font-weight:800;margin-bottom:.6rem;}
+.serif{font-family:'Source Serif 4',serif;font-style:italic;}
+.progress{position:sticky;top:0;background:var(--crema);padding:.7rem 0 .5rem;z-index:50;}
+.pbar{height:5px;background:#e8e2d6;border-radius:100px;overflow:hidden;}
+.pfill{height:100%;background:var(--ambar);border-radius:100px;transition:width .3s;}
+.plabel{font-family:'Geist Mono',monospace;font-size:.56rem;letter-spacing:.14em;color:#8a7f6e;margin-top:.3rem;display:flex;justify-content:space-between;}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:1rem 1rem;margin-bottom:.7rem;}
+.q{font-size:.95rem;font-weight:600;line-height:1.35;margin-bottom:.7rem;}
+.likert{display:flex;gap:.4rem;justify-content:space-between;}
+.lk{flex:1;aspect-ratio:1;max-width:56px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;font-family:'Geist Mono',monospace;font-size:1rem;font-weight:600;color:#8a7f6e;cursor:pointer;transition:.12s;}
+.lk.sel{background:var(--ambar);border-color:var(--ambar);color:var(--tinta);transform:scale(1.06);}
+.lk-lbl{display:flex;justify-content:space-between;font-size:.6rem;color:#a89d8c;margin-top:.3rem;}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--linea);border-radius:11px;background:#fff;padding:.7rem .8rem;font-size:.9rem;margin-bottom:.45rem;cursor:pointer;transition:.12s;line-height:1.3;font-family:'Geist',sans-serif;}
+.opt.mas{background:rgba(217,128,43,.14);border-color:var(--ambar);font-weight:700;}
+.opt.menos{background:#f3e9e7;border-color:var(--rojo);color:var(--rojo);text-decoration:line-through;}
+.fc-mode{display:flex;gap:.5rem;margin-bottom:.6rem;}
+.fcm{flex:1;padding:.5rem;border-radius:100px;border:1.5px solid var(--linea);background:#fff;font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.1em;cursor:pointer;}
+.fcm.on-mas{background:var(--ambar);border-color:var(--ambar);color:var(--tinta);font-weight:700;}
+.fcm.on-menos{background:var(--rojo);border-color:var(--rojo);color:#fff;font-weight:700;}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--linea);border-radius:11px;padding:.7rem .8rem;font-family:'Geist',sans-serif;font-size:.92rem;background:#fff;resize:vertical;}
+textarea:focus,input:focus{outline:2px solid var(--ambar);border-color:var(--ambar);}
+input[type=text]{width:100%;border:1.5px solid var(--linea);border-radius:11px;padding:.75rem .8rem;font-family:'Geist',sans-serif;font-size:1rem;background:#fff;}
+.btn{display:block;width:100%;padding:.95rem;border:none;border-radius:100px;background:var(--tinta);color:var(--crema);font-family:'Geist',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-top:.8rem;transition:.15s;}
+.btn.amber{background:var(--ambar);color:var(--tinta);}
+.btn.ghost{background:transparent;border:1.5px solid var(--linea);color:#8a7f6e;font-weight:500;}
+.btn:disabled{opacity:.35;cursor:default;}
+.nota{font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:#8a7f6e;text-transform:uppercase;line-height:1.6;}
+.valla{border:1.5px dashed var(--cobre);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0;font-family:'Source Serif 4',serif;font-style:italic;font-size:.95rem;background:rgba(176,141,87,.06);}
+.bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem;}
+.bar-name{width:92px;font-size:.78rem;font-weight:700;flex-shrink:0;}
+.bar-track{flex:1;height:22px;background:#efe9df;border-radius:100px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:100px;display:flex;align-items:center;justify-content:flex-end;padding-right:.5rem;font-family:'Geist Mono',monospace;font-size:.62rem;font-weight:700;color:var(--tinta);min-width:2rem;transition:width .8s;}
+.res-casa{background:var(--tinta);color:var(--crema);border-radius:16px;padding:1.3rem;margin-bottom:.8rem;text-align:center;}
+.res-casa .k{font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.2em;color:var(--ambar);}
+.res-casa h3{font-size:1.7rem;font-weight:800;margin:.2rem 0;}
+.res-casa p{font-size:.85rem;color:#c2bdb3;line-height:1.45;}
+.tag-conf{display:inline-block;border-radius:100px;padding:.25rem .8rem;font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.12em;margin-top:.5rem;}
+.spin{width:44px;height:44px;border:4px solid #e8e2d6;border-top-color:var(--ambar);border-radius:50%;margin:1.5rem auto;animation:sp 1s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.admin-btn{position:fixed;bottom:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:#fff;color:#b3a893;font-size:1rem;cursor:pointer;z-index:60;}
+.resp-item{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:.8rem .9rem;margin-bottom:.6rem;font-size:.85rem;}
+.hidden{display:none;}
+.center{text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ⚠️ PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (ver instrucciones adjuntas)
+// Ejemplo: "https://script.google.com/macros/s/AKfycb.../exec"
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwva-qisTzaU5iCoTcdnio2ly3h0Q2bn2c5sqpQ-ls7Ddaua_07ktB-k58xBeD-FDw-yQ/exec";
+
+const DATA = {"items": [{"c": "S", "t": "La gente me busca para contarme cómo está de verdad."}, {"c": "E", "t": "Convierto espacios cotidianos (parque, centro comercial) en oportunidades."}, {"c": "S", "t": "Acompaño procesos largos sin aburrirme (meses, incluso años)."}, {"c": "M", "t": "Armo pasos, guías o manuales sin que me lo pidan."}, {"c": "S", "t": "Me cuesta descansar si sé que alguien de mi grupo está mal."}, {"c": "M", "t": "Reviso las fuentes antes de compartir una información."}, {"c": "A", "t": "Pienso en sistemas: cómo hacer que algo funcione sin mí."}, {"c": "S", "t": "Noto cuando alguien se apaga aunque no diga nada."}, {"c": "P", "t": "Me han dicho que mis palabras 'le leyeron la vida' a alguien."}, {"c": "A", "t": "Veo con facilidad el mapa completo de un proyecto antes de que exista."}, {"c": "E", "t": "Me nace hablar de Jesús con gente de afuera, en su idioma."}, {"c": "E", "t": "Encuentro formas creativas de comunicar según el público."}, {"c": "E", "t": "En una reunión termino conversando con el nuevo."}, {"c": "A", "t": "Me atrae ir donde nadie ha ido antes (públicos, barrios, proyectos)."}, {"c": "E", "t": "Cuando algo me funciona, no puedo evitar recomendarlo."}, {"c": "P", "t": "Me cuesta callar cuando veo algo desalineado, aunque incomode."}, {"c": "P", "t": "Percibo cuando algo no está bien en un ambiente antes de que alguien lo diga."}, {"c": "P", "t": "Tengo tiempos a solas con Dios donde recibo impresiones claras."}, {"c": "M", "t": "Me incomoda que se enseñe algo impreciso aunque suene bonito."}, {"c": "P", "t": "Suelo ver 'para dónde va' una situación antes que los demás."}, {"c": "P", "t": "Prefiero la verdad incómoda a la paz falsa."}, {"c": "E", "t": "Celebro una primera decisión de fe más que casi cualquier otra cosa."}, {"c": "S", "t": "Abrir mi casa y poner la mesa me sale natural."}, {"c": "M", "t": "Estudio por gusto: leo, comparo versiones, busco el contexto."}, {"c": "M", "t": "Disfruto explicar lo complejo hasta que al otro 'se le ilumina la cara'."}, {"c": "P", "t": "Me incomoda lo superficial; necesito saber qué dice Dios hoy."}, {"c": "A", "t": "Me frustra cuando algo se queda pequeño pudiendo crecer."}, {"c": "A", "t": "Conecto personas, recursos e ideas que otros ven sueltas."}, {"c": "E", "t": "Me duele que alguien se quede afuera de lo que yo ya encontré."}, {"c": "A", "t": "Me emociona más empezar algo nuevo que mantener lo que ya funciona."}, {"c": "M", "t": "Me apasiona ver a alguien pasar de la confusión a la claridad."}, {"c": "S", "t": "Prefiero pocos y profundos que muchos y superficiales."}, {"c": "S", "t": "Sufro cuando alguien se va y nadie lo llama."}, {"c": "S", "t": "Recuerdo detalles de la vida de las personas (fechas, procesos, nombres)."}, {"c": "P", "t": "Detecto rápido cuándo algo es apariencia y no realidad."}, {"c": "A", "t": "La gente me busca para arrancar cosas, no para mantenerlas."}, {"c": "M", "t": "La gente me busca para entender temas difíciles."}, {"c": "M", "t": "Necesito entender el porqué antes de enseñar algo."}, {"c": "E", "t": "Hago amigos con facilidad en cualquier ambiente (trabajo, gimnasio, fila)."}, {"c": "A", "t": "Sueño con abrir algo que le sirva a muchas personas a la vez."}], "fc": [["En un proyecto nuevo, yo soy el que…", [["A", "propone abrirlo también en otro lugar"], ["P", "pregunta si esto es lo que Dios quiere ahora"], ["E", "invita gente nueva a sumarse"], ["S", "se asegura de que nadie quede solo"], ["M", "escribe el paso a paso"]]], ["Si el grupo está estancado…", [["A", "propongo reestructurarlo todo"], ["P", "digo la verdad de lo que veo, aunque duela"], ["E", "traigo gente nueva que lo oxigene"], ["S", "busco uno a uno para saber cómo están"], ["M", "reviso qué estamos enseñando y cómo"]]], ["Lo que más me duele en la iglesia es…", [["A", "que no estemos abriendo nada nuevo"], ["P", "que la rutina apague la presencia de Dios"], ["E", "las sillas vacías y los que están afuera"], ["S", "la gente que se va y nadie la llama"], ["M", "que se enseñe sin profundidad"]]], ["Mis amigos dirían que soy…", [["A", "el que siempre está montando algo"], ["P", "el que dice las verdades"], ["E", "el que conoce gente en todas partes"], ["S", "el que siempre pregunta cómo estás"], ["M", "el que explica todo con manzanitas"]]], ["Un sábado libre para servir lo usaría en…", [["A", "planear el próximo proyecto o apertura"], ["P", "un retiro de oración para oír a Dios"], ["E", "una actividad en la calle o con no creyentes"], ["S", "visitar a alguien que está pasando por algo"], ["M", "preparar un estudio o material de formación"]]], ["Cuando alguien nuevo llega al grupo, mi primer instinto es…", [["A", "pensar dónde encajaría para crecer"], ["P", "percibir qué está viviendo por dentro"], ["E", "presentarle a todo el mundo"], ["S", "asegurarme de que se sienta en casa"], ["M", "averiguar qué sabe y qué necesita aprender"]]]], "abiertas": ["Cuéntame la vez que te sentiste más vivo sirviendo a Dios. ¿Qué estabas haciendo exactamente?", "¿Qué te rompe el corazón — tu 'santa frustración' — cuando miras la iglesia hoy?", "Si Living Room te diera un equipo y presupuesto por un año, ¿qué harías?", "¿Qué te dice la gente que haces bien, incluso sin que lo intentes?", "Describe tu día ideal en tu trabajo o profesión. ¿Qué parte disfrutas más?", "¿Alguien te ha 'nombrado' un llamado o una capacidad? ¿Quién y qué te dijo?"]};
+const CASAS = {A:{n:"Pioneros",m:"Apóstol",d:"Ves el mapa completo, abres terreno, construyes sistemas que funcionan sin ti."},
+P:{n:"Los que Ven",m:"Profeta",d:"Oyes la nota desafinada antes que nadie; llamas la casa de vuelta al centro."},
+E:{n:"Puente",m:"Evangelista",d:"Traduces el mensaje al idioma de la calle; no soportas que alguien se quede afuera."},
+S:{n:"Mesa",m:"Pastor",d:"Ves a la persona, no la función; notas al que se apaga aunque no diga nada."},
+M:{n:"Raíces",m:"Maestro",d:"Haces entendible lo profundo; cuidas que lo que se enseña sea verdad."}};
+const COLS = {A:"#B08D57",P:"#7A2A1F",E:"#D9802B",S:"#c9a24b",M:"#8a6f4e"};
+
+// ====== ESTADO ======
+let S = { etapa:"intro", nombre:"", rol:"", likert:{}, fcMas:{}, fcMenos:{}, fcModo:{}, abiertas:{}, fb:{}, pagina:0, ia:null, iaError:false, resultado:null };
+
+function claveBorrador(nombre){ return "borrador_"+(nombre||"anon").replace(/[^a-zA-Z0-9]/g,"").slice(0,30); }
+function guardarBorrador(){
+  try{ localStorage.setItem(claveBorrador(S.nombre), JSON.stringify(S)); }catch(e){}
+}
+function cargarBorrador(nombre){
+  try{ const v = localStorage.getItem(claveBorrador(nombre)); return v? JSON.parse(v):null; }catch(e){ return null; }
+}
+
+// ====== CÁLCULO ======
+function calcular(iaDist){
+  const casas = ["A","P","E","S","M"];
+  // Likert: suma por casa (8-40) -> 0-100
+  const lk = {A:0,P:0,E:0,S:0,M:0};
+  DATA.items.forEach((it,idx)=>{ lk[it.c] += (S.likert[idx]||0); });
+  const lkN = {}; casas.forEach(c=> lkN[c] = Math.max(0,(lk[c]-8)/(40-8)*100) );
+  // FC: MAS=+2 MENOS=-1 -> rango por casa [-6,+12] -> 0-100
+  const fc = {A:0,P:0,E:0,S:0,M:0};
+  DATA.fc.forEach((b,bi)=>{ const m=S.fcMas[bi], me=S.fcMenos[bi];
+    if(m!==undefined) fc[b[1][m][0]] += 2;
+    if(me!==undefined) fc[b[1][me][0]] -= 1; });
+  const fcN = {}; casas.forEach(c=> fcN[c] = (fc[c]+6)/18*100 );
+  // pesos
+  let final = {};
+  const iaOK = iaDist && casas.every(c=> typeof iaDist[c]==="number");
+  casas.forEach(c=>{
+    final[c] = iaOK ? lkN[c]*0.40 + fcN[c]*0.30 + iaDist[c]*0.30
+                    : lkN[c]*0.55 + fcN[c]*0.45;
+  });
+  const orden = casas.slice().sort((a,b)=>final[b]-final[a]);
+  const principal = orden[0];
+  const apoyo = final[orden[1]] >= final[principal]*0.70 ? orden[1] : null;
+  // confianza: coincidencia de fuentes en top — ALTA solo es posible si las 3 fuentes corrieron
+  const topLk = casas.slice().sort((a,b)=>lkN[b]-lkN[a])[0];
+  const topFc = casas.slice().sort((a,b)=>fcN[b]-fcN[a])[0];
+  const tops = [topLk, topFc]; if(iaOK) tops.push(casas.slice().sort((a,b)=>iaDist[b]-iaDist[a])[0]);
+  const coinc = tops.filter(t=>t===principal).length;
+  let conf;
+  if(iaOK){ conf = coinc===3 ? "ALTA" : (coinc===2 ? "MEDIA" : "A EXPLORAR"); }
+  else { conf = coinc===2 ? "MEDIA" : "A EXPLORAR"; } // tope MEDIA: solo corrieron 2 de 3 fuentes
+  return {final, principal, apoyo, conf, lkN, fcN, ia:iaOK?iaDist:null, fuentesActivas: iaOK?3:2};
+}
+
+// ====== ANÁLISIS IA ======
+async function analizarIA(){
+  const textos = DATA.abiertas.map((q,i)=>`P${i+1}: ${q}\nR: ${S.abiertas[i]||"(sin respuesta)"}`).join("\n\n");
+  const prompt = `Eres un analista experto en los cinco ministerios de Efesios 4:11 (apóstol A, profeta P, evangelista E, pastor S, maestro M).
+MARCADORES: A=abrir/fundar/sistema/visión/nuevo · P=sentir/percibir/oír a Dios/alinear/verdad · E=invitar/los de afuera/creativo/calle/compartir fe · S=acompañar/visitar/nombres/mesa/proceso/cuidar · M=explicar/estudiar/material/claridad/formar.
+Analiza las respuestas y responde SOLO este JSON sin nada más:
+{"A":numero,"P":numero,"E":numero,"S":numero,"M":numero,"citas":["max 2 frases textuales de la persona"],"observacion":"1 frase de sintesis calida"}
+Los 5 números deben sumar 100.
+RESPUESTAS:\n${textos}`;
+  const r = await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({model:"claude-sonnet-4-6", max_tokens:1000, messages:[{role:"user",content:prompt}]})
+  });
+  const data = await r.json();
+  const txt = (data.content||[]).map(b=>b.text||"").join("");
+  const clean = txt.replace(/```json|```/g,"").trim();
+  return JSON.parse(clean);
+}
+
+// ====== GUARDAR RESULTADO ======
+async function guardarFinal(res){
+  const registro = { nombre:S.nombre, rol:S.rol, fecha:new Date().toISOString(),
+    principal:res.principal, apoyo:res.apoyo||"", confianza:res.conf,
+    puntajes:res.final, likert:S.likert, fcMas:S.fcMas, fcMenos:S.fcMenos,
+    abiertas:S.abiertas, feedback:S.fb, ia:S.ia };
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf("PEGA_AQUI")!==-1){
+    return false; // el guardado aún no está conectado a tu Google Sheet
+  }
+  try{
+    await fetch(APPS_SCRIPT_URL, { method:"POST", body: JSON.stringify(registro) });
+    try{ localStorage.removeItem(claveBorrador(S.nombre)); }catch(e){}
+    return true;
+  }catch(e){ return false; }
+}
+
+// ====== RENDER ======
+const app = document.getElementById("app");
+function progreso(){
+  const et = S.etapa;
+  const map = {intro:0, likert:10, fc:55, abiertas:75, feedback:90, analizando:95, resultado:100};
+  let p = map[et]||0;
+  if(et==="likert") p = 10 + (S.pagina/5)*45;
+  if(et==="abiertas") p = 75 + (S.pagina/3)*15;
+  return Math.round(p);
+}
+function header(sub){
+  return `<div class="progress"><div class="pbar"><div class="pfill" style="width:${progreso()}%"></div></div>
+  <div class="plabel"><span>DESCUBRE TU CASA</span><span>${sub||""}</span></div></div>`;
+}
+function render(){
+  const et = S.etapa;
+  if(et==="intro") return renderIntro();
+  if(et==="likert") return renderLikert();
+  if(et==="fc") return renderFC();
+  if(et==="abiertas") return renderAbiertas();
+  if(et==="feedback") return renderFeedback();
+  if(et==="analizando") return renderAnalizando();
+  if(et==="resultado") return renderResultado();
+}
+function renderIntro(){
+  app.innerHTML = `${header("INICIO")}
+  <div class="badge" style="margin-top:1rem;">Living Room · Temporada de Líderes</div>
+  <h1>Descubre tu <span class="a">Casa</span></h1>
+  <p class="serif" style="font-size:1.05rem;color:#5a5248;margin-bottom:1rem;">Cinco casas construyen la Casa: Pioneros, Los que Ven, Puente, Mesa y Raíces. Este test te ayuda a nombrar la tuya.</p>
+  <div class="valla">Este test no te encierra — te nombra. Eres hijo antes que ministerio.</div>
+  <div class="card">
+    <div class="q">Tu nombre</div>
+    <input type="text" id="inNombre" placeholder="Nombre y apellido" value="${S.nombre}">
+    <div class="q" style="margin-top:.8rem;">Tu rol en Living Room (opcional)</div>
+    <input type="text" id="inRol" placeholder="Capitán, director, voluntario…" value="${S.rol}">
+  </div>
+  <p class="nota">≈ 15–20 minutos · 40 afirmaciones + 6 elecciones + 6 preguntas abiertas · tus respuestas quedan guardadas para el análisis del equipo</p>
+  <button class="btn amber" onclick="empezar()">Empezar</button>`;
+}
+window.empezar = async function(){
+  const n = document.getElementById("inNombre").value.trim();
+  if(!n){ alert("Escribe tu nombre para empezar."); return; }
+  S.nombre = n; S.rol = document.getElementById("inRol").value.trim();
+  const draft = await cargarBorrador(n);
+  if(draft && draft.etapa && draft.etapa!=="intro" && confirm("Encontré un avance guardado con tu nombre. ¿Quieres continuar donde ibas?")){
+    S = draft;
+  } else { S.etapa="likert"; S.pagina=0; }
+  render(); window.scrollTo(0,0);
+}
+function renderLikert(){
+  const porPag = 8, ini = S.pagina*porPag, fin = Math.min(ini+porPag, DATA.items.length);
+  let cards = "";
+  for(let i=ini;i<fin;i++){
+    const v = S.likert[i];
+    cards += `<div class="card"><div class="q">${i+1}. ${DATA.items[i].t}</div>
+    <div class="likert">${[1,2,3,4,5].map(n=>`<button class="lk ${v===n?'sel':''}" onclick="setLk(${i},${n})">${n}</button>`).join("")}</div>
+    <div class="lk-lbl"><span>casi nunca</span><span>todo el tiempo</span></div></div>`;
+  }
+  const completos = Object.keys(S.likert).filter(k=>k>=ini&&k<fin).length === (fin-ini);
+  app.innerHTML = `${header("PARTE 1 · "+(S.pagina+1)+" DE 5")}
+  <p class="nota" style="margin:.8rem 0;">¿Qué tanto te pasa cada una? 1 = casi nunca · 5 = todo el tiempo</p>
+  ${cards}
+  <button class="btn" ${completos?"":"disabled"} onclick="sigLk()">${S.pagina<4?"Siguiente":"Ir a la parte 2"}</button>`;
+}
+window.setLk = function(i,n){ S.likert[i]=n; guardarBorrador(); render(); }
+window.sigLk = function(){ if(S.pagina<4){S.pagina++;} else {S.etapa="fc"; S.pagina=0;} guardarBorrador(); render(); window.scrollTo(0,0); }
+function renderFC(){
+  const bi = S.pagina, b = DATA.fc[bi];
+  const modo = S.fcModo[bi]||"mas";
+  let ops = b[1].map((o,oi)=>{
+    let cls = "opt";
+    if(S.fcMas[bi]===oi) cls+=" mas";
+    if(S.fcMenos[bi]===oi) cls+=" menos";
+    return `<button class="${cls}" onclick="setFC(${bi},${oi})">${S.fcMas[bi]===oi?'✓ MÁS YO — ':''}${S.fcMenos[bi]===oi?'✗ MENOS YO — ':''}${o[1]}</button>`;
+  }).join("");
+  const listo = S.fcMas[bi]!==undefined && S.fcMenos[bi]!==undefined;
+  app.innerHTML = `${header("PARTE 2 · BLOQUE "+(bi+1)+" DE 6")}
+  <div class="card" style="margin-top:.8rem;">
+    <div class="q">${b[0]}</div>
+    <div class="fc-mode">
+      <button class="fcm ${modo==='mas'?'on-mas':''}" onclick="setModo(${bi},'mas')">1º TOCA TU "MÁS YO"</button>
+      <button class="fcm ${modo==='menos'?'on-menos':''}" onclick="setModo(${bi},'menos')">2º TOCA TU "MENOS YO"</button>
+    </div>
+    ${ops}
+  </div>
+  <button class="btn" ${listo?"":"disabled"} onclick="sigFC()">${bi<5?"Siguiente bloque":"Ir a la parte 3"}</button>`;
+}
+window.setModo = function(bi,m){ S.fcModo[bi]=m; render(); }
+window.setFC = function(bi,oi){
+  const modo = S.fcModo[bi]||"mas";
+  if(modo==="mas"){ if(S.fcMenos[bi]===oi) delete S.fcMenos[bi]; S.fcMas[bi]=oi; S.fcModo[bi]="menos"; }
+  else { if(S.fcMas[bi]===oi){ alert("Esa ya es tu MÁS YO — elige otra como MENOS YO."); return; } S.fcMenos[bi]=oi; }
+  guardarBorrador(); render();
+}
+window.sigFC = function(){ if(S.pagina<5){S.pagina++;} else {S.etapa="abiertas"; S.pagina=0;} guardarBorrador(); render(); window.scrollTo(0,0); }
+function renderAbiertas(){
+  const porPag = 2, ini = S.pagina*porPag, fin = Math.min(ini+porPag, 6);
+  let cards = "";
+  for(let i=ini;i<fin;i++){
+    cards += `<div class="card"><div class="q">${i+1}. ${DATA.abiertas[i]}</div>
+    <textarea id="ab${i}" placeholder="Escribe con libertad — mientras más concreto, mejor…">${S.abiertas[i]||""}</textarea></div>`;
+  }
+  app.innerHTML = `${header("PARTE 3 · "+(S.pagina+1)+" DE 3")}
+  <p class="nota" style="margin:.8rem 0;">Tus historias dicen más que cualquier casilla. Escribe como hablas.</p>
+  ${cards}
+  <button class="btn" onclick="sigAb(${ini},${fin})">${S.pagina<2?"Siguiente":"Ir al cierre"}</button>`;
+}
+window.sigAb = function(ini,fin){
+  for(let i=ini;i<fin;i++){ S.abiertas[i] = document.getElementById("ab"+i).value.trim(); }
+  const vacias = [];
+  for(let i=ini;i<fin;i++){ if(!S.abiertas[i]) vacias.push(i+1); }
+  if(vacias.length && !confirm("Dejaste sin responder la pregunta "+vacias.join(" y la ")+". ¿Seguir de todas formas?")) return;
+  if(S.pagina<2){S.pagina++;} else {S.etapa="feedback";}
+  guardarBorrador(); render(); window.scrollTo(0,0);
+}
+function renderFeedback(){
+  app.innerHTML = `${header("VALIDACIÓN")}
+  <h2 style="margin-top:1rem;">Antes del resultado — ayúdanos a afinar el test</h2>
+  <div class="card"><div class="q">¿Alguna pregunta te pareció confusa o con doble sentido? ¿Cuál y por qué?</div>
+  <textarea id="fb1" placeholder="Si ninguna, escribe 'ninguna'">${S.fb.confusas||""}</textarea></div>
+  <div class="card"><div class="q">¿Cuánto sentiste que te tomó?</div>
+  ${["Menos de 15 min","15–20 min","Más de 20 min"].map(o=>`<button class="opt ${S.fb.tiempo===o?'mas':''}" onclick="setFb('tiempo','${o}')">${o}</button>`).join("")}</div>
+  <button class="btn amber" onclick="irAnalisis()">Ver mi resultado</button>`;
+}
+window.setFb = function(k,v){ S.fb[k]=v; render(); }
+window.irAnalisis = async function(){
+  S.fb.confusas = document.getElementById("fb1").value.trim();
+  S.etapa="analizando"; render(); window.scrollTo(0,0);
+  let ia=null;
+  const hayTexto = Object.values(S.abiertas).join("").length > 40;
+  if(hayTexto){
+    try{ ia = await analizarIA(); S.ia = ia; }catch(e){ S.iaError=true; }
+  }
+  const res = calcular(ia);
+  S.resultado = res;
+  const ok = await guardarFinal(res);
+  S.guardado = ok;
+  S.etapa="resultado"; render(); window.scrollTo(0,0);
+}
+function renderAnalizando(){
+  app.innerHTML = `${header("ANALIZANDO")}
+  <div class="center" style="margin-top:3rem;">
+  <div class="spin"></div>
+  <h2>Leyendo tus historias…</h2>
+  <p class="serif" style="color:#8a7f6e;">Cruzando tus tres fuentes: afirmaciones, elecciones y narrativa.</p></div>`;
+}
+function renderResultado(){
+  const r = S.resultado, cp = CASAS[r.principal];
+  const confCol = r.conf==="ALTA"?"background:#e4efe4;color:#2d4a2d;":(r.conf==="MEDIA"?"background:#f3ead8;color:#8a5a1f;":"background:#f3e5e2;color:#7A2A1F;");
+  const casas = ["A","P","E","S","M"].sort((a,b)=>r.final[b]-r.final[a]);
+  const bars = casas.map(c=>`<div class="bar-row"><div class="bar-name">${CASAS[c].n}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(8,Math.round(r.final[c]))}%;background:${COLS[c]};">${Math.round(r.final[c])}</div></div></div>`).join("");
+  const iaBlock = S.ia ? `<div class="card"><div class="q">Lo que tus historias revelan</div>
+    ${(S.ia.citas||[]).map(c=>`<p class="serif" style="font-size:.9rem;color:#5a5248;margin-bottom:.4rem;">"${c}"</p>`).join("")}
+    <p style="font-size:.85rem;color:#5a5248;">${S.ia.observacion||""}</p></div>` :
+    (S.iaError?`<p class="nota">El análisis de historias no se pudo conectar — tu resultado usa las otras dos fuentes.</p>`:"");
+  app.innerHTML = `${header("RESULTADO")}
+  <div class="res-casa" style="margin-top:1rem;">
+    <div class="k">TU CASA PRINCIPAL</div>
+    <h3>${cp.n}</h3>
+    <div class="k" style="color:#c2bdb3;">${cp.m.toUpperCase()}</div>
+    <p style="margin-top:.5rem;">${cp.d}</p>
+    <span class="tag-conf" style="${confCol}">CONFIANZA: ${r.conf}</span>
+  </div>
+  ${r.apoyo?`<div class="card"><div class="q">Tu casa de apoyo: ${CASAS[r.apoyo].n} (${CASAS[r.apoyo].m})</div><p style="font-size:.85rem;color:#5a5248;">${CASAS[r.apoyo].d} Tu principal es tu motor; esta es tu sazón.</p></div>`:
+  `<div class="card"><div class="q">Perfil de casa dominante</div><p style="font-size:.85rem;color:#5a5248;">Tu casa principal destaca con claridad sobre las demás.</p></div>`}
+  <div class="card"><div class="q">Tu mapa completo</div>${bars}</div>
+  ${iaBlock}
+  ${r.conf==="A EXPLORAR"?`<div class="valla">${r.fuentesActivas===3?"Tus tres fuentes apuntan a casas distintas":"Dos de tus fuentes no coinciden, y el análisis de historias no pudo conectarse para desempatar"} — eso no es un error: es una conversación pendiente. Este resultado se explora con un mentor, no se toma como etiqueta.</div>`:""}
+  ${r.fuentesActivas===2?`<p class="nota">ANÁLISIS DE HISTORIAS NO DISPONIBLE — RESULTADO BASADO EN 2 DE 3 FUENTES</p>`:""}
+  <div class="valla">Recuerda: este test no te encierra — te nombra. Eres hijo antes que ministerio.</div>
+  <p class="nota center">${S.guardado?"✓ RESPUESTA GUARDADA PARA EL ANÁLISIS DEL EQUIPO":"⚠ NO SE PUDO GUARDAR — TOMA CAPTURA DE ESTA PANTALLA"}</p>
+  <button class="btn ghost" onclick="reiniciar()">Responder de nuevo (otra persona)</button>`;
+}
+window.reiniciar = function(){
+  S = { etapa:"intro", nombre:"", rol:"", likert:{}, fcMas:{}, fcMenos:{}, fcModo:{}, abiertas:{}, fb:{}, pagina:0, ia:null, iaError:false, resultado:null };
+  render(); window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>

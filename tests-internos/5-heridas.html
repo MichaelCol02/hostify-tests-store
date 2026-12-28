@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<!-- Generado por _fuente/build.js · no edites este archivo: edita _fuente y vuelve a construir -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=b448c2ae-4fb8-450f-a6d0-8dc99f157c73
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las 5 heridas · Inventario de armaduras</title>
+<meta name="description" content="Test previo a la sesión: identifica tu armadura dominante en 5 minutos.">
+<style>
+/* Parámetros visuales tomados del brochure: cabecera oscura, naranja de acento,
+   tarjetas blancas con borde fino, títulos con cuadrito naranja, pasos numerados. */
+:root{--tinta:#111111;--suave:#5c6470;--tenue:#8a93a8;--naranja:#ff6a2b;--naranja2:#e8561a;
+ --durazno:#fff6f1;--durazno2:#f2cfb8;--fondo:#f7f5f3;--linea:#ebe6e1;--oscuro:#121110;
+ --baja:#2f9e6b;--mod:#c98512;--alta:#d6402b;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{font-family:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+ background:var(--fondo);color:var(--tinta);line-height:1.6;-webkit-text-size-adjust:100%;}
+.hero{background:linear-gradient(135deg,#0f0f0f 0%,#1c1512 55%,#3a2215 100%);color:#fff;}
+.hero .in{max-width:820px;margin:0 auto;padding:2rem 1.2rem 1.9rem;}
+.marca{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9ced8;font-weight:600;
+ display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;}
+.marca i{width:9px;height:9px;background:var(--naranja);border-radius:2px;display:inline-block;}
+.hero h1{font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem;}
+.hero h1 em{font-style:normal;color:var(--naranja);}
+.hero p{color:#c9ced8;font-size:.98rem;max-width:560px;}
+.stats{display:flex;flex-wrap:wrap;gap:1.1rem 2.2rem;margin-top:1.4rem;}
+.stats b{display:block;font-size:1.3rem;font-weight:700;line-height:1.1;}
+.stats span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);}
+.wrap{max-width:820px;margin:0 auto;padding:1.6rem 1.1rem 4rem;}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:1.6rem;margin-bottom:1.1rem;}
+.ceja{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja2);font-weight:700;margin-bottom:.55rem;}
+h2{font-size:1.28rem;line-height:1.25;font-weight:750;margin-bottom:.55rem;letter-spacing:-.01em;}
+h3{font-size:1rem;font-weight:700;line-height:1.3;margin-bottom:.3rem;display:flex;align-items:baseline;gap:.5rem;}
+h3.cuadro::before{content:"";flex:none;width:8px;height:8px;background:var(--naranja);border-radius:2px;transform:translateY(-1px);}
+p{margin-bottom:.8rem;} .suave{color:var(--suave);font-size:.92rem;}
+.btn{min-height:46px;padding:.75rem 1.5rem;border:none;border-radius:10px;font-family:inherit;font-size:.96rem;
+ font-weight:700;cursor:pointer;background:var(--naranja);color:#fff;transition:background .15s;}
+.btn:hover{background:var(--naranja2);}
+.btn:disabled{background:#d6d1cc;cursor:not-allowed;}
+.btn.sec{background:#fff;color:#333;border:1.5px solid var(--linea);}
+.btn.sec:hover{border-color:var(--naranja);}
+.btn.osc{background:var(--oscuro);}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;}
+.pill{display:inline-block;padding:.14rem .6rem;border-radius:20px;font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap;}
+.pasos{list-style:none;counter-reset:p;}
+.pasos li{counter-increment:p;position:relative;padding-left:2.4rem;margin-bottom:.9rem;}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:.05rem;width:26px;height:26px;border-radius:50%;
+ background:var(--naranja);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.pasos li b{display:block;}
+.pasos li span{color:var(--suave);font-size:.9rem;}
+.bloque{border:1px solid var(--linea);border-left:4px solid var(--naranja);background:#fff;border-radius:0 12px 12px 0;
+ padding:1rem 1.15rem;margin:.9rem 0;}
+.bloque p{margin-bottom:0;font-size:.95rem;}
+.destacado{background:var(--oscuro);color:#fff;border-radius:14px;padding:1.3rem 1.4rem;margin:1rem 0;}
+.destacado b,.destacado em{color:var(--naranja);font-style:normal;}
+.aviso{background:var(--durazno);border:1px solid var(--durazno2);padding:.85rem 1rem;border-radius:10px;font-size:.88rem;color:#6b3d22;}
+.scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+th,td{padding:.55rem .6rem;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top;}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);font-weight:700;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;}
+.pie{text-align:center;color:var(--tenue);font-size:.78rem;margin-top:2rem;}
+@media print{.no-imp{display:none!important}body{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card,.bloque{break-inside:avoid}}
+@media(max-width:560px){.wrap{padding:1rem .8rem 3rem}.card{padding:1.15rem}.hero .in{padding:1.5rem 1rem}}
+
+.campo{margin-bottom:.9rem;}
+label.lab{display:block;font-size:.86rem;font-weight:600;margin-bottom:.35rem;}
+input[type=text]{width:100%;font-family:inherit;font-size:1rem;padding:.8rem .9rem;min-height:46px;
+ border:1.5px solid var(--linea);border-radius:10px;background:#fdfcfb;color:var(--tinta);}
+input:focus{outline:none;border-color:var(--naranja);background:#fff;}
+.leyenda{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:.9rem 0 .2rem;}
+.leyenda div{background:var(--fondo);border-radius:8px;padding:.45rem .3rem;text-align:center;font-size:.7rem;line-height:1.25;color:var(--suave);}
+.leyenda b{display:block;font-size:1rem;color:var(--tinta);}
+/* pregunta */
+.barra{height:5px;background:#e7e1db;border-radius:4px;overflow:hidden;margin-bottom:.5rem;}
+.barra span{display:block;height:100%;background:var(--naranja);width:0;transition:width .35s;}
+.paso{font-size:.78rem;color:var(--tenue);text-align:center;margin-bottom:1rem;font-variant-numeric:tabular-nums;}
+.afirm{font-size:clamp(1.12rem,3.6vw,1.35rem);font-weight:650;line-height:1.42;margin:.2rem 0 1.3rem;letter-spacing:-.005em;}
+.guia{font-size:.84rem;color:var(--suave);margin-bottom:.6rem;}
+.esc{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;}
+.o{min-height:64px;border:1.5px solid var(--linea);background:#fdfcfb;border-radius:11px;font-family:inherit;
+ cursor:pointer;padding:.45rem .15rem;color:#333;transition:border-color .12s,background .12s;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;gap:.15rem;}
+.o b{font-size:1.2rem;line-height:1;}
+.o small{font-size:.66rem;line-height:1.15;color:var(--suave);}
+.o:hover{border-color:var(--naranja);}
+.o.sel{background:var(--naranja);border-color:var(--naranja);color:#fff;box-shadow:0 0 0 3px rgba(255,106,43,.2);}
+.o.sel small{color:#fff;}
+.extremos{display:flex;justify-content:space-between;font-size:.72rem;color:var(--tenue);margin-top:.35rem;}
+.nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1.1rem;}
+/* resultado */
+.res-hero{background:linear-gradient(135deg,#0f0f0f 0%,#2a1a12 100%);color:#fff;border-radius:16px;padding:1.7rem 1.5rem;margin-bottom:1.1rem;}
+.res-hero .ceja{color:var(--naranja);}
+.res-hero h2{font-size:clamp(1.6rem,6vw,2.2rem);font-weight:800;margin-bottom:.35rem;}
+.res-hero p{color:#c9ced8;margin-bottom:0;}
+.res-hero .y{color:var(--tenue);font-weight:500;}
+.arm{padding:.85rem 0;border-top:1px solid var(--linea);}
+.arm:first-of-type{border-top:none;}
+.arm-top{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;}
+.arm-n{font-weight:700;font-size:.98rem;}
+.arm-h{font-size:.8rem;color:var(--suave);}
+.arm-v{font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--suave);white-space:nowrap;}
+.arm-v b{font-size:1.05rem;color:var(--tinta);}
+.riel{position:relative;height:10px;background:#efeae5;border-radius:6px;margin-top:.45rem;overflow:hidden;}
+.riel span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;}
+.riel i{position:absolute;top:0;bottom:0;width:2px;background:#fff;}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin-top:.8rem;}
+.tres div{background:var(--fondo);border-radius:12px;padding:1rem;}
+.tres .et{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--naranja2);margin-bottom:.3rem;}
+.tres p{font-size:.9rem;margin:0;}
+.est{display:flex;align-items:center;gap:.7rem;margin:.5rem 0;}
+.est .l{width:150px;flex:none;font-size:.88rem;font-weight:600;}
+.est .r{flex:1;height:8px;background:#efeae5;border-radius:5px;overflow:hidden;}
+.est .r span{display:block;height:100%;background:var(--tinta);}
+.est.top .r span{background:var(--naranja);}
+.paso-unico{background:var(--naranja);color:#fff;border-radius:14px;padding:1.3rem 1.4rem;margin:1.1rem 0;}
+.paso-unico .ceja{color:#fff;opacity:.85;}
+.paso-unico p{margin-bottom:.5rem;}
+.paso-unico ol{margin:.3rem 0 .6rem 1.2rem;}
+.guardado{position:fixed;bottom:14px;right:14px;background:var(--oscuro);color:#fff;padding:.45rem .9rem;
+ border-radius:20px;font-size:.76rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;}
+.guardado.ver{opacity:.92;}
+@media(max-width:560px){.o small{font-size:.6rem}.o{min-height:60px}.est .l{width:118px;font-size:.82rem}
+ .leyenda{grid-template-columns:repeat(3,1fr)}}
+@media print{.res-hero,.paso-unico,.riel span,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div class="hero no-imp" id="hero">
+  <div class="in">
+    <div class="marca"><i></i>Diagnóstico pre-sesión</div>
+    <h1>Las 5 <em>heridas</em><br>y la armadura que construiste</h1>
+    <p>Un inventario corto para descubrir qué mecanismo de protección toma el volante cuando hay estrés, conflicto o intimidad.</p>
+    <div class="stats">
+      <div><b>20</b><span>afirmaciones</span></div>
+      <div><b>5 min</b><span>para responder</span></div>
+      <div><b>5</b><span>armaduras</span></div>
+      <div><b>Privado</b><span>solo lo ve el facilitador</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Antes de empezar</div>
+    <h2>No hay respuestas correctas</h2>
+    <p>Cada afirmación describe una reacción automática. Marca qué tanto se parece a ti <b>hoy</b>, no a quien te gustaría ser. Sé implacablemente honesto: un resultado cómodo no le sirve a nadie.</p>
+    <p class="suave">Tu armadura no es un defecto. Fue una forma inteligente de protegerte cuando eras niño. Este test solo busca ponerle nombre, para trabajarla en la sesión.</p>
+    <div class="leyenda" aria-hidden="true">
+      <div><b>1</b>Nunca</div><div><b>2</b>Rara vez</div><div><b>3</b>A veces</div>
+      <div><b>4</b>Frecuente</div><div><b>5</b>Muy habitual</div><div><b>6</b>Exacto</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Nombre y apellido" autocomplete="name">
+    </div>
+    <div class="campo">
+      <label class="lab" for="contacto">WhatsApp o correo <span class="suave" style="font-weight:400;">(opcional)</span></label>
+      <input type="text" id="contacto" placeholder="Por si el facilitador necesita escribirte" autocomplete="tel">
+    </div>
+    <p class="suave" style="font-size:.84rem;">Tus respuestas las ve únicamente quien facilita la sesión. En el grupo solo se muestran resultados agregados, sin nombres.</p>
+    <div class="btns" style="justify-content:flex-end;"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none;">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso" id="paso"></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none;"></div>
+
+</div>
+<div class="guardado" id="guardado">Guardado</div>
+
+<script>
+/* ====================================================================
+   MOTOR COMPARTIDO · test y panel
+   Contenido del instrumento (IAO-H) y la lógica de lectura.
+   Se incrusta en los dos HTML con build.js: edita aquí, nunca en la salida.
+   ==================================================================== */
+
+/* ---------- conexión ---------- */
+var ENDPOINT = "";              // URL /exec del Apps Script
+var WHATSAPP = "PENDIENTE";     // número con código de país, sin +
+var CORREO   = "";
+var WA_OK = /^\d{10,15}$/.test(WHATSAPP);   // si no hay número, se esconde el botón
+
+/* ---------- escala 1–6 (formato de los cuestionarios de Young) ---------- */
+var ESCALA = [null,
+  {c:"Nunca",        l:"Totalmente falso · nunca aplica a mí"},
+  {c:"Rara vez",     l:"Casi siempre falso · rara vez aplica"},
+  {c:"A veces",      l:"Ligeramente cierto · a veces aplica"},
+  {c:"Frecuente",    l:"Moderadamente cierto · aplica con frecuencia"},
+  {c:"Muy habitual", l:"Casi siempre cierto · muy habitual en mí"},
+  {c:"Exacto",       l:"Me describe exacto · 100% reflejado"}];
+
+/* ---------- bandas por armadura (suma de 4 ítems, 4–24) ---------- */
+var BANDAS = [null,
+  {n:"Baja activación",     k:"Baja",     c:"#2f9e6b", f:"#eaf6f0",
+   d:"Mecanismo inactivo o integrado. No interfiere de forma importante en tus relaciones ni en tu liderazgo."},
+  {n:"Activación moderada", k:"Moderada", c:"#c98512", f:"#fcf4e4",
+   d:"Armadura secundaria. Se dispara en momentos puntuales de sobrecarga, presión o inseguridad."},
+  {n:"Alta activación",     k:"Alta",     c:"#d6402b", f:"#fdece8",
+   d:"Armadura dominante: el piloto automático que toma el volante bajo presión."}];
+function bandaDe(s){ return s<=10 ? 1 : (s<=17 ? 2 : 3); }
+
+/* ---------- estilos de afrontamiento (Young) ---------- */
+var ESTILOS = {
+  evitacion:        {n:"Evitación",         d:"Huir del malestar: desconectarte, aislarte, refugiarte en la mente o en las pantallas."},
+  sobrecompensacion:{n:"Sobrecompensación", d:"Hacer lo opuesto a la herida, en exceso: no depender de nadie, controlar, golpear primero."},
+  rendicion:        {n:"Rendición",         d:"Actuar como si la herida tuviera razón: ceder, complacer, exigirte sin tregua."}
+};
+
+/* ---------- las 20 afirmaciones (numeración del documento modelo) ---------- */
+var ITEMS = {
+  1:"En situaciones sociales, laborales o de grupo, experimento con frecuencia la sensación interna de que no encajo del todo o de que soy un «extraño».",
+  2:"Oculto deliberadamente mis vulnerabilidades, dudas o errores por miedo a que, si los demás me conocen en profundidad, descubran que no doy la talla.",
+  3:"Frente a la intensidad emocional o al conflicto de pareja, mi reflejo automático es desconectarme, callarme o refugiarme en la mente técnica, pantallas o trabajo.",
+  4:"Prefiero mantenerme al margen y no involucrarme demasiado a nivel íntimo; siento que la soledad es el único espacio donde estoy verdaderamente a salvo de ser juzgado.",
+  5:"He estructurado mi vida bajo el lema «yo me basto solo»: pedir ayuda me produce profunda incomodidad o la interpreto como signo de debilidad.",
+  6:"En el fondo, convivo con la certidumbre sorda de que tarde o temprano la gente importante en mi vida se cansará de mí, se marchará o me dejará de lado.",
+  7:"Cuando un vínculo afectivo se vuelve muy estrecho y profundo, siento la urgencia de distanciarme, autosabotear o salirme antes de ser yo quien quede vulnerable.",
+  8:"Evito apoyarme emocional o materialmente en otros; prefiero asumir toda la carga solo antes que correr el riesgo de necesitar a alguien que pueda fallar.",
+  9:"Digo «sí» con frecuencia cuando por dentro quiero decir «no», priorizando satisfacer las necesidades y expectativas ajenas para evitar fricciones o rechazo.",
+  10:"Me esfuerzo por ser el «buen muchacho» complaciente y servicial, pero acumulo un rencor silencioso hacia quienes no valoran todo lo que cedo o me sacrifico por ellos.",
+  11:"Me cuesta una enormidad poner límites claros en el momento oportuno; suelo justificar o tolerar faltas de respeto con tal de no desatar un conflicto abierto.",
+  12:"Tras semanas o meses de reprimir mi inconformidad, tiendo a explotar en accesos de rabia desmedida, frialdad cortante o comentarios cargados de ironía pasivo-agresiva.",
+  13:"Opino que confiar ciegamente es de ingenuos: siempre mantengo un radar encendido evaluando las segundas intenciones de quienes me rodean.",
+  14:"Necesito tener el control sobre las decisiones, finanzas y dinámicas de mi entorno; delegar responsabilidades clave me dispara ansiedad o desconfianza.",
+  15:"Interpreto la vulnerabilidad como una debilidad peligrosa: creo que si muestro una fisura, los demás la aprovecharán en mi contra.",
+  16:"Ante la más mínima señal de traición, deslealtad o falta de respeto, reacciono con hostilidad frontal o bloqueo inmediato: «desarmo al otro antes de que me golpee».",
+  17:"Mido mi valor casi exclusivamente por mi rendimiento, capacidad de generar recursos y productividad; si no estoy rindiendo al 100%, me siento inútil.",
+  18:"Me resulta sumamente difícil relajarme o disfrutar del ocio sin sentir culpa; siempre hay algo pendiente que «debería» estar optimizando o resolviendo.",
+  19:"Soy despiadadamente severo y exigente con mis propios errores, y me cuesta tolerar lo que percibo como mediocridad, flojera o informalidad en otros.",
+  20:"He sacrificado mi salud, descanso y espontaneidad emocional en nombre del deber, la disciplina y las metas implacables que me autoimpongo."
+};
+
+/* Orden de presentación: intercalado para que nadie responda cuatro seguidas
+   de la misma armadura (arrastraría el puntaje de todo el bloque). La
+   numeración y la tabulación siguen siendo las del documento. */
+var ORDEN = [1,9,17,5,13, 6,14,2,18,10, 19,3,11,15,7, 12,20,8,4,16];
+
+/* ---------- las 5 heridas / armaduras ---------- */
+var DIMENSIONES = [
+ { id:"d1", herida:"Rechazo", armadura:"Retirada y refugio racional", corto:"Retirada",
+   perfil:"El Fantasma Funcional", esquemas:"Defectuosidad / Vergüenza · Aislamiento social",
+   estilo:"evitacion", items:[1,2,3,4],
+   proteccion:"Tu armadura te protegió del rechazo haciéndote invisible o hiperracional. El mundo afuera se sentía demandante y tu mente se volvió tu búnker.",
+   costo:"Te vuelves inaccesible para tu pareja, tu equipo y tus afectos: estás presente físicamente, pero ausente emocionalmente.",
+   necesidad:"Pertenencia y aceptación incondicional: ser recibido por lo que eres, no por lo que escondes.",
+   disparador:"una conversación en la que sientas el impulso de desconectarte, callarte o irte a la pantalla",
+   adulto:"Quedarme cinco minutos más en la conversación incómoda y decir en voz alta una sola cosa que siento.",
+   sala:"Habla de ideas, no de sí mismo. Si le preguntas qué sintió, responde con un análisis. Puede pasar la sesión entera en silencio.",
+   abre:"«Si no lo pensaras, ¿qué sentirías?»",
+   valida:"«Tiene sentido que tu mente haya sido tu refugio. Aquí puedes probar salir un rato.»",
+   cuidado:"No lo fuerces a exponerse en plenaria: el trío es su espacio seguro." },
+
+ { id:"d2", herida:"Abandono", armadura:"Lobo solitario e hiperindependencia", corto:"Lobo solitario",
+   perfil:"La Autosuficiencia Defensiva", esquemas:"Abandono / Inestabilidad",
+   estilo:"sobrecompensacion", items:[5,6,7,8],
+   proteccion:"Tu armadura concluyó: «para que nadie me abandone, no necesito a nadie». Convertiste la soledad en un trofeo para tapar el temor a ser dejado.",
+   costo:"Te agotas cargándolo todo solo, te saboteas cuando la intimidad se vuelve real y construyes relaciones donde nadie puede sostenerte.",
+   necesidad:"Apego seguro: presencia constante, contención y la certeza de que el otro se queda.",
+   disparador:"un momento en que necesites ayuda y prefieras cargarlo solo, o en que alguien se acerque y tomes distancia",
+   adulto:"Pedirle ayuda concreta a una persona de confianza en algo pequeño, y dejar que me la dé.",
+   sala:"Minimiza lo que le pasa («yo lo resuelvo»). Da consejos a otros pero no pide nada. Es el que más probablemente no vuelve a la segunda sesión.",
+   abre:"«¿Cuándo fue la última vez que dejaste que alguien te ayudara de verdad?»",
+   valida:"«Aprender a no depender te salvó. Hoy te cuesta más de lo que te protege.»",
+   cuidado:"Haz seguimiento entre sesiones: su armadura lo empuja a desaparecer justo cuando el grupo empieza a importarle." },
+
+ { id:"d3", herida:"Humillación", armadura:"El complaciente y el resentimiento silencioso", corto:"Complaciente",
+   perfil:"El Buen Tipo que Acumula", esquemas:"Subyugación · Entrampamiento / Dependencia",
+   estilo:"rendicion", items:[9,10,11,12],
+   proteccion:"Tu armadura aprendió a comprar paz y aprobación apagando tu propia voz. Eres el que siempre facilita y nunca dice lo que de verdad le incomoda.",
+   costo:"Pierdes el respeto de quienes te rodean, se te drena la energía y el rencor sale de golpe: ironía, frialdad o furia que rompe vínculos por sorpresa.",
+   necesidad:"Autonomía: que tu criterio cuente y que tus límites se respeten.",
+   disparador:"una vez en que digas «sí» queriendo decir «no»",
+   adulto:"Decir un «no» claro y breve, sin justificarme de más, en una situación de bajo riesgo.",
+   sala:"Es el más colaborador: asiente, ayuda al facilitador, cuida a los demás. De pronto suelta un comentario irónico que nadie esperaba.",
+   abre:"«¿Qué no dijiste esta semana por no incomodar?»",
+   valida:"«Ser considerado es una virtud. Anularte, no.»",
+   cuidado:"Que no se convierta en tu asistente ni en el que sostiene al trío: su trabajo es hablar de él." },
+
+ { id:"d4", herida:"Traición", armadura:"Hipervigilancia, sospecha y control", corto:"Control",
+   perfil:"El Comandante Sospechoso", esquemas:"Desconfianza / Abuso",
+   estilo:"sobrecompensacion", items:[13,14,15,16],
+   proteccion:"Tu armadura se forjó donde rompieron tu confianza. Asumiste que la única forma de no ser dañado o manipulado era mantener el control.",
+   costo:"No delegas, asfixias a tu pareja y a tu equipo, vives con tensión física crónica y lees amenazas donde no las hay.",
+   necesidad:"Seguridad y lealtad: poder confiar en alguien sin quedar expuesto.",
+   disparador:"una situación en la que sientas que tienes que controlar, vigilar o golpear primero",
+   adulto:"Delegar una tarea real sin supervisarla a mitad de camino, y notar qué me pasa por dentro.",
+   sala:"Pregunta por la metodología, desconfía del proceso o se pone de observador. En el trío tiende a tomar el mando.",
+   abre:"«¿Qué crees que pasaría si bajaras la guardia aquí, cinco minutos?»",
+   valida:"«Tu radar te cuidó cuando nadie más lo hacía.»",
+   cuidado:"No entres en una lucha de poder. Explicar el proceso con transparencia le da la seguridad que busca." },
+
+ { id:"d5", herida:"Injusticia", armadura:"La máquina implacable y el perfeccionismo", corto:"Máquina implacable",
+   perfil:"El Soldado del Rendimiento", esquemas:"Normas implacables / Hipercrítica · Castigo",
+   estilo:"rendicion", items:[17,18,19,20],
+   proteccion:"Tu armadura aprendió que solo vales cuando rindes, ganas o produces. Apagaste las señales de cansancio y convertiste la vida en una auditoría.",
+   costo:"Burnout silencioso, adicción al trabajo, incapacidad de disfrutar lo que logras y una exigencia que desgasta a tu familia y a tu equipo.",
+   necesidad:"Espontaneidad, juego y un afecto que no dependa de resultados.",
+   disparador:"un rato de descanso que no puedas disfrutar porque sientes que «deberías» estar haciendo algo",
+   adulto:"Reservar una hora sin productividad —sin metas, sin optimizar— y sostenerla aunque aparezca la culpa.",
+   sala:"Quiere hacer el ejercicio «bien» y pregunta cuál es la respuesta correcta. Se juzga duro. Convierte su compromiso en una meta enorme.",
+   abre:"«¿Cuánto valdrías si esta semana no produjeras nada?»",
+   valida:"«Tu disciplina te trajo lejos. Descansar no te la quita.»",
+   cuidado:"Que su compromiso sea pequeño. Un compromiso heroico es la armadura hablando." }
+];
+function dimPorId(id){ return DIMENSIONES.filter(function(d){ return d.id===id; })[0]; }
+
+/* Combinaciones con lectura propia (las dos ≥ UMBRAL_CRUCE). */
+var UMBRAL_CRUCE = 15;
+var CRUCES = [
+ {a:"d3", b:"d4", t:"El péndulo: del «sí» al control",
+  p:"Cedes para evitar el conflicto y, cuando ya no aguantas, tomas el control a la fuerza. Las dos armaduras vienen del mismo lugar: sentir que tu voz no cuenta si no la impones."},
+ {a:"d2", b:"d4", t:"La fortaleza",
+  p:"No depender de nadie y no confiar en nadie se refuerzan entre sí. Te proteges muy bien, pero nadie entra: lo que se pierde es la posibilidad de ser sostenido."},
+ {a:"d1", b:"d2", t:"Dos salidas de la intimidad",
+  p:"Cuando alguien se acerca tienes dos puertas: desconectarte por dentro o irte por fuera. Vale la pena mirar qué pasa justo antes de usar cualquiera de las dos."},
+ {a:"d4", b:"d5", t:"El comandante implacable",
+  p:"Exiges perfección y no sueltas el control: si algo sale mal, es porque no vigilaste lo suficiente. El precio suele pagarlo tu equipo, tu familia y tu cuerpo."},
+ {a:"d3", b:"d5", t:"Doble carga",
+  p:"Dices que sí a lo de los demás y además te exiges perfección en todo. Esa combinación es la ruta más corta al agotamiento."},
+ {a:"d1", b:"d5", t:"Refugio en el rendimiento",
+  p:"El trabajo y la exigencia se vuelven el lugar donde no hace falta mostrarse. Rendir reemplaza a conectar."}
+];
+
+/* ====================================================================
+   analizar(items, sumas)
+   items: {1:v, …, 20:v}  (puede ser null si solo hay sumas, p. ej. datos pegados)
+   sumas: {d1:s, …}       (opcional; si hay items se calculan de ellos)
+   ==================================================================== */
+function analizar(items, sumas){
+  var s={}, conItems=!!items;
+  DIMENSIONES.forEach(function(d){
+    s[d.id] = conItems
+      ? d.items.reduce(function(a,n){ return a+(Number(items[n])||0); },0)
+      : Number(sumas[d.id])||0;
+  });
+  var orden = DIMENSIONES.slice().sort(function(a,b){ return s[b.id]-s[a.id]; });
+  var max=s[orden[0].id], min=s[orden[orden.length-1].id];
+
+  // dominante: la más alta, y cualquiera a 1 punto de ella; nada si todo está en banda baja
+  var dom = max>=11 ? orden.filter(function(d){ return max-s[d.id]<=1; }) : [];
+
+  // cada estilo vale lo que su armadura más activa: promediar diluiría la dominante
+  var estilos = {
+    evitacion: s.d1,
+    sobrecompensacion: Math.max(s.d2,s.d4),
+    rendicion: Math.max(s.d3,s.d5)
+  };
+
+  var cruces = CRUCES.filter(function(c){ return s[c.a]>=UMBRAL_CRUCE && s[c.b]>=UMBRAL_CRUCE; })
+    .sort(function(x,y){ return (s[y.a]+s[y.b])-(s[x.a]+s[x.b]); });
+
+  var senales=[];
+  if(conItems){
+    var altos=0; for(var n=1;n<=20;n++) if(Number(items[n])>=5) altos++;
+    // quien marca alto en casi todo deja al test sin poder para distinguir
+    if(altos>=16) senales.push({id:"aquiescencia", t:"Marcaste alto en casi todo",
+      p:"Pusiste 5 o 6 en "+altos+" de las 20 afirmaciones. Cuando casi todo puntúa alto, el test pierde capacidad para distinguir cuál armadura manda de verdad. Tómalo como una señal de carga general más que como un mapa preciso, y llévalo a la sesión."});
+
+    var ceder=(Number(items[9])+Number(items[10])+Number(items[11]))/3, explotar=Number(items[12]);
+    if(explotar>=5 && ceder<=3.5) senales.push({id:"pendulo-explota", t:"La explosión se ve más que la complacencia",
+      p:"Marcaste alto en explotar después de reprimir, pero bajo en ceder. A veces la complacencia es tan automática que ya no se nota. Vale la pena preguntarle a alguien cercano si te ve cediendo."});
+    else if(explotar<=2 && ceder>=4.5) senales.push({id:"pendulo-guarda", t:"Cedes, pero dices que no explotas",
+      p:"El resentimiento acumulado no siempre sale como rabia: también sale como frialdad, distancia o cansancio. Mira por dónde se está filtrando."});
+  }
+  if(max<=10) senales.push({id:"todo-bajo", t:"Las cinco armaduras en activación baja",
+    p:"Puede significar que hoy estos patrones no te dominan. También puede ser que cueste reconocerlos en uno mismo, algo muy común con la retirada racional. Una prueba sencilla: pregúntale a alguien cercano cuál de las cinco ve en ti."});
+  else if(max-min<=3) senales.push({id:"plano", t:"Ninguna armadura sobresale",
+    p:"Las cinco están a menos de cuatro puntos entre sí. Más que una dominante, tienes un repertorio: cuál se activa depende del contexto. En la sesión conviene trabajar con la situación concreta más que con la etiqueta."});
+
+  return {s:s, orden:orden, dom:dom, estilos:estilos, cruces:cruces, senales:senales, conItems:conItems};
+}
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+
+/* ---------- estado ---------- */
+var paso=0, R={}, persona={};
+var GRUPO=(function(){ try{ return (new URLSearchParams(location.search).get('grupo')||'').slice(0,60); }catch(e){ return ''; } })();
+function clave(){ return 'heridas_'+(persona.nombre||'anon').replace(/\W/g,'').slice(0,24); }
+
+function guardar(){
+  try{ localStorage.setItem(clave(), JSON.stringify({R:R,paso:paso})); }catch(e){}
+  var g=document.getElementById('guardado');
+  g.classList.add('ver'); clearTimeout(window._gt);
+  window._gt=setTimeout(function(){ g.classList.remove('ver'); },1200);
+}
+
+function empezar(){
+  persona.nombre=(document.getElementById('nombre').value||'').trim();
+  persona.contacto=(document.getElementById('contacto').value||'').trim();
+  if(!persona.nombre){ alert('Escribe tu nombre para continuar.'); document.getElementById('nombre').focus(); return; }
+  R={}; paso=0;                       // sin este reset, la siguiente persona hereda respuestas
+  try{ var g=localStorage.getItem(clave());
+       if(g){ var d=JSON.parse(g); R=d.R||{}; paso=Math.min(d.paso||0,ORDEN.length-1); } }catch(e){}
+  document.getElementById('intro').style.display='none';
+  document.getElementById('hero').style.display='none';
+  document.getElementById('test').style.display='block';
+  pintar();
+}
+
+/* Un fallo aquí dejaba la tarjeta vacía sin explicación. Mejor decirlo. */
+function pintar(){
+  try{ pintarPregunta(); }
+  catch(e){
+    document.getElementById('pregunta').innerHTML =
+      '<h2>No pude cargar la pregunta</h2><p>Recarga la página. Si sigue igual, '+
+      'avísale a quien te compartió el enlace.</p>'+
+      '<p class="suave" style="font-size:.82rem;">Detalle: '+esc(e.message)+'</p>';
+    console.error(e);
+  }
+}
+
+function pintarPregunta(){
+  var n=ORDEN[paso];
+  var h='<div class="ceja">Afirmación '+(paso+1)+'</div>'+
+        '<div class="afirm">'+ITEMS[n]+'</div>'+
+        '<div class="guia">¿Qué tanto te describe?</div><div class="esc" role="radiogroup">';
+  for(var v=1;v<=6;v++){
+    var sel=(R[n]===v);
+    h+='<button class="o'+(sel?' sel':'')+'" role="radio" aria-checked="'+sel+'" title="'+ESCALA[v].l+'" onclick="elegir('+n+','+v+')">'+
+       '<b>'+v+'</b><small>'+ESCALA[v].c+'</small></button>';
+  }
+  h+='</div><div class="extremos"><span>Totalmente falso</span><span>Me describe exacto</span></div>';
+  document.getElementById('pregunta').innerHTML=h;
+  document.getElementById('paso').textContent=(paso+1)+' de '+ORDEN.length;
+  var hechas=Object.keys(R).length;
+  document.getElementById('barra').style.width=Math.round(hechas/ORDEN.length*100)+'%';
+  document.getElementById('atras').style.visibility = paso===0?'hidden':'visible';
+  document.getElementById('sig').disabled = !R[n];
+  document.getElementById('sig').textContent = paso===ORDEN.length-1?'Ver mi resultado':'Siguiente →';
+}
+
+function elegir(n,v){
+  R[n]=v; guardar(); pintar();
+  // pequeña pausa para que se vea la selección antes de saltar
+  if(paso<ORDEN.length-1) setTimeout(function(){ if(ORDEN[paso]===n) mover(1); },350);
+}
+
+function mover(d){
+  if(d>0 && paso===ORDEN.length-1){ terminar(); return; }
+  if(d>0 && !R[ORDEN[paso]]) return;
+  paso=Math.max(0,Math.min(ORDEN.length-1,paso+d));
+  guardar(); pintar(); window.scrollTo(0,0);
+}
+
+/* ---------- resultado ---------- */
+function riel(sum,color){
+  var w=(sum-4)/20*100;                      // 4–24 → 0–100%
+  return '<div class="riel"><span style="width:'+w+'%;background:'+color+'"></span>'+
+         '<i style="left:30%"></i><i style="left:65%"></i></div>';   // cortes en 10 y 17
+}
+
+function terminar(){
+  var falta=ORDEN.filter(function(n){ return !R[n]; });
+  if(falta.length){
+    paso=ORDEN.indexOf(falta[0]); pintar();
+    alert('Te falta responder '+falta.length+' afirmación(es). Te llevo a la primera.'); return;
+  }
+  var A=analizar(R), s=A.s, h='';
+
+  // 1. armadura dominante
+  if(A.dom.length===1){
+    var d=A.dom[0];
+    h+='<div class="res-hero"><div class="ceja">'+esc(persona.nombre)+', tu armadura dominante</div>'+
+       '<h2>'+d.perfil+'</h2><p>'+d.armadura+' <span class="y">· herida de '+d.herida.toLowerCase()+'</span></p></div>';
+  }else if(A.dom.length>1){
+    h+='<div class="res-hero"><div class="ceja">'+esc(persona.nombre)+', '+(A.dom.length===2?'dos':A.dom.length)+' armaduras comparten el volante</div>'+
+       '<h2>'+A.dom.map(function(d){return d.perfil;}).join(' <span class="y">y</span> ')+'</h2>'+
+       '<p>Están a un punto o menos entre sí: ninguna manda sola.</p></div>';
+  }else{
+    h+='<div class="res-hero"><div class="ceja">'+esc(persona.nombre)+', tu resultado</div>'+
+       '<h2>Sin armadura dominante</h2><p>Las cinco quedaron en activación baja.</p></div>';
+  }
+
+  // 2. las cinco
+  h+='<div class="card"><div class="ceja">Tus cinco armaduras</div><h2>De la más activa a la menos</h2>';
+  A.orden.forEach(function(d){
+    var b=BANDAS[bandaDe(s[d.id])];
+    h+='<div class="arm"><div class="arm-top"><div><div class="arm-n">'+d.armadura+'</div>'+
+       '<div class="arm-h">Herida de '+d.herida.toLowerCase()+' · '+d.esquemas+'</div></div>'+
+       '<div class="arm-v"><span class="pill" style="background:'+b.c+'">'+b.k+'</span> <b>'+s[d.id]+'</b> / 24</div></div>'+
+       riel(s[d.id],b.c)+'</div>';
+  });
+  h+='<p class="suave" style="font-size:.8rem;margin:.8rem 0 0;">4–10 baja · 11–17 moderada · 18–24 alta</p></div>';
+
+  // 3. lectura de la dominante
+  if(A.dom.length){
+    A.dom.forEach(function(d){
+      h+='<div class="card"><div class="ceja">'+d.perfil+'</div><h2>Lo que tu armadura hace por ti, y lo que te cobra</h2>'+
+         '<div class="tres"><div><div class="et">Lo que te protegió</div><p>'+d.proteccion+'</p></div>'+
+         '<div><div class="et">Lo que hoy te cuesta</div><p>'+d.costo+'</p></div>'+
+         '<div><div class="et">Lo que de verdad necesitas</div><p>'+d.necesidad+'</p></div></div></div>';
+    });
+  }
+
+  // 4. estilo bajo presión
+  var ek=Object.keys(A.estilos).sort(function(a,b){ return A.estilos[b]-A.estilos[a]; });
+  var lider = A.estilos[ek[0]]-A.estilos[ek[1]]>=2 ? ek[0] : null;
+  h+='<div class="card"><div class="ceja">Bajo presión</div><h2>'+
+     (lider? 'Tu reflejo tiende a la '+ESTILOS[lider].n.toLowerCase() : 'No tienes un único reflejo')+'</h2>'+
+     '<p class="suave">'+(lider? ESTILOS[lider].d : 'Tus tres formas de reaccionar están parejas: cuál aparece depende de la situación y de quién tengas enfrente.')+'</p>';
+  ek.forEach(function(k){
+    h+='<div class="est'+(k===lider?' top':'')+'"><div class="l">'+ESTILOS[k].n+'</div>'+
+       '<div class="r"><span style="width:'+((A.estilos[k]-4)/20*100)+'%"></span></div></div>';
+  });
+  h+='</div>';
+
+  // 5. cruces y señales: lo que no se ve mirando una armadura sola
+  var lect=A.cruces.slice(0,2).concat(A.senales);
+  if(lect.length){
+    h+='<div class="card"><div class="ceja">Al leerlas juntas</div><h2>Lo que muestra la combinación</h2>';
+    lect.forEach(function(b){ h+='<div class="bloque"><h3 class="cuadro">'+b.t+'</h3><p>'+b.p+'</p></div>'; });
+    h+='</div>';
+  }
+
+  // 6. un solo paso
+  var foco=A.dom[0]||A.orden[0];
+  h+='<div class="paso-unico"><div class="ceja">Tu único paso antes de la sesión</div>'+
+     '<p><b>Esta semana, identifica '+foco.disparador+'.</b> Apenas pase, anota tres cosas:</p>'+
+     '<ol><li>Qué pasó justo antes.</li><li>Qué hiciste en automático.</li><li>Qué necesitabas de verdad.</li></ol>'+
+     '<p style="margin:0;">Tráelo a la sesión. Con esa situación real vamos a trabajar el cuarto paso: la respuesta de tu Adulto Sano.</p></div>';
+
+  h+='<div class="card"><p class="suave" style="font-size:.86rem;">Esto no es un diagnóstico clínico ni una prueba validada. '+
+     'Es un espejo para empezar una conversación contigo mismo y con el grupo. Si al responder algo te removió fuerte, '+
+     'háblalo con el facilitador o con un profesional de salud mental.</p>'+
+     '<div class="btns no-imp"><button class="btn sec" onclick="window.print()">Guardar como PDF</button>'+
+     (WA_OK?'<button class="btn sec" onclick="enviarWA()">Enviar por WhatsApp</button>':'')+
+     (CORREO?'<button class="btn sec" onclick="enviarCorreo()">Enviar por correo</button>':'')+
+     '</div></div>';
+
+  document.getElementById('test').style.display='none';
+  var r=document.getElementById('resultado');
+  r.innerHTML=h; r.style.display='block';
+  try{ localStorage.removeItem(clave()); }catch(e){}
+  enviar(A);
+  window.scrollTo(0,0);
+}
+
+/* Con no-cors no se puede leer la respuesta: no prometas confirmación. */
+function enviar(A){
+  if(!ENDPOINT) return;
+  var d={fecha:new Date().toISOString(), nombre:persona.nombre, contacto:persona.contacto, grupo:GRUPO,
+         dominante:A.dom.map(function(x){return x.id;}).join('+')||'ninguna'};
+  DIMENSIONES.forEach(function(x){ d[x.id]=A.s[x.id]; });
+  for(var n=1;n<=20;n++) d['i'+n]=R[n];
+  try{
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+  }catch(e){ console.error(e); }
+}
+
+function texto(){
+  var A=analizar(R), s=persona.nombre+(GRUPO?' · '+GRUPO:'')+'\nTest 5 heridas\n';
+  A.orden.forEach(function(d){ s+=d.corto+': '+A.s[d.id]+'/24 ('+BANDAS[bandaDe(A.s[d.id])].k+')\n'; });
+  s+='Dominante: '+(A.dom.map(function(d){return d.perfil;}).join(' + ')||'ninguna')+'\n';
+  s+='Respuestas: '+ORDEN.slice().sort(function(a,b){return a-b;}).map(function(n){return R[n];}).join(',');
+  return s;
+}
+function enviarWA(){ window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto()),'_blank'); }
+function enviarCorreo(){ location.href='mailto:'+CORREO+'?subject='+encodeURIComponent('Test 5 heridas · '+persona.nombre)+'&body='+encodeURIComponent(texto()); }
+</script>
+</body>
+</html>
+

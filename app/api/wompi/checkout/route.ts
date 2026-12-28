@@ -1,3 +1,4 @@
+import { SITIO } from '@/lib/sitio'
 import { NextResponse, NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/supabase-admin'
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
     email = data?.user?.email ?? null
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL
+  const appUrl = SITIO
   const returnTo =
     typeof body.returnTo === 'string' && body.returnTo.startsWith('/') && !body.returnTo.startsWith('//')
       ? body.returnTo

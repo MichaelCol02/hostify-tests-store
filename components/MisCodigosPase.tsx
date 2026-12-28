@@ -1,5 +1,6 @@
 'use client'
 
+import { SITIO } from '@/lib/sitio'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
@@ -51,7 +52,7 @@ export default function MisCodigosPase({ esperar = false }: { esperar?: boolean 
   }
   if (codigos.length === 0) return null
 
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://hostifycol.netlify.app'
+  const base = typeof window !== 'undefined' ? window.location.origin : SITIO
   const copiar = async (c: string) => {
     try {
       await navigator.clipboard.writeText(c)

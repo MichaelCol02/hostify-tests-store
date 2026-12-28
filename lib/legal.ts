@@ -1,3 +1,5 @@
+import { SITIO_CORTO } from './sitio'
+
 /** Datos del responsable que aparecen en las páginas legales.
  *  Tomados del RUT: persona natural con nombre comercial, no sociedad. */
 export const EMPRESA = {
@@ -9,7 +11,7 @@ export const EMPRESA = {
   pais: 'Colombia',
   correo: 'michael2colmenares@gmail.com',
   whatsapp: '+57 318 3397530',
-  sitio: 'hostifycol.netlify.app',
+  sitio: SITIO_CORTO,
 }
 
 /** Nombre que el comprador ve en su extracto bancario. Callarlo es la causa

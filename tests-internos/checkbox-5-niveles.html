@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostify · Auditoría de nivel</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================================
+   LOS 5 NIVELES DE LIDERAZGO  ·  by HOSTIFY
+   Sistema visual tomado del Manual de Marca Hostify v1.0, el mismo que usa
+   el Hospitality Intelligence Index.
+   Los nombres de clase son los que ya usaba el test: aquí solo cambia la piel,
+   no el marcado ni la lógica.
+   =========================================================================== */
+
+:root{
+  /* ---- Paleta oficial Hostify ---- */
+  --naranja:       #FF6B2C;   /* HOSTIFY ORANGE · PANTONE 1585 C */
+  --naranja-deep:  #D94D1A;   /* ORANGE DEEP    · PANTONE 1665 C */
+  --charcoal:      #111111;   /* CHARCOAL       · PANTONE Black 6 C */
+  --graphite:      #2A2A2A;   /* GRAPHITE       · PANTONE 425 C */
+  --gris-claro:    #F5F5F5;   /* LIGHT GRAY     · PANTONE 663 C */
+  --blanco:        #FFFFFF;
+
+  /* ---- Escalones de interfaz derivados ---- */
+  --gris:          #7A7A7A;
+  --gris-medio:    #A8A8A8;
+  --linea:         #E6E6E6;
+  --naranja-suave: #FFF2EC;
+
+  --sombra:      0 1px 2px rgba(17,17,17,.04), 0 8px 24px rgba(17,17,17,.06);
+  --sombra-alta: 0 2px 6px rgba(17,17,17,.08), 0 20px 50px rgba(17,17,17,.14);
+  --radio: 16px;
+  --radio-sm: 10px;
+
+  --titular: 'Neue Montreal','Space Grotesk',-apple-system,'Segoe UI',sans-serif;
+  --texto:   'Manrope',-apple-system,'Segoe UI',system-ui,sans-serif;
+
+  /* ---- Los 5 niveles: rampa gris -> naranja ----
+     La marca aparece justo cuando el liderazgo empieza a reproducirse (nivel 4). */
+  --n1: #A8A8A8;
+  --n2: #7A7A7A;
+  --n3: #2A2A2A;
+  --n4: #FF6B2C;
+  --n5: #D94D1A;
+  /* ---- La voz ---- */
+  --voz-pub: #FF6B2C;
+  --voz-peq: #2A2A2A;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  background:var(--gris-claro); color:var(--charcoal);
+  font-family:var(--texto); font-size:16px; line-height:1.625;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+h1,h2,h3,h4{font-family:var(--titular);}
+h1{font-size:2.25rem;line-height:1.222;letter-spacing:-.01em;font-weight:700;margin:.3rem 0 .6rem;}
+h1 .a{color:var(--naranja);}
+h2{font-size:1.55rem;line-height:1.286;letter-spacing:-.01em;font-weight:500;margin-bottom:.7rem;}
+h3{font-size:1.15rem;line-height:1.4;font-weight:500;margin-bottom:.45rem;}
+h4{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+p{margin:0 0 .8em;}
+a{color:var(--naranja-deep);}
+
+.wrap{max-width:720px;margin:0 auto;padding:1.2rem 1.1rem 3rem;}
+.wrap-ancho{max-width:1320px;margin:0 auto;padding:1.5rem 1.4rem 3rem;}
+.center{text-align:center;}
+
+/* --- Cabecera de marca ---------------------------------------------------- */
+header.top{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:60;}
+header.top .barra{max-width:1320px;margin:0 auto;padding:14px 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.marca{display:flex;align-items:center;gap:11px;}
+.marca-iso{width:32px;height:32px;flex:0 0 32px;display:block;}
+.marca-nombre{font-family:var(--titular);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--charcoal);}
+.marca-nombre .fy{color:var(--naranja);}
+.marca-producto{font-family:var(--titular);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:500;margin-top:3px;}
+.oscuro .marca-nombre{color:#fff;}
+.oscuro .marca-producto{color:rgba(255,255,255,.62);}
+
+/* --- Superficies ---------------------------------------------------------- */
+.card,.hoja{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:24px;margin-bottom:16px;}
+
+.badge,.etiqueta{font-family:var(--titular);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:500;display:block;}
+.nota{font-family:var(--texto);font-size:.78rem;letter-spacing:0;text-transform:none;color:var(--gris);line-height:1.5;}
+.serif{font-family:var(--texto);font-style:normal;color:var(--gris);}
+
+/* La "valla": frase que enmarca el sentido del test */
+.valla{
+  border:0;border-left:3px solid var(--naranja);
+  background:var(--naranja-suave);border-radius:0 var(--radio-sm) var(--radio-sm) 0;
+  padding:14px 18px;margin:14px 0;font-family:var(--texto);font-style:normal;
+  font-size:.95rem;line-height:1.55;color:var(--graphite);
+}
+
+/* Avisos y diagnósticos */
+.alerta{
+  border-left:3px solid var(--naranja);background:var(--naranja-suave);
+  border-radius:0 var(--radio-sm) var(--radio-sm) 0;padding:13px 16px;margin-bottom:12px;
+}
+.alerta h4{font-size:.9rem;font-weight:700;margin-bottom:3px;color:var(--charcoal);}
+.alerta p{font-size:.87rem;line-height:1.55;color:var(--graphite);margin:0;}
+.alerta p + p{margin-top:.4rem;}
+
+.chip,.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  font-family:var(--texto);font-size:.71rem;font-weight:600;letter-spacing:.01em;text-transform:none;
+  background:var(--gris-claro);border:1px solid var(--linea);color:var(--graphite);margin:.25rem .2rem 0 0;}
+.chip.warn{background:var(--naranja-suave);border-color:#FFD5C2;color:var(--naranja-deep);}
+.chip.ok{background:#EEF6F1;border-color:#CBE5D6;color:#2F6B4B;}
+
+/* --- Botones -------------------------------------------------------------- */
+.btn{
+  appearance:none;border:0;cursor:pointer;display:block;width:100%;
+  font-family:var(--texto);font-size:.94rem;font-weight:600;
+  padding:14px 28px;border-radius:999px;margin-top:.8rem;
+  background:var(--charcoal);color:#fff;
+  transition:transform .12s ease,background .12s ease,opacity .12s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:var(--graphite);}
+.btn:disabled{opacity:.32;cursor:not-allowed;transform:none;}
+.btn.amber,.btn-naranja{background:var(--naranja);color:#fff;}
+.btn.amber:hover:not(:disabled),.btn-naranja:hover:not(:disabled){background:var(--naranja-deep);}
+.btn.ghost,.btn-linea{background:transparent;color:var(--charcoal);border:1.5px solid var(--linea);font-weight:600;}
+.btn.ghost:hover:not(:disabled),.btn-linea:hover:not(:disabled){border-color:var(--charcoal);background:transparent;}
+.btn.full{display:block;width:100%;}
+.row2{display:flex;gap:.6rem;}
+
+/* --- Formularios ---------------------------------------------------------- */
+input[type=text],input[type=password],textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  font-family:var(--texto);font-size:.95rem;color:var(--charcoal);background:var(--blanco);
+}
+textarea{min-height:120px;resize:vertical;line-height:1.6;}
+input:focus,textarea:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(255,107,44,.12);}
+
+/* --- Progreso ------------------------------------------------------------- */
+.progress{position:sticky;top:0;background:var(--gris-claro);padding:.8rem 0 .6rem;z-index:50;}
+.pbar{height:3px;background:var(--linea);border-radius:999px;overflow:hidden;}
+.pfill{height:100%;background:var(--naranja);border-radius:999px;transition:width .35s ease;}
+.plabel{font-family:var(--titular);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gris);margin-top:.4rem;display:flex;justify-content:space-between;}
+
+/* --- Likert --------------------------------------------------------------- */
+.q{font-size:.97rem;font-weight:600;line-height:1.4;margin-bottom:.8rem;color:var(--charcoal);}
+.likert{display:flex;gap:.45rem;justify-content:space-between;}
+.lk{flex:1;aspect-ratio:1;max-width:58px;border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  background:var(--blanco);font-family:var(--titular);font-size:1rem;font-weight:600;color:var(--gris);
+  cursor:pointer;transition:.12s;}
+.lk:hover{border-color:var(--gris-medio);}
+.lk.sel{background:var(--naranja);border-color:var(--naranja);color:#fff;transform:scale(1.05);}
+.lk-lbl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--gris-medio);margin-top:.35rem;}
+
+/* --- Elección forzada ----------------------------------------------------- */
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  background:var(--blanco);padding:.75rem .9rem;font-size:.92rem;margin-bottom:.45rem;cursor:pointer;
+  transition:.12s;line-height:1.4;font-family:var(--texto);color:var(--charcoal);}
+.opt:hover{border-color:var(--gris-medio);}
+.opt.mas{background:var(--naranja-suave);border-color:var(--naranja);font-weight:700;color:var(--naranja-deep);}
+.opt.menos{background:var(--gris-claro);border-color:var(--gris-medio);color:var(--gris);text-decoration:line-through;}
+.fc-mode{display:flex;gap:.5rem;margin-bottom:.7rem;}
+.fcm{flex:1;padding:.55rem;border-radius:999px;border:1.5px solid var(--linea);background:var(--blanco);
+  font-family:var(--titular);font-size:.63rem;letter-spacing:.1em;cursor:pointer;color:var(--gris);text-transform:uppercase;}
+.fcm.on-mas{background:var(--naranja);border-color:var(--naranja);color:#fff;font-weight:700;}
+.fcm.on-menos{background:var(--graphite);border-color:var(--graphite);color:#fff;font-weight:700;}
+
+/* --- Medidores (barras de nivel y de voz) --------------------------------- */
+.bar-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;}
+.bar-name{width:126px;font-size:.84rem;font-weight:600;flex-shrink:0;line-height:1.2;color:var(--charcoal);}
+.bar-name small{display:block;font-family:var(--titular);font-size:.58rem;letter-spacing:.11em;
+  color:var(--gris);font-weight:500;text-transform:uppercase;margin-top:2px;}
+.bar-track{flex:1;height:10px;background:var(--gris-claro);border:1px solid var(--linea);
+  border-radius:999px;overflow:visible;position:relative;}
+.bar-fill{height:100%;border-radius:999px;display:block;position:relative;
+  transition:width .6s cubic-bezier(.2,.8,.2,1);font-size:0;}
+.bar-fill::after{
+  content:attr(data-v);font-family:var(--titular);font-size:.82rem;font-weight:700;
+  color:var(--charcoal);position:absolute;right:-2.6rem;top:50%;transform:translateY(-50%);
+}
+.umbral{position:absolute;top:-4px;bottom:-4px;left:70%;width:0;border-left:1.5px dashed var(--gris-medio);}
+
+/* --- Bloque de resultado -------------------------------------------------- */
+.res-nivel{color:#fff;border-radius:var(--radio);padding:32px 26px;margin-bottom:18px;text-align:center;
+  box-shadow:var(--sombra-alta);}
+.res-nivel .k{font-family:var(--titular);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;}
+.res-nivel h3{font-family:var(--titular);font-size:2rem;font-weight:700;margin:.35rem 0 .5rem;color:#fff;}
+.res-nivel p{font-size:.9rem;opacity:.85;line-height:1.55;margin:0;}
+.tag-conf{display:inline-block;border-radius:999px;padding:5px 15px;font-family:var(--titular);
+  font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-top:.9rem;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);}
+
+.lista{list-style:none;}
+.lista li{font-size:.9rem;line-height:1.55;padding-left:1.1rem;position:relative;margin-bottom:.4rem;color:var(--graphite);}
+.lista li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--naranja);}
+
+.spin{width:42px;height:42px;border:3px solid var(--linea);border-top-color:var(--naranja);
+  border-radius:50%;margin:1.6rem auto;animation:sp 1s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* --- Panel: navegación, métricas, tabla ----------------------------------- */
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.3rem 0;border-bottom:1px solid var(--linea);padding-bottom:.9rem;}
+nav button{padding:.5rem 1.1rem;border:1px solid var(--linea);background:var(--blanco);border-radius:999px;
+  font-family:var(--texto);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--gris);transition:.12s;}
+nav button:hover{color:var(--charcoal);border-color:var(--gris-medio);}
+nav button.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
+
+/* Las pestañas del panel. Sin esto todas las secciones se apilan y al cambiar de
+   pestaña la anterior sigue ahí arriba: el JS ya movía la clase "active", pero
+   nadie la estaba escuchando.                                                  */
+.section{display:none;}
+.section.active{display:block;}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:.9rem;margin-bottom:1.1rem;}
+.stat{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio-sm);padding:1.1rem;text-align:center;box-shadow:var(--sombra);}
+.stat .n{font-family:var(--titular);font-size:2rem;font-weight:700;line-height:1;color:var(--charcoal);}
+.stat .l{font-size:.75rem;color:var(--gris);margin-top:.4rem;line-height:1.35;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:.8rem;}
+.p-card{background:var(--blanco);border:1px solid var(--linea);border-left-width:4px;border-radius:var(--radio-sm);
+  padding:.95rem;cursor:pointer;transition:.14s;box-shadow:var(--sombra);}
+.p-card:hover{transform:translateY(-2px);box-shadow:var(--sombra-alta);}
+.p-card .nm{font-weight:700;font-size:.94rem;line-height:1.25;}
+.p-card .rl{font-size:.75rem;color:var(--gris);margin-top:.15rem;}
+.p-card .lv{font-family:var(--titular);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.55rem;font-weight:600;}
+
+.escalera{display:flex;gap:.6rem;align-items:flex-end;margin:1.2rem 0;flex-wrap:wrap;}
+.pel{flex:1;min-width:158px;border-radius:var(--radio-sm) var(--radio-sm) 0 0;padding:1rem;color:#fff;}
+.pel .c{font-family:var(--titular);font-size:1.9rem;font-weight:700;line-height:1;}
+.pel .t{font-size:.82rem;font-weight:700;margin-top:.25rem;}
+.pel .s{font-family:var(--titular);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;opacity:.8;}
+.pel .gente{margin-top:.6rem;font-size:.75rem;line-height:1.5;opacity:.95;}
+
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{font-family:var(--titular);text-align:left;font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--gris);font-weight:500;padding:10px;border-bottom:1.5px solid var(--linea);white-space:nowrap;}
+td{padding:11px 10px;border-bottom:1px solid var(--linea);white-space:nowrap;}
+/* Celdas con texto de verdad (una frase, no un dato). Sin esto el nowrap de
+   arriba las desborda encima de la columna siguiente. */
+td.texto{white-space:normal;line-height:1.45;}
+tbody tr:hover{background:var(--gris-claro);}
+.tabla-scroll{overflow-x:auto;}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+@media(max-width:760px){.split{grid-template-columns:1fr;}}
+.vacio{text-align:center;padding:3rem 1rem;color:var(--gris);}
+.d360{display:flex;gap:.6rem;align-items:center;font-size:.84rem;margin-bottom:.5rem;}
+.d360 .lbl{width:112px;font-weight:600;flex-shrink:0;}
+.d360 .val{font-family:var(--titular);font-weight:700;}
+.gap-pos{color:#2F6B4B;} .gap-neg{color:var(--naranja-deep);}
+
+/* --- Pie de marca --------------------------------------------------------- */
+footer.pie{background:var(--charcoal);color:#fff;padding:34px 0;margin-top:26px;}
+footer.pie .pie-grid{max-width:1320px;margin:0 auto;padding:0 1.4rem;display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
+footer.pie .pie-texto{flex:1;min-width:250px;border-left:1px solid rgba(255,255,255,.16);padding-left:26px;}
+footer.pie .pie-lema{font-family:var(--titular);font-weight:700;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+footer.pie p{font-size:.84rem;color:rgba(255,255,255,.72);margin:0;}
+footer.pie .pie-legal{font-size:.72rem;color:rgba(255,255,255,.42);margin-top:6px;}
+footer.pie .pie-web{font-family:var(--titular);font-weight:500;font-size:.88rem;color:var(--naranja);
+  text-decoration:none;letter-spacing:.02em;}
+@media(max-width:640px){footer.pie .pie-texto{border-left:0;padding-left:0;}}
+
+/* --- Impresión (la hoja de ruta se descarga en PDF) ----------------------- */
+@media print{
+  .noprint,.no-print,header.top,footer.pie,nav{display:none !important;}
+  /* Al imprimir se manda solo la pestaña que está a la vista, no las diez. */
+  .section{display:none !important;}
+  .section.active{display:block !important;}
+  /* El PDF de la hoja de ruta sale COMPLETO aunque en pantalla esté plegado */
+  #detalle,.detalle-extra{display:block !important;}
+  html,body{background:#fff;}
+  .wrap,.wrap-ancho{max-width:100%;padding:0;}
+  .card,.hoja{box-shadow:none;break-inside:avoid;border:1px solid #ddd;}
+  .res-nivel,.bar-fill,.pel{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+/* ---- Checklist de las 10 tareas por nivel ---- */
+.tarea{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .6rem;border-radius:var(--radio-sm);
+  cursor:pointer;transition:background .12s ease;}
+.tarea:hover{background:var(--gris-claro);}
+.tarea .marca{font-family:var(--titular);font-weight:700;font-size:1rem;width:1.3rem;flex-shrink:0;text-align:center;line-height:1.4;}
+.tarea.hecha{opacity:.5;}
+.tarea.hecha b{text-decoration:line-through;}
+
+</style>
+<style>
+/* La casilla. Grande a propósito: esto se hace en una sesión, con el celular
+   en la mano y sin tiempo de andar apuntando a un cuadrito de 12 píxeles. */
+.caja{display:flex;gap:.9rem;align-items:flex-start;padding:14px 16px;margin-bottom:10px;
+  background:var(--blanco);border:1.5px solid var(--linea);border-radius:var(--radio-sm);
+  cursor:pointer;transition:border-color .12s ease,background .12s ease;}
+.caja:hover{border-color:var(--gris-medio);}
+.caja.si{border-color:var(--naranja);background:var(--naranja-suave);}
+.tick{flex:0 0 26px;height:26px;border:2px solid var(--gris-medio);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+  font-family:var(--titular);font-weight:700;color:transparent;font-size:.95rem;line-height:1;}
+.caja.si .tick{background:var(--naranja);border-color:var(--naranja);color:#fff;}
+.caja .txt{font-size:.95rem;line-height:1.5;font-weight:600;color:var(--charcoal);}
+.caja .pru{display:block;font-size:.83rem;line-height:1.5;font-weight:400;color:var(--gris);margin-top:.35rem;}
+.caja .pru b{color:var(--naranja-deep);font-weight:700;}
+.caja .cambio{display:block;font-size:.76rem;line-height:1.45;color:var(--gris-medio);margin-top:.3rem;font-style:italic;}
+
+.marcador{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 0;}
+.pip{width:22px;height:22px;border-radius:5px;background:var(--linea);}
+.pip.on{background:var(--naranja);}
+
+.escalon{display:flex;align-items:center;gap:.9rem;padding:12px 14px;border-radius:var(--radio-sm);
+  margin-bottom:8px;border-left:5px solid var(--linea);background:var(--blanco);border:1px solid var(--linea);}
+.escalon .n{font-family:var(--titular);font-weight:800;font-size:1.15rem;min-width:3.4rem;}
+.escalon .et{flex:1;}
+.escalon .sello{font-family:var(--titular);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.sello.ok{background:#EEF6F1;color:#2F6B4B;}
+.sello.no{background:var(--naranja-suave);color:var(--naranja-deep);}
+.sello.prestado{background:#F2EEE6;color:#9F610E;}
+@media print{ .caja{break-inside:avoid;} .noprint{display:none !important;} }
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <div class="barra">
+    <div class="marca">
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs><linearGradient id="g1" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient></defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#g1)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div>
+        <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+        <div class="marca-producto">Auditoría de nivel</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div id="app"></div></div>
+
+<script>
+/* ===== auditoria-niveles.js ===== */
+/* ============================================================
+   5 NIVELES DE LIDERAZGO · Auditoría de nivel
+   ------------------------------------------------------------
+   Instrumento distinto al test, para usar EN VIVO en la sesión.
+
+   El test pregunta CUÁNTO (de Nunca a Siempre) y por eso se puede
+   negociar consigo mismo: casi todos aterrizan en un 4 cómodo.
+   Esto pregunta SÍ o NO, y aplica la regla del modelo sin descuento:
+
+        un nivel se aprueba con las 10. Con nueve, no.
+
+   Por qué así: el líder que lleva años en un rol se califica por lo
+   que fue, no por lo que sostiene hoy. El síntoma es el reclamo —
+   quiere el número, quiere la posición. La casilla binaria le quita
+   la zona gris: o lo hace o no lo hace.
+
+   Dos candados contra la nostalgia, y son lo que hace que funcione:
+     1. VENTANA: se responde sobre el presente — este mes, el domingo
+        pasado, los últimos 90 días. "Yo era buenísimo en eso" no
+        marca la casilla.
+     2. PRUEBA: cada afirmación trae cómo se verifica. Si no puedes
+        nombrar la evidencia, la casilla se queda vacía.
+
+   DOS EDICIONES, mismo motor:
+     · Corporativo  — las 50 del material original, reescritas para que
+                     se puedan responder por sí o por no.
+     · Living Room — reescritas para una comunidad de fe, donde el rol
+                   es voluntario y el fallo típico es distinto: gente
+                   que dirige un grupo semanal y da buenos temas, pero
+                   no está formando a nadie. Ahí "enseñar" y "formar"
+                   se separan a propósito.
+
+   Cargar antes de auditoria-liderazgo.html
+   ============================================================ */
+
+const COL_NIV = {1:"#A8A8A8", 2:"#7A7A7A", 3:"#2A2A2A", 4:"#FF6B2C", 5:"#D94D1A"};
+const AUDIT_NIVS = [1,2,3,4,5];
+
+const EDICIONES = {
+
+/* =======================================================================
+   CHECK BOX CORPORATIVO
+   ======================================================================= */
+empresa:{
+ n:"Check box Corporativo",
+ d:"Para un equipo de trabajo, con cargo y con jefe.",
+ ambito:"tu equipo de trabajo",
+ marco:"",
+ niveles:{
+  1:{n:"Posición",   clave:"DERECHOS",     lema:"Hago bien el cargo que me dieron.",
+     materia:"Lo básico sostenido: claridad, cumplimiento y ejemplo."},
+  2:{n:"Permiso",    clave:"RELACIONES",   lema:"La gente me sigue porque quiere, no porque debe.",
+     materia:"Confianza ganada, conversaciones difíciles sin romper el vínculo."},
+  3:{n:"Producción", clave:"RESULTADOS",   lema:"Lo que lidero entrega.",
+     materia:"Metas cumplidas, problemas resueltos, sistemas propios."},
+  4:{n:"Desarrollo", clave:"REPRODUCCIÓN", lema:"Formo personas, no solo resultados.",
+     materia:"Delegar autoridad, mentoría sostenida, gente creciendo con nombre propio."},
+  5:{n:"Pináculo",   clave:"RESPETO",      lema:"Formo formadores y dejo algo que me sobrevive.",
+     materia:"Sucesión lista, valores instalados, influencia fuera de casa."}
+ },
+ items:{
+ 1:[
+  {t:"Cada persona de mi equipo sabe qué se espera de ella, porque yo se lo dije.",
+   p:"Puedes decir de memoria qué le toca a cada uno. Y si le preguntas a ellos, contestan lo mismo que tú.",
+   nota:"Reemplaza a \"no tengo que recordarle a mi equipo que yo soy el líder\": esa frase va en negativo y además describe la SALIDA del nivel 1, por eso se mudó al nivel 2."},
+  {t:"Considero a cada persona como alguien especial y no solo por su función.",
+   p:"Puedes decir algo personal de cada miembro del equipo sin mirar el celular."},
+  {t:"Cumplo lo que me comprometo, en el plazo que dije.",
+   p:"En los últimos 90 días no dejaste caer un compromiso sin avisar antes de la fecha.",
+   nota:"Reemplaza a \"todos los días espero poder ejercer mi liderazgo\": eso es un ánimo, no una conducta que se pueda comprobar."},
+  {t:"Entiendo que el cargo es para respaldar a la gente, no para vigilarla.",
+   p:"Tu último acto de autoridad fue para cubrir a alguien, no para controlarlo."},
+  {t:"Llego a tiempo y sostengo las reuniones que yo mismo convoco.",
+   p:"En los últimos 90 días no cancelaste ni llegaste tarde a tu propio espacio.",
+   nota:"Reemplaza a \"mi equipo está dispuesto a trabajar muy por encima de sus obligaciones\": la milla extra la da el equipo en el nivel 2, no es algo que tú sostengas en el 1."},
+  {t:"Sé que parte del liderazgo es tratar con los problemas de las personas, y lo asumo.",
+   p:"Hay un problema de alguien de tu equipo que estás atendiendo ahora mismo. Puedes nombrarlo."},
+  {t:"Estoy aprendiendo sobre liderazgo de forma deliberada.",
+   p:"Puedes nombrar el libro, el curso o el mentor, y cuándo fue la última vez que le dedicaste tiempo."},
+  {t:"Pienso más en la visión general que en la posición que voy a lograr.",
+   p:"En los últimos 90 días cediste algo que te daba visibilidad porque le servía más a otro."},
+  {t:"Uno de mis grandes enfoques es ayudar y estar junto a la gente de mi equipo.",
+   p:"Puedes decir cuándo fue la última vez que estuviste con cada uno. Con cada uno."},
+  {t:"A la mayoría de personas les resulta fácil trabajar conmigo.",
+   p:"Alguien te lo dijo con esas palabras. No lo estás suponiendo."}
+ ],
+ 2:[
+  {t:"Mi equipo hace lo que pido sin que yo tenga que mencionar mi cargo.",
+   p:"No has necesitado la frase \"aquí el líder soy yo\" —ni su versión elegante— en 90 días.",
+   nota:"Venía del nivel 1. Que te sigan sin invocar el cargo es la definición del nivel 2."},
+  {t:"Mi equipo da más de lo que se le pide.",
+   p:"Puedes contar algo concreto que alguien hizo sin que se lo pidieran, en los últimos 90 días.",
+   nota:"Venía del nivel 1. La milla extra aparece cuando hay permiso, no cuando hay cargo."},
+  {t:"Personas de otros equipos respetan mis opiniones y me piden consejo.",
+   p:"Puedes nombrar a alguien de otro equipo que te buscó en los últimos 90 días."},
+  {t:"Reconozco lo que no es mi fuerte y lo digo en voz alta.",
+   p:"Tu equipo sabe en qué no eres bueno porque tú se lo dijiste, no porque lo dedujeron."},
+  {t:"Soy consecuente y ecuánime: no tengo favoritos.",
+   p:"No hay nadie a quien le apruebes cosas que a otros les niegas. Si dudas, el equipo ya lo notó."},
+  {t:"Mis coequiperos saben que soy coherente entre lo que digo y lo que hago.",
+   p:"Puedes nombrar algo que exiges y que tú cumples primero, delante de ellos."},
+  {t:"Tengo una relación real con cada persona del equipo, no solo con los afines.",
+   p:"Puedes contar la última conversación personal que tuviste con el que menos te busca."},
+  {t:"Puedo corregir de manera directa y franca sin romper la relación.",
+   p:"Corregiste a alguien en los últimos 90 días y hoy la relación sigue sana. Las dos cosas."},
+  {t:"Le doy ánimo a la gente de forma deliberada.",
+   p:"Puedes decir a quién reconociste esta semana y por qué exactamente."},
+  {t:"Me tomo el tiempo de relacionarme con cada uno de los miembros del equipo.",
+   p:"Hay un espacio fijo en tu agenda para eso. No depende de que \"se dé\"."}
+ ],
+ 3:[
+  {t:"Alcanzo los objetivos y metas de mi asignación.",
+   p:"Hay un número o un entregable concreto, y lo cumpliste el último trimestre."},
+  {t:"Gente valiosa quiere trabajar conmigo y con mi equipo.",
+   p:"Alguien pidió pasarse a tu equipo en el último año, o se quedó pudiendo irse."},
+  {t:"Las personas me ven como alguien que sabe de lo suyo y buscan aprender de mí.",
+   p:"Alguien te pidió que le enseñaras algo de tu oficio en los últimos 90 días."},
+  {t:"Me fijo metas propias, aunque nadie me las ponga.",
+   p:"Puedes nombrar una meta de este trimestre que nadie te pidió y que anunciaste."},
+  {t:"Mi rendimiento ha subido el nivel del equipo donde estoy.",
+   p:"Hay algo que el equipo hace mejor desde que tú llegaste, y alguien más lo dijo en voz alta."},
+  {t:"Entrego lo mejor de mí en todo lo que hago.",
+   p:"Hoy no hay nada que estés entregando a medias esperando que nadie se dé cuenta."},
+  {t:"Me siento cómodo con que otros vean cómo trabajo y sigan mi ejemplo.",
+   p:"Alguien copió tu forma de hacer algo y tú lo viste."},
+  {t:"Los problemas difíciles me llegan a mí porque los resuelvo.",
+   p:"Puedes nombrar el último problema difícil que te pasaron, y cómo terminó."},
+  {t:"Ejecuto lo que me toca sin que tengan que recordármelo.",
+   p:"Este mes nadie tuvo que preguntarte por un pendiente tuyo."},
+  {t:"Tengo métodos propios que me hacen rendir más, no solo esfuerzo.",
+   p:"Puedes mostrarlo escrito. Si solo vive en tu cabeza, todavía no es un sistema."}
+ ],
+ 4:[
+  {t:"Programo y sostengo sesiones de formación para mi equipo.",
+   p:"Están en el calendario con fecha, para todo el semestre, desde antes de hoy."},
+  {t:"Cuando hay trabajo encima, la formación no es lo primero que cancelo.",
+   p:"La última vez que hubo crisis, la sesión se hizo igual. Esa es la prueba, no la intención."},
+  {t:"Delego responsabilidades importantes, con autoridad para decidir.",
+   p:"Alguien tomó una decisión de peso sin consultarte y tú la respaldaste en público."},
+  {t:"Paso buena parte de mi tiempo asesorando líderes prometedores.",
+   p:"Puedes decir cuántas horas al mes y con quién. Si no sabes el número, no es \"buena parte\"."},
+  {t:"Conozco las fortalezas y el techo actual de cada persona que lidero.",
+   p:"Puedes decirlo de memoria, nombre por nombre, sin generalizar."},
+  {t:"Formo distinto a cada persona, según lo que cada una necesita.",
+   p:"Lo que haces con uno no es lo mismo que haces con otro, y sabes explicar por qué."},
+  {t:"Le dedico tiempo dirigido a los de mayor capacidad del equipo.",
+   p:"Tienes agenda fija con ellos, no solo cuando hay un problema que apagar."},
+  {t:"Muevo a la gente hasta encontrarle el lugar donde rinde.",
+   p:"Alguien está hoy en un rol distinto porque tú lo moviste, y le va mejor ahí."},
+  {t:"Estoy mentoreando a alguien de forma sostenida.",
+   p:"Hay un nombre, una frecuencia y temas que quedan pendientes de un mes para otro."},
+  {t:"Mi equipo es de los mejor formados de la organización.",
+   p:"Otros líderes te piden prestada a tu gente, o te preguntan cómo la formaste."}
+ ],
+ 5:[
+  {t:"He formado líderes que hoy están formando a otros líderes.",
+   p:"Puedes nombrar al que tú formaste Y al que esa persona formó. Los dos nombres."},
+  {t:"Hay al menos una persona preparada para tomar mi lugar mañana.",
+   p:"Sabes el nombre y el equipo también lo sabe. Si solo lo sabes tú, no está preparada."},
+  {t:"Puedo nombrar personas que me autorizaron a pedirles cuentas de su vida.",
+   p:"Hay nombres y hay conversaciones reales de los últimos 90 días."},
+  {t:"Uso mi influencia para inculcar valores a la organización.",
+   p:"Hay un valor que sigue en pie porque tú lo sostuviste una vez que costó plata, gente o comodidad."},
+  {t:"Participo en las decisiones que definen el rumbo de la organización.",
+   p:"Estuviste en la mesa donde se decidió algo grande este año, y tu voz cambió algo."},
+  {t:"Camino con un grupo pequeño de líderes de forma sostenida.",
+   p:"Se reúnen con frecuencia fija y se dicen la verdad. Ni comité ni grupo de amigos."},
+  {t:"El impacto de lo que hago lo notan y lo mencionan otros.",
+   p:"Alguien de afuera lo mencionó sin que tú lo trajeras a la conversación."},
+  {t:"Tengo influencia fuera de mi organización.",
+   p:"Te escuchan en espacios donde no tienes ningún cargo."},
+  {t:"Me buscan de afuera para pedirme consejo de liderazgo.",
+   p:"Pasó en los últimos 12 meses y puedes decir quién y sobre qué."},
+  {t:"Uso mi influencia y recursos para causas más grandes que yo y que la organización.",
+   p:"Hay una causa que te cuesta tiempo o plata y que no te devuelve nada."}
+ ]}
+},
+
+/* =======================================================================
+   CHECK BOX LIVING ROOM
+   Aquí el rol es voluntario y el fallo típico es otro: no es que la
+   gente no sepa liderar, es que dirige un grupo semanal, da buenos
+   temas y confunde eso con estar formando a alguien. Por eso el nivel 4
+   separa a propósito ENSEÑAR de FORMAR, y el nivel 1 no pregunta por el
+   cargo —no hay cargo— sino por lo único que se sostiene sin sueldo:
+   estar, cumplir y moverse sin que lo llamen.
+   ======================================================================= */
+comunidad:{
+ n:"Check box Living Room",
+ d:"Para un rol voluntario en Living Room: sin cargo, sin sueldo y con la gente que llega el domingo.",
+ ambito:"tu equipo y tu espacio en Living Room",
+ marco:"En Living Room hay una distinción que decide casi todo el resultado: <b>dar un tema no es formar a una persona</b>. Reunir gente cada semana, preparar un buen contenido y abrir espacio para citas es un servicio real y hace falta — pero es enseñar. Formar es que exista alguien con nombre propio que hoy hace algo que antes no podía, gracias a ti. El nivel 4 pregunta por lo segundo.",
+ niveles:{
+  1:{n:"Posición",   clave:"ESTAR",        lema:"Estoy, cumplo y no hay que llamarme.",
+     materia:"Lo que se sostiene sin que nadie lo exija: presencia, puntualidad, palabra cumplida."},
+  2:{n:"Permiso",    clave:"CONEXIÓN",     lema:"Conecto con la gente, no solo con los míos.",
+     materia:"Relaciones sanas, círculo que se amplía, conversaciones al día."},
+  3:{n:"Producción", clave:"FRUTO",        lema:"Lo que lidero da fruto y crece.",
+     materia:"Metas propias cumplidas, gente que se queda, un espacio que avanza."},
+  4:{n:"Desarrollo", clave:"FORMACIÓN",    lema:"Formo personas con nombre propio. No doy temas.",
+     materia:"Alguien concreto creciendo, con autoridad delegada y seguimiento real."},
+  5:{n:"Pináculo",   clave:"MULTIPLICACIÓN", lema:"Lo que construí sigue sin mí y se multiplicó.",
+     materia:"Formadores formados, sucesión lista, casa que permanece."}
+ },
+ items:{
+ 1:[
+  {t:"Estoy en la comunidad los domingos, y cuando no puedo aviso antes.",
+   p:"En los últimos tres meses no faltaste sin avisar. Ni una vez."},
+  {t:"Me quedo en toda la experiencia del domingo, no solo en mi parte.",
+   p:"El domingo pasado te quedaste de principio a fin. Si te fuiste apenas terminó lo tuyo, la casilla se queda vacía."},
+  {t:"Hago lo que hay que hacer sin esperar a que me lo pidan o me convoquen.",
+   p:"Puedes nombrar algo que hiciste este mes sin que nadie te lo dijera."},
+  {t:"Cuando otra área necesita manos, me involucro aunque no sea la mía.",
+   p:"En los últimos 90 días apoyaste un área que no es la tuya. Puedes decir cuál y cuándo."},
+  {t:"Llego a tiempo a lo que me corresponde.",
+   p:"En el último mes no llegaste tarde. Llegar tarde con buena excusa sigue siendo llegar tarde."},
+  {t:"Respondo los mensajes de mi equipo el mismo día.",
+   p:"Hoy no tienes mensajes del equipo sin contestar de hace más de 24 horas. Míralo ahora."},
+  {t:"Lo que me comprometo, lo cumplo en el plazo que dije.",
+   p:"En los últimos 90 días no dejaste caer un compromiso sin avisar antes de la fecha."},
+  {t:"Sé exactamente qué se espera de mí en mi rol, y quien me lidera diría lo mismo.",
+   p:"Lo puedes decir en una frase. Y esa frase coincide con la que diría tu líder."},
+  {t:"Cuando hay un problema con alguien de mi equipo, lo asumo yo.",
+   p:"Puedes nombrar el último que atendiste tú, sin pasarlo hacia arriba ni dejar que se enfriara solo."},
+  {t:"Estoy creciendo como líder, no solo preparando lo que voy a dar.",
+   p:"Puedes nombrar el libro, el curso o el mentor, y cuándo le dedicaste tiempo por última vez. Preparar el tema del grupo no cuenta."}
+ ],
+ 2:[
+  {t:"Mi relación con cada compañero de equipo está sana hoy.",
+   p:"No hay nadie del equipo con quien la cosa esté fría, tensa o rara. Si tienes que pensarlo, ya sabes la respuesta."},
+  {t:"No tengo conversaciones pendientes con nadie de la comunidad.",
+   p:"Si hay una que llevas semanas posponiendo, esta casilla se queda vacía. Aunque tengas razón."},
+  {t:"Me relaciono igual con los que me caen bien y con los que no.",
+   p:"Puedes nombrar a alguien que no es de tu afinidad y con quien igual te tomas el tiempo."},
+  {t:"Los domingos llego a saludar, no solo a cumplir mi función.",
+   p:"El domingo pasado saludaste a gente por fuera de tu área y de tu grupo."},
+  {t:"Busco a la gente nueva que llega y la conecto con alguien.",
+   p:"Puedes nombrar a alguien que llegó en los últimos 90 días y decir con quién lo conectaste."},
+  {t:"En el último mes invité a alguien nuevo a un café o lo integré a un espacio.",
+   p:"Hay un nombre y hay una fecha. Este mes, no el año pasado."},
+  {t:"Invierto tiempo en las personas y parejas nuevas, no solo en las de siempre.",
+   p:"Tu círculo de la comunidad hoy es distinto al de hace un año. Puedes decir quién entró."},
+  {t:"Puedo corregir a alguien de frente sin que la relación se dañe.",
+   p:"Corregiste a alguien en los últimos 90 días y hoy siguen bien. Las dos cosas, no una."},
+  {t:"Le doy ánimo a mi equipo de forma deliberada.",
+   p:"Puedes decir a quién reconociste este mes y por qué exactamente."},
+  {t:"La gente de mi equipo me busca para contarme lo que de verdad le pasa.",
+   p:"Alguien te contó algo personal difícil en los últimos 90 días. Si solo te cuentan lo bueno, todavía no hay permiso."}
+ ],
+ 3:[
+  {t:"En el último trimestre logré lo que me propuse con la comunidad.",
+   p:"Puedes decir qué te propusiste y qué pasó. Si no te propusiste nada medible, la casilla se queda vacía."},
+  {t:"Me pongo metas para mi espacio aunque nadie me las pida.",
+   p:"Hay una meta de este trimestre que nació de ti, y alguien más la conoce porque la dijiste."},
+  {t:"Lo que visiono lo estoy cumpliendo, no solo soñando.",
+   p:"De lo que soñaste el año pasado, hay algo funcionando hoy. Puedes señalarlo."},
+  {t:"Mi grupo o mi área creció este año.",
+   p:"Hay un número: cuántos eran y cuántos son. Si no lo sabes, no lo estás midiendo."},
+  {t:"La gente que llega a mi espacio se queda.",
+   p:"Puedes nombrar a alguien que llegó este año y sigue viniendo."},
+  {t:"Mi espacio funciona cuando yo no estoy.",
+   p:"Faltaste alguna vez en los últimos 90 días y todo pasó igual. Si no has faltado nunca, no lo sabes."},
+  {t:"Los problemas difíciles de mi área los resuelvo yo.",
+   p:"Puedes nombrar el último y cómo terminó, sin haberlo escalado de una."},
+  {t:"Lo que hago está escrito, no solo en mi cabeza.",
+   p:"Alguien podría tomar tu espacio leyendo lo que dejaste escrito."},
+  {t:"Preparo con tiempo, no la noche anterior.",
+   p:"Sabes hoy de qué vas a hablar el próximo mes."},
+  {t:"Lo que hago se nota más allá de mi grupo.",
+   p:"Alguien de otra área mencionó lo que estás haciendo, sin que tú lo contaras."}
+ ],
+ 4:[
+  {t:"Estoy formando a una persona con nombre propio, no dándole un tema a un grupo.",
+   p:"Hay un nombre. Y esa persona sabe que la estás formando, porque se lo dijiste."},
+  {t:"Le delegué a alguien una parte real de mi espacio, con autoridad para decidir.",
+   p:"Esa persona tomó una decisión sin consultarte y tú la respaldaste delante de los demás."},
+  {t:"Me reúno con esa persona aparte del grupo, con frecuencia fija.",
+   p:"Hay día y hora. \"Cuando se pueda\" no es una frecuencia."},
+  {t:"Alguien de mi grupo ya dirige una parte del encuentro.",
+   p:"El último mes lo hizo otra persona y no tú. Y salió bien."},
+  {t:"Sé la fortaleza y el techo actual de cada persona de mi equipo.",
+   p:"Lo puedes decir de memoria, nombre por nombre, sin generalizar."},
+  {t:"Acompaño distinto a cada quien, según lo que necesita.",
+   p:"Lo que haces con uno no es lo que haces con otro, y sabes explicar por qué."},
+  {t:"Le dedico tiempo a los de mayor potencial, no solo al que tiene el problema.",
+   p:"Tienes espacio con ellos cuando no está pasando nada malo."},
+  {t:"He movido a alguien de lugar para que rinda mejor.",
+   p:"Esa persona está hoy en otro rol por decisión tuya, y le va mejor ahí."},
+  {t:"El acompañamiento no se cae cuando hay afán.",
+   p:"La última vez que hubo semana pesada, la reunión con tu gente se hizo igual."},
+  {t:"De mi espacio ha salido gente que hoy sirve en otras áreas.",
+   p:"Puedes nombrar a alguien que empezó contigo y hoy está sirviendo en otro lado."}
+ ],
+ 5:[
+  {t:"Alguien que yo formé hoy está formando a otra persona.",
+   p:"Los dos nombres: el que tú formaste y el que esa persona formó. Sin los dos, no."},
+  {t:"Hay alguien listo para tomar mi lugar mañana.",
+   p:"Sabes el nombre y el equipo también lo sabe. Si solo lo sabes tú, no está preparada."},
+  {t:"Desde mi espacio nació otro que hoy no lidero yo.",
+   p:"Existe, tiene nombre, y no dependes de ti para que funcione."},
+  {t:"Sostuve un valor de la casa cuando me costó gente, tiempo o comodidad.",
+   p:"Puedes contar la vez y lo que perdiste por sostenerlo."},
+  {t:"Participo en decisiones que definen el rumbo de la comunidad.",
+   p:"Estuviste donde se decidió algo grande este año y tu voz cambió algo."},
+  {t:"Camino con un grupo pequeño de líderes y nos decimos la verdad.",
+   p:"Frecuencia fija y al menos una conversación incómoda real en los últimos 90 días."},
+  {t:"Le doy cuentas de mi vida a personas que yo mismo autoricé.",
+   p:"Hay nombres, y hubo una conversación de esas en los últimos 90 días."},
+  {t:"Gente de fuera de la comunidad me busca para pedir consejo.",
+   p:"Pasó en los últimos 12 meses y puedes decir quién y sobre qué."},
+  {t:"Algo que empecé sigue funcionando sin mí.",
+   p:"Puedes señalarlo hoy, andando, sin que tú estés encima."},
+  {t:"Uso mi influencia y mis recursos para algo más grande que mi grupo y que la comunidad.",
+   p:"Hay una causa que te cuesta tiempo o plata y que no te devuelve nada."}
+ ]}
+}
+};
+
+/* Acceso cómodo a la edición activa. */
+function edicion(k){ return EDICIONES[k] || EDICIONES.empresa; }
+function nivelesDe(k){
+  const E = edicion(k), out = {};
+  AUDIT_NIVS.forEach(L=> out[L] = Object.assign({col:COL_NIV[L]}, E.niveles[L]) );
+  return out;
+}
+function itemsDe(k, L){ return edicion(k).items[L]; }
+
+/* ------------------------------------------------------------------
+   EL VEREDICTO. Aquí vive la regla dura, y es una sola:
+
+     un nivel se aprueba con las 10 casillas. Con nueve, no.
+
+   De ahí salen dos números que NO son lo mismo:
+     · alcanzado  = el último nivel aprobado sin huecos debajo.
+     · enCurso    = el primero que tiene algo sin marcar. Ahí estás parado.
+
+   Y el punto que hace ruido en la sesión: un nivel de arriba con 10/10
+   NO cuenta mientras haya uno abajo abierto. No se salta la escalera.
+   ------------------------------------------------------------------ */
+function veredictoAudit(marcas, ed){
+  const cuenta = {}, completo = {};
+  AUDIT_NIVS.forEach(L=>{
+    const m = marcas[L] || [], items = itemsDe(ed, L);
+    cuenta[L] = items.filter((_,i)=>m[i]).length;
+    completo[L] = cuenta[L] === items.length;
+  });
+
+  let alcanzado = 0;
+  for(const L of AUDIT_NIVS){ if(completo[L]) alcanzado = L; else break; }
+  const enCurso = Math.min(5, alcanzado + 1);
+
+  /* Niveles con las 10 que no cuentan porque hay un hueco más abajo.
+     Es lo que le pasa al líder que fue muy bueno y hoy reclama el puesto:
+     tiene arriba lo que ya no sostiene abajo. */
+  const prestados = AUDIT_NIVS.filter(L => completo[L] && L > alcanzado);
+
+  const faltan = itemsDe(ed, enCurso)
+    .map((x,i)=>({i:i, t:x.t, p:x.p}))
+    .filter(x=>!(marcas[enCurso]||[])[x.i]);
+
+  const total = AUDIT_NIVS.reduce((a,L)=>a+cuenta[L],0);
+
+  return { cuenta:cuenta, completo:completo, alcanzado:alcanzado, enCurso:enCurso,
+           prestados:prestados, faltan:faltan, total:total, de:50, ed:ed };
+}
+
+/* El titular, en el tono con que hay que decirlo en voz alta. */
+function tituloAudit(v){
+  const N = nivelesDe(v.ed);
+  if(v.alcanzado === 5) return "Los cinco niveles cerrados";
+  if(v.alcanzado === 0) return "Nivel 1 · sin aprobar";
+  return "Nivel " + v.alcanzado + " · " + N[v.alcanzado].n;
+}
+function bajadaAudit(v){
+  const f = v.faltan.length;
+  if(v.alcanzado === 5)
+    return "Marcaste las 50. Ese resultado hay que contrastarlo con tu equipo antes de creerlo: el nivel 5 no se autodeclara, se reconoce.";
+  if(v.alcanzado === 0)
+    return (f===1 ? "Te falta 1 de las 10" : "Te faltan " + f + " de las 10") +
+           " del nivel 1. Mientras el piso esté abierto no hay nivel que reclamar — y no importa cuántas hayas marcado más arriba.";
+  return "Tienes cerrado hasta el nivel " + v.alcanzado + ". Estás cursando el " + v.enCurso +
+         (f===1 ? ", donde te falta 1 de 10." : ", donde te faltan " + f + " de 10.");
+}
+
+</script>
+<script>
+/* Dos ediciones en un solo enlace, igual que el test: se elige en la portada
+   y de ahí sale la ruta. Con un valor aquí ("empresa" o "comunidad") se fija
+   y no se pregunta — útil si quieres repartir un enlace por público. */
+const EDICION_FIJA = "";
+
+const app = document.getElementById("app");
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const CLAVE = "n5_auditoria";
+
+let A = { etapa:"intro", ed:(EDICION_FIJA||"comunidad"), nombre:"", nivel:1,
+          marcas:{1:[],2:[],3:[],4:[],5:[]} };
+
+/* Cinco de las cincuenta afirmaciones se reescribieron o se mudaron de nivel
+   respecto al material original. Esa explicación le sirve a quien monta la
+   sesión, no a quien la está haciendo — y en el celular duplicaba el alto de
+   la casilla. Va apagada, con un interruptor para verla. */
+let VER_CAMBIOS = false;
+
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(A)); }catch(e){} }
+function cargar(){
+  try{ const v=localStorage.getItem(CLAVE); if(v){ const d=JSON.parse(v);
+    if(d && d.marcas){ A=d; if(!A.ed) A.ed="comunidad"; if(EDICION_FIJA) A.ed=EDICION_FIJA; } } }catch(e){}
+}
+
+function progreso(){
+  if(A.etapa==="intro") return 0;
+  if(A.etapa==="fin") return 100;
+  const hechos = (A.nivel-1)*10 + (A.marcas[A.nivel]||[]).filter(x=>x!==undefined).length;
+  return Math.min(100, Math.round(((A.nivel-1)/5)*100 + 4));
+}
+function header(sub){
+  return `<div class="progress"><div class="pbar"><div class="pfill" style="width:${progreso()}%"></div></div>
+  <div class="plabel"><span>AUDITORÍA DE NIVEL</span><span>${sub||""}</span></div></div>`;
+}
+
+/* ================= PORTADA ================= */
+function renderIntro(){
+  const E = edicion(A.ed);
+  app.innerHTML = `${header("INICIO")}
+  <div class="badge" style="margin-top:1rem;">Hostify · Los 5 Niveles de Liderazgo</div>
+  <h1>Auditoría de <span class="a">nivel</span></h1>
+  <p class="serif" style="font-size:1.05rem;margin-bottom:1rem;">
+    Cincuenta casillas. Diez por nivel. Se marcan por sí o por no — aquí no hay "más o menos".</p>
+
+  <div class="valla"><b>La regla:</b> un nivel se aprueba con las diez. Con nueve, no.
+  Si te rajas en una sola casilla del nivel 1, ese es tu nivel — aunque tengas las diez del 2, del 3 y del 4.
+  Así funciona la escalera: no se salta, se sube.</div>
+
+  <div class="card" style="border-left:3px solid var(--naranja);background:var(--naranja-suave);">
+    <h3 style="margin:0 0 .5rem;">Dos condiciones para marcar</h3>
+    <p style="font-size:.92rem;line-height:1.6;color:var(--graphite);margin:0 0 .5rem;">
+      <b>1 · Hoy, no antes.</b> No lo que fuiste, no lo que lograste hace cinco años, no lo que sabes hacer.
+      Lo que estás sosteniendo este mes. Casi todos fuimos muy buenos en algo que ya no estamos haciendo.</p>
+    <p style="font-size:.92rem;line-height:1.6;color:var(--graphite);margin:0;">
+      <b>2 · La prueba.</b> Cada casilla trae debajo cómo se comprueba.
+      Si no puedes nombrar la evidencia —un nombre, una fecha, un hecho— la casilla se queda vacía.
+      No es un examen: nadie va a revisarlo. Por eso solo sirve si eres honesto.</p>
+  </div>
+
+  ${EDICION_FIJA ? "" : `
+  <div class="card">
+    <div class="q">¿Sobre qué vas a responder?</div>
+    ${Object.keys(EDICIONES).map(k=>`
+      <button class="opt ${A.ed===k?'mas':''}" onclick="setEdicion('${k}')">
+        <b>${esc(EDICIONES[k].n)}</b><br>
+        <span style="font-size:.84rem;color:var(--gris);">${esc(EDICIONES[k].d)}</span>
+      </button>`).join("")}
+    <p class="nota" style="margin-top:.6rem;">Las dos tienen 50 casillas y la misma regla. Cambian las conductas por las que preguntan: no es lo mismo un cargo con sueldo que un rol voluntario.</p>
+  </div>`}
+
+  ${E.marco ? `<div class="card" style="border-left:3px solid var(--charcoal);">
+    <h3 style="margin:0 0 .4rem;">Antes de empezar</h3>
+    <p style="font-size:.92rem;line-height:1.6;color:var(--graphite);margin:0;">${E.marco}</p>
+  </div>` : ""}
+
+  <div class="card">
+    <div class="q">Responde pensando en <b>${esc(E.ambito)}</b></div>
+    <p class="nota" style="margin-bottom:.8rem;">Uno solo. Si mezclas el trabajo con la comunidad, el resultado no describe ninguno de los dos.</p>
+    <div class="q">Tu nombre</div>
+    <input type="text" id="inN" placeholder="Nombre y apellido" value="${esc(A.nombre)}">
+    <p class="nota" style="margin-top:.5rem;">Es para tu propia hoja. Esto no se envía a ninguna parte.</p>
+  </div>
+
+  <p class="nota">50 casillas · 10 a 15 minutos · se guarda solo en este dispositivo</p>
+  <button class="btn amber" onclick="empezar()">Empezar la auditoría</button>
+  ${(A.marcas[1]||[]).length ? `<button class="btn ghost" onclick="reiniciar()">Borrar y empezar de cero</button>`:""}`;
+}
+
+/* Las marcas se guardan por POSICIÓN, y la casilla 3 del nivel 1 no dice lo
+   mismo en las dos ediciones. Cambiar de edición con casillas ya puestas las
+   dejaría sobre afirmaciones que la persona nunca leyó, así que se borran —
+   avisando primero. */
+window.setEdicion = function(k){
+  if(k===A.ed) return;
+  const marcadas = AUDIT_NIVS.reduce((a,L)=>a+(A.marcas[L]||[]).filter(Boolean).length, 0);
+  if(marcadas && !confirm("Las dos ediciones preguntan cosas distintas, así que al cambiar se borran las "+marcadas+" casillas que ya marcaste. ¿Sigues?")) return;
+  A.ed=k; A.marcas={1:[],2:[],3:[],4:[],5:[]}; A.nivel=1;
+  guardar(); render();
+};
+window.empezar = function(){
+  const n=(document.getElementById("inN").value||"").trim();
+  if(!n){ alert("Escribe tu nombre."); return; }
+  A.nombre=n; A.etapa="nivel"; A.nivel=1; guardar(); render();
+};
+window.reiniciar = function(){
+  if(!confirm("Esto borra todas las casillas marcadas. ¿Seguro?")) return;
+  A={etapa:"intro", ed:A.ed, nombre:A.nombre, nivel:1, marcas:{1:[],2:[],3:[],4:[],5:[]}};
+  guardar(); render();
+};
+
+/* ================= UN NIVEL POR PANTALLA ================= */
+function renderNivel(){
+  const L=A.nivel, NIV=nivelesDe(A.ed), N=NIV[L], items=itemsDe(A.ed,L), m=A.marcas[L]||[];
+  const marcadas = items.filter((_,i)=>m[i]).length;
+  app.innerHTML = `${header(`NIVEL ${L} DE 5`)}
+  <div class="badge" style="margin-top:1rem;color:${N.col};">NIVEL ${L} · ${N.clave}</div>
+  <h1 style="color:${N.col};margin-bottom:.3rem;">${N.n}</h1>
+  <p class="serif" style="font-size:1.02rem;margin-bottom:.2rem;">${N.lema}</p>
+  <p class="nota" style="margin-bottom:1rem;">${N.materia}</p>
+
+  <div class="card" style="padding:14px 16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+      <div><b style="font-family:var(--titular);font-size:1.3rem;">${marcadas}</b>
+        <span class="nota">de 10 marcadas</span></div>
+      <div class="nota">${marcadas===10?"Nivel aprobado":"Faltan "+(10-marcadas)+" para aprobarlo"}</div>
+    </div>
+    <div class="marcador">${items.map((_,i)=>`<div class="pip ${m[i]?"on":""}"></div>`).join("")}</div>
+  </div>
+
+  ${items.some(x=>x.nota) ? `<p class="nota noprint" style="margin:-.4rem 0 .9rem;">
+    <a href="#" style="text-decoration:underline;"
+       onclick="event.preventDefault();VER_CAMBIOS=!VER_CAMBIOS;renderNivel();">${VER_CAMBIOS?"Ocultar":"Ver"} qué se cambió respecto al material original (${items.filter(x=>x.nota).length} de 10)</a></p>` : ""}
+
+  ${items.map((x,i)=>`
+    <div class="caja ${m[i]?"si":""}" onclick="marcar(${i})">
+      <div class="tick">✓</div>
+      <div class="txt">${esc(x.t)}
+        <span class="pru"><b>Cómo se comprueba:</b> ${esc(x.p)}</span>
+        ${(x.nota && VER_CAMBIOS)?`<span class="cambio">${esc(x.nota)}</span>`:""}
+      </div>
+    </div>`).join("")}
+
+  <div class="row2 noprint" style="margin-top:1.2rem;">
+    <button class="btn ghost" onclick="pasar(-1)">${L===1?"Volver":"Nivel "+(L-1)}</button>
+    <button class="btn amber" onclick="pasar(1)">${L===5?"Ver mi nivel":"Nivel "+(L+1)}</button>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+window.marcar = function(i){
+  const L=A.nivel;
+  A.marcas[L] = A.marcas[L] || [];
+  A.marcas[L][i] = !A.marcas[L][i];
+  guardar();
+  renderNivel();
+};
+window.pasar = function(d){
+  const n = A.nivel + d;
+  if(n < 1){ A.etapa="intro"; }
+  else if(n > 5){ A.etapa="fin"; }
+  else A.nivel = n;
+  guardar(); render();
+};
+
+/* ================= VEREDICTO ================= */
+function renderFin(){
+  const v = veredictoAudit(A.marcas, A.ed);
+  const NIV = nivelesDe(A.ed);
+  const N = v.alcanzado ? NIV[v.alcanzado] : NIV[1];
+  const col = v.alcanzado ? N.col : "#A8A8A8";
+
+  app.innerHTML = `${header("RESULTADO")}
+  <div class="badge" style="margin-top:1rem;">${esc(A.nombre)}</div>
+  <h1 style="margin-bottom:.6rem;">Tu nivel, sin descuento</h1>
+
+  <div class="res-nivel" style="background:${col};">
+    <div class="k">NIVEL ALCANZADO</div>
+    <h3>${tituloAudit(v)}</h3>
+    <p>${bajadaAudit(v)}</p>
+    <div class="tag-conf">${v.total} de ${v.de} casillas marcadas</div>
+  </div>
+
+  <div class="card">
+    <h2>La escalera, escalón por escalón</h2>
+    <p class="nota" style="margin-bottom:.9rem;">Verde solo cuando están las diez y no hay ningún hueco debajo.</p>
+    ${AUDIT_NIVS.map(L=>{
+      const c=v.cuenta[L], ok=v.completo[L], prestado=v.prestados.indexOf(L)>=0;
+      return `<div class="escalon" style="border-left-color:${NIV[L].col};">
+        <div class="n" style="color:${NIV[L].col};">${c}/10</div>
+        <div class="et"><b>Nivel ${L} · ${NIV[L].n}</b>
+          <div class="nota">${NIV[L].lema}</div></div>
+        <div class="sello ${prestado?"prestado":(ok?"ok":"no")}">
+          ${prestado?"No cuenta todavía":(ok?"Aprobado":"Abierto")}</div>
+      </div>`;
+    }).join("")}
+    ${v.prestados.length?`<div class="alerta" style="margin-top:.8rem;">
+      <h4>Tienes arriba lo que no estás sosteniendo abajo</h4>
+      <p>Marcaste las diez del nivel ${v.prestados.map(x=>x).join(" y del ")}, y aun así no cuentan: hay un hueco en el nivel ${v.enCurso}.
+      Casi siempre significa lo mismo — en algún momento sí sostuviste eso de abajo, y dejaste de hacerlo sin darte cuenta, porque el reconocimiento de arriba seguía llegando.</p>
+      <p style="margin-top:.4rem;">Ese es el punto exacto donde un líder empieza a reclamar su posición en vez de ejercerla.</p>
+    </div>`:""}
+  </div>
+
+  ${v.faltan.length?`<div class="card">
+    <h2>Lo que te falta, exactamente</h2>
+    <p class="nota" style="margin-bottom:.9rem;">${v.faltan.length} ${v.faltan.length===1?"casilla":"casillas"} del nivel ${v.enCurso} · ${NIV[v.enCurso].n}. Esta es tu lista de trabajo, no una calificación.</p>
+    ${v.faltan.map(x=>`<div style="margin-bottom:.9rem;padding-left:.9rem;border-left:3px solid ${NIV[v.enCurso].col};">
+      <b style="font-size:.93rem;">${esc(x.t)}</b>
+      <div class="nota" style="margin-top:.25rem;">${esc(x.p)}</div>
+    </div>`).join("")}
+    <div class="valla" style="margin-top:.6rem;">${v.faltan.length===1
+      ? "Esa es. Ponle fecha esta semana y el nivel queda cerrado."
+      : "Elige <b>una</b> de esas y ponle fecha esta semana. Una, no todas: la escalera se sube de a un escalón."}</div>
+  </div>`:`
+  <div class="card">
+    <h2>Las cincuenta</h2>
+    <p style="font-size:.93rem;line-height:1.6;">Marcaste todo. Antes de darlo por bueno, hay una sola manera de confirmarlo:
+    pásale esta misma lista a tres personas de tu equipo y pídeles que la marquen sobre ti.
+    El nivel 5 es el único que no se puede autodeclarar.</p>
+  </div>`}
+
+  <div class="card noprint">
+    <h3>Para la conversación</h3>
+    <p style="font-size:.9rem;line-height:1.6;">Guarda esta hoja o compártela con quien te acompaña. La auditoría no reemplaza el test: el test dice cuánto, esto dice si sí o si no.</p>
+    <button class="btn ghost" onclick="copiar()">Copiar mi resultado</button>
+    <button class="btn ghost" onclick="window.print()">Imprimir o guardar en PDF</button>
+    <button class="btn ghost" onclick="A.etapa='nivel';A.nivel=veredictoAudit(A.marcas, A.ed).enCurso;guardar();render();">Volver a revisar mis casillas</button>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+window.copiar = function(){
+  const v = veredictoAudit(A.marcas, A.ed);
+  const t = `AUDITORÍA DE NIVEL · ${A.nombre}
+Edición: ${edicion(A.ed).n} · sobre ${edicion(A.ed).ambito}
+
+${tituloAudit(v).toUpperCase()}
+${bajadaAudit(v)}
+
+${AUDIT_NIVS.map(L=>`Nivel ${L} · ${NIV[L].n}: ${v.cuenta[L]}/10${v.completo[L]?(v.prestados.indexOf(L)>=0?"  (no cuenta: hay un hueco debajo)":"  aprobado"):"  abierto"}`).join("\n")}
+
+Lo que falta en el nivel ${v.enCurso}:
+${v.faltan.length? v.faltan.map(x=>"· "+x.t).join("\n") : "· nada"}`;
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert("Resultado copiado. Pégalo donde lo necesites."));
+  else prompt("Copia este texto:", t);
+};
+
+/* ================= ARRANQUE ================= */
+function render(){
+  ({intro:renderIntro, nivel:renderNivel, fin:renderFin}[A.etapa] || renderIntro)();
+}
+cargar();
+render();
+</script>
+
+<footer class="pie no-print oscuro">
+  <div class="pie-grid">
+    <div class="marca">
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs><linearGradient id="g2" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient></defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#g2)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+    </div>
+    <div class="pie-texto">
+      <div class="pie-lema">Impulsamos la hospitalidad.</div>
+      <p class="pie-legal">Los 5 Niveles de Liderazgo · modelo de John C. Maxwell · auditoría de autoevaluación</p>
+    </div>
+    <a class="pie-web" href="https://www.hostify.co" target="_blank" rel="noopener">www.hostify.co</a>
+  </div>
+</footer>
+</body>
+</html>

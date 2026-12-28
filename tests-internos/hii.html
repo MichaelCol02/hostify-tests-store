@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostify · Hospitality Intelligence Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== estilos-hii.css incrustado por _preparar-publicacion.js ===== */
+/* ===========================================================================
+   HOSPITALITY INTELLIGENCE INDEX  ·  by HOSTIFY
+   Sistema visual construido sobre el Manual de Marca Hostify v1.0
+   ---------------------------------------------------------------------------
+   Paleta, tipografía y proporciones tomadas del manual. Los únicos valores
+   que NO están en el manual son los grises intermedios de interfaz
+   (--gris, --linea), derivados de Graphite y Light Gray porque una interfaz
+   necesita más escalones que una identidad impresa.
+   =========================================================================== */
+
+/* --- TIPOGRAFÍA PRINCIPAL --------------------------------------------------
+   El manual especifica Neue Montreal (Pangram Pangram, licencia comercial).
+   No está disponible en Google Fonts. Si tienes los archivos de la licencia,
+   colócalos en una carpeta fuentes/ y descomenta este bloque: la sustituta
+   sale de la ecuación sin tocar nada más.
+
+@font-face { font-family: 'Neue Montreal'; src: url('fuentes/NeueMontreal-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('fuentes/NeueMontreal-Medium.woff2')  format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('fuentes/NeueMontreal-Bold.woff2')    format('woff2'); font-weight: 700; font-display: swap; }
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* ---- Paleta oficial Hostify ---- */
+  --naranja:        #FF6B2C;   /* HOSTIFY ORANGE · PANTONE 1585 C */
+  --naranja-deep:   #D94D1A;   /* ORANGE DEEP    · PANTONE 1665 C */
+  --charcoal:       #111111;   /* CHARCOAL       · PANTONE Black 6 C */
+  --graphite:       #2A2A2A;   /* GRAPHITE       · PANTONE 425 C */
+  --gris-claro:     #F5F5F5;   /* LIGHT GRAY     · PANTONE 663 C */
+  --blanco:         #FFFFFF;
+
+  /* ---- Escalones de interfaz derivados ---- */
+  --gris:           #7A7A7A;   /* texto secundario */
+  --gris-medio:     #A8A8A8;
+  --linea:          #E6E6E6;
+  --naranja-suave:  #FFF2EC;   /* fondo de avisos */
+  --naranja-tinte:  #FFA575;
+
+  /* ---- Degradado principal del manual ---- */
+  --degradado: linear-gradient(135deg, #FF6B2C 0%, #D94D1A 46%, #1A1A1A 100%);
+  --degradado-oscuro: linear-gradient(155deg, #2A2A2A 0%, #111111 70%);
+
+  --sombra: 0 1px 2px rgba(17,17,17,.04), 0 8px 24px rgba(17,17,17,.06);
+  --sombra-alta: 0 2px 6px rgba(17,17,17,.08), 0 20px 50px rgba(17,17,17,.14);
+  --radio: 16px;
+  --radio-sm: 10px;
+
+  /* Neue Montreal cuando esté licenciada; Space Grotesk mientras tanto */
+  --titular: 'Neue Montreal', 'Space Grotesk', -apple-system, 'Segoe UI', sans-serif;
+  --texto: 'Manrope', -apple-system, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--gris-claro);
+  color: var(--charcoal);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.625;              /* Manrope Regular 16/26 del manual */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Escala tipográfica del manual: H1 36/44 -1% · H2 28/36 -1% · H3 20/28 */
+h1, h2, h3 { font-family: var(--titular); margin: 0; }
+h1 { font-size: 2.25rem; line-height: 1.222; letter-spacing: -.01em; font-weight: 700; }
+h2 { font-size: 1.75rem; line-height: 1.286; letter-spacing: -.01em; font-weight: 500; }
+h3 { font-size: 1.25rem; line-height: 1.4;   letter-spacing: 0;      font-weight: 500; }
+p { margin: 0 0 .8em; }
+a { color: var(--naranja-deep); }
+small, .small { font-size: .75rem; line-height: 1.5; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+.wrap-ancho { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+/* --- Marca ----------------------------------------------------------------
+   El isotipo va como SVG inline en cada HTML (busca <!-- ISOTIPO HOSTIFY -->).
+   Si tienes el SVG oficial vectorizado, reemplaza ese bloque y nada más.
+   ------------------------------------------------------------------------- */
+.marca { display: flex; align-items: center; gap: 11px; }
+.marca-iso { width: 34px; height: 34px; flex: 0 0 34px; display: block; }
+.marca-nombre {
+  font-family: var(--titular);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: var(--charcoal);
+}
+.marca-nombre .fy { color: var(--naranja); }
+.marca-divisor { width: 1px; height: 30px; background: var(--linea); margin: 0 4px; }
+.marca-bajada { font-size: .78rem; line-height: 1.35; color: var(--gris); max-width: 130px; }
+.marca-producto {
+  font-family: var(--titular);
+  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gris); font-weight: 500;
+}
+/* Versión sobre fondo oscuro */
+.oscuro .marca-nombre { color: #fff; }
+.oscuro .marca-bajada, .oscuro .marca-producto { color: rgba(255,255,255,.62); }
+.oscuro .marca-divisor { background: rgba(255,255,255,.2); }
+
+/* --- Superficies ---------------------------------------------------------- */
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 26px;
+}
+.card + .card { margin-top: 18px; }
+
+.etiqueta {
+  font-family: var(--titular);
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gris); font-weight: 500;
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 13px; border-radius: 999px;
+  font-size: .74rem; font-weight: 600; letter-spacing: .01em;
+  background: var(--gris-claro); border: 1px solid var(--linea); color: var(--graphite);
+}
+.pill-naranja { background: var(--naranja-suave); border-color: #FFD5C2; color: var(--naranja-deep); }
+
+/* --- Botones -------------------------------------------------------------- */
+.btn {
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--texto); font-size: .92rem; font-weight: 600;
+  padding: 13px 28px; border-radius: 999px;
+  background: var(--charcoal); color: #fff;
+  transition: transform .12s ease, opacity .12s ease, background .12s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--graphite); }
+.btn:disabled { opacity: .32; cursor: not-allowed; transform: none; }
+.btn-naranja { background: var(--naranja); }
+.btn-naranja:hover:not(:disabled) { background: var(--naranja-deep); }
+.btn-linea { background: transparent; color: var(--charcoal); border: 1.5px solid var(--linea); }
+.btn-linea:hover:not(:disabled) { border-color: var(--charcoal); background: transparent; }
+.btn-sm { padding: 9px 18px; font-size: .82rem; }
+
+/* --- Formularios ---------------------------------------------------------- */
+label.campo { display: block; margin-bottom: 14px; }
+label.campo span {
+  display: block; font-size: .76rem; font-weight: 600;
+  letter-spacing: .02em; color: var(--graphite); margin-bottom: 6px;
+}
+input[type=text], input[type=email], select, textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--linea); border-radius: var(--radio-sm);
+  font-family: var(--texto); font-size: .95rem; color: var(--charcoal);
+  background: var(--blanco);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--naranja);
+  box-shadow: 0 0 0 3px rgba(255,107,44,.12);
+}
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* --- Barra de progreso ---------------------------------------------------- */
+.progreso-barra { height: 3px; background: var(--linea); border-radius: 999px; overflow: hidden; }
+.progreso-barra i { display: block; height: 100%; background: var(--naranja); transition: width .35s ease; }
+
+/* --- Medidores ------------------------------------------------------------ */
+.medidor { margin-bottom: 15px; }
+.medidor-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.medidor-nombre { font-size: .88rem; font-weight: 600; }
+.medidor-valor { font-family: var(--titular); font-size: 1.15rem; font-weight: 700; }
+.medidor-riel { height: 8px; background: var(--gris-claro); border-radius: 999px; overflow: hidden; border: 1px solid var(--linea); }
+.medidor-riel i { display: block; height: 100%; border-radius: 999px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.medidor-nota { font-size: .78rem; color: var(--gris); margin-top: 4px; }
+
+/* --- Tabla ---------------------------------------------------------------- */
+table.tabla { width: 100%; border-collapse: collapse; font-size: .87rem; }
+table.tabla th {
+  font-family: var(--titular);
+  text-align: left; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gris); font-weight: 500; padding: 10px; border-bottom: 1.5px solid var(--linea);
+  white-space: nowrap; cursor: pointer; user-select: none;
+}
+table.tabla th:hover { color: var(--naranja-deep); }
+table.tabla td { padding: 11px 10px; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+table.tabla tbody tr:hover { background: var(--gris-claro); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* --- Avisos --------------------------------------------------------------- */
+.aviso {
+  border-left: 3px solid var(--naranja);
+  background: var(--naranja-suave); border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+  padding: 13px 16px; font-size: .87rem; margin-bottom: 12px;
+}
+.aviso.alta { border-left-color: var(--naranja-deep); background: #FDEDE7; }
+.aviso b { display: block; margin-bottom: 3px; font-weight: 700; }
+
+/* --- Pie de marca --------------------------------------------------------- */
+footer.pie { background: var(--charcoal); color: #fff; padding: 34px 0; margin-top: 20px; }
+footer.pie .pie-grid { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+footer.pie .pie-texto { flex: 1; min-width: 260px; border-left: 1px solid rgba(255,255,255,.16); padding-left: 26px; }
+footer.pie .pie-lema {
+  font-family: var(--titular); font-weight: 700; font-size: .82rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--naranja); margin-bottom: 4px;
+}
+footer.pie p { font-size: .84rem; color: rgba(255,255,255,.72); margin: 0; }
+footer.pie .pie-legal { font-size: .72rem; color: rgba(255,255,255,.42); margin-top: 6px; }
+footer.pie .pie-web {
+  font-family: var(--titular); font-weight: 500; font-size: .88rem;
+  color: var(--naranja); text-decoration: none; letter-spacing: .02em;
+}
+@media (max-width: 640px) {
+  footer.pie .pie-texto { border-left: 0; padding-left: 0; }
+}
+
+/* --- Impresión ------------------------------------------------------------ */
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+
+</style>
+<style>
+  header.top {
+    background: var(--blanco); border-bottom: 1px solid var(--linea);
+    position: sticky; top: 0; z-index: 50;
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+  .paso { display: none; }
+  .paso.activo { display: block; animation: entra .35s ease; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Portada */
+  .portada { padding: 56px 0 40px; text-align: center; }
+  .portada h1 { margin-bottom: 8px; font-size: 3rem; line-height: 1.08; }
+  .portada h1 .acento { color: var(--naranja); }
+  .portada .sub { font-size: 1.05rem; color: var(--graphite); max-width: 620px; margin: 0 auto 28px; }
+  .linea-acento { width: 56px; height: 3px; background: var(--degradado); border-radius: 2px; margin: 22px auto; }
+  .lema-marca {
+    font-family: var(--titular); font-weight: 500;
+    font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gris); margin-bottom: 20px;
+  }
+  .lema-marca b { color: var(--naranja); font-weight: 500; }
+  .modulos-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; text-align: left; margin: 30px 0; }
+  .mod-mini { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 16px; }
+  .mod-mini .n { font-family: var(--titular); font-size: 1.7rem; font-weight: 700; line-height: 1; }
+  .mod-mini h4 { margin: 4px 0 6px; font-size: .95rem; font-family: var(--texto); font-weight: 700; }
+  .mod-mini p { font-size: .78rem; color: var(--gris); margin: 0; }
+  .datos-clave { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; margin: 26px 0; }
+  .dato-clave .v { font-family: var(--titular); font-size: 2rem; font-weight: 700; line-height: 1; }
+  .dato-clave .k { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
+
+  /* Cuestionario */
+  .cab-modulo { padding: 34px 0 22px; }
+  .cab-modulo .num-mod { font-family: var(--titular); font-size: 3.4rem; font-weight: 700; line-height: 1; opacity: .18; }
+  .cab-modulo h2 { margin: -14px 0 6px; }
+  .cab-modulo .evalua { font-size: .82rem; color: var(--gris); }
+
+  .item { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 22px 24px; margin-bottom: 14px; transition: border-color .2s; }
+  .item.pendiente-marca { border-color: var(--naranja-deep); }
+  .item .idx { font-size: .68rem; letter-spacing: .12em; color: var(--gris); font-weight: 700; }
+  .item .enunciado { font-size: 1.02rem; margin: 6px 0 16px; line-height: 1.45; }
+  .item.escenario .enunciado { font-family: var(--titular); font-size: 1.28rem; font-weight: 600; }
+  .tag-escenario { display: inline-block; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--naranja); font-weight: 700; margin-left: 8px; }
+
+  .escala { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .escala button {
+    appearance: none; cursor: pointer; text-align: center;
+    background: var(--gris-claro); border: 1.5px solid var(--linea); border-radius: 10px;
+    padding: 11px 6px; font-family: var(--texto); font-size: .78rem; color: var(--graphite);
+    transition: all .15s ease; line-height: 1.25;
+  }
+  .escala button b { display: block; font-family: var(--titular); font-size: 1.25rem; margin-bottom: 2px; }
+  .escala button:hover { border-color: var(--naranja); }
+  .escala button.sel { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+  @media (max-width: 560px) { .escala { grid-template-columns: 1fr 1fr; } }
+
+  .opciones button {
+    display: flex; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+    background: var(--gris-claro); border: 1.5px solid var(--linea); border-radius: 10px;
+    padding: 13px 15px; margin-bottom: 8px; font-family: var(--texto); font-size: .92rem;
+    color: var(--charcoal); transition: all .15s ease; line-height: 1.4;
+  }
+  .opciones button:hover { border-color: var(--naranja); }
+  .opciones button.sel { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+  .opciones .letra { font-weight: 700; opacity: .5; flex: 0 0 auto; }
+
+  .nav-paso { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 0 60px; }
+  .contador-faltan { font-size: .82rem; color: var(--gris); }
+
+  /* Resultado */
+  .hero-res { text-align: center; padding: 46px 0 30px; }
+  .hero-res .nivel-num { font-family: var(--titular); font-size: 5.4rem; line-height: 1; font-weight: 700; color: var(--naranja); }
+  .hero-res h1 { margin: 2px 0 6px; }
+  .hero-res .lema { font-family: var(--titular); font-weight: 500; font-size: 1.25rem; color: var(--graphite); }
+  .marcadores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0; }
+  @media (max-width: 620px) { .marcadores { grid-template-columns: 1fr; } }
+  .marcador { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 22px; text-align: center; }
+  .marcador .v { font-family: var(--titular); font-size: 3rem; font-weight: 700; line-height: 1; }
+  .marcador .k { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); font-weight: 600; }
+  .marcador .banda { font-size: .82rem; font-weight: 600; margin-top: 6px; }
+  /* El UH Score es el momento de marca del informe: lleva el degradado principal */
+  .marcador.uh { background: var(--degradado); border-color: transparent; color: #fff; }
+  .marcador.uh .k { color: rgba(255,255,255,.82); }
+  .marcador.uh .v { color: #fff; }
+  .marcador.uh .banda { color: #fff !important; opacity: .9; }
+
+  .escalera { margin: 0; }
+  .peldano { display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; margin-bottom: 6px; border: 1px solid transparent; }
+  .peldano .n { font-family: var(--titular); font-size: 1.5rem; font-weight: 700; width: 30px; flex: 0 0 30px; text-align: center; color: var(--gris); }
+  .peldano .t { font-weight: 700; font-size: .95rem; }
+  .peldano .d { font-size: .82rem; color: var(--gris); }
+  .peldano.actual { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+  .peldano.actual .n, .peldano.actual .d { color: var(--naranja-tinte); }
+  .peldano.superado { opacity: .55; }
+
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .dos-col { grid-template-columns: 1fr; } }
+
+  .lista-acciones { list-style: none; padding: 0; margin: 10px 0 0; }
+  .lista-acciones li { display: flex; gap: 10px; font-size: .88rem; margin-bottom: 9px; }
+  .lista-acciones li::before { content: '—'; color: var(--naranja); flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+
+<header class="top no-print">
+  <div class="wrap">
+    <div class="marca">
+      <!-- ═══ ISOTIPO HOSTIFY ═══════════════════════════════════════════════
+           Reconstruido a partir del manual de marca. Si tienes el SVG oficial
+           vectorizado, reemplaza este bloque completo (está igual en el pie de
+           página y en panel-hii.html) y no hay que tocar nada más.
+           ═══════════════════════════════════════════════════════════════════ -->
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs>
+          <linearGradient id="hostifyGrad" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#hostifyGrad)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div>
+        <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+        <div class="marca-producto">Hospitality Intelligence Index</div>
+      </div>
+    </div>
+    <div id="progresoCab" style="min-width:170px; display:none;">
+      <div style="display:flex; justify-content:space-between; font-size:.7rem; color:var(--gris); margin-bottom:5px;">
+        <span id="progresoTxt">0 / 50</span><span id="progresoPct">0%</span>
+      </div>
+      <div class="progreso-barra"><i id="progresoFill" style="width:0%"></i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================= PASO 0 · PORTADA ========================= -->
+<section class="paso activo" id="paso-portada">
+  <div class="wrap portada">
+    <div class="lema-marca">Impulsamos <b>la hospitalidad.</b></div>
+    <div class="etiqueta">Evaluación Profesional de Hospitalidad</div>
+    <h1>Hospitality<br>Intelligence <span class="acento">Index</span></h1>
+    <div class="linea-acento"></div>
+    <p class="sub">
+      Mide el nivel de desarrollo de una persona en la creación de experiencias memorables
+      para clientes y huéspedes. No evalúa conocimiento técnico: evalúa la manera en que
+      alguien decide, siente y actúa frente a otro ser humano.
+    </p>
+
+    <div class="datos-clave">
+      <div class="dato-clave"><div class="v">50</div><div class="k">Preguntas</div></div>
+      <div class="dato-clave"><div class="v">5</div><div class="k">Módulos</div></div>
+      <div class="dato-clave"><div class="v">12</div><div class="k">Minutos</div></div>
+      <div class="dato-clave"><div class="v">UH</div><div class="k">Score exclusivo</div></div>
+    </div>
+
+    <div class="modulos-lista" id="listaModulos"></div>
+
+    <div class="card" style="text-align:left; max-width:680px; margin:0 auto;">
+      <div class="etiqueta">Antes de empezar</div>
+      <h3 style="margin:8px 0 12px;">Tres condiciones para que el resultado sirva</h3>
+      <ul class="lista-acciones">
+        <li>Responde por lo que <b>realmente haces</b>, no por lo que se supone que deberías hacer. El instrumento detecta respuestas idealizadas y las señala en el informe.</li>
+        <li>No hay respuestas correctas ni puntajes que se compartan como calificación. Es un mapa de desarrollo, no un examen.</li>
+        <li>Responde de corrido. Las primeras reacciones son más honestas que las razonadas.</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:28px;">
+      <button class="btn btn-naranja" onclick="irA('perfil')">Comenzar la evaluación</button>
+    </div>
+    <p style="font-size:.76rem; color:var(--gris); margin-top:14px;">
+      Tus respuestas se guardan en este dispositivo mientras respondes. Puedes cerrar y retomar.
+    </p>
+  </div>
+</section>
+
+<!-- ============================== PASO 1 · PERFIL ========================== -->
+<section class="paso" id="paso-perfil">
+  <div class="wrap" style="max-width:640px; padding-top:44px;">
+    <div class="etiqueta">Paso 1 de 7</div>
+    <h2 style="margin:6px 0 6px;">¿Quién está respondiendo?</h2>
+    <p style="color:var(--gris); font-size:.9rem;">Estos datos permiten comparar por área y cargo en el panel del equipo.</p>
+    <div class="card" style="margin-top:18px;">
+      <div id="camposPerfil"></div>
+    </div>
+    <div class="nav-paso">
+      <button class="btn btn-linea" onclick="irA('portada')">Atrás</button>
+      <button class="btn" id="btnPerfil" onclick="guardarPerfil()">Continuar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PASOS 2-6 · MÓDULOS ============================= -->
+<div id="contenedorModulos"></div>
+
+<!-- ============================ PASO 7 · RESULTADO ========================= -->
+<section class="paso" id="paso-resultado">
+  <div class="wrap" id="resultado"></div>
+</section>
+
+</main>
+
+<footer class="pie no-print oscuro">
+  <div class="wrap pie-grid">
+    <div class="marca">
+      <svg class="marca-iso" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hostify">
+        <defs>
+          <linearGradient id="hostifyGradPie" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#D94D1A"/><stop offset="1" stop-color="#FF8A4C"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="3" width="8.6" height="34" rx="4.3" fill="#FF6B2C"/>
+        <path d="M11 27.5 L29 12.5" stroke="url(#hostifyGradPie)" stroke-width="8.6" stroke-linecap="round"/>
+        <rect x="27.4" y="14" width="8.6" height="23" rx="4.3" fill="#D94D1A"/>
+      </svg>
+      <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
+    </div>
+    <div class="pie-texto">
+      <div class="pie-lema">Impulsamos la hospitalidad.</div>
+      <p>Conectamos personas. Impulsamos hoteles. Transformamos experiencias.</p>
+      <p class="pie-legal">Hospitality Intelligence Index · versión <span id="verFooter"></span> · Instrumento de diagnóstico de cultura de servicio</p>
+    </div>
+    <a class="pie-web" href="https://www.hostify.co" target="_blank" rel="noopener">www.hostify.co</a>
+  </div>
+</footer>
+
+<script>
+/* ===== datos-hii.js incrustado ===== */
+/* ===========================================================================
+   HOSPITALITY INTELLIGENCE INDEX (HII)
+   datos-hii.js  ·  Banco de ítems, módulos, niveles y textos del instrumento
+   ---------------------------------------------------------------------------
+   Este archivo NO contiene lógica de cálculo. Solo contenido.
+   El scoring vive en motor-hii.js.
+   =========================================================================== */
+
+const HII_META = {
+  nombre: 'Hospitality Intelligence Index',
+  sigla: 'HII',
+  version: '1.0',
+  subtitulo: 'Evaluación Profesional de Hospitalidad',
+  objetivo:
+    'Medir el nivel de desarrollo de una persona en la creación de experiencias memorables para clientes y huéspedes.',
+  totalItems: 50,
+  minutosEstimados: 12
+};
+
+/* --- Escala de frecuencia (deliberadamente NO "nunca / siempre") ---------- */
+const HII_ESCALA = [
+  { v: 1, corta: 'Casi nunca', larga: 'Casi nunca me representa' },
+  { v: 2, corta: 'Ocasionalmente', larga: 'Ocasionalmente me representa' },
+  { v: 3, corta: 'Frecuentemente', larga: 'Frecuentemente me representa' },
+  { v: 4, corta: 'Casi siempre', larga: 'Me representa casi siempre' }
+];
+
+/* --- Módulos -------------------------------------------------------------- */
+const HII_MODULOS = [
+  {
+    id: 'm1',
+    num: 1,
+    nombre: 'Conciencia Personal',
+    color: '#FFB48A',
+    evalua: ['Inteligencia emocional', 'Manejo del estrés', 'Actitud', 'Responsabilidad', 'Mentalidad de servicio'],
+    resumen:
+      'La materia prima de todo lo demás: si la persona no se regula a sí misma, no puede sostener una experiencia para otro.',
+    bajo:
+      'Su calidad de servicio depende del día que esté teniendo. La presión y los huéspedes difíciles le desregulan y eso llega al cliente.',
+    alto:
+      'Sostiene su estándar aunque el turno sea duro. Se hace cargo de sus errores y los convierte en oportunidad de vínculo.',
+    acciones: [
+      'Ritual de inicio de turno: 60 segundos para definir con qué actitud entra, independiente de cómo amaneció.',
+      'Práctica de pausa: respirar y nombrar la emoción antes de responder a un huésped molesto.',
+      'Bitácora semanal de un error propio y qué hizo para recuperarlo.'
+    ]
+  },
+  {
+    id: 'm2',
+    num: 2,
+    nombre: 'Inteligencia Relacional',
+    color: '#FF8A4C',
+    evalua: ['Escucha', 'Empatía', 'Comunicación', 'Lenguaje corporal', 'Presencia'],
+    resumen:
+      'La capacidad de leer a la persona que tiene enfrente y hacerla sentir vista en los primeros segundos.',
+    bajo:
+      'Escucha para responder, no para comprender. Cumple el protocolo de trato pero el huésped no se siente reconocido.',
+    alto:
+      'Detecta emociones y necesidades no dichas. Su presencia hace que el huésped baje la guardia y se sienta importante.',
+    acciones: [
+      'Regla de los 10 segundos: nada de pantallas ni tareas paralelas durante los primeros 10 segundos de contacto.',
+      'Entrenamiento de nombre: usar el nombre del huésped al menos dos veces en cada interacción.',
+      'Ejercicio de lectura emocional: nombrar en voz baja qué cree que siente el huésped antes de hablarle.'
+    ]
+  },
+  {
+    id: 'm3',
+    num: 3,
+    nombre: 'Experiencias Memorables',
+    color: '#FF6B2C',
+    evalua: ['Creatividad', 'Anticipación', 'Personalización', 'Atención al detalle', 'Sorpresa'],
+    resumen:
+      'El corazón del instrumento. Mide si la persona entrega servicio correcto o crea recuerdos. Alimenta la mayor parte del UH Score.',
+    bajo:
+      'Entrega lo prometido y nada más. Los detalles extra los ve como tarea adicional, no como su trabajo.',
+    alto:
+      'Convierte información mínima en gestos personalizados. Ve oportunidades de sorpresa donde otros ven una operación normal.',
+    acciones: [
+      'Un detalle inesperado por turno, sin presupuesto, documentado en una bitácora del equipo.',
+      'Ficha viva de preferencias: registrar tres datos de cada huésped recurrente para su próxima visita.',
+      'Ritual de recuperación: después de cada queja resuelta, definir el gesto que cierra la historia con final feliz.'
+    ]
+  },
+  {
+    id: 'm4',
+    num: 4,
+    nombre: 'Cultura de Servicio',
+    color: '#D94D1A',
+    evalua: ['Trabajo en equipo', 'Colaboración', 'Pertenencia', 'Responsabilidad', 'Cultura'],
+    resumen:
+      'Mide si la experiencia sobrevive a los relevos de turno. Una persona excepcional no sostiene una marca; una cultura sí.',
+    bajo:
+      'Cumple su función y se detiene en el límite de su cargo. El huésped percibe las costuras entre áreas.',
+    alto:
+      'Asume cualquier necesidad del huésped como propia y protege la reputación del lugar aunque el error no sea suyo.',
+    acciones: [
+      'Norma de propiedad: quien recibe la solicitud la acompaña hasta que quede resuelta, sin transferir al huésped.',
+      'Reconocimiento entre pares: un buen servicio destacado por semana en la reunión de equipo.',
+      'Traducir los valores de la marca a tres comportamientos observables por área.'
+    ]
+  },
+  {
+    id: 'm5',
+    num: 5,
+    nombre: 'Liderazgo en Hospitalidad',
+    color: '#2A2A2A',
+    evalua: ['Influencia', 'Mentoría', 'Proactividad', 'Innovación', 'Desarrollo de otros'],
+    resumen:
+      'Mide si la persona multiplica el estándar. Es la diferencia entre un gran anfitrión y alguien que produce grandes anfitriones.',
+    bajo:
+      'Aplica bien lo que sabe, pero su conocimiento muere en su turno. Espera instrucciones para mejorar algo.',
+    alto:
+      'Convierte sus hallazgos en estándar del equipo, enseña sin que se lo pidan y le interesa que otros lo superen.',
+    acciones: [
+      'Un aprendizaje al mes convertido en estándar escrito y socializado.',
+      'Apadrinar a un integrante nuevo durante sus primeras cuatro semanas.',
+      'Espacio quincenal de propuestas de mejora con seguimiento visible.'
+    ]
+  }
+];
+
+/* --- Facetas del UH Score (Unexpected Hospitality) ------------------------ */
+const HII_FACETAS_UH = [
+  { id: 'anticipacion', nombre: 'Anticipación', desc: 'Detectar la necesidad antes de que se exprese.' },
+  { id: 'microdetalles', nombre: 'Observación de microdetalles', desc: 'Notar y retener lo pequeño y aparentemente irrelevante.' },
+  { id: 'personalizacion', nombre: 'Personalización', desc: 'Convertir el dato observado en un servicio hecho a la medida.' },
+  { id: 'creatividad', nombre: 'Creatividad para sorprender', desc: 'Inventar el gesto que nadie pidió y nadie esperaba.' },
+  { id: 'recuperacion', nombre: 'Recuperación extraordinaria', desc: 'Cerrar un problema dejando al huésped mejor de como llegó.' }
+];
+
+/* --- Niveles de resultado ------------------------------------------------- */
+const HII_NIVELES = [
+  {
+    n: 1,
+    nombre: 'Ejecutor',
+    lema: 'Cumple el estándar cuando alguien lo define.',
+    descripcion:
+      'Cumple con sus funciones, pero depende de instrucciones y protocolos. El servicio que entrega es correcto y predecible: nada falla, pero nada se recuerda.',
+    fortaleza: 'Confiabilidad operativa. Se puede contar con que la tarea quede hecha.',
+    limite:
+      'Sin protocolo no hay servicio. La experiencia del huésped depende de que alguien más haya pensado por él o ella.',
+    siguientePaso:
+      'Pasar de ejecutar la tarea a leer a la persona: escuchar más allá de la solicitud y responder al huésped, no al pedido.'
+  },
+  {
+    n: 2,
+    nombre: 'Anfitrión',
+    lema: 'Hace sentir bien al huésped.',
+    descripcion:
+      'Genera confianza y hace sentir bien a los huéspedes. Su calidez es real y consistente, y el huésped se va satisfecho.',
+    fortaleza: 'Trato humano genuino. Convierte un servicio correcto en una estadía agradable.',
+    limite:
+      'Responde muy bien a lo que ocurre, pero rara vez lo provoca. La experiencia es buena, no memorable.',
+    siguientePaso:
+      'Empezar a anticipar: registrar preferencias, notar microdetalles y crear al menos un gesto no solicitado por turno.'
+  },
+  {
+    n: 3,
+    nombre: 'Diseñador de Experiencias',
+    lema: 'Anticipa y crea momentos que el huésped no pidió.',
+    descripcion:
+      'Anticipa necesidades y crea momentos memorables. Ve la operación como materia prima para construir recuerdos.',
+    fortaleza: 'Iniciativa creativa y lectura fina del huésped. Genera historias que el cliente cuenta después.',
+    limite:
+      'Su impacto sigue siendo individual: lo extraordinario ocurre en su turno y con sus huéspedes.',
+    siguientePaso:
+      'Hacer el salto de lo personal a lo colectivo: documentar lo que funciona y contagiarlo al equipo.'
+  },
+  {
+    n: 4,
+    nombre: 'Curador de Hospitalidad',
+    lema: 'Eleva el estándar de quienes trabajan a su lado.',
+    descripcion:
+      'Eleva el estándar del equipo e influye en la cultura de servicio. Lo excepcional deja de depender de su presencia.',
+    fortaleza: 'Influencia real sobre pares. Convierte buenas ideas en prácticas compartidas.',
+    limite:
+      'Influye en cómo se trabaja hoy, pero aún no forma sucesores capaces de sostenerlo sin él o ella.',
+    siguientePaso:
+      'Desarrollar personas de forma deliberada: mentoría con nombre propio, no solo buen ejemplo.'
+  },
+  {
+    n: 5,
+    nombre: 'Arquitecto de Memorias',
+    lema: 'Produce anfitriones, no solo experiencias.',
+    descripcion:
+      'Transforma la experiencia del huésped y desarrolla a otros para que hagan lo mismo. Su legado es la capacidad instalada en el equipo.',
+    fortaleza: 'Multiplicación. Lo que sabe se convierte en cultura y sobrevive a su turno, su cargo y su permanencia.',
+    limite:
+      'El riesgo en este nivel es la dispersión: sostener el estándar propio mientras se forma a otros.',
+    siguientePaso:
+      'Institucionalizar: convertir la cultura en rituales, indicadores y programas que no dependan de una persona.'
+  }
+];
+
+/* ---------------------------------------------------------------------------
+   BANCO DE ÍTEMS
+   tipo: 'likert'    → escala de frecuencia 1-4 (HII_ESCALA)
+   tipo: 'escenario' → 4 acciones posibles, valor 1-4, se barajan al presentar
+   invertido: true   → la puntuación se invierte (5 - respuesta)
+   uh: '<faceta>'    → el ítem alimenta el UH Score en esa faceta
+   --------------------------------------------------------------------------- */
+const HII_ITEMS = [
+  /* ===================== MÓDULO 1 · CONCIENCIA PERSONAL ==================== */
+  {
+    id: 1, modulo: 'm1', tipo: 'escenario',
+    texto: 'Un huésped llega de mal humor y contesta de forma cortante. Normalmente yo…',
+    opciones: [
+      { t: 'Me afecta emocionalmente y me cuesta seguir con normalidad.', v: 1 },
+      { t: 'Mantengo la atención básica y cumplo el protocolo.', v: 2 },
+      { t: 'Intento comprender qué le sucede antes de reaccionar.', v: 3 },
+      { t: 'Tomo su mal momento como el punto de partida para cambiar positivamente su experiencia.', v: 4 }
+    ]
+  },
+  { id: 2, modulo: 'm1', tipo: 'likert', texto: 'Reconozco lo que estoy sintiendo antes de que se note en mi trato con el huésped.' },
+  { id: 3, modulo: 'm1', tipo: 'likert', invertido: true, texto: 'En días de mucha ocupación y presión, mi tono con los huéspedes cambia.' },
+  {
+    id: 4, modulo: 'm1', tipo: 'escenario', uh: 'recuperacion',
+    texto: 'Cometo un error que afecta directamente a un cliente. Lo que hago es…',
+    opciones: [
+      { t: 'Esperar que nadie lo note.', v: 1 },
+      { t: 'Responder solo si me preguntan por lo ocurrido.', v: 2 },
+      { t: 'Reconocerlo de inmediato y buscar la solución.', v: 3 },
+      { t: 'Solucionarlo y, además, hacer algo que sorprenda al cliente para recuperar su confianza.', v: 4 }
+    ]
+  },
+  { id: 5, modulo: 'm1', tipo: 'likert', texto: 'Cuando algo sale mal, lo primero que busco es qué parte me corresponde resolver a mí.' },
+  { id: 6, modulo: 'm1', tipo: 'likert', texto: 'Al empezar mi turno decido con qué actitud voy a atender, sin importar cómo amanecí.' },
+  { id: 7, modulo: 'm1', tipo: 'likert', invertido: true, texto: 'Si un huésped me trata mal, me cuesta recuperar mi energía durante el resto del turno.' },
+  { id: 8, modulo: 'm1', tipo: 'likert', texto: 'Pido retroalimentación sobre mi servicio aunque nadie me la exija.' },
+  { id: 9, modulo: 'm1', tipo: 'likert', texto: 'Servir a otras personas me produce satisfacción personal, más allá de ser mi trabajo.' },
+  { id: 10, modulo: 'm1', tipo: 'likert', texto: 'Cuando estoy agotado o agotada al final del turno, mi último huésped recibe la misma calidad que el primero.' },
+
+  /* =================== MÓDULO 2 · INTELIGENCIA RELACIONAL ================== */
+  {
+    id: 11, modulo: 'm2', tipo: 'escenario', uh: 'anticipacion',
+    texto: 'Cuando un huésped habla conmigo, yo…',
+    opciones: [
+      { t: 'Escucho lo necesario para poder responder.', v: 1 },
+      { t: 'Escucho con atención lo que me está diciendo.', v: 2 },
+      { t: 'Identifico las emociones detrás de sus palabras.', v: 3 },
+      { t: 'Detecto necesidades que todavía no ha expresado.', v: 4 }
+    ]
+  },
+  { id: 12, modulo: 'm2', tipo: 'likert', invertido: true, texto: 'Mientras el huésped me habla, ya estoy armando mi respuesta en la cabeza.' },
+  { id: 13, modulo: 'm2', tipo: 'likert', texto: 'Adapto mi forma de hablar según la persona que tengo enfrente.' },
+  { id: 14, modulo: 'm2', tipo: 'likert', texto: 'Soy consciente de mi postura, mis manos y mi expresión mientras atiendo.' },
+  {
+    id: 15, modulo: 'm2', tipo: 'escenario',
+    texto: 'Cuando saludo a un cliente…',
+    opciones: [
+      { t: 'Saludo porque es el protocolo.', v: 1 },
+      { t: 'Saludo de forma cordial y cercana.', v: 2 },
+      { t: 'Procuro recordar y usar su nombre.', v: 3 },
+      { t: 'Busco que desde el primer minuto se sienta una persona importante.', v: 4 }
+    ]
+  },
+  { id: 16, modulo: 'm2', tipo: 'likert', uh: 'microdetalles', texto: 'Reconozco cuando un huésped está incómodo aunque me diga que todo está bien.' },
+  { id: 17, modulo: 'm2', tipo: 'likert', texto: 'Cuando atiendo, dejo el celular y las demás tareas para estar realmente presente.' },
+  { id: 18, modulo: 'm2', tipo: 'likert', uh: 'personalizacion', texto: 'Uso el nombre del huésped durante la conversación, no solo al saludar.' },
+  { id: 19, modulo: 'm2', tipo: 'likert', texto: 'Cuando no puedo dar lo que el huésped pide, le explico con claridad qué sí puedo hacer por él.' },
+  { id: 20, modulo: 'm2', tipo: 'likert', texto: 'Cuando dos huéspedes me requieren al mismo tiempo, logro que ninguno sienta que es el segundo.' },
+
+  /* ================== MÓDULO 3 · EXPERIENCIAS MEMORABLES =================== */
+  { id: 21, modulo: 'm3', tipo: 'likert', uh: 'anticipacion', texto: 'Anticipo lo que un huésped va a necesitar antes de que lo pida.' },
+  {
+    id: 22, modulo: 'm3', tipo: 'escenario', uh: 'creatividad',
+    texto: 'Un huésped menciona casualmente, en medio de otra conversación, que hoy es su cumpleaños.',
+    opciones: [
+      { t: 'Continúo con la atención normalmente.', v: 1 },
+      { t: 'Lo felicito con sinceridad.', v: 2 },
+      { t: 'Aviso al equipo para que lo tengan presente.', v: 3 },
+      { t: 'Pienso de inmediato en una forma sencilla de convertir ese día en un recuerdo inolvidable.', v: 4 }
+    ]
+  },
+  { id: 23, modulo: 'm3', tipo: 'likert', uh: 'creatividad', texto: 'He creado por iniciativa propia detalles para huéspedes que no están en ningún protocolo.' },
+  { id: 24, modulo: 'm3', tipo: 'likert', uh: 'personalizacion', texto: 'Registro las preferencias de los huéspedes para poder usarlas en su próxima visita.' },
+  {
+    id: 25, modulo: 'm3', tipo: 'escenario', uh: 'creatividad',
+    texto: 'Una pareja celebra su aniversario. No hay presupuesto disponible y la cocina ya cerró.',
+    opciones: [
+      { t: 'Les explico que no hay nada disponible a esta hora.', v: 1 },
+      { t: 'Les ofrezco lo que esté disponible dentro de lo permitido.', v: 2 },
+      { t: 'Consulto con mi jefe para ver qué se puede autorizar.', v: 3 },
+      { t: 'Armo con lo que tengo a la mano un gesto simbólico y personal: una nota, una mesa distinta, una atención inesperada.', v: 4 }
+    ]
+  },
+  { id: 26, modulo: 'm3', tipo: 'likert', uh: 'microdetalles', texto: 'Los pequeños detalles que observo de un huésped los uso para personalizar su experiencia.' },
+  {
+    id: 27, modulo: 'm3', tipo: 'escenario', uh: 'recuperacion',
+    texto: 'A medianoche falla el aire acondicionado de una habitación ocupada y no hay técnico disponible.',
+    opciones: [
+      { t: 'Le informo al huésped que se revisará mañana temprano.', v: 1 },
+      { t: 'Le ofrezco disculpas y reporto el caso en la bitácora.', v: 2 },
+      { t: 'Busco reubicarlo o darle alternativas para que pase bien la noche.', v: 3 },
+      { t: 'Resuelvo su noche y además preparo algo para la mañana siguiente que convierta el problema en una historia a su favor.', v: 4 }
+    ]
+  },
+  { id: 28, modulo: 'm3', tipo: 'likert', uh: 'recuperacion', texto: 'Después de resolver un problema, hago algo adicional para que el huésped se vaya mejor de como llegó.' },
+  { id: 29, modulo: 'm3', tipo: 'likert', uh: 'microdetalles', texto: 'Recuerdo detalles de huéspedes que atendí en visitas anteriores.' },
+  { id: 30, modulo: 'm3', tipo: 'likert', invertido: true, texto: 'Los detalles extra están bien, pero no son realmente parte de mi trabajo.' },
+
+  /* ===================== MÓDULO 4 · CULTURA DE SERVICIO ==================== */
+  {
+    id: 31, modulo: 'm4', tipo: 'escenario',
+    texto: 'Un compañero está ocupado y un huésped necesita ayuda con algo que no es de mi área.',
+    opciones: [
+      { t: 'Espero a que mi compañero se desocupe.', v: 1 },
+      { t: 'Le aviso a mi compañero que lo están buscando.', v: 2 },
+      { t: 'Intento ayudar en lo que pueda mientras tanto.', v: 3 },
+      { t: 'Resuelvo la necesidad como si ese huésped fuera mío y luego informo a quien corresponde.', v: 4 }
+    ]
+  },
+  { id: 32, modulo: 'm4', tipo: 'likert', texto: 'Cuando termino mis tareas, busco en qué apoyar a otras áreas.' },
+  { id: 33, modulo: 'm4', tipo: 'likert', invertido: true, texto: 'Cuando algo falla, en mi equipo es más rápido identificar de quién fue la culpa que resolverlo.' },
+  { id: 34, modulo: 'm4', tipo: 'likert', texto: 'Frente al huésped nunca dejo ver los desacuerdos internos del equipo.' },
+  { id: 35, modulo: 'm4', tipo: 'likert', texto: 'Conozco los valores de la marca y podría explicarlos con mis propias palabras.' },
+  { id: 36, modulo: 'm4', tipo: 'likert', texto: 'Si descubro que otra área dejó un detalle mal hecho, lo corrijo antes de que el huésped lo note.' },
+  {
+    id: 37, modulo: 'm4', tipo: 'escenario',
+    texto: 'Para mí, representar a la marca significa…',
+    opciones: [
+      { t: 'Cumplir con la función que me asignaron.', v: 1 },
+      { t: 'Dar una buena atención a quien me corresponda.', v: 2 },
+      { t: 'Cuidar activamente la reputación del lugar.', v: 3 },
+      { t: 'Ser el reflejo vivo de los valores de la empresa en cada interacción.', v: 4 }
+    ]
+  },
+  { id: 38, modulo: 'm4', tipo: 'likert', texto: 'Cuido las instalaciones y los recursos del lugar como si fueran míos.' },
+  { id: 39, modulo: 'm4', tipo: 'likert', texto: 'Cuando un compañero atiende excepcionalmente bien, se lo hago saber.' },
+  { id: 40, modulo: 'm4', tipo: 'likert', texto: 'Cuando alguien nuevo rompe el estándar frente a un huésped, lo corrijo con cuidado y sin exponerlo.' },
+
+  /* ================== MÓDULO 5 · LIDERAZGO EN HOSPITALIDAD ================= */
+  {
+    id: 41, modulo: 'm5', tipo: 'escenario',
+    texto: 'Descubro una forma mejor de atender una situación frecuente.',
+    opciones: [
+      { t: 'La uso únicamente yo.', v: 1 },
+      { t: 'La comparto si alguien me pregunta.', v: 2 },
+      { t: 'La comparto con el equipo por iniciativa propia.', v: 3 },
+      { t: 'Busco convertirla en un nuevo estándar de servicio documentado.', v: 4 }
+    ]
+  },
+  { id: 42, modulo: 'm5', tipo: 'likert', texto: 'Otros compañeros me buscan para preguntarme cómo resolver situaciones con huéspedes.' },
+  { id: 43, modulo: 'm5', tipo: 'likert', texto: 'He enseñado a alguien algo que cambió su forma de atender.' },
+  { id: 44, modulo: 'm5', tipo: 'likert', texto: 'Propongo mejoras al servicio aunque proponerlas no sea parte de mi cargo.' },
+  { id: 45, modulo: 'm5', tipo: 'likert', texto: 'Cuando veo un problema que se repite, actúo antes de que alguien me lo pida.' },
+  {
+    id: 46, modulo: 'm5', tipo: 'escenario',
+    texto: 'Es temporada alta, el equipo está agotado y el estándar de servicio empieza a caer.',
+    opciones: [
+      { t: 'Me concentro en sostener mi propio trabajo.', v: 1 },
+      { t: 'Le informo a mi jefe lo que está pasando.', v: 2 },
+      { t: 'Ayudo donde más se necesita y animo al equipo.', v: 3 },
+      { t: 'Doy el ejemplo, redistribuyo lo que esté en mis manos y le recuerdo al equipo por qué importa lo que hacemos.', v: 4 }
+    ]
+  },
+  { id: 47, modulo: 'm5', tipo: 'likert', texto: 'Doy retroalimentación a mis compañeros de una forma que los fortalece en lugar de exponerlos.' },
+  { id: 48, modulo: 'm5', tipo: 'likert', invertido: true, texto: 'Prefiero resolver yo las situaciones difíciles antes que enseñarle a otro a resolverlas.' },
+  { id: 49, modulo: 'm5', tipo: 'likert', texto: 'Me interesa genuinamente que otros lleguen a ser mejores anfitriones que yo.' },
+  {
+    id: 50, modulo: 'm5', tipo: 'escenario',
+    texto: '¿Cuál describe mejor tu propósito al atender personas?',
+    opciones: [
+      { t: 'Cumplir con mi trabajo.', v: 1 },
+      { t: 'Resolver las necesidades de quien atiendo.', v: 2 },
+      { t: 'Hacer sentir bien a los clientes.', v: 3 },
+      { t: 'Dejar una huella positiva que los haga querer regresar y recomendar el lugar.', v: 4 }
+    ]
+  }
+];
+
+/* ---------------------------------------------------------------------------
+   NIVELES ORGANIZACIONALES
+   Un hotel también tiene nivel, y no es el promedio de su gente: es el nivel
+   que puede GARANTIZARLE al huésped. Cada nivel tiene un techo — cosas que
+   simplemente no se pueden lograr desde ahí, por mucho que se intente.
+   --------------------------------------------------------------------------- */
+const HII_NIVELES_HOTEL = [
+  {
+    n: 1,
+    nombre: 'Hotel Operativo',
+    lema: 'Entrega lo que vendió.',
+    huesped:
+      'Recibe exactamente lo que compró. La habitación está lista, el check-in funciona, nada falla de forma grave. Se va sin quejas y sin recuerdos.',
+    techo:
+      'No puedes cobrar más que la competencia por una habitación equivalente. Compites por precio y por ubicación, porque no hay nada más que te distinga. La ocupación depende de las OTA y del descuento.',
+    sintomas: [
+      'Reseñas que dicen "todo bien", "cumple", "correcto" — sin mencionar a nadie por su nombre.',
+      'La calificación sube o baja con el estado de la planta física, no con el servicio.',
+      'Las quejas se resuelven, pero tarde y sin que el huésped sienta que le importó a alguien.'
+    ],
+    desbloquea: 'Que el huésped recuerde a una persona del equipo.',
+    palancas: [
+      'Estandarizar el trato, no solo el proceso: qué se dice y cómo en cada punto de contacto.',
+      'Entrenar el saludo y la despedida — son los dos momentos que más pesan en el recuerdo.',
+      'Medir el tiempo de respuesta a solicitudes y hacerlo visible para el equipo.'
+    ]
+  },
+  {
+    n: 2,
+    nombre: 'Hotel Anfitrión',
+    lema: 'Hace sentir bien a quien llega.',
+    huesped:
+      'Se siente bien atendido. La calidez es real y se nota. Se va satisfecho y calificaría bien si se lo piden.',
+    techo:
+      'Satisfacción no es lealtad. El huésped vuelve si el precio y la ubicación le convienen, no porque los extrañe. Sigues siendo sustituible por cualquier hotel amable con mejor tarifa.',
+    sintomas: [
+      'Buenas calificaciones, pero reseñas genéricas: "personal muy amable" sin un solo ejemplo concreto.',
+      'La recompra depende de la tarifa, no de la experiencia.',
+      'El equipo reacciona bien a lo que pasa, pero casi nunca lo provoca.'
+    ],
+    desbloquea: 'Pasar de reaccionar bien a anticipar.',
+    palancas: [
+      'Ficha viva de preferencias: tres datos de cada huésped recurrente, usados en la siguiente visita.',
+      'Un gesto no solicitado por turno, sin presupuesto, registrado en una bitácora del equipo.',
+      'Briefing diario de llegadas: quién viene, por qué viene, qué podríamos hacer por esa persona.'
+    ]
+  },
+  {
+    n: 3,
+    nombre: 'Hotel que Diseña Experiencias',
+    lema: 'Produce historias que el huésped cuenta.',
+    huesped:
+      'Se lleva un momento específico que no esperaba y lo cuenta al volver a casa. La estadía deja de ser un servicio y empieza a ser un recuerdo.',
+    techo:
+      'Lo memorable depende de quién esté de turno. No puedes prometerlo en tu comunicación ni construir tu marca sobre eso, porque no lo puedes garantizar. Si esa persona renuncia, te caes.',
+    sintomas: [
+      'Reseñas excelentes con nombres propios — siempre los mismos dos o tres nombres.',
+      'Diferencia notoria entre turnos: el huésped del martes tuvo otra experiencia que el del sábado.',
+      'Lo extraordinario no está escrito en ninguna parte: vive en la cabeza de quien lo inventó.'
+    ],
+    desbloquea: 'Que lo excepcional sobreviva al cambio de turno.',
+    palancas: [
+      'Documentar lo que funciona: cada gesto que produjo una gran reseña se vuelve estándar escrito.',
+      'Reconocimiento entre pares en la reunión semanal — lo que se celebra se repite.',
+      'Rotar a las personas de nivel alto entre turnos para que contagien, no para que cubran.'
+    ]
+  },
+  {
+    n: 4,
+    nombre: 'Hotel con Cultura de Servicio',
+    lema: 'La experiencia no depende de quién esté de turno.',
+    huesped:
+      'Recibe la misma calidad el martes a las 3 a.m. que el sábado en temporada alta. La consistencia se vuelve la promesa.',
+    techo:
+      'La cultura vive en las personas que hoy están, no en el sistema. Una rotación fuerte o la salida de dos líderes informales te devuelve al nivel 2 en un semestre. Y no puedes abrir una segunda sede con el mismo estándar.',
+    sintomas: [
+      'Consistencia alta entre turnos y áreas, con brecha interna baja.',
+      'La inducción de alguien nuevo depende de con quién le toque trabajar.',
+      'Si preguntas quién puede formar a otro, aparecen siempre los mismos nombres.'
+    ],
+    desbloquea: 'Formar formadores: que el estándar se reproduzca solo.',
+    palancas: [
+      'Mentoría estructurada: cada ingreso nuevo con un padrino asignado por cuatro semanas.',
+      'Estándares escritos por área, en lenguaje de comportamiento observable, no de manual.',
+      'Un indicador de servicio en la reunión de gerencia, con la misma jerarquía que la ocupación.'
+    ]
+  },
+  {
+    n: 5,
+    nombre: 'Hotel Referente',
+    lema: 'La experiencia es la razón de venir.',
+    huesped:
+      'Recomienda sin que se lo pidan y viaja hasta allá por la experiencia, no por la ubicación. La marca se sostiene sobre lo que la gente cuenta.',
+    techo:
+      'El riesgo deja de ser la calidad y pasa a ser la escala: sostener el estándar al crecer, al abrir otra sede, al duplicar el equipo. El enemigo ya no es la indiferencia sino la dilución.',
+    sintomas: [
+      'Recomendación espontánea y tarifa premium sostenida frente a competidores equivalentes.',
+      'El equipo forma equipo sin que la gerencia lo empuje.',
+      'Los candidatos quieren trabajar ahí por la reputación del lugar.'
+    ],
+    desbloquea: 'Replicar sin diluir.',
+    palancas: [
+      'Institucionalizar: rituales, indicadores propios y un programa de formación con nombre.',
+      'Medir el HII cada seis meses y tratar la caída como se trata una caída de ocupación.',
+      'Convertir la cultura en criterio de selección, no en algo que se enseña después.'
+    ]
+  }
+];
+
+/* --- Datos de perfil solicitados al participante --------------------------- */
+const HII_CAMPOS_PERFIL = [
+  { id: 'nombre', label: 'Nombre completo', tipo: 'text', requerido: true },
+  { id: 'organizacion', label: 'Organización / sede', tipo: 'text', requerido: true },
+  { id: 'area', label: 'Área', tipo: 'select', requerido: true,
+    opciones: ['Recepción', 'Alimentos y Bebidas', 'Ama de Llaves', 'Mantenimiento', 'Comercial / Reservas', 'Eventos', 'Administración', 'Dirección', 'Otra'] },
+  { id: 'cargo', label: 'Cargo', tipo: 'text', requerido: true },
+  { id: 'antiguedad', label: 'Antigüedad en el sector', tipo: 'select', requerido: true,
+    opciones: ['Menos de 1 año', '1 a 3 años', '3 a 6 años', '6 a 10 años', 'Más de 10 años'] },
+  { id: 'email', label: 'Correo (opcional)', tipo: 'email', requerido: false }
+];
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { HII_META, HII_ESCALA, HII_MODULOS, HII_FACETAS_UH, HII_NIVELES,
+                     HII_NIVELES_HOTEL, HII_ITEMS, HII_CAMPOS_PERFIL };
+}
+
+</script>
+<script>
+/* ===== motor-hii.js incrustado ===== */
+/* ===========================================================================
+   HOSPITALITY INTELLIGENCE INDEX (HII)
+   motor-hii.js  ·  Motor de puntuación, compuertas y validez
+   ---------------------------------------------------------------------------
+   Requiere datos-hii.js cargado antes.
+   Funciones puras: el test y el panel usan exactamente el mismo cálculo.
+   =========================================================================== */
+
+const HII_CONFIG = {
+  /* Pesos del índice global. Iguales a propósito: es lo defendible
+     psicométricamente y fácil de explicar al cliente. El diferencial
+     del instrumento lo carga el UH Score, que se reporta aparte. */
+  pesosModulos: { m1: 0.20, m2: 0.20, m3: 0.20, m4: 0.20, m5: 0.20 },
+
+  /* Umbral de puntaje global por nivel */
+  umbrales: { 2: 45, 3: 60, 4: 75, 5: 87 },
+
+  /* Compuertas: no basta el puntaje global, hay que cumplir el requisito.
+     Evita que un pico en un módulo compre un nivel que no se sostiene. */
+  compuertas: {
+    3: [
+      { campo: 'uh', min: 60, texto: 'UH Score ≥ 60 — sin capacidad de sorprender no hay diseño de experiencias.' },
+      { campo: 'm3', min: 60, texto: 'Experiencias Memorables ≥ 60' }
+    ],
+    4: [
+      { campo: 'm4', min: 70, texto: 'Cultura de Servicio ≥ 70 — no se eleva a un equipo desde afuera del equipo.' },
+      { campo: 'm5', min: 65, texto: 'Liderazgo en Hospitalidad ≥ 65' }
+    ],
+    5: [
+      { campo: 'm5', min: 85, texto: 'Liderazgo en Hospitalidad ≥ 85 — el nivel 5 se define por desarrollar a otros.' },
+      { campo: 'm3', min: 85, texto: 'Experiencias Memorables ≥ 85 — un Arquitecto de Memorias es excepcional creándolas, no solo enseñando a crearlas.' },
+      { campo: 'uh', min: 85, texto: 'UH Score ≥ 85' },
+      { campo: 'minModulo', min: 70, texto: 'Ningún módulo por debajo de 70 — el nivel 5 no admite zonas frágiles.' }
+    ]
+  },
+
+  /* Validez de respuesta */
+  validez: {
+    pctCuatrosIdealizado: 0.75,  // % de ítems Likert respondidos con 4
+    escenariosBajoIdealizado: 3.3,
+    desviacionPlana: 0.35,
+    brechaInvertidos: 1.2,
+    segundosApresurado: 240
+  },
+
+  /* Un protocolo cuya validez está comprometida no puede rendir un nivel alto:
+     quien marca el máximo en todo, incluidos los ítems redactados en sentido
+     inverso, no está describiendo su desempeño. Se topa el nivel y se explica. */
+  topeValidez: { nivel: 3, banderas: ['idealizacion', 'inconsistencia', 'plana'] }
+};
+
+/* --- Utilidades ----------------------------------------------------------- */
+function hiiNormalizar(suma, n) {
+  // n ítems de 1..4  →  0..100
+  if (!n) return null;
+  return ((suma - n) / (3 * n)) * 100;
+}
+
+function hiiRedondear(x, d) {
+  if (x === null || x === undefined || isNaN(x)) return null;
+  const f = Math.pow(10, d === undefined ? 1 : d);
+  return Math.round(x * f) / f;
+}
+
+function hiiValorEfectivo(item, respuesta) {
+  if (respuesta === null || respuesta === undefined) return null;
+  return item.invertido ? 5 - respuesta : respuesta;
+}
+
+function hiiItemPorId(id) {
+  return HII_ITEMS.find(function (i) { return i.id === id; });
+}
+
+/* --- Cálculo principal -----------------------------------------------------
+   respuestas: objeto { <idItem>: 1..4 }
+   meta:       { perfil:{...}, segundos:<número>, fecha:<ISO> }
+   --------------------------------------------------------------------------- */
+function hiiCalcular(respuestas, meta) {
+  meta = meta || {};
+
+  const contestados = HII_ITEMS.filter(function (it) {
+    const r = respuestas[it.id];
+    return r !== null && r !== undefined;
+  });
+  const completo = contestados.length === HII_ITEMS.length;
+
+  /* --- Puntaje por módulo --- */
+  const modulos = {};
+  HII_MODULOS.forEach(function (mod) {
+    const items = contestados.filter(function (it) { return it.modulo === mod.id; });
+    let suma = 0;
+    items.forEach(function (it) { suma += hiiValorEfectivo(it, respuestas[it.id]); });
+    modulos[mod.id] = {
+      id: mod.id,
+      nombre: mod.nombre,
+      color: mod.color,
+      n: items.length,
+      puntaje: hiiRedondear(hiiNormalizar(suma, items.length), 1)
+    };
+  });
+
+  /* --- Índice global HII --- */
+  let global = 0, pesoUsado = 0;
+  HII_MODULOS.forEach(function (mod) {
+    const p = modulos[mod.id].puntaje;
+    if (p !== null) {
+      global += p * HII_CONFIG.pesosModulos[mod.id];
+      pesoUsado += HII_CONFIG.pesosModulos[mod.id];
+    }
+  });
+  global = pesoUsado ? hiiRedondear(global / pesoUsado, 1) : null;
+
+  /* --- UH Score y sus facetas --- */
+  const itemsUH = contestados.filter(function (it) { return !!it.uh; });
+  let sumaUH = 0;
+  itemsUH.forEach(function (it) { sumaUH += hiiValorEfectivo(it, respuestas[it.id]); });
+  const uh = hiiRedondear(hiiNormalizar(sumaUH, itemsUH.length), 1);
+
+  const facetas = {};
+  HII_FACETAS_UH.forEach(function (f) {
+    const its = itemsUH.filter(function (it) { return it.uh === f.id; });
+    let s = 0;
+    its.forEach(function (it) { s += hiiValorEfectivo(it, respuestas[it.id]); });
+    facetas[f.id] = {
+      id: f.id,
+      nombre: f.nombre,
+      n: its.length,
+      puntaje: hiiRedondear(hiiNormalizar(s, its.length), 1)
+    };
+  });
+
+  /* --- Nivel con compuertas secuenciales --- */
+  const valores = {
+    global: global,
+    uh: uh,
+    m1: modulos.m1.puntaje, m2: modulos.m2.puntaje, m3: modulos.m3.puntaje,
+    m4: modulos.m4.puntaje, m5: modulos.m5.puntaje,
+    minModulo: Math.min.apply(null, HII_MODULOS.map(function (m) {
+      return modulos[m.id].puntaje === null ? 0 : modulos[m.id].puntaje;
+    }))
+  };
+
+  let nivel = 1;
+  let bloqueo = null;             // qué impidió subir al siguiente nivel
+  let nivelPorPuntaje = 1;
+
+  for (let n = 2; n <= 5; n++) {
+    if (global >= HII_CONFIG.umbrales[n]) nivelPorPuntaje = n;
+  }
+
+  for (let n = 2; n <= 5; n++) {
+    const faltaPuntaje = global < HII_CONFIG.umbrales[n];
+    const reqs = HII_CONFIG.compuertas[n] || [];
+    const fallidos = reqs.filter(function (r) { return (valores[r.campo] || 0) < r.min; });
+
+    if (faltaPuntaje || fallidos.length) {
+      /* El informe reporta TODO lo que falta para el siguiente nivel, no solo
+         el primer requisito que falló: de otro modo la persona corrige el
+         puntaje y se topa de nuevo con una compuerta que nadie le anunció. */
+      const pendientes = [];
+      if (faltaPuntaje) {
+        pendientes.push('Índice global ≥ ' + HII_CONFIG.umbrales[n] +
+                        ' (actual ' + hiiRedondear(global, 1) + ')');
+      }
+      fallidos.forEach(function (f) {
+        pendientes.push(f.texto + ' (actual ' + hiiRedondear(valores[f.campo], 1) + ')');
+      });
+      bloqueo = {
+        nivel: n,
+        tipo: faltaPuntaje ? 'puntaje' : 'compuerta',
+        pendientes: pendientes,
+        texto: pendientes.join(' · ')
+      };
+      break;
+    }
+    nivel = n;
+  }
+
+  /* --- Banderas de validez de respuesta --- */
+  const likert = contestados.filter(function (it) { return it.tipo === 'likert'; });
+  const escenarios = contestados.filter(function (it) { return it.tipo === 'escenario'; });
+  const invertidos = contestados.filter(function (it) { return it.invertido; });
+  const directos = contestados.filter(function (it) { return !it.invertido && it.tipo === 'likert'; });
+
+  const promEfectivo = function (arr) {
+    if (!arr.length) return null;
+    let s = 0;
+    arr.forEach(function (it) { s += hiiValorEfectivo(it, respuestas[it.id]); });
+    return s / arr.length;
+  };
+
+  const crudos = contestados.map(function (it) { return respuestas[it.id]; });
+  const media = crudos.reduce(function (a, b) { return a + b; }, 0) / (crudos.length || 1);
+  const desviacion = Math.sqrt(
+    crudos.reduce(function (a, b) { return a + Math.pow(b - media, 2); }, 0) / (crudos.length || 1)
+  );
+  const pctCuatros = likert.length
+    ? likert.filter(function (it) { return respuestas[it.id] === 4; }).length / likert.length
+    : 0;
+  const promEscenarios = promEfectivo(escenarios);
+  const V = HII_CONFIG.validez;
+
+  const banderas = [];
+  if (pctCuatros > V.pctCuatrosIdealizado && promEscenarios !== null && promEscenarios < V.escenariosBajoIdealizado) {
+    banderas.push({
+      clave: 'idealizacion',
+      nivel: 'alta',
+      titulo: 'Posible respuesta idealizada',
+      detalle: 'Se autocalifica en el máximo en ' + Math.round(pctCuatros * 100) +
+               '% de las afirmaciones, pero en los escenarios prácticos elige acciones de menor madurez. ' +
+               'Conviene contrastar con observación en piso o evaluación 180°.'
+    });
+  }
+  if (desviacion < V.desviacionPlana) {
+    banderas.push({
+      clave: 'plana',
+      nivel: 'media',
+      titulo: 'Patrón de respuesta uniforme',
+      detalle: 'Marcó casi la misma opción en todo el cuestionario (desviación ' +
+               hiiRedondear(desviacion, 2) + '). El perfil puede no discriminar fortalezas reales.'
+    });
+  }
+  const pd = promEfectivo(directos), pi = promEfectivo(invertidos);
+  if (pd !== null && pi !== null && Math.abs(pd - pi) > V.brechaInvertidos) {
+    banderas.push({
+      clave: 'inconsistencia',
+      nivel: 'media',
+      titulo: 'Inconsistencia interna',
+      detalle: 'Diferencia de ' + hiiRedondear(Math.abs(pd - pi), 2) +
+               ' puntos entre las afirmaciones directas y las redactadas en sentido inverso. ' +
+               'Puede indicar lectura apresurada o respuesta automática.'
+    });
+  }
+  if (meta.segundos && meta.segundos < V.segundosApresurado && completo) {
+    banderas.push({
+      clave: 'velocidad',
+      nivel: 'media',
+      titulo: 'Diligenciamiento apresurado',
+      detalle: 'Completó las 50 preguntas en ' + Math.round(meta.segundos / 60) +
+               ' minutos. El tiempo esperado es de 10 a 15 minutos.'
+    });
+  }
+
+  /* --- Tope por validez comprometida ---
+     Se aplica después de las banderas: el nivel se informa igual, pero
+     marcado como provisional y sin superar el tope. */
+  let nivelBruto = nivel;
+  let topeAplicado = null;
+  const comprometen = banderas.filter(function (b) {
+    return HII_CONFIG.topeValidez.banderas.indexOf(b.clave) >= 0;
+  });
+  if (comprometen.length && nivel > HII_CONFIG.topeValidez.nivel) {
+    nivel = HII_CONFIG.topeValidez.nivel;
+    topeAplicado = {
+      nivelBruto: nivelBruto,
+      motivo: comprometen.map(function (b) { return b.titulo.toLowerCase(); }).join(' y '),
+      texto: 'El patrón de respuesta alcanzaría el nivel ' + nivelBruto +
+             ', pero presenta ' + comprometen.map(function (b) { return b.titulo.toLowerCase(); }).join(' y ') +
+             '. El instrumento no puede confirmar un nivel superior al ' + HII_CONFIG.topeValidez.nivel +
+             ' sin contrastar con observación en piso o evaluación 180°.'
+    };
+  }
+
+  /* --- Fortalezas y focos --- */
+  const orden = HII_MODULOS.slice().sort(function (a, b) {
+    return (modulos[b.id].puntaje || 0) - (modulos[a.id].puntaje || 0);
+  });
+  const fortalezas = orden.slice(0, 2).map(function (m) { return m.id; });
+  const focos = orden.slice(-2).reverse().map(function (m) { return m.id; });
+
+  const facetasOrden = HII_FACETAS_UH.slice().sort(function (a, b) {
+    return (facetas[a.id].puntaje || 0) - (facetas[b.id].puntaje || 0);
+  });
+
+  return {
+    version: HII_META.version,
+    fecha: meta.fecha || new Date().toISOString(),
+    perfil: meta.perfil || {},
+    segundos: meta.segundos || null,
+    completo: completo,
+    contestados: contestados.length,
+    global: global,
+    uh: uh,
+    nivel: nivel,
+    nivelBruto: nivelBruto,
+    nivelPorPuntaje: nivelPorPuntaje,
+    nivelInfo: HII_NIVELES.find(function (n) { return n.n === nivel; }),
+    topeValidez: topeAplicado,
+    bloqueo: bloqueo,
+    modulos: modulos,
+    facetas: facetas,
+    fortalezas: fortalezas,
+    focos: focos,
+    facetaMasDebil: facetasOrden[0] ? facetasOrden[0].id : null,
+    facetaMasFuerte: facetasOrden[facetasOrden.length - 1] ? facetasOrden[facetasOrden.length - 1].id : null,
+    banderas: banderas,
+    diagnostico: {
+      pctCuatros: hiiRedondear(pctCuatros * 100, 0),
+      desviacion: hiiRedondear(desviacion, 2),
+      promEscenarios: hiiRedondear(promEscenarios, 2),
+      promDirectos: hiiRedondear(pd, 2),
+      promInvertidos: hiiRedondear(pi, 2)
+    },
+    respuestas: respuestas
+  };
+}
+
+/* --- Interpretación cualitativa de un puntaje 0-100 -----------------------
+   La escala de color es la paleta Hostify: la intensidad del naranja crece
+   con el desarrollo, y lo incipiente se lee en gris. No hay verde ni rojo
+   porque no existen en el manual de marca. */
+function hiiBanda(p) {
+  if (p === null || p === undefined) return { clave: 'sd', texto: 'Sin dato', color: '#A8A8A8' };
+  if (p < 45) return { clave: 'inicial', texto: 'En desarrollo inicial', color: '#A8A8A8' };
+  if (p < 60) return { clave: 'basico', texto: 'Base establecida', color: '#FFB48A' };
+  if (p < 75) return { clave: 'solido', texto: 'Sólido', color: '#FF8A4C' };
+  if (p < 87) return { clave: 'avanzado', texto: 'Avanzado', color: '#FF6B2C' };
+  return { clave: 'referente', texto: 'Referente', color: '#D94D1A' };
+}
+
+/* Color por nivel 1-5. Un solo lugar: lo usan el test y el panel. */
+const HII_COLORES_NIVEL = ['#A8A8A8', '#FFB48A', '#FF8A4C', '#FF6B2C', '#D94D1A'];
+
+/* --- Agregados de equipo (usados por el panel) ----------------------------- */
+function hiiAgregarEquipo(resultados) {
+  const n = resultados.length;
+  if (!n) return null;
+
+  const prom = function (fn) {
+    const vals = resultados.map(fn).filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (!vals.length) return null;
+    return hiiRedondear(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length, 1);
+  };
+
+  const modulos = {};
+  HII_MODULOS.forEach(function (m) {
+    modulos[m.id] = prom(function (r) { return r.modulos[m.id].puntaje; });
+  });
+
+  const facetas = {};
+  HII_FACETAS_UH.forEach(function (f) {
+    facetas[f.id] = prom(function (r) { return r.facetas[f.id].puntaje; });
+  });
+
+  const distribucion = [0, 0, 0, 0, 0];
+  resultados.forEach(function (r) { distribucion[r.nivel - 1]++; });
+
+  const conBanderas = resultados.filter(function (r) { return r.banderas && r.banderas.length; }).length;
+
+  const ordenMod = HII_MODULOS.slice().sort(function (a, b) {
+    return (modulos[a.id] || 0) - (modulos[b.id] || 0);
+  });
+
+  return {
+    n: n,
+    global: prom(function (r) { return r.global; }),
+    uh: prom(function (r) { return r.uh; }),
+    modulos: modulos,
+    facetas: facetas,
+    distribucion: distribucion,
+    pctNivel3omas: hiiRedondear(
+      (resultados.filter(function (r) { return r.nivel >= 3; }).length / n) * 100, 0),
+    moduloMasDebil: ordenMod[0].id,
+    moduloMasFuerte: ordenMod[ordenMod.length - 1].id,
+    conBanderas: conBanderas,
+    brechaGlobal: hiiRedondear(
+      Math.max.apply(null, resultados.map(function (r) { return r.global; })) -
+      Math.min.apply(null, resultados.map(function (r) { return r.global; })), 1)
+  };
+}
+
+/* ---------------------------------------------------------------------------
+   NIVEL DEL HOTEL
+   Un hotel no es del nivel de su mejor persona: es del nivel que puede
+   GARANTIZARLE al huésped, y el huésped no elige quién lo atiende.
+   Por eso el nivel organizacional es el más alto que sostiene la mayoría
+   del equipo, y se topa cuando la dispersión interna es grande.
+   --------------------------------------------------------------------------- */
+const HII_CONFIG_HOTEL = {
+  cobertura: 0.60,        // % del equipo que debe estar en el nivel o por encima
+  brechaMaxima: 30,       // más que esto = experiencias muy distintas según el turno
+  nivelTopeBrecha: 3      // techo mientras la brecha no baje
+};
+
+function hiiNivelHotel(resultados) {
+  const n = resultados.length;
+  if (!n) return null;
+
+  const cuenta = function (nivel) {
+    return resultados.filter(function (r) { return r.nivel >= nivel; }).length;
+  };
+  const requeridos = Math.ceil(HII_CONFIG_HOTEL.cobertura * n);
+
+  let nivel = 1;
+  for (let k = 2; k <= 5; k++) {
+    if (cuenta(k) >= requeridos) nivel = k;
+  }
+
+  const globales = resultados.map(function (r) { return r.global; });
+  const brecha = hiiRedondear(Math.max.apply(null, globales) - Math.min.apply(null, globales), 1);
+
+  let tope = null;
+  const nivelBruto = nivel;
+  if (brecha > HII_CONFIG_HOTEL.brechaMaxima && nivel > HII_CONFIG_HOTEL.nivelTopeBrecha) {
+    nivel = HII_CONFIG_HOTEL.nivelTopeBrecha;
+    tope = {
+      nivelBruto: nivelBruto,
+      texto: 'Por cobertura el equipo alcanzaría el nivel ' + nivelBruto + ', pero hay ' + brecha +
+             ' puntos entre la persona más desarrollada y la menos desarrollada. El huésped recibe ' +
+             'experiencias muy distintas según quién lo atienda, así que el hotel no puede prometer ' +
+             'el nivel ' + nivelBruto + '. Primero se cierra la brecha, después se sube el techo.'
+    };
+  }
+
+  /* Cuánta gente falta para el siguiente nivel — la métrica accionable */
+  let siguiente = null;
+  if (nivel < 5) {
+    const objetivo = nivel + 1;
+    const actuales = cuenta(objetivo);
+    siguiente = {
+      nivel: objetivo,
+      requeridos: requeridos,
+      actuales: actuales,
+      faltan: Math.max(0, requeridos - actuales),
+      candidatos: resultados
+        .filter(function (r) { return r.nivel === objetivo - 1; })
+        .sort(function (a, b) { return b.global - a.global; })
+        .slice(0, 5)
+        .map(function (r) {
+          return {
+            nombre: r.perfil.nombre, area: r.perfil.area, global: r.global,
+            falta: r.bloqueo ? r.bloqueo.texto : ''
+          };
+        })
+    };
+  }
+
+  return {
+    nivel: nivel,
+    nivelBruto: nivelBruto,
+    info: HII_NIVELES_HOTEL.find(function (h) { return h.n === nivel; }),
+    cobertura: hiiRedondear((cuenta(nivel) / n) * 100, 0),
+    requeridos: requeridos,
+    brecha: brecha,
+    tope: tope,
+    siguiente: siguiente,
+    distribucion: [1, 2, 3, 4, 5].map(function (k) {
+      return resultados.filter(function (r) { return r.nivel === k; }).length;
+    })
+  };
+}
+
+/* ---------------------------------------------------------------------------
+   CORTE POR ÁREA
+   Para decidir dónde intervenir hace falta ver el equipo por departamento,
+   no solo el promedio general.
+   --------------------------------------------------------------------------- */
+function hiiPorArea(resultados) {
+  const areas = {};
+  resultados.forEach(function (r) {
+    const a = r.perfil.area || 'Sin área';
+    if (!areas[a]) areas[a] = [];
+    areas[a].push(r);
+  });
+
+  return Object.keys(areas).map(function (a) {
+    const grupo = areas[a];
+    const ag = hiiAgregarEquipo(grupo);
+    const nh = hiiNivelHotel(grupo);
+    const ordenMod = HII_MODULOS.slice().sort(function (x, y) {
+      return (ag.modulos[x.id] || 0) - (ag.modulos[y.id] || 0);
+    });
+    return {
+      area: a,
+      n: grupo.length,
+      global: ag.global,
+      uh: ag.uh,
+      modulos: ag.modulos,
+      facetas: ag.facetas,
+      nivel: nh ? nh.nivel : 1,
+      brecha: ag.brechaGlobal,
+      moduloMasDebil: ordenMod[0].id,
+      conBanderas: ag.conBanderas
+    };
+  }).sort(function (x, y) { return x.global - y.global; });   // más débil primero
+}
+
+/* ---------------------------------------------------------------------------
+   PRIORIZACIÓN DE INTERVENCIONES
+   Dónde invertir primero. El impacto combina cuánto falta con a cuánta gente
+   afecta: subir 20 puntos en un área de 8 personas mueve más la experiencia
+   del huésped que subir 30 en un área de 1.
+   --------------------------------------------------------------------------- */
+function hiiPrioridades(resultados, tope) {
+  const porArea = hiiPorArea(resultados);
+  const filas = [];
+
+  porArea.forEach(function (a) {
+    HII_MODULOS.forEach(function (m) {
+      const p = a.modulos[m.id];
+      if (p === null || p === undefined) return;
+      filas.push({
+        area: a.area,
+        modulo: m.id,
+        moduloNombre: m.nombre,
+        color: m.color,
+        personas: a.n,
+        puntaje: p,
+        brecha: hiiRedondear(100 - p, 1),
+        impacto: hiiRedondear(((100 - p) * a.n) / 100, 1),
+        acciones: m.acciones
+      });
+    });
+  });
+
+  return filas
+    .sort(function (x, y) { return y.impacto - x.impacto; })
+    .slice(0, tope || 6);
+}
+
+/* --- Calibración normativa -------------------------------------------------
+   Los umbrales de HII_CONFIG son criteriales: nacen de juicio experto, no de
+   una muestra. Con 50 o más aplicaciones reales conviene contrastarlos contra
+   los percentiles observados y ajustarlos. Esta función entrega el insumo.
+   --------------------------------------------------------------------------- */
+function hiiPercentil(valoresOrdenados, p) {
+  if (!valoresOrdenados.length) return null;
+  const idx = (valoresOrdenados.length - 1) * p;
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  if (lo === hi) return valoresOrdenados[lo];
+  return valoresOrdenados[lo] + (valoresOrdenados[hi] - valoresOrdenados[lo]) * (idx - lo);
+}
+
+function hiiCalibracion(resultados) {
+  const globales = resultados.map(function (r) { return r.global; })
+    .filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
+  if (globales.length < 10) return { suficiente: false, n: globales.length };
+
+  /* Referencia teórica: 25% en nivel 1-2, 40% en 3, 25% en 4, 10% en 5.
+     Es una expectativa de reparto para un equipo de hotelería en operación. */
+  const objetivo = { 2: 0.15, 3: 0.45, 4: 0.80, 5: 0.93 };
+  const sugeridos = {};
+  Object.keys(objetivo).forEach(function (n) {
+    sugeridos[n] = hiiRedondear(hiiPercentil(globales, objetivo[n]), 0);
+  });
+
+  return {
+    suficiente: true,
+    n: globales.length,
+    percentiles: {
+      p10: hiiRedondear(hiiPercentil(globales, 0.10), 1),
+      p25: hiiRedondear(hiiPercentil(globales, 0.25), 1),
+      p50: hiiRedondear(hiiPercentil(globales, 0.50), 1),
+      p75: hiiRedondear(hiiPercentil(globales, 0.75), 1),
+      p90: hiiRedondear(hiiPercentil(globales, 0.90), 1)
+    },
+    umbralesActuales: HII_CONFIG.umbrales,
+    umbralesSugeridos: sugeridos
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { HII_CONFIG, HII_CONFIG_HOTEL, HII_COLORES_NIVEL, hiiCalcular, hiiBanda,
+                     hiiAgregarEquipo, hiiNormalizar, hiiCalibracion,
+                     hiiNivelHotel, hiiPorArea, hiiPrioridades };
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+/* ===========================================================================
+   CONFIGURACIÓN DE ENTREGA
+   Pega aquí la URL /exec de tu Apps Script para que los resultados lleguen
+   al panel del equipo. Si la dejas vacía, el test funciona igual y el
+   participante descarga su resultado en un archivo.
+   =========================================================================== */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyGiB6xOurAYodChafu40RQTSXdbPAPWRrd0Rm8suK1qp7Em9z_uIQ_j1J4Lw5yPTwMA/exec';
+
+/* --------------------------------------------------------------------------- */
+const LS_KEY = 'hii_progreso_v1';
+let estado = { perfil: {}, respuestas: {}, inicio: Date.now() };
+let ordenOpciones = {};   // id -> array de opciones barajadas (estable en la sesión)
+let pasoActual = 'portada';
+let graficos = {};
+
+/* --- Persistencia local ---------------------------------------------------- */
+function guardarLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(estado)); } catch (e) {}
+}
+function cargarLocal() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && d.respuestas) estado = Object.assign(estado, d);
+    }
+  } catch (e) {}
+}
+
+/* --- Barajar opciones de escenario (una vez por sesión) -------------------- */
+function barajar(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* --- Render de portada ----------------------------------------------------- */
+function pintarPortada() {
+  document.getElementById('verFooter').textContent = HII_META.version;
+  document.getElementById('listaModulos').innerHTML = HII_MODULOS.map(function (m) {
+    return '<div class="mod-mini">' +
+      '<div class="n" style="color:' + m.color + '">' + m.num + '</div>' +
+      '<h4>' + m.nombre + '</h4>' +
+      '<p>' + m.evalua.join(' · ') + '</p></div>';
+  }).join('');
+}
+
+/* --- Render de perfil ------------------------------------------------------ */
+function pintarPerfil() {
+  const html = HII_CAMPOS_PERFIL.map(function (c) {
+    let control;
+    if (c.tipo === 'select') {
+      control = '<select id="p_' + c.id + '"><option value="">Selecciona…</option>' +
+        c.opciones.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>';
+    } else {
+      control = '<input type="' + c.tipo + '" id="p_' + c.id + '">';
+    }
+    return '<label class="campo"><span>' + c.label + (c.requerido ? ' *' : '') + '</span>' + control + '</label>';
+  }).join('');
+  document.getElementById('camposPerfil').innerHTML = '<div class="grid2">' + html + '</div>';
+  HII_CAMPOS_PERFIL.forEach(function (c) {
+    const el = document.getElementById('p_' + c.id);
+    if (el && estado.perfil[c.id]) el.value = estado.perfil[c.id];
+  });
+}
+
+function guardarPerfil() {
+  let ok = true;
+  HII_CAMPOS_PERFIL.forEach(function (c) {
+    const el = document.getElementById('p_' + c.id);
+    const v = el.value.trim();
+    estado.perfil[c.id] = v;
+    if (c.requerido && !v) { el.style.borderColor = 'var(--naranja-deep)'; ok = false; }
+    else { el.style.borderColor = ''; }
+  });
+  if (!ok) return;
+  guardarLocal();
+  irA('m1');
+}
+
+/* --- Render de módulos ----------------------------------------------------- */
+function pintarModulos() {
+  const cont = document.getElementById('contenedorModulos');
+  cont.innerHTML = HII_MODULOS.map(function (mod, mi) {
+    const items = HII_ITEMS.filter(function (i) { return i.modulo === mod.id; });
+    const itemsHtml = items.map(function (it, k) {
+      let cuerpo;
+      if (it.tipo === 'escenario') {
+        if (!ordenOpciones[it.id]) ordenOpciones[it.id] = barajar(it.opciones);
+        cuerpo = '<div class="opciones">' + ordenOpciones[it.id].map(function (o, oi) {
+          return '<button type="button" data-item="' + it.id + '" data-val="' + o.v + '" onclick="responder(' + it.id + ',' + o.v + ')">' +
+            '<span class="letra">' + 'ABCD'[oi] + '</span><span>' + o.t + '</span></button>';
+        }).join('') + '</div>';
+      } else {
+        cuerpo = '<div class="escala">' + HII_ESCALA.map(function (e) {
+          return '<button type="button" data-item="' + it.id + '" data-val="' + e.v + '" onclick="responder(' + it.id + ',' + e.v + ')">' +
+            '<b>' + e.v + '</b>' + e.larga + '</button>';
+        }).join('') + '</div>';
+      }
+      return '<div class="item ' + (it.tipo === 'escenario' ? 'escenario' : '') + '" id="item-' + it.id + '">' +
+        '<div class="idx">' + String(it.id).padStart(2, '0') +
+        (it.tipo === 'escenario' ? '<span class="tag-escenario">Escenario</span>' : '') + '</div>' +
+        '<div class="enunciado">' + it.texto + '</div>' + cuerpo + '</div>';
+    }).join('');
+
+    const anterior = mi === 0 ? 'perfil' : HII_MODULOS[mi - 1].id;
+    const siguiente = mi === HII_MODULOS.length - 1 ? '__FIN__' : HII_MODULOS[mi + 1].id;
+
+    return '<section class="paso" id="paso-' + mod.id + '"><div class="wrap">' +
+      '<div class="cab-modulo">' +
+        '<div class="etiqueta">Módulo ' + mod.num + ' de 5</div>' +
+        '<div class="num-mod" style="color:' + mod.color + '">0' + mod.num + '</div>' +
+        '<h2>' + mod.nombre + '</h2>' +
+        '<div class="evalua">Evalúa: ' + mod.evalua.join(' · ') + '</div>' +
+      '</div>' + itemsHtml +
+      '<div class="nav-paso">' +
+        '<button class="btn btn-linea" onclick="irA(\'' + anterior + '\')">Atrás</button>' +
+        '<span class="contador-faltan" id="faltan-' + mod.id + '"></span>' +
+        '<button class="btn" onclick="' + (siguiente === '__FIN__' ? 'finalizar()' : 'avanzarModulo(\'' + mod.id + '\',\'' + siguiente + '\')') + '">' +
+          (siguiente === '__FIN__' ? 'Ver mi resultado' : 'Continuar') + '</button>' +
+      '</div></div></section>';
+  }).join('');
+
+  // restaurar respuestas guardadas
+  Object.keys(estado.respuestas).forEach(function (id) { marcarBoton(+id, estado.respuestas[id]); });
+  HII_MODULOS.forEach(function (m) { actualizarFaltan(m.id); });
+}
+
+function marcarBoton(id, val) {
+  document.querySelectorAll('[data-item="' + id + '"]').forEach(function (b) {
+    b.classList.toggle('sel', +b.dataset.val === +val);
+  });
+}
+
+function responder(id, val) {
+  estado.respuestas[id] = val;
+  marcarBoton(id, val);
+  const it = hiiItemPorId(id);
+  document.getElementById('item-' + id).classList.remove('pendiente-marca');
+  actualizarFaltan(it.modulo);
+  actualizarProgreso();
+  guardarLocal();
+}
+
+function actualizarFaltan(modId) {
+  const items = HII_ITEMS.filter(function (i) { return i.modulo === modId; });
+  const faltan = items.filter(function (i) { return estado.respuestas[i.id] === undefined; }).length;
+  const el = document.getElementById('faltan-' + modId);
+  if (el) el.textContent = faltan ? 'Faltan ' + faltan + ' de ' + items.length : 'Módulo completo';
+}
+
+function actualizarProgreso() {
+  const n = Object.keys(estado.respuestas).length;
+  const pct = Math.round((n / HII_ITEMS.length) * 100);
+  document.getElementById('progresoTxt').textContent = n + ' / ' + HII_ITEMS.length;
+  document.getElementById('progresoPct').textContent = pct + '%';
+  document.getElementById('progresoFill').style.width = pct + '%';
+}
+
+function avanzarModulo(modId, siguiente) {
+  if (!validarModulo(modId)) return;
+  irA(siguiente);
+}
+
+function validarModulo(modId) {
+  const pendientes = HII_ITEMS.filter(function (i) {
+    return i.modulo === modId && estado.respuestas[i.id] === undefined;
+  });
+  if (!pendientes.length) return true;
+  pendientes.forEach(function (i) { document.getElementById('item-' + i.id).classList.add('pendiente-marca'); });
+  document.getElementById('item-' + pendientes[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return false;
+}
+
+/* --- Navegación ------------------------------------------------------------ */
+function irA(paso) {
+  document.querySelectorAll('.paso').forEach(function (s) { s.classList.remove('activo'); });
+  const el = document.getElementById('paso-' + paso);
+  if (el) el.classList.add('activo');
+  pasoActual = paso;
+  const cab = document.getElementById('progresoCab');
+  cab.style.display = (paso === 'portada' || paso === 'perfil' || paso === 'resultado') ? 'none' : 'block';
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+/* --- Finalizar y calcular -------------------------------------------------- */
+function finalizar() {
+  for (let i = 0; i < HII_MODULOS.length; i++) {
+    if (!validarModulo(HII_MODULOS[i].id)) { irA(HII_MODULOS[i].id); return; }
+  }
+  const segundos = Math.round((Date.now() - estado.inicio) / 1000);
+  const res = hiiCalcular(estado.respuestas, {
+    perfil: estado.perfil,
+    segundos: segundos,
+    fecha: new Date().toISOString()
+  });
+  pintarResultado(res);
+  irA('resultado');
+  enviarResultado(res);
+}
+
+/* --- Envío al backend ------------------------------------------------------ */
+function enviarResultado(res) {
+  const aviso = document.getElementById('estadoEnvio');
+  if (!APPS_SCRIPT_URL) {
+    if (aviso) aviso.innerHTML = 'Resultado calculado en este dispositivo. Descárgalo con el botón de abajo y envíaselo a quien coordina la evaluación.';
+    return;
+  }
+  if (aviso) aviso.textContent = 'Enviando resultado…';
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ accion: 'guardar', resultado: res })
+  }).then(function () {
+    if (aviso) aviso.textContent = 'Resultado enviado al panel del equipo.';
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  }).catch(function () {
+    if (aviso) aviso.textContent = 'No se pudo enviar automáticamente. Descarga tu resultado y envíalo manualmente.';
+  });
+}
+
+/* --- Descarga -------------------------------------------------------------- */
+let ultimoResultado = null;
+function descargar() {
+  const blob = new Blob([JSON.stringify(ultimoResultado, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'HII_' + (estado.perfil.nombre || 'resultado').replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '_') + '.json';
+  a.click();
+}
+
+/* --- Render del resultado -------------------------------------------------- */
+function pintarResultado(res) {
+  ultimoResultado = res;
+  const ni = res.nivelInfo;
+  const bandaG = hiiBanda(res.global);
+  const bandaU = hiiBanda(res.uh);
+
+  const escalera = HII_NIVELES.map(function (n) {
+    const cls = n.n === res.nivel ? 'actual' : (n.n < res.nivel ? 'superado' : '');
+    return '<div class="peldano ' + cls + '"><div class="n">' + n.n + '</div><div>' +
+      '<div class="t">' + n.nombre + '</div><div class="d">' + n.lema + '</div></div></div>';
+  }).join('');
+
+  const medidores = HII_MODULOS.map(function (m) {
+    const p = res.modulos[m.id].puntaje;
+    const b = hiiBanda(p);
+    return '<div class="medidor"><div class="medidor-top">' +
+      '<span class="medidor-nombre">' + m.num + '. ' + m.nombre + '</span>' +
+      '<span class="medidor-valor" style="color:' + b.color + '">' + p + '</span></div>' +
+      '<div class="medidor-riel"><i style="width:' + p + '%; background:' + m.color + '"></i></div>' +
+      '<div class="medidor-nota">' + b.texto + '</div></div>';
+  }).join('');
+
+  let bloqueoHtml = res.bloqueo
+    ? '<div class="aviso"><b>Lo que separa del nivel ' + res.bloqueo.nivel + '</b>' +
+      '<ul class="lista-acciones" style="margin-top:6px;">' +
+      res.bloqueo.pendientes.map(function (p) { return '<li><span>' + p + '</span></li>'; }).join('') +
+      '</ul></div>'
+    : '<div class="aviso"><b>Nivel máximo alcanzado</b>El perfil cumple todas las compuertas del instrumento.</div>';
+
+  if (res.topeValidez) {
+    bloqueoHtml = '<div class="aviso alta"><b>Nivel provisional</b>' + res.topeValidez.texto + '</div>' + bloqueoHtml;
+  }
+
+  const banderasHtml = res.banderas.length
+    ? res.banderas.map(function (b) {
+        return '<div class="aviso ' + (b.nivel === 'alta' ? 'alta' : '') + '"><b>' + b.titulo + '</b>' + b.detalle + '</div>';
+      }).join('')
+    : '<p style="font-size:.86rem; color:var(--gris);">Sin alertas: el patrón de respuesta es consistente y diferenciado.</p>';
+
+  const fort = res.fortalezas.map(function (id) {
+    const m = HII_MODULOS.find(function (x) { return x.id === id; });
+    return '<li><span><b>' + m.nombre + ' (' + res.modulos[id].puntaje + ')</b> — ' + m.alto + '</span></li>';
+  }).join('');
+
+  const focos = res.focos.map(function (id) {
+    const m = HII_MODULOS.find(function (x) { return x.id === id; });
+    return '<div style="margin-bottom:18px;"><div style="font-weight:700; font-size:.95rem;">' +
+      m.nombre + ' · ' + res.modulos[id].puntaje + '</div>' +
+      '<p style="font-size:.86rem; color:var(--graphite); margin:4px 0 6px;">' + m.bajo + '</p>' +
+      '<ul class="lista-acciones">' + m.acciones.map(function (a) { return '<li><span>' + a + '</span></li>'; }).join('') + '</ul></div>';
+  }).join('');
+
+  const fDebil = HII_FACETAS_UH.find(function (f) { return f.id === res.facetaMasDebil; });
+  const fFuerte = HII_FACETAS_UH.find(function (f) { return f.id === res.facetaMasFuerte; });
+
+  document.getElementById('resultado').innerHTML =
+    '<div class="hero-res">' +
+      '<div class="etiqueta">' + (res.perfil.nombre || '') + (res.perfil.cargo ? ' · ' + res.perfil.cargo : '') + '</div>' +
+      '<div class="nivel-num">' + res.nivel + '</div>' +
+      '<h1>' + ni.nombre + '</h1>' +
+      '<p class="lema">' + ni.lema + '</p>' +
+      (res.topeValidez ? '<div style="margin-top:10px;"><span class="pill" style="border-color:var(--naranja-deep); color:var(--naranja-deep)">Nivel provisional · requiere contraste</span></div>' : '') +
+    '</div>' +
+
+    '<div class="marcadores">' +
+      '<div class="marcador"><div class="k">Índice HII</div><div class="v">' + res.global + '</div>' +
+        '<div class="banda" style="color:' + bandaG.color + '">' + bandaG.texto + '</div></div>' +
+      '<div class="marcador uh"><div class="k">UH Score</div><div class="v">' + res.uh + '</div>' +
+        '<div class="banda" style="color:' + bandaU.color + '">' + bandaU.texto + '</div></div>' +
+    '</div>' +
+
+    '<div class="card"><div class="etiqueta">Interpretación</div>' +
+      '<h3 style="margin:8px 0 10px;">Qué significa estar en nivel ' + res.nivel + '</h3>' +
+      '<p>' + ni.descripcion + '</p>' +
+      '<div class="dos-col" style="margin-top:14px;">' +
+        '<div><div class="etiqueta">Lo que ya sostiene</div><p style="font-size:.9rem; margin-top:6px;">' + ni.fortaleza + '</p></div>' +
+        '<div><div class="etiqueta">El techo de este nivel</div><p style="font-size:.9rem; margin-top:6px;">' + ni.limite + '</p></div>' +
+      '</div>' +
+      '<div style="margin-top:14px;"><div class="etiqueta">Siguiente paso</div><p style="font-size:.9rem; margin-top:6px;">' + ni.siguientePaso + '</p></div>' +
+    '</div>' +
+
+    '<div class="card"><div class="etiqueta">Escalera de desarrollo</div>' +
+      '<h3 style="margin:8px 0 14px;">Dónde está y qué falta para subir</h3>' +
+      '<div class="escalera">' + escalera + '</div>' + bloqueoHtml + '</div>' +
+
+    '<div class="dos-col" style="margin-top:18px;">' +
+      '<div class="card"><div class="etiqueta">Perfil por módulo</div>' +
+        '<h3 style="margin:8px 0 16px;">Los cinco componentes</h3>' + medidores + '</div>' +
+      '<div class="card"><div class="etiqueta">Índice UH</div>' +
+        '<h3 style="margin:8px 0 4px;">Unexpected Hospitality</h3>' +
+        '<p style="font-size:.84rem; color:var(--gris);">Capacidad de crear experiencias inesperadas y memorables. Se calcula con 13 ítems transversales.</p>' +
+        '<div style="max-width:340px; margin:0 auto;"><canvas id="radarUH"></canvas></div>' +
+        '<p style="font-size:.86rem; margin-top:12px;"><b>Faceta más fuerte:</b> ' + fFuerte.nombre + ' (' + res.facetas[fFuerte.id].puntaje + ')<br>' +
+        '<b>Faceta a desarrollar:</b> ' + fDebil.nombre + ' (' + res.facetas[fDebil.id].puntaje + ') — ' + fDebil.desc + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="dos-col" style="margin-top:18px;">' +
+      '<div class="card"><div class="etiqueta">Fortalezas</div>' +
+        '<h3 style="margin:8px 0 10px;">Sobre esto se construye</h3>' +
+        '<ul class="lista-acciones">' + fort + '</ul></div>' +
+      '<div class="card"><div class="etiqueta">Plan de desarrollo</div>' +
+        '<h3 style="margin:8px 0 12px;">Dos focos para los próximos 90 días</h3>' + focos + '</div>' +
+    '</div>' +
+
+    '<div class="card" style="margin-top:18px;"><div class="etiqueta">Calidad de la respuesta</div>' +
+      '<h3 style="margin:8px 0 12px;">Validez del diligenciamiento</h3>' + banderasHtml +
+      '<p style="font-size:.76rem; color:var(--gris); margin-top:12px;">' +
+      'Tiempo: ' + Math.round((res.segundos || 0) / 60) + ' min · Máximos marcados: ' + res.diagnostico.pctCuatros + '% · ' +
+      'Variabilidad: ' + res.diagnostico.desviacion + ' · Escenarios: ' + res.diagnostico.promEscenarios + '/4</p></div>' +
+
+    '<div class="card no-print" style="margin-top:18px; text-align:center;">' +
+      '<p id="estadoEnvio" style="font-size:.86rem; color:var(--graphite);"></p>' +
+      '<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:8px;">' +
+        '<button class="btn btn-linea btn-sm" onclick="window.print()">Guardar como PDF</button>' +
+        '<button class="btn btn-linea btn-sm" onclick="descargar()">Descargar resultado</button>' +
+        '<button class="btn btn-linea btn-sm" onclick="reiniciar()">Nueva evaluación</button>' +
+      '</div></div>';
+
+  dibujarRadarUH(res);
+}
+
+function dibujarRadarUH(res) {
+  const ctx = document.getElementById('radarUH');
+  if (!ctx || typeof Chart === 'undefined') return;
+  if (graficos.uh) graficos.uh.destroy();
+  graficos.uh = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: HII_FACETAS_UH.map(function (f) { return f.nombre; }),
+      datasets: [{
+        data: HII_FACETAS_UH.map(function (f) { return res.facetas[f.id].puntaje; }),
+        backgroundColor: 'rgba(255,107,44,.14)',
+        borderColor: '#FF6B2C',
+        borderWidth: 2,
+        pointBackgroundColor: '#FF6B2C',
+        pointRadius: 3
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        r: {
+          min: 0, max: 100,
+          ticks: { stepSize: 25, backdropColor: 'transparent', color: '#A8A8A8', font: { size: 9 } },
+          grid: { color: '#E6E6E6' },
+          angleLines: { color: '#E6E6E6' },
+          pointLabels: { color: '#2A2A2A', font: { size: 10, family: 'Manrope' } }
+        }
+      }
+    }
+  });
+}
+
+function reiniciar() {
+  if (!confirm('Esto borra las respuestas guardadas en este dispositivo y empieza una evaluación nueva. ¿Continuar?')) return;
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  location.reload();
+}
+
+/* --- Arranque -------------------------------------------------------------- */
+cargarLocal();
+pintarPortada();
+pintarPerfil();
+pintarModulos();
+actualizarProgreso();
+if (Object.keys(estado.respuestas).length > 0) {
+  const pend = HII_MODULOS.find(function (m) {
+    return HII_ITEMS.some(function (i) { return i.modulo === m.id && estado.respuestas[i.id] === undefined; });
+  });
+  if (pend) {
+    if (confirm('Tienes una evaluación sin terminar en este dispositivo. ¿Quieres retomarla donde la dejaste?')) {
+      irA(pend.id);
+    }
+  } else if (Object.keys(estado.respuestas).length === HII_ITEMS.length) {
+    /* Ya la completó antes. Sin backend el resultado no se envía a ninguna parte,
+       así que hay que poder volver a él para descargarlo. */
+    if (confirm('Ya completaste esta evaluación en este dispositivo. ¿Quieres ver tu resultado de nuevo?')) {
+      finalizar();
+    }
+  }
+}
+</script>
+</body>
+</html>
