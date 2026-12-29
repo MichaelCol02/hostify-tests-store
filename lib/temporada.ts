@@ -22,7 +22,7 @@ export const TEMPORADAS: Temporada[] = [
   {
     id: 'ano-nuevo-2027',
     desde: Date.UTC(2026, 11, 26, 5, 0, 0),
-    hasta: Date.UTC(2027, 1, 16, 4, 59, 59),
+    hasta: Date.UTC(2027, 2, 1, 4, 59, 59),
     testId: 'nuestro-2027',
     etiqueta: 'Temporada de año nuevo',
     titulo: 'Empiecen 2027 con una cita, no con una lista de pendientes.',
@@ -30,7 +30,7 @@ export const TEMPORADAS: Temporada[] = [
       'Un taller para hacer en pareja desde un solo celular. En 90 minutos juegan, agradecen, sueñan y salen con tres metas que se pueden medir.',
     puntos: ['Siete momentos guiados, paso a paso', 'Tres metas con número y plan B', 'Tablero para revisar cada mes del año'],
     boton: 'Ver el taller',
-    cierre: 'En portada hasta el 15 de febrero',
+    cierre: 'En portada hasta el 28 de febrero',
   },
 ]
 
