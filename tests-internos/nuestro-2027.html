@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Nuestro 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6f1ea;--dim:#f6f1eac2;--a:#7db8ff;--b:#ff9478;--cream:#fff3df;--night:#0a1626;--glass:#0c1a2ab3;--tile:#ffffff17;--edge:#ffffff33;--l1:#7db8ff55;--l2:#ff947855;--ser:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/24px Figtree,system-ui,sans-serif;color-scheme:dark;overflow-x:clip;min-height:100vh}
+body[data-t=A]{--l1:#7db8ff99;--l2:#7db8ff44}body[data-t=B]{--l1:#ff947844;--l2:#ff9478aa}
+.sky{position:fixed;inset:0;background:radial-gradient(70% 45% at 12% 10%,var(--l1),transparent 70%),radial-gradient(60% 42% at 92% 34%,var(--l2),transparent 70%),linear-gradient(#0a1828,#143a55 40%,#a8626a 70%,#f28c5e 88%,#ffc98f)}
+.sky:after{content:"";position:absolute;inset:0;background:#0a162600}
+.scene{position:fixed;inset:0;width:100%;height:100%}
+.in .scene{opacity:.4}.in .sky:after{background:#0a162699}
+header,main{position:relative}
+h1,h2{font-family:var(--ser);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,15vw,80px);line-height:1}
+h2{font-size:40px;line-height:40px;margin-bottom:16px}
+h3{font:700 20px/24px Figtree,sans-serif;margin:0 0 16px}
+p{margin:0 0 16px;max-width:60ch}
+.eb{font-size:14px;font-weight:600;color:var(--dim);margin:0 0 8px}
+.lead{font-size:20px;line-height:32px;color:var(--dim);margin-bottom:24px}
+small,.sm{font-size:14px;color:var(--dim)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--edge)}
+.home header{display:none}
+header button{flex:none;height:40px;padding:0 16px;border:0;border-radius:20px;background:none;color:var(--dim);font-size:14px;font-weight:600}
+header button[aria-current]{background:var(--cream);color:#1a1410}
+main{max-width:592px;margin:auto;padding:32px 16px 96px}
+.hero{min-height:calc(100svh - 128px);padding-top:32px;text-align:center}.hero p{margin-inline:auto}.hero .go{max-width:320px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.go{display:block;width:100%;min-height:56px;margin-top:24px;border:0;border-radius:28px;background:var(--cream);color:#1a1410;font-weight:700;font-size:16px;padding:8px 24px;box-shadow:0 16px 32px #0006}
+.lk{display:block;margin:8px auto 0;background:none;border:0;text-decoration:underline;min-height:48px;padding:0 16px;font-weight:600;color:var(--dim)}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--edge);border-radius:24px;padding:24px;margin:24px 0;box-shadow:inset 0 1px 0 #ffffff40,0 24px 48px #0005}
+.card>:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.op{min-height:80px;border:1px solid var(--edge);border-radius:16px;background:var(--tile);font-weight:700;padding:8px 16px;line-height:24px;box-shadow:inset 0 1px 0 #ffffff26}
+.op[aria-pressed=true],.op.si{background:var(--cream);color:#1a1410;border-color:var(--cream)}
+[data-p=A] .op[aria-pressed=true],[data-p=A] .op.si{background:var(--a);border-color:var(--a)}[data-p=B] .op[aria-pressed=true],[data-p=B] .op.si{background:var(--b);border-color:var(--b)}
+label{display:block;font-weight:700;margin:24px 0 8px}label:first-child{margin-top:0}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--tile);border:1px solid #ffffff73;border-radius:16px;padding:12px 16px;min-height:48px}
+::placeholder{color:#f6f1ea8c}
+textarea{min-height:96px;resize:vertical}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ch button{min-height:40px;border:1px solid var(--edge);background:var(--tile);border-radius:20px;padding:8px 16px;font-size:14px;line-height:24px;font-weight:600;text-align:left}
+.ch button[aria-pressed=true]{background:var(--cream);color:#1a1410}
+.sel{display:grid;gap:8px}.sel button{border-radius:16px;min-height:64px;font-size:14px}.sel b{font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nums button{height:56px;border:1px solid var(--edge);border-radius:16px;background:var(--tile);font:400 24px/1 var(--ser)}
+.nums button[aria-pressed=true]{background:var(--cream);color:#1a1410}
+.esc{display:flex;justify-content:space-between;margin:8px 0 0}
+.av{height:4px;border-radius:2px;background:#ffffff26;margin:0 0 24px;overflow:hidden}.av i{display:block;height:100%;background:var(--cream)}
+.pase{text-align:center;padding:48px 24px}.pase p{margin-inline:auto}
+.orb{width:128px;height:128px;border-radius:50%;margin:0 auto 32px;box-shadow:inset -16px -16px 32px #0004,0 0 64px var(--c)}
+.q{font:400 32px/40px var(--ser);text-align:center;margin:8px auto 16px;text-wrap:balance}
+.c{text-align:center}.c p{margin-inline:auto}
+.tm{display:block;width:100%;min-height:48px;margin-top:24px;border:1px solid var(--edge);border-radius:24px;background:var(--tile);font-weight:700;font-variant-numeric:tabular-nums}
+ol,ul{margin:0 0 16px;padding-left:24px}li{margin:8px 0}
+.fila{padding:16px 0;border-top:1px solid #ffffff24}.fila:first-of-type{border:0;padding-top:0}.fila:last-of-type{padding-bottom:0}
+.fila b{display:flex;justify-content:space-between;gap:16px}
+.riel{position:relative;height:32px;margin:8px 16px 0}.riel:before{content:"";position:absolute;inset:14px -16px;height:4px;background:#ffffff26;border-radius:2px}
+.riel i{position:absolute;top:0;width:32px;height:32px;margin-left:-16px;border-radius:50%;color:#0a1626;font:700 14px/32px Figtree,sans-serif;text-align:center}
+.riel .a{background:var(--a)}.riel .b{background:var(--b)}.riel .d{background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
+.big{font:400 96px/96px var(--ser);margin:0}
+.ag{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:12px 0;border-top:1px solid #ffffff24}.ag:first-of-type{border:0}.ag span{color:var(--dim)}.ag small{grid-column:2}
+.bar{height:16px;border-radius:8px;background:#ffffff26;overflow:hidden;margin:0 0 8px}.bar i{display:block;height:100%;background:var(--cream);border-radius:8px}
+.mes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:24px 0}.mes button{height:48px;border:1px solid var(--edge);border-radius:16px;background:var(--glass);font-weight:700;font-size:14px;padding:0}
+.mes .ok{border-color:var(--cream)}.mes [aria-pressed=true]{background:var(--cream);color:#1a1410}
+.lat{display:grid;grid-template-columns:repeat(2,minmax(0,192px));justify-content:center;margin:32px 0}
+.lat button{aspect-ratio:1;border:0;border-radius:50%;color:#0a1626;font-weight:700;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .6s;overflow:hidden;position:relative;opacity:.94}
+.lat button:before{content:"";position:absolute;inset:100% 0 0;background:#fff8;transition:inset .2s}.lat button.h:before{inset:0;transition:inset 1.5s linear}.lat button.y:before{inset:0}
+.lat span{position:relative}.lat.ya button:first-child{transform:translateX(12%)}.lat.ya button:last-child{transform:translateX(-12%)}
+.err{font-weight:700;color:#ffc2b0;margin:16px 0 0}.err:empty{display:none}
+@media(max-width:480px){.mes{grid-template-columns:repeat(4,minmax(0,1fr))}.big{font-size:80px;line-height:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body class="home">
+<div class="sky"></div>
+<svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#fff1c9"/><stop offset=".35" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="h1" x1="0" x2="1"><stop offset="0" stop-color="#9c5a66"/><stop offset="1" stop-color="#d9826c"/></linearGradient><linearGradient id="h2" x1="0" x2="1"><stop offset="0" stop-color="#3d3348"/><stop offset="1" stop-color="#7a4a55"/></linearGradient></defs>
+<g fill="#fff"><circle cx="452" cy="96" r="2"/><circle cx="520" cy="210" r="1.5"/><circle cx="610" cy="60" r="1.5"/><circle cx="690" cy="170" r="2"/><circle cx="748" cy="88" r="1.5"/><circle cx="560" cy="330" r="1.5"/><circle cx="470" cy="280" r="2"/><circle cx="730" cy="300" r="1.5"/><circle cx="240" cy="140" r="2"/><circle cx="330" cy="250" r="1.5"/><circle cx="900" cy="120" r="2"/><circle cx="1010" cy="230" r="1.5"/><circle cx="120" cy="300" r="1.5"/><circle cx="1100" cy="90" r="2"/></g>
+<circle cx="720" cy="600" r="230" fill="url(#g1)"/><circle cx="720" cy="600" r="46" fill="#fff4d6"/>
+<path d="M0 610C200 548 380 596 560 572S900 536 1200 596V800H0Z" fill="url(#h1)"/>
+<path d="M0 676C240 616 420 668 640 640S1000 616 1200 668V800H0Z" fill="url(#h2)"/>
+<path d="M0 744C300 664 520 692 700 700S1050 722 1200 700V800H0Z" fill="#0d1826"/><path d="M700 700C870 708 1050 722 1200 700" fill="none" stroke="#ffb07a" stroke-opacity=".55" stroke-width="2"/>
+<g fill="#0a121c"><rect x="494" y="640" width="8" height="58" rx="3"/><circle cx="498" cy="622" r="30"/><circle cx="478" cy="640" r="20"/><circle cx="518" cy="642" r="18"/></g><path d="M519 604a30 30 0 0 1 9 26" fill="none" stroke="#ffb07a" stroke-opacity=".6" stroke-width="2"/>
+<circle cx="600" cy="666" r="64" fill="url(#g2)"/>
+<rect x="540" y="628" width="120" height="78" fill="#0e1a28"/><path d="M600 628h60v78h-60z" fill="#172536"/><rect x="630" y="578" width="14" height="34" fill="#0a121c"/><path d="M522 632l78-62 78 62z" fill="#0a121c"/><path d="M600 570l78 62" stroke="#ffb07a" stroke-opacity=".7" stroke-width="2"/>
+<rect x="586" y="648" width="28" height="36" rx="2" fill="#ffd98a"/><path d="M600 648v36M586 666h28" stroke="#0e1a28" stroke-width="2"/>
+<g fill="#0a121c"><circle cx="704" cy="644" r="9"/><rect x="695" y="655" width="18" height="50" rx="9"/><circle cx="756" cy="650" r="8"/><path d="M756 659l14 48h-28z"/><circle cx="724" cy="674" r="6"/><rect x="718" y="681" width="12" height="25" rx="6"/><circle cx="739" cy="684" r="5"/><rect x="734" y="690" width="10" height="17" rx="5"/></g>
+<path d="M711 640a9 9 0 0 1 2 8M763 646a8 8 0 0 1 1 7" fill="none" stroke="#ffb07a" stroke-opacity=".8" stroke-width="1.5"/></svg>
+<header id="nav" aria-label="Momentos del taller"></header><main id="m"></main>
+<script>
+{
+const $=q=>document.querySelector(q),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PASOS=[['inicio','Inicio'],['juego','1 Adivina'],['gracias','2 Gracias'],['mapa','3 Mapa'],['suenos','4 Sí o no'],['carta','5 Brindis'],['plan','6 Metas'],['cierre','7 Pacto'],['tablero','Tablero']];
+// título, minutos, para qué, cómo se juega, qué necesitan
+const INTRO={
+juego:['Adivina qué elijo',10,'Para reírse un rato y descubrir qué tanto se conocen hoy.',['Cada uno toma el celular en su turno, sin mostrar la pantalla.','En cada pregunta eliges por ti y adivinas qué elige el otro.','Al final ven quién acertó más y dónde se sorprendieron.'],'Solo el celular. No vale hacer caras ni dar pistas.'],
+gracias:['Gracias por este año',10,'Antes de soñar, cierren bien el año que vivieron.',['Sale una pregunta a la vez. Dejen el celular en la mesa.','Uno responde durante un minuto y el otro solo escucha.','Luego cambian. Nadie corrige ni se defiende.'],'Algo rico de tomar, un papel y un lápiz.'],
+mapa:['El mapa de hoy',10,'Para ver con honestidad dónde está cada uno antes de planear.',['Cada uno, en secreto, le pone nota de 1 a 10 a doce áreas de su vida.','Respondan con lo primero que sientan, sin pensarlo mucho.','Después ven las notas de los dos, lado a lado.'],'Sinceridad. Una nota baja no es un reclamo: es información.'],
+suenos:['Sí o no',15,'Para descubrir qué sueñan los dos, sin tener que negociar.',['Salen 24 sueños, uno por uno.','Cada uno, en secreto, toca «¡Sí, lo quiero!» o «Este año no».','Al final aparecen los sueños que eligieron los dos.'],'Olvidarse por un rato de la plata y del cómo.'],
+carta:['El brindis',10,'Imaginen que ya es 31 de diciembre de 2027 y que fue un gran año. Brinden por lo que pasó, como si ya lo hubieran vivido.',['Sirvan algo de tomar y levanten el vaso.','Salen cuatro brindis. Por turnos, cada uno lo completa en voz alta.','Escriban la frase que más les gustó de cada brindis.'],'Dos vasos. Hablen en pasado: «logramos», «volvimos», «dejamos».'],
+plan:['Tres metas',30,'Un sueño sin número se queda en deseo. Aquí lo vuelven un plan corto.',['Escogen solo tres áreas. Aquí les sugerimos por dónde empezar.','Para cada una definen el sueño, un número y un paso de cada semana.','Deciden desde ya qué harán cuando algo los frene.'],'Ponerse de acuerdo. Si no coinciden, cada uno escoge una y la tercera entre los dos.'],
+cierre:['El pacto',5,'Para cerrar la noche con un compromiso sencillo de los dos.',['Escogen una palabra que resuma su año.','Leen su pacto en voz alta.','Cada uno firma dejando el dedo sobre su círculo.'],'Una foto de los dos al terminar.']};
+const JUEGO=[['Un sábado libre','Salir a pasear','Quedarnos en casa'],['Llega plata que no esperábamos','Ahorrarla','Disfrutarla juntos'],['Para descansar de verdad','Un rato a solas','Buena compañía'],['Me llega más al corazón','Palabras lindas','Que me ayuden'],['El viaje soñado','Playa','Montaña'],['En 2027 me hace más falta','Tiempo para mí','Tiempo para los dos'],['Una mañana sin niños','Dormir hasta tarde','Salir a desayunar'],['La noche perfecta','Película en casa','Cena afuera']];
+const GRACIAS=[['¿Qué momento de 2026 repetirías conmigo?','Cuenta el detalle: dónde estaban y qué sentiste.'],['¿Qué te costó este año y quizás yo no vi?','Quien escucha solo responde: «gracias por contarme».'],['¿Qué hice que te hizo sentir amor?','Algo pequeño también vale.'],['¿Qué no queremos llevar a 2027?','Escríbanlo en un papel y rómpanlo juntos.']];
+// nombre, dos sueños, medida, cifra sugerida, pasos semanales, pista
+const AR=[
+['Espiritualidad',['Orar juntos antes de dormir','Tener un momento de fe con los niños cada semana'],'veces por semana que oramos juntos',4,['Orar 5 minutos al acostar a los niños','Leer un pasaje corto los domingos','Contarnos un motivo de gratitud cada noche'],'Tu relación con Dios y tu paz interior'],
+['Propósito',['Servir juntos en algo que nos importe','Empezar ese proyecto que siempre aplazamos'],'horas por semana para el proyecto',3,['Separar una noche fija para el proyecto','Dar un solo paso pequeño cada lunes','Mostrarle el avance al otro cada viernes'],'Sentir que tu vida va hacia algo'],
+['Carácter',['Pedir perdón el mismo día','Cumplir lo que prometemos en casa'],'semanas al mes que cumplimos lo prometido',4,['Prometer una sola cosa por semana','Preguntar «¿te debo una disculpa?» los domingos','Anotar lo prometido en la nevera'],'Cumplir tu palabra y manejar tus reacciones'],
+['Emociones',['Hablar de lo que sentimos antes de explotar','Tener cada uno su espacio para respirar'],'conversaciones sin celular por semana',3,['Conversar 10 minutos al dormir a los niños','Decir del 1 al 10 cómo llegamos hoy','Darle una hora libre al otro'],'Cómo llevas lo que sientes'],
+['Salud',['Dormir mejor aunque haya niños pequeños','Movernos juntos cada semana'],'días por semana que nos movemos',3,['Caminar con el coche de los niños','Turnarnos quién madruga','Acostarnos 30 minutos antes, dos noches'],'Sueño, energía, comida y movimiento'],
+['Intelecto',['Leer el mismo libro y comentarlo','Aprender algo nuevo este año'],'libros o cursos terminados en el año',4,['Leer 10 páginas antes de dormir','Escuchar un audiolibro en el carro','Contarnos una idea nueva el viernes'],'Aprender y mantener la mente despierta'],
+['Familia',['Una mañana a la semana solo para los cuatro','Crear una tradición nuestra con los niños'],'mañanas en familia sin pantallas al mes',4,['Reservar la mañana del sábado','Cenar juntos sin celular dos noches','Dejar que un niño elija el plan'],'El tiempo y el ambiente en casa'],
+['Amor de pareja',['Dos citas al mes, sin hablar de pendientes','Una escapada los dos solos'],'citas al mes',2,['Poner la próxima cita en el calendario','Pedir ayuda con los niños cada quince días','Un abrazo largo antes de salir'],'Conexión, cariño y tiempo para los dos'],
+['Vida social',['Abrir la casa a amigos cada mes','Tener otra pareja con quien crecer'],'encuentros con amigos al mes',2,['Invitar a alguien a un café','Escribirle a un amigo cada martes','Armar un plan con otra familia'],'Amigos y gente que suma'],
+['Profesión',['Dar un salto en el trabajo o la empresa','Llegar a casa con energía para la familia'],'días por semana que cerramos a tiempo',4,['Fijar una hora de cierre','Elegir la tarea más importante del lunes','Revisar juntos la semana cada domingo'],'Tu trabajo y cómo te sientes en él'],
+['Finanzas',['Tener un fondo para imprevistos','Salir de una deuda este año'],'% del ahorro que soñamos ya logrado',100,['Apartar el ahorro el día de pago','Revisar gastos 15 minutos los domingos','Pasar una semana sin compras de más'],'Orden, ahorro y tranquilidad con el dinero'],
+['Calidad de vida',['Dejar bonito un rincón de la casa','Conocer un lugar nuevo los cuatro'],'planes nuevos en el año',6,['Soltar una cosa que sobra en casa','Separar una tarde sin compromisos','Ahorrar un poco para el paseo'],'Descanso, disfrute y el lugar donde viven']];
+const OBS={'Cansancio':'la hacemos más corta: 10 minutos cuentan','Se nos olvida':'ponemos una alarma ahora mismo','Los niños se enferman':'la pasamos a la semana siguiente, sin culpa','Falta de plata':'buscamos la versión gratis en casa','Mucho trabajo':'la agendamos antes que las reuniones'};
+const CARTA=[['Brindo porque este año nosotros dos…',['volvimos a tener citas','nos reímos más','aprendimos a escucharnos']],['Brindo porque nuestros hijos…',['nos tuvieron presentes','crecieron sanos y felices','nos vieron amarnos']],['Brindo porque por fin logramos…',['ordenar nuestras finanzas','hacer ese viaje soñado','empezar el proyecto']],['Brindo porque dejamos atrás…',['las carreras de cada día','las deudas','las discusiones por cansancio']]];
+const PAL=['Presencia','Orden','Raíces','Gozo','Avance','Descanso'];
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const vacio=()=>({v:1,t:0,n:['',''],step:'inicio',sub:0,q:0,visto:{},own:[[],[]],gue:[[],[]],notas:[[],[]],notas2:[[],[]],rep:0,si:[[],[]],mio:['',''],carta:['','','',''],sel:[],metas:{},palabra:'',firma:[0,0],mes:{},vm:null});
+const LS='hostify_nuestro_2027_v1';let s=vacio(),db=null,listo=false,guard=0,tick=0,estado='',turno='';
+try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.v)s={...vacio(),...x}}catch(e){}
+const nom=i=>s.n[i].trim()||['Persona 1','Persona 2'][i],N=i=>esc(nom(i)),L=i=>'AB'[i],T=i=>(turno=L(i),'');
+const ver=t=>{estado=t;const e=$('#est');if(e)e.textContent=t};
+let cola=Promise.resolve();
+function subir(){if(!db||!listo)return;const c=JSON.parse(JSON.stringify(s));cola=cola.then(()=>db.doc('planes/actual').set({json:JSON.stringify(c),t:c.t})).then(()=>ver('Guardado.'),()=>ver('Guardado solo en este aparato.'))}
+function save(){s.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}clearTimeout(guard);guard=setTimeout(subir,700)}
+async function traer(){if(!db)return;try{const r=await db.doc('planes/actual').get();if(r.metadata&&r.metadata.fromCache)return;listo=true;const d=r.exists&&r.data();if(d&&d.t>s.t){s={...vacio(),...JSON.parse(d.json)};try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}draw()}else if(s.t&&(!d||d.t<s.t))subir();ver('Guardado.')}catch(e){ver('Guardado solo en este aparato.')}}
+const btn=(d,t,c='go')=>`<button class="${c}" data-do="${d}">${t}</button>`;
+const av=(k,n)=>`<div class="av"><i style="width:${100*k/n}%"></i></div>`;
+const pase=(i,t)=>`${T(i)}<section class="card pase"><div class="orb" style="--c:var(--${'ab'[i]});background:radial-gradient(circle at 35% 30%,#fff,var(--${'ab'[i]}) 55%)"></div><p class="eb">Pásale el celular a</p><h2>${N(i)}</h2><p>${t}</p>${btn('sub','Ya lo tengo')}</section>`;
+const reloj=(m,t)=>`<button class="tm" data-do="reloj:${m}">${t}</button>`;
+const prom=(k,a)=>(s[k][0][a]+s[k][1][a])/2,comp=k=>[0,1].every(i=>AR.every((_,a)=>s[k][i][a]>0));
+const lista=x=>x.length?'<ul>'+x.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ul>':'<p class="sm">Ninguno esta vez.</p>';
+const pares=()=>AR.flatMap((r,a)=>r[1].map((t,j)=>({t,a,x:s.si[0][a*2+j]===1,y:s.si[1][a*2+j]===1})));
+function razones(){const c=comp('notas');let bajo=-1,gap=-1;if(c){const o=AR.map((_,a)=>a);bajo=o.reduce((m,a)=>prom('notas',a)<prom('notas',m)?a:m,0);const g=a=>Math.abs(s.notas[0][a]-s.notas[1][a]);gap=o.reduce((m,a)=>g(a)>g(m)?a:m,0);if(!g(gap))gap=-1}
+ return AR.map((_,a)=>{const r=[],p=pares().filter(x=>x.a===a&&x.x&&x.y).length;if(p)r.push('sueño de los dos');if(a===bajo)r.push('nota más baja');if(a===gap)r.push('la ven distinto');return{a,r,pt:p*2+(c?(10-prom('notas',a))/3:0)+(a===bajo?2:0)+(a===gap?1:0)}}).sort((x,y)=>y.pt-x.pt)}
+const meta=a=>s.metas[a]||(s.metas[a]={txt:pares().find(x=>x.a===a&&x.x&&x.y)?.t||'',med:AR[a][2],de:'0',a:String(AR[a][3]),paso:'',obs:'',plan:'',q:2});
+const campo=(id,l,v,ph='',t='input',x='')=>`<label for="${id}">${l}</label>`+(t==='input'?`<input id="${id}" value="${esc(v)}" placeholder="${esc(ph)}" ${x}>`:`<textarea id="${id}" placeholder="${esc(ph)}">${esc(v)}</textarea>`);
+const num='type="number" step="any" inputmode="decimal"';
+const chips=(d,o,sel)=>`<div class="ch">${o.map((x,i)=>`<button data-do="${d}:${i}" aria-pressed="${x===sel}">${esc(x)}</button>`).join('')}</div>`;
+const pct=(m,x)=>{const d=+m.de,a=+m.a;return a===d||x===''||x==null?0:Math.max(0,Math.min(100,Math.round(100*(x-d)/(a-d))))};
+const brindis=i=>CARTA[i][0].replace('…',' ')+esc(s.carta[i].trim());
+const metas=()=>s.sel.map(a=>[a,s.metas[a]]).filter(x=>x[1]&&x[1].txt);
+function intro(k){const x=INTRO[k],i=PASOS.findIndex(p=>p[0]===k);return `<p class="eb">Momento ${i} de 7 · ${x[1]} minutos</p><h2>${x[0]}</h2><p class="lead">${x[2]}</p><section class="card"><h3>Cómo se juega</h3><ol>${x[3].map(t=>'<li>'+t+'</li>').join('')}</ol><p class="sm"><b>Necesitan:</b> ${x[4]}</p></section>${btn('visto','Empezar')}`}
+const V={
+inicio(){if(!s.sub)return `<section class="hero"><p class="eb">Una cita para soñar el año</p><h1>Nuestro 2027</h1><p class="lead" style="margin-top:16px">Un celular, ustedes dos y 90 minutos para jugar, soñar y salir con un plan.</p>${btn('sub','Empezar la cita')}</section>`;
+ return `<p class="eb">Antes de empezar</p><h2>¿Quiénes juegan?</h2><section class="card"><div class="two"><div>${campo('n0','Empieza',s.n[0],'Nombre')}</div><div>${campo('n1','Sigue',s.n[1],'Nombre')}</div></div></section>
+ <section class="card"><h3>Así va la noche</h3>${PASOS.slice(1,8).map(p=>`<div class="ag"><span>${INTRO[p[0]][1]} min</span><b>${INTRO[p[0]][0]}</b><small>${INTRO[p[0]][3][2]}</small></div>`).join('')}</section>
+ <p class="sm">¿Se despertó un niño? Pausen sin afán: todo queda guardado. Si queda poco tiempo, hagan solo «Sí o no» y «Tres metas».</p>${btn('ir:juego','Vamos')}`},
+juego(){const i=s.sub<2?0:1;if(s.sub===0||s.sub===2)return pase(i,`Vas a elegir por ti y a adivinar qué elige ${N(1-i)}. Que no te vea la pantalla.`);
+ if(s.sub<4){const q=JUEGO[s.q],o=(k,l)=>`<h3>${l}</h3><div class="two">${[1,2].map(j=>`<button class="op" data-do="${k}:${j}" aria-pressed="${s[k][i][s.q]===j}">${q[j]}</button>`).join('')}</div>`;
+ return `${T(i)}<section data-p="${L(i)}">${av(s.q+1,JUEGO.length)}<p class="eb">Pregunta ${s.q+1} de ${JUEGO.length} · ${N(i)}</p><h2>${q[0]}</h2><div class="card">${o('own','Yo elijo')}<div style="height:32px"></div>${o('gue','Creo que '+N(1-i)+' elige')}</div></section>`}
+ const ok=j=>JUEGO.filter((_,q)=>s.gue[j][q]&&s.gue[j][q]===s.own[1-j][q]).length,dif=JUEGO.map((q,k)=>[q,k]).filter(([q,k])=>[0,1].some(j=>s.gue[j][k]!==s.own[1-j][k]));
+ return `<p class="eb">Resultado</p><h2>${ok(0)===ok(1)?'¡Empate!':(ok(0)>ok(1)?N(0):N(1))+' adivinó más'}</h2><div class="two">${[0,1].map(j=>`<div class="card c" style="margin:8px 0"><p class="big" style="color:var(--${'ab'[j]})">${ok(j)}</p><p class="sm">de ${JUEGO.length} · ${N(j)}</p></div>`).join('')}</div>
+ <section class="card"><h3>${dif.length?'Aquí se sorprendieron':'Se conocen muy bien'}</h3>${dif.map(([q,k])=>`<div class="fila"><b>${q[0]}</b><span class="sm">${N(0)}: ${q[s.own[0][k]]||'sin respuesta'} · ${N(1)}: ${q[s.own[1][k]]||'sin respuesta'}</span></div>`).join('')}</section>
+ <section class="card"><h3>Para conversar</h3><p>${dif.length?'Escojan una sorpresa y cuéntenle al otro por qué eligieron eso.':'Cuéntense cuál pregunta les costó más responder.'} Quien adivinó menos sirve las bebidas para lo que sigue.</p></section>${btn('ir:gracias','Seguir')}`},
+gracias(){const g=GRACIAS[s.q];return `${av(s.q+1,GRACIAS.length)}<p class="eb">Pregunta ${s.q+1} de 4 · empieza ${N(s.q%2)}</p><section class="card c"><p class="q">${g[0]}</p><p class="sm">${g[1]}</p>${reloj(60,'Iniciar 1 minuto')}</section><p class="sm c">Cuando termine ${N(s.q%2)}, responde ${N(1-s.q%2)}.</p>${s.q<3?btn('q:'+(s.q+1),'Siguiente pregunta'):btn('ir:mapa','Seguir al mapa')}${s.q?btn('q:'+(s.q-1),'Volver una','lk'):''}`},
+mapa(){const k=s.rep?'notas2':'notas',i=s.sub<2?0:1;if(s.sub===0||s.sub===2)return pase(i,'Ponle nota de 1 a 10 a cada área, según cómo la vives hoy. Lo primero que sientas.');
+ if(s.sub<4)return `${T(i)}<section>${av(s.q+1,12)}<p class="eb">Área ${s.q+1} de 12 · ${N(i)}</p><div class="card c"><p class="sm">¿Cómo está hoy?</p><p class="q">${AR[s.q][0]}</p><p class="sm">${AR[s.q][5]}</p><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(x=>`<button data-do="nota:${x}" aria-pressed="${s[k][i][s.q]===x}">${x}</button>`).join('')}</div><div class="esc sm"><span>1 · muy mal</span><span>10 · excelente</span></div></div>${s.q?btn('q:'+(s.q-1),'Volver una','lk'):''}</section>`;
+ if(!comp(k))return `<h2>Faltan algunas notas</h2>${btn('ir:mapa','Completar el mapa')}`;
+ const r=razones(),f=x=>r.find(y=>y.r.includes(x)),b=f('nota más baja'),g=f('la ven distinto'),alto=AR.map((_,a)=>a).reduce((m,a)=>prom(k,a)>prom(k,m)?a:m,0);
+ return `<p class="eb">${s.rep?'Comparado con el primer mapa':'Las notas de los dos'}</p><h2>${s.rep?'Así cambió su mapa':'Su mapa de hoy'}</h2><section class="card">${AR.map((r,a)=>{const x=s[k][0][a],y=s[k][1][a],p=v=>(v-1)/9*100,d=s.rep&&comp('notas')?prom(k,a)-prom('notas',a):0;return `<div class="fila"><b><span>${r[0]}</span>${s.rep?`<span>${d>0?'+':''}${d}</span>`:''}</b><div class="riel">${x===y?`<i class="d" style="left:${p(x)}%">${x}</i>`:`<i class="a" style="left:${p(x)}%">${x}</i><i class="b" style="left:${p(y)}%">${y}</i>`}</div></div>`}).join('')}</section><p class="sm">Azul: ${N(0)}. Coral: ${N(1)}. Dos colores: la misma nota.</p>
+ ${s.rep?btn('ir:tablero','Volver al tablero'):`<section class="card"><h3>Conversen esto, 5 minutos</h3><ul><li><b>${AR[alto][0]}</b> es lo más fuerte. ¿Qué están haciendo bien ahí?</li><li><b>${AR[b.a][0]}</b> es lo más bajo. ¿Cómo se vería un punto más?</li>${g?`<li><b>${AR[g.a][0]}</b> es donde más distinto lo ven. Habla primero quien puso la nota menor.</li>`:''}</ul></section>${btn('ir:suenos','Ahora, a soñar')}`}`},
+suenos(){const i=s.sub<2?0:1;if(s.sub===0||s.sub===2)return pase(i,'Vienen 24 sueños para 2027. Di sí solo a los que de verdad te emocionan.');
+ if(s.sub<4){if(s.q>=24)return `${T(i)}<section><p class="eb">Último paso · ${N(i)}</p><h2>¿Y un sueño solo tuyo?</h2><div class="card">${campo('mio'+i,'Este año me encantaría…',s.mio[i],'Eso que casi nunca dices en voz alta','area')}</div>${btn('finS','Listo')}</section>`;
+ const a=s.q>>1;return `${T(i)}<section data-p="${L(i)}">${av(s.q+1,24)}<p class="eb">Sueño ${s.q+1} de 24 · ${AR[a][0]}</p><div class="card c"><p class="q" style="min-height:120px;display:grid;place-content:center">${AR[a][1][s.q%2]}</p><div class="two"><button class="op" data-do="si:0">Este año no</button><button class="op si" data-do="si:1">¡Sí, lo quiero!</button></div></div>${s.q?btn('q:'+(s.q-1),'Volver una','lk'):''}</section>`}
+ const p=pares(),j=p.filter(x=>x.x&&x.y);
+ return `<section class="c"><p class="eb">Lo que quieren los dos</p><p class="big">${j.length}</p><h2>${j.length===1?'sueño en común':'sueños en común'}</h2></section><section class="card">${j.length?lista(j.map(x=>x.t)):'<p>Esta vez no coincidieron. Escojan juntos uno de cada lista.</p>'}</section>
+ ${[0,1].map(i=>`<section class="card"><h3 style="color:var(--${'ab'[i]})">Solo ${N(i)}</h3>${lista(p.filter(x=>i?x.y&&!x.x:x.x&&!x.y).map(x=>x.t))}${s.mio[i].trim()?`<p><b>Su sueño propio:</b> ${esc(s.mio[i])}</p>`:''}</section>`).join('')}
+ <section class="card"><h3>Reto de un minuto</h3><p>Cada uno escoge un sueño de la lista del otro y completa en voz alta: «Te voy a ayudar a lograrlo haciendo…».</p></section>${btn('ir:carta','Seguir al brindis')}`},
+carta(){if(s.sub)return `<p class="eb">31 de diciembre de 2027</p><h2>Su brindis</h2><section class="card">${CARTA.map((c,i)=>s.carta[i].trim()?`<div class="fila"><p class="q" style="text-align:left;margin:0;font-size:24px;line-height:32px">${brindis(i)}</p></div>`:'').join('')||'<p>Aún no escribieron ningún brindis.</p>'}</section><p class="c">Léanlo en voz alta, choquen los vasos y dense un beso.</p>${btn('ir:plan','Volverlo un plan')}${btn('brv','Cambiar un brindis','lk')}`;
+ const c=CARTA[s.q];return `${av(s.q+1,4)}<p class="eb">Brindis ${s.q+1} de 4 · empieza ${N(s.q%2)}</p><section class="card"><p class="q">${c[0]}</p><p class="sm c">Cada uno lo completa en voz alta. Luego escriban la frase que más les gustó.</p>${campo('c'+s.q,'Nuestra frase',s.carta[s.q],'Escríbanla en pasado, como si ya hubiera ocurrido','area')}<p class="sm" style="margin:16px 0 0">¿Sin ideas? Toquen una:</p>${chips('br',c[1],s.carta[s.q])}</section>${s.q<3?btn('q:'+(s.q+1),'Siguiente brindis'):btn('sub','Ver nuestro brindis')}${s.q?btn('q:'+(s.q-1),'Volver uno','lk'):''}`},
+plan(){if(!s.sub){const r=razones();return `<p class="eb">Menos es más</p><h2>Escojan solo tres</h2><p class="lead">Arriba están las que más pesan según lo que respondieron esta noche.</p><div class="ch sel">${r.map(x=>`<button data-do="sel:${x.a}" aria-pressed="${s.sel.includes(x.a)}"><b>${AR[x.a][0]}</b>${x.r.length?'<br>'+x.r.join(' · '):''}</button>`).join('')}</div><p id="er" class="err" role="status"></p>${btn('armar',`Armar el plan (${s.sel.length} de 3)`)}`}
+ const a=s.sel[s.sub-1];if(a==null){s.sub=0;return V.plan()}const m=meta(a),qn=[nom(0),nom(1),'Los dos'],
+ P=[['El sueño','¿Qué quieren que sea verdad en diciembre de 2027?',`${campo('txt','Para diciembre queremos…',m.txt,'Escríbanlo en una frase')}<p class="sm" style="margin:16px 0 0">Ideas para empezar:</p>${chips('idea',AR[a][1],m.txt)}`],
+ ['El número','Lo que se cuenta, se cuida. Escojan algo que puedan contar sin esfuerzo.',`${campo('med','¿Qué vamos a contar?',m.med)}<div class="two"><div>${campo('de','Hoy estamos en',m.de,'',undefined,num)}</div><div>${campo('aa','Queremos llegar a',m.a,'',undefined,num)}</div></div>`],
+ ['El hábito','Un paso tan pequeño que se pueda hacer incluso en una semana difícil.',`${campo('paso','Cada semana vamos a…',m.paso,'Un paso pequeño')}${chips('paso',AR[a][4],m.paso)}${campo('obs','¿Qué nos puede frenar?',m.obs,'Sean sinceros')}${chips('obs',Object.keys(OBS),m.obs)}${campo('plan','Si eso pasa, entonces…',m.plan,'Nuestro plan B')}<label>¿Quién lo recuerda?</label>${chips('quien',qn,qn[m.q])}`]][s.q];
+ return `${av((s.sub-1)*3+s.q+1,s.sel.length*3)}<p class="eb">Meta ${s.sub} de ${s.sel.length} · ${AR[a][0]}</p><h2>${P[0]}</h2><p class="lead">${P[1]}</p><section class="card">${P[2]}<p id="er" class="err" role="status"></p></section>${btn('metaok',s.q<2?'Seguir':s.sub<s.sel.length?'Siguiente meta':'Cerrar el plan')}${btn('metaat','Volver','lk')}`},
+cierre(){const y=s.firma[0]&&s.firma[1],ms=metas();return `<p class="eb">${y?'Firmado por los dos':'Último momento'}</p><h2>${y?'Pacto hecho':'Nuestro pacto'}</h2><section class="card">${campo('pal','Nuestra palabra para 2027',s.palabra,'Una sola palabra')}${chips('pal',PAL,s.palabra)}</section>
+ <section class="card"><p class="sm">Léanlo en voz alta, una línea cada uno</p><p class="q" style="text-align:left;font-size:24px;line-height:32px">Nosotros, ${N(0)} y ${N(1)}, en 2027 vamos a:</p>${ms.length?'<ol>'+ms.map(([a,m])=>`<li>${esc(m.txt)}. Cada semana: ${esc(m.paso)}.</li>`).join('')+'</ol>':'<p>Primero armen sus tres metas.</p>'}<p>Y cuando una semana no salga, no nos vamos a regañar: la hacemos más pequeña y seguimos.</p></section>
+ <p class="c">${y?'Tómense una foto esta noche. En diciembre la van a volver a mirar.':'Para firmar, cada uno deja el dedo sobre su círculo hasta que se llene.'}</p><div class="lat ${y?'ya':''}">${[0,1].map(i=>`<button data-f="${i}" class="${s.firma[i]?'y':''}" style="background:radial-gradient(circle at 35% 30%,#fff,var(--${'ab'[i]}) 60%)"><span>${N(i)}${s.firma[i]?'<br>presente':''}</span></button>`).join('')}</div>${btn('ir:tablero','Ver nuestro tablero')}`},
+tablero(){const ms=metas();if(!ms.length)return `<p class="eb">Todavía vacío</p><h2>Su tablero los espera</h2><p class="lead">Aquí verán sus tres metas y cómo van cada mes. Primero armen el plan.</p>${btn('ir:plan','Armar el plan')}`;
+ const h=new Date();if(s.vm==null)s.vm=h.getFullYear()===2027?h.getMonth():0;const v=s.mes[s.vm]||{};
+ return `<p class="eb">Nuestro 2027</p><h2>${esc(s.palabra||'Tablero')}</h2><p class="lead">Una cita corta al mes: anoten el número real y ajusten una sola cosa.</p><div class="mes">${MES.map((m,i)=>`<button data-do="mes:${i}" class="${s.mes[i]?'ok':''}" aria-pressed="${i===s.vm}">${m}</button>`).join('')}</div>
+ ${ms.map(([a,m])=>`<section class="card"><p class="eb">${AR[a][0]}</p><h3>${esc(m.txt)}</h3><div class="bar"><i id="ba${a}" style="width:${pct(m,v[a])}%"></i></div><p class="sm"><span id="pc${a}">${pct(m,v[a])}</span>% del camino · de ${esc(m.de)} a ${esc(m.a)} ${esc(m.med)}</p>${campo('v'+a,'En '+MES[s.vm]+' vamos en',v[a]??'','',undefined,num)}<p class="sm" style="margin-top:16px"><b>Cada semana:</b> ${esc(m.paso)}${m.obs?`<br><b>Si aparece «${esc(m.obs)}»:</b> ${esc(m.plan)}`:''}<br><b>Lo recuerda:</b> ${[N(0),N(1),'los dos'][m.q]}</p></section>`).join('')}
+ <section class="card"><h3>La cita del mes, en 10 minutos</h3><ol><li>¿Qué celebramos este mes?</li><li>Anotamos el número de cada meta.</li><li>¿Qué necesitas de mí el próximo mes?</li></ol>${campo('aj','¿Qué ajustamos?',v.aj??'','Una sola cosa','area')}<p class="sm" style="margin-top:16px">Dos meses sin avanzar no es fallar: hagan la meta más pequeña.</p></section>
+ <div class="two">${btn('copiar','Copiar el plan')}${btn('rep','Repetir el mapa')}</div>${btn('ir:plan','Cambiar las metas','lk')}${btn('borrar','Empezar de cero','lk')}<p id="er" class="sm c" role="status"></p><p class="sm c" id="est">${estado}</p>`}};
+function draw(){clearInterval(tick);tick=0;turno='';const h=INTRO[s.step]&&!s.visto[s.step]?intro(s.step):V[s.step]();document.body.className=s.step==='inicio'&&!s.sub?'home':'in';document.body.dataset.t=turno;$('#nav').innerHTML=PASOS.map(p=>`<button data-do="ir:${p[0]}" ${p[0]===s.step?'aria-current="step"':''}>${p[1]}</button>`).join('');$('#m').innerHTML=h;const c=$('#nav [aria-current]');$('#nav').scrollLeft=c.offsetLeft-96;scrollTo(0,0)}
+const er=t=>{$('#er').textContent=t},mm=()=>s.metas[s.sel[s.sub-1]],pon=(id,v)=>{const e=$('#'+id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const marca=b=>b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+let borra=0;
+const D={
+ir(p){s.step=p;s.q=0;s.rep=0;s.sub=0;if(p==='juego'&&[0,1].every(i=>JUEGO.every((_,q)=>s.own[i][q]&&s.gue[i][q])))s.sub=4;if(p==='mapa'&&comp('notas'))s.sub=4;if(p==='suenos'&&[0,1].every(i=>s.si[i].filter(x=>x!=null).length===24))s.sub=4;if(p==='carta'&&s.carta.every(x=>x.trim()))s.sub=1;return 1},
+visto(){s.visto[s.step]=1;return 1},sub(){s.sub++;s.q=0;return 1},q(x){s.q=+x;return 1},brv(){s.sub=0;s.q=0;return 1},
+own(j,b){return D.jug('own',j,b)},gue(j,b){return D.jug('gue',j,b)},
+jug(k,j,b){const i=s.sub<2?0:1;s[k][i][s.q]=+j;marca(b);if(s.own[i][s.q]&&s.gue[i][s.q]){if(s.q<JUEGO.length-1)s.q++;else{s.sub++;s.q=0}return 1}},
+nota(x){const k=s.rep?'notas2':'notas',i=s.sub<2?0:1;s[k][i][s.q]=+x;if(s.q<11)s.q++;else{s.sub++;s.q=0}return 1},
+si(x){s.si[s.sub<2?0:1][s.q]=+x;s.q++;return 1},finS(){s.sub++;s.q=0;return 1},
+br(i,b){pon('c'+s.q,CARTA[s.q][1][i]);marca(b)},pal(i,b){pon('pal',PAL[i]);marca(b)},
+sel(a,b){a=+a;const k=s.sel.indexOf(a);if(k>=0)s.sel.splice(k,1);else if(s.sel.length<3)s.sel.push(a);else return void er('Ya tienen tres. Quiten una para cambiarla.');er('');b.setAttribute('aria-pressed',k<0);$('[data-do=armar]').textContent=`Armar el plan (${s.sel.length} de 3)`},
+armar(){if(!s.sel.length)return void er('Escojan al menos una.');s.sub=1;s.q=0;return 1},
+idea(i,b){pon('txt',AR[s.sel[s.sub-1]][1][i]);marca(b)},paso(i,b){pon('paso',AR[s.sel[s.sub-1]][4][i]);marca(b)},
+obs(i,b){const k=Object.keys(OBS)[i];pon('obs',k);pon('plan',OBS[k]);marca(b)},quien(i,b){mm().q=+i;marca(b)},
+metaok(){const m=mm();if(s.q===0&&!m.txt.trim())return void er('Escriban su sueño o toquen una idea.');if(s.q===1&&(m.de===''||m.a===''||+m.de===+m.a))return void er('Los dos números deben ser distintos para poder medir.');if(s.q===2&&!m.paso.trim())return void er('Falta el paso de cada semana.');if(s.q<2)s.q++;else if(s.sub<s.sel.length){s.sub++;s.q=0}else D.ir('cierre');return 1},
+metaat(){if(s.q)s.q--;else{s.sub--;s.q=s.sub?2:0}return 1},mes(i){s.vm=+i;return 1},
+rep(){s.step='mapa';s.rep=1;s.sub=0;s.q=0;s.notas2=[[],[]];return 1},
+borrar(x,b){if(!borra){borra=1;b.textContent='Toca otra vez para borrar todo';setTimeout(()=>{borra=0;if(b.isConnected)b.textContent='Empezar de cero'},5000);return}borra=0;const n=s.n;s=vacio();s.n=n;return 1},
+reloj(m,b){if(tick){clearInterval(tick);tick=0;b.textContent='Iniciar otra vez';return}const f=Date.now()+m*1000,p=()=>{const r=Math.max(0,Math.ceil((f-Date.now())/1000));b.textContent=r?`${r/60|0}:${String(r%60).padStart(2,'0')} · tocar para parar`:'¡Tiempo! Ahora cambian';if(!r){clearInterval(tick);tick=0}};tick=setInterval(p,250);p()},
+copiar(){const t=['NUESTRO 2027'+(s.palabra?' · '+s.palabra:''),...metas().map(([a,m],i)=>`\n${i+1}. ${AR[a][0]}: ${m.txt}\nMedida: de ${m.de} a ${m.a} ${m.med}\nCada semana: ${m.paso}${m.obs?`\nSi aparece «${m.obs}»: ${m.plan}`:''}`),...(s.carta.some(x=>x.trim())?['\nNUESTRO BRINDIS',...CARTA.map((c,i)=>s.carta[i].trim()?c[0].replace('…',' ')+s.carta[i].trim():'').filter(Boolean)]:[])].join('\n');navigator.clipboard.writeText(t).then(()=>er('Copiado. Péguenlo en su chat.'),()=>er('No se pudo copiar en este navegador.'))}};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&e.detail===0)return firmar(+f.dataset.f);const b=e.target.closest('[data-do]');if(!b)return;const[d,x]=b.dataset.do.split(':'),r=D[d](x,b);if(d!=='reloj'&&d!=='copiar')save();if(r)draw()});
+document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(/^n\d$/.test(i))s.n[+i[1]]=v;else if(/^mio/.test(i))s.mio[+i[3]]=v;else if(/^c\d$/.test(i))s.carta[+i[1]]=v;else if(i==='pal')s.palabra=v;
+ else if(/^v\d+$/.test(i)||i==='aj'){const k=i==='aj'?'aj':i.slice(1),o=s.mes[s.vm]||(s.mes[s.vm]={});o[k]=v;if(k!=='aj'){const p=pct(s.metas[k],v);$('#ba'+k).style.width=p+'%';$('#pc'+k).textContent=p}}
+ else if(s.step==='plan'&&mm())mm()[i==='aa'?'a':i]=v;save()});
+let ft=0;const firmar=i=>{s.firma[i]=1;save();draw()};
+document.addEventListener('pointerdown',e=>{const f=e.target.closest('[data-f]');if(!f||s.firma[+f.dataset.f])return;f.classList.add('h');clearTimeout(ft);ft=setTimeout(()=>firmar(+f.dataset.f),1500)});
+for(const x of['pointerup','pointercancel'])document.addEventListener(x,()=>{clearTimeout(ft);document.querySelectorAll('.h').forEach(b=>b.classList.remove('h'))});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-f]'))e.preventDefault()});
+draw();
+ver('Guardado en este celular.');
+}
+</script></body></html>

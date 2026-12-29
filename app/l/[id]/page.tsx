@@ -68,7 +68,7 @@ export default function LandingPage({ params }: { params: { id: string } }) {
               <LandingBuy test={test} />
             </div>
             <ul className="delay-4 mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/45">
-              {[`${test.questions} preguntas`, 'Resultado al terminar', 'Pago único, sin suscripción'].map((t) => (
+              {[`${test.questions} ${test.taller ? 'momentos' : 'preguntas'}`, 'Resultado al terminar', 'Pago único, sin suscripción'].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span aria-hidden="true" className="h-1 w-1 rounded-full bg-brand" />
                   {t}

@@ -122,7 +122,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
                 <dl className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/[0.07] ring-1 ring-white/10 backdrop-blur">
                   {[
                     { k: 'Duración', v: test.duration },
-                    { k: test.people > 1 ? 'Preguntas c/u' : 'Preguntas', v: String(test.questions) },
+                    { k: test.taller ? 'Momentos' : test.people > 1 ? 'Preguntas c/u' : 'Preguntas', v: String(test.questions) },
                     { k: 'Precio', v: formatPrecio(precio) },
                   ].map((s) => (
                     <div key={s.k} className="px-4 py-4 text-center">
@@ -139,7 +139,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
                   className="mt-5 flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 font-semibold transition hover:bg-white/90"
                   style={{ color: marca.profundo }}
                 >
-                  {aLaVenta ? 'Hacer el test' : `Llega el ${fechaLarga(test)}`}
+                  {aLaVenta ? (test.taller ? 'Empezar el taller' : 'Hacer el test') : `Llega el ${fechaLarga(test)}`}
                 </a>
               </div>
             </div>

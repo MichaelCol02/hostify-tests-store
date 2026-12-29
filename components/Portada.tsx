@@ -62,6 +62,13 @@ export default function Portada({
             {l.t}
           </span>
         ))}
+        {m.rota && (
+          <span className="rota" style={{ fontFamily: FUENTE.script, fontSize: `${7.2 * escala}cqw`, color: m.acento, lineHeight: 1.2, marginTop: '0.12em' }}>
+            {m.rota.map((t) => (
+              <span key={t} className="whitespace-nowrap">{t}</span>
+            ))}
+          </span>
+        )}
       </div>
     </div>
   )
@@ -309,6 +316,32 @@ function Dibujo({ m }: { m: Marca }) {
         {[[30, 80], [40, 24], [118, 82]].map(([x, y], i) => (
           <circle key={i} cx={x} cy={y} r={1.6} fill={a} opacity={0.35} />
         ))}
+      </g>
+    ),
+    // Dos luces que se encuentran sobre una casa al atardecer. Se mueve solo (globals.css).
+    atardecer: () => (
+      <g>
+        <circle className="n27-a" cx={50} cy={44} r={30} fill="#7DB8FF" opacity={0.2} />
+        <circle className="n27-b" cx={110} cy={44} r={30} fill="#FF9478" opacity={0.24} />
+        {[[22, 24], [36, 40], [58, 20], [74, 30], [96, 22], [112, 34], [134, 24], [144, 42], [18, 52], [126, 48]].map(([x, y], i) => (
+          <circle key={i} className="n27-st" cx={x} cy={y} r={i % 3 ? 0.45 : 0.7} fill="#fff" style={{ animationDelay: `${(i * 0.7) % 4}s` }} />
+        ))}
+        <line className="n27-fugaz" x1={28} y1={22} x2={36} y2={25} stroke="#fff" strokeWidth={0.4} strokeLinecap="round" />
+        <circle className="n27-sol" cx={112} cy={72} r={17} fill={a} opacity={0.28} />
+        <circle cx={112} cy={72} r={5} fill="#FFF4D6" />
+        <path d="M0 72C30 64 60 70 90 66S140 62 160 68V100H0Z" fill="#C9736A" opacity={0.6} />
+        <path d="M0 80C40 70 80 76 110 74S150 76 160 72V100H0Z" fill="#0D1826" />
+        <g fill="#0A121C">
+          <rect x={125} y={66} width={11} height={9.5} />
+          <path d="M123 66.6L130.5 60L138 66.6Z" />
+          <circle cx={141} cy={68.6} r={1} />
+          <rect x={140} y={69.8} width={2} height={5.6} rx={1} />
+          <circle cx={145.6} cy={69.2} r={0.9} />
+          <path d="M145.6 70.2l1.6 5.2h-3.2z" />
+          <circle cx={143.2} cy={72.2} r={0.6} />
+          <rect x={142.7} y={72.9} width={1} height={2.5} rx={0.5} />
+        </g>
+        <rect className="n27-luz" x={129.2} y={68.4} width={2.6} height={3.4} fill="#FFD98A" />
       </g>
     ),
     'eneagrama-doble': () => (

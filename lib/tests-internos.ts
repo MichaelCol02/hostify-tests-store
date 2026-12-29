@@ -12,6 +12,7 @@ import nivelEnfoque from '@/tests-internos/nivel-enfoque.html'
 import calidezFirmeza from '@/tests-internos/calidez-firmeza.html'
 import areasVida from '@/tests-internos/areas-vida.html'
 import vendedorAltoNivel from '@/tests-internos/vendedor-alto-nivel.html'
+import nuestro2027 from '@/tests-internos/nuestro-2027.html'
 import oratoria from '@/tests-internos/oratoria.html'
 import caracterBerger from '@/tests-internos/caracter-berger.html'
 import asertividad from '@/tests-internos/asertividad.html'
@@ -42,6 +43,8 @@ interface TestInterno {
   html: string
   /** Para dos personas: quien compra recibe un enlace aparte para su pareja. */
   pareja?: boolean
+  /** No es un test con informe: es un taller. No lleva el selector práctico / profundo ni PDF. */
+  taller?: boolean
 }
 
 const TESTS: Record<string, TestInterno> = {
@@ -58,6 +61,7 @@ const TESTS: Record<string, TestInterno> = {
   'areas-vida': { html: areasVida },
   'vendedor-alto-nivel': { html: vendedorAltoNivel },
   oratoria: { html: oratoria },
+  'nuestro-2027': { html: nuestro2027, taller: true },
   'caracter-berger': { html: caracterBerger },
   asertividad: { html: asertividad },
   'tiempo-procrastinacion': { html: tiempoProcrastinacion },

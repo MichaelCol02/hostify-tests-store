@@ -40,6 +40,7 @@ const POR_TEST: Record<string, keyof typeof TONOS> = {
   'inteligencia-emocional': 'bienestar',
   'lenguajes-amor': 'amor',
   'lenguajes-amor-pareja': 'amor',
+  'nuestro-2027': 'amor',
   'eneagrama-pareja': 'amor',
   'estilo-crianza': 'familia',
   'inteligencias-hijo': 'familia',

@@ -99,7 +99,7 @@ export async function GET(req: NextRequest, { params }: { params: { intento: str
     })
   }
 
-  if (interno) html = conImpresion(html)
+  if (interno && !interno.taller) html = conImpresion(html)
 
   const res = new NextResponse(html, {
     status: 200,

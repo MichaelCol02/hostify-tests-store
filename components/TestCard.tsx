@@ -32,7 +32,7 @@ export default function TestCard({ test }: { test: CatalogTest; featured?: boole
         <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink-500">{test.description}</p>
         <div className="mt-auto flex items-center justify-between pt-4 text-sm text-ink-400">
           <span>
-            {test.questions} preguntas · <span className="font-semibold text-ink">{formatPrecio(getTestPrice(test.credits))}</span>
+            {test.questions} {test.taller ? 'momentos' : 'preguntas'} · <span className="font-semibold text-ink">{formatPrecio(getTestPrice(test.credits))}</span>
             {test.people > 1 && ' · para los dos'}
           </span>
           <span className="font-semibold transition-transform duration-300 group-hover:translate-x-1" style={{ color: tono.texto }} aria-hidden="true">

@@ -69,7 +69,7 @@ export function getPublico(id: Publico['id']): Publico {
       testsEtiqueta: 'Los tests para parejas',
       testsTitulo: 'Empiecen por el que más les hable hoy.',
       testsTexto: 'Si no saben cuál elegir, empiecen por «Los 5 lenguajes del amor en pareja»: es el más hecho y el que más conversaciones abre.',
-      tests: ['lenguajes-amor-pareja', 'salud-matrimonio', 'eneagrama-pareja', 'apego', 'intimidad-matrimonio', 'listo-para-amar', 'lenguajes-amor'],
+      tests: ['lenguajes-amor-pareja', 'nuestro-2027', 'salud-matrimonio', 'eneagrama-pareja', 'apego', 'intimidad-matrimonio', 'listo-para-amar', 'lenguajes-amor'],
       paquetes: 'pareja',
       logos: false,
       preciosTitulo: 'Para los dos, en un solo pago.',

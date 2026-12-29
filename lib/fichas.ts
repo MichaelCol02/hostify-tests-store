@@ -57,6 +57,40 @@ export const FICHAS: Record<string, Ficha> = {
     },
   },
 
+  'nuestro-2027': {
+    dolor: {
+      titulo: 'Si cada enero prometen organizarse y en marzo ya nadie se acuerda, este taller es para los dos.',
+      parrafos: [
+        'Entre el trabajo, la casa y los niños, la conversación sobre «qué queremos este año» nunca llega. O llega a las once de la noche, con sueño, y termina en una lista de pendientes.',
+        'No les faltan ganas. Les falta un rato bien guiado y una forma sencilla de volver sobre lo que dijeron.',
+        'Nuestro 2027 es una cita de 90 minutos desde un solo celular. Empieza con un juego, pasa por lo que agradecen y lo que sueñan, y termina con tres metas que se pueden medir.',
+      ],
+      frase: 'Un buen año no se improvisa. Se sueña entre dos.',
+    },
+    descubres: [
+      'Qué tanto se conocen hoy, con un juego de adivinar',
+      'Cómo ve cada uno doce áreas de su vida, lado a lado',
+      'Los sueños que quieren los dos, sin tener que negociar',
+      'Su brindis: el año contado como si ya hubiera pasado',
+      'Tres metas con número, paso semanal y plan B',
+      'Una palabra para el año y un pacto firmado por los dos',
+      'Un tablero para revisar cómo van cada mes',
+    ],
+    resultado: [
+      { t: 'El mapa de los dos', d: 'Doce áreas con la nota de cada uno, para ver dónde coinciden y dónde lo viven distinto.' },
+      { t: 'Sueños en común', d: 'De 24 sueños, la lista de los que eligieron los dos y los que son de cada uno.' },
+      { t: 'Tres metas medibles', d: 'Cada una con su número de hoy, su número de llegada, un paso de cada semana y qué hacer cuando algo los frene.' },
+      { t: 'Tablero de 12 meses', d: 'Una cita corta al mes para anotar cómo van y ajustar una sola cosa.' },
+    ],
+    base: {
+      sello: 'GO',
+      autor: 'Gabriele Oettingen',
+      quien: 'Psicóloga e investigadora de la motivación, Universidad de Nueva York',
+      texto: 'Sus estudios muestran que soñar no basta: funciona mejor imaginar el deseo, nombrar el obstáculo y decidir de antemano qué hacer cuando aparezca. La parte de metas de este taller sigue esa idea. No es terapia de pareja ni la reemplaza.',
+      libro: 'Rethinking Positive Thinking',
+    },
+  },
+
   'lenguajes-amor-pareja': {
     dolor: {
       titulo: 'Si se aman pero se sienten lejos, este test es para los dos.',

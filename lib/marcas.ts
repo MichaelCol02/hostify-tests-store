@@ -23,6 +23,7 @@ export type Motivo =
   | 'solluna'
   | 'diana'
   | 'ejes'
+  | 'atardecer'
 
 export interface Linea {
   t: string
@@ -47,6 +48,8 @@ export interface Marca {
   lineas: Linea[]
   /** Fondo oscuro de la ficha del test (el hero). */
   profundo: string
+  /** Frases que se turnan bajo el título de la portada. */
+  rota?: string[]
 }
 
 const ORO = '#E8B84A'
@@ -346,6 +349,18 @@ export const MARCAS: Record<string, Marca> = {
       { t: 'INTELIGENCIAS', f: 'archivo', s: 9.6 },
       { t: 'de tu hijo', f: 'script', s: 12, c: '#0E9F8E' },
     ],
+  },
+  'nuestro-2027': {
+    fondo: ['#0A1828', '#A8626A'],
+    tinta: '#FFF3DF',
+    acento: '#FFB07A',
+    motivo: 'atardecer',
+    profundo: '#081320',
+    lineas: [
+      { t: 'NUESTRO', f: 'archivo', s: 5.5, ls: 0.32 },
+      { t: '2027', f: 'serif', s: 25 },
+    ],
+    rota: ['una cita para soñar juntos', 'tres metas que sí se miden', 'un tablero para todo el año'],
   },
   'areas-vida': {
     fondo: ['#0C2818', '#2F9E5B'],

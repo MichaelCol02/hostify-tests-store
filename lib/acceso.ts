@@ -3,6 +3,8 @@
  *  más días y más aperturas. */
 const LARGOS: Record<string, { dias: number; aperturas: number }> = {
   'areas-vida': { dias: 90, aperturas: 300 },
+  // El tablero se revisa cada mes, todo el año.
+  'nuestro-2027': { dias: 400, aperturas: 1000 },
 }
 
 export const diasDeAcceso = (testId: string | null | undefined) => (testId ? LARGOS[testId]?.dias : undefined)

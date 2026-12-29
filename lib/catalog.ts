@@ -33,6 +33,8 @@ export interface CatalogTest {
   lanzamiento?: string
   /** Video vertical que explica el test (en public/videos). La ficha lo muestra antes de comprar. */
   video?: { src: string; poster: string; titulo: string; texto: string }
+  /** Es un taller guiado y no un test: «questions» cuenta sus momentos. */
+  taller?: boolean
 }
 
 export type Audience = 'colaborador' | 'lider' | 'gerente'
@@ -494,6 +496,26 @@ export const CATALOG: CatalogTest[] = [
     credits: 1,
     people: 1,
     lanzamiento: '2026-11-21',
+  },
+  {
+    id: 'nuestro-2027',
+    name: 'Nuestro 2027: el taller para soñar el año en pareja',
+    kicker: 'Taller para parejas',
+    description:
+      'Una cita guiada de 90 minutos, desde un solo celular: juegan, sueñan y salen con tres metas medibles y un tablero para todo el año.',
+    duration: '90 min · una cita',
+    questions: 7,
+    modules: ['Adivina qué elijo', 'Gracias por este año', 'El mapa de hoy', 'Sí o no', 'El brindis', 'Tres metas', 'El pacto', 'Tablero del año'],
+    icon: 'couple',
+    measures: 'Cómo ve cada uno doce áreas de su vida, qué sueños comparten y en qué tres metas se van a enfocar este año.',
+    idealFor: 'Parejas y matrimonios que quieren planear el año juntos sin que se sienta como una reunión de trabajo. Sirve con hijos pequeños: se puede pausar y seguir después.',
+    deliver: 'Su mapa de 12 áreas lado a lado, la lista de sueños en común, su brindis, tres metas con número, paso semanal y plan B, un pacto firmado por los dos y un tablero de 12 meses. Queda abierto 400 días y todo se guarda en el celular donde lo hagan.',
+    audience: [],
+    credits: 2,
+    people: 2,
+    suggestedPack: 'pareja',
+    lanzamiento: '2026-12-29',
+    taller: true,
   },
   {
     id: 'areas-vida',

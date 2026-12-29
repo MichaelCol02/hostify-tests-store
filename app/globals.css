@@ -113,3 +113,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Portada animada de «Nuestro 2027»: dos luces que se encuentran, estrellas y frases que se turnan. */
+@keyframes n27-a { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes n27-b { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-18px); } }
+@keyframes n27-st { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes n27-luz { 0%, 100% { opacity: 1; } 45% { opacity: 0.7; } 55% { opacity: 0.95; } }
+@keyframes n27-sol { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@keyframes n27-fugaz { 0%, 78% { opacity: 0; transform: translate(0, 0); } 82% { opacity: 0.9; } 100% { opacity: 0; transform: translate(70px, 26px); } }
+@keyframes rota { 0% { opacity: 0; transform: translateY(40%); } 5%, 30% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-40%); } }
+.n27-a { animation: n27-a 9s ease-in-out infinite; }
+.n27-b { animation: n27-b 9s ease-in-out infinite; }
+.n27-st { animation: n27-st 4s ease-in-out infinite; }
+.n27-luz { animation: n27-luz 5s ease-in-out infinite; }
+.n27-sol { transform-box: fill-box; transform-origin: center; animation: n27-sol 6s ease-in-out infinite; }
+.n27-fugaz { opacity: 0; animation: n27-fugaz 8s ease-in infinite; }
+.rota { display: grid; justify-items: center; }
+.rota > span { grid-area: 1 / 1; opacity: 0; animation: rota 9s infinite; }
+.rota > span:nth-child(2) { animation-delay: 3s; }
+.rota > span:nth-child(3) { animation-delay: 6s; }
+@media (prefers-reduced-motion: reduce) {
+  .rota > span { animation: none !important; }
+  .rota > span:first-child { opacity: 1; }
+}
