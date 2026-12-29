@@ -12,6 +12,8 @@ import TeamContactButton from '@/components/TeamContactButton'
 import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
 import Portada from '@/components/Portada'
+import Temporada from '@/components/Temporada'
+import { temporadaActiva } from '@/lib/temporada'
 import Trayectoria from '@/components/Trayectoria'
 import TresPuertas from '@/components/TresPuertas'
 import { esNuevo, fechaLarga, proximos, publicados } from '@/lib/catalog'
@@ -63,7 +65,9 @@ export default async function Home() {
   // Se calcula en cada render: el día del lanzamiento el test nuevo aparece solo.
   const CATALOGO = publicados()
   const siguiente = proximos()[0]
-  const recien = CATALOGO.find((t) => esNuevo(t))
+  const temporada = temporadaActiva()
+  // En temporada, el aviso de arriba lleva al producto de temporada.
+  const recien = temporada?.test ?? CATALOGO.find((t) => esNuevo(t))
   const cuantos = PALABRAS[CATALOGO.length] ?? String(CATALOGO.length)
   const Cuantos = cuantos.charAt(0).toUpperCase() + cuantos.slice(1)
   const precio = textosPrecio()
@@ -84,7 +88,7 @@ export default async function Home() {
             >
               <span className="rounded-full bg-gradient-to-b from-brand to-brand-deep px-2.5 py-0.5 text-xs font-semibold text-white">Nuevo</span>
               {recien
-                ? `Recién lanzado: ${recien.name}`
+                ? `${temporada ? temporada.temporada.etiqueta : 'Recién lanzado'}: ${temporada ? recien.name.split(':')[0] : recien.name}`
                 : `Tests desde ${precio.desde} · Equipos desde ${precio.porPersonaEquipo} por persona`}
               <span aria-hidden="true" className="text-white/40">→</span>
             </Link>
@@ -116,6 +120,8 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        <Temporada />
 
         <Trayectoria />
 
