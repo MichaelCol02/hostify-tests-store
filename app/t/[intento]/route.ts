@@ -15,7 +15,8 @@ const APERTURAS_MAXIMAS = 12
 /** Sirve el test desde la tienda. El navegador nunca ve dónde vive de verdad:
  *  el servidor lo trae y lo entrega. Los tests son un solo archivo sin
  *  recursos externos, así que no hay nada más que reescribir. */
-export async function GET(req: NextRequest, { params }: { params: { intento: string } }) {
+export async function GET(req: NextRequest, props: { params: Promise<{ intento: string }> }) {
+  const params = await props.params;
   const intento = params.intento
 
   const dueno = firmaValida(intento, req.cookies.get(nombreCookie(intento))?.value)

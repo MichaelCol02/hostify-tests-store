@@ -21,7 +21,8 @@ export function generateStaticParams() {
   return CATALOG.map((t) => ({ id: t.id }))
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const test = getCatalogTest(params.id)
   if (!test) return {}
   const title = `${test.name} — Hostify Tests`
@@ -41,7 +42,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   }
 }
 
-export default function TestPage({ params }: { params: { id: string } }) {
+export default async function TestPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const test = getCatalogTest(params.id)
   if (!test) notFound()
 

@@ -12,13 +12,15 @@ export function generateStaticParams() {
   return PRODUCTOS.map((p) => ({ id: p.id }))
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const producto = getProducto(params.id)
   if (!producto) return {}
   return { title: `${producto.nombre} — Hostify Tests`, description: producto.descripcion }
 }
 
-export default function KitPage({ params }: { params: { id: string } }) {
+export default async function KitPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const producto = getProducto(params.id)
   if (!producto) notFound()
 

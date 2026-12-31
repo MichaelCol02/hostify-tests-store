@@ -18,7 +18,8 @@ export function generateStaticParams() {
   return LANDINGS.map((l) => ({ id: l.testId }))
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const landing = getLanding(params.id)
   const test = getCatalogTest(params.id)
   if (!landing || !test) return {}
@@ -31,7 +32,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   }
 }
 
-export default function LandingPage({ params }: { params: { id: string } }) {
+export default async function LandingPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const landing = getLanding(params.id)
   const test = getCatalogTest(params.id)
   if (!landing || !test) notFound()

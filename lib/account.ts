@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto'
 import type Stripe from 'stripe'
 import { supabaseAdmin } from './supabase-admin'
 import type { CreditPack } from './pricing'
@@ -5,7 +6,33 @@ import type { CreditPack } from './pricing'
 /** Busca la cuenta por correo y, si no existe, la crea. Es lo que permite comprar
  *  sin registrarse: el correo que la persona da en Stripe es su identidad. */
 export async function findOrCreateUser(email: string, name?: string): Promise<string> {
-  return (await buscarOCrearCuenta(email, name)).id
+  const cuenta = await buscarOCrearCuenta(email, name)
+  if (!cuenta.creada) await recuperarSiNoVerificada(cuenta.id)
+  return cuenta.id
+}
+
+/** Una cuenta que nació al canjear un código nunca probó que el correo fuera de
+ *  quien lo escribió. Se marca (en app_metadata, que el usuario no puede tocar). */
+export async function marcarSinVerificar(userId: string) {
+  await supabaseAdmin.auth.admin.updateUserById(userId, { app_metadata: { sin_verificar: true } })
+}
+
+/** Cuando llega una compra hecha solo con el correo a una cuenta así, se le
+ *  cambia la contraseña por una al azar y se cierran sus sesiones: a partir de
+ *  ahí solo entra quien reciba el enlace en ese correo. Así nadie se queda con
+ *  la compra de otro por haber creado antes la cuenta con su correo. */
+async function recuperarSiNoVerificada(userId: string) {
+  try {
+    const { data } = await supabaseAdmin.auth.admin.getUserById(userId)
+    if (!data?.user?.app_metadata?.sin_verificar) return
+    await supabaseAdmin.auth.admin.updateUserById(userId, {
+      password: randomBytes(24).toString('base64url'),
+      app_metadata: { sin_verificar: false },
+    })
+    await supabaseAdmin.rpc('store_cerrar_sesiones', { p_user: userId })
+  } catch (e: any) {
+    console.error(`No se pudo asegurar la cuenta ${userId}: ${e?.message}`)
+  }
 }
 
 /** Igual que findOrCreateUser, pero dice si la cuenta nació en esta llamada. Solo

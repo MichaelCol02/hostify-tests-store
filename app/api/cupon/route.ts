@@ -1,7 +1,7 @@
 import { NextResponse, NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { buscarOCrearCuenta } from '@/lib/account'
+import { buscarOCrearCuenta, marcarSinVerificar } from '@/lib/account'
 import { getCatalogTest } from '@/lib/catalog'
 import { ipDe, permitido } from '@/lib/limite'
 
@@ -70,6 +70,7 @@ export async function POST(req: NextRequest) {
       }
       destinatario = cuenta.id
       cuentaNueva = true
+      await marcarSinVerificar(cuenta.id)
     }
 
     const { data: creditos, error } = await supabaseAdmin.rpc('store_use_coupon', {
