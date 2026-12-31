@@ -9,7 +9,7 @@ export function ipDe(req: NextRequest) {
 
 /** Freno de uso que vive en la base, así que vale para todas las copias del
  *  servidor y no se borra al reiniciar. Devuelve true si el pedido puede pasar.
- *  Necesita la migración 017; mientras no esté aplicada deja pasar (los frenos
+ *  Necesita la migración 024; mientras no esté aplicada deja pasar (los frenos
  *  en memoria de cada ruta siguen activos). */
 export async function permitido(clave: string, maximo: number, segundos: number) {
   try {

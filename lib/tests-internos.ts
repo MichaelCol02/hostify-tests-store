@@ -108,8 +108,17 @@ const TRAIDOS: Record<string, string> = {
   'hii': hii,
 }
 
+/** Estos cinco guardan el resultado fuera del navegador (una hoja de Google de
+ *  Hostify) para armar el informe o el panel del equipo. La persona lo sabe
+ *  antes de empezar: un aviso corto, que se cierra con un toque. */
+const GUARDAN_FUERA = new Set(['finanzas', 'hii', '5-niveles-liderazgo', '5-casas', 'disc'])
+const AVISO_GUARDADO = `<div id="hz-aviso-datos" role="note" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;display:flex;gap:16px;align-items:center;padding:16px 16px 16px 24px;border-radius:24px;background:rgba(17,17,17,.88);color:#fff;font:500 14px/1.5 system-ui,-apple-system,sans-serif;box-shadow:0 24px 60px -12px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)"><span style="flex:1">Al terminar, tu resultado se guarda en el sistema de Hostify para generar tu informe. No se comparte con terceros.</span><button type="button" onclick="this.parentNode.remove()" style="flex:none;border:0;border-radius:999px;padding:8px 16px;background:#fff;color:#111;font:600 14px system-ui,sans-serif;cursor:pointer">Entendido</button></div><style>@media print{#hz-aviso-datos{display:none}}</style>`
+
 export function testTraido(testId: string): string | null {
-  return TRAIDOS[testId] ?? null
+  const html = TRAIDOS[testId]
+  if (!html) return null
+  if (!GUARDAN_FUERA.has(testId)) return html
+  return html.includes('</body>') ? html.replace('</body>', `${AVISO_GUARDADO}</body>`) : html + AVISO_GUARDADO
 }
 
 /** Le cuenta al test, antes de que cargue, si es para dos y quién lo abre. */
