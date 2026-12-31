@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from './AuthProvider'
+import { CODIGO_GUARDADO, codigoDelEnlace } from '@/lib/codigo-regalo'
 
 const MENSAJES: Record<string, string> = {
   cupon_no_valido: 'Ese código no existe, ya se usó o venció.',
@@ -19,6 +20,15 @@ export default function CouponForm({ onCanjeado, testId }: { onCanjeado?: () => 
   const [estado, setEstado] = useState<'inicial' | 'enviando' | 'listo'>('inicial')
   const [error, setError] = useState('')
   const [debeIngresar, setDebeIngresar] = useState(false)
+  const [deRegalo, setDeRegalo] = useState(false)
+
+  useEffect(() => {
+    const c = codigoDelEnlace()
+    if (!c) return
+    setCodigo(c)
+    setAbierto(true)
+    setDeRegalo(true)
+  }, [])
 
   const canjear = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -49,6 +59,9 @@ export default function CouponForm({ onCanjeado, testId }: { onCanjeado?: () => 
       if (json.token_hash) {
         await supabase.auth.verifyOtp({ token_hash: json.token_hash, type: 'email' })
       }
+      try {
+        sessionStorage.removeItem(CODIGO_GUARDADO)
+      } catch {}
       await refreshCredits()
       setEstado('listo')
       onCanjeado?.()
@@ -79,6 +92,11 @@ export default function CouponForm({ onCanjeado, testId }: { onCanjeado?: () => 
 
   return (
     <form onSubmit={canjear} className="mx-auto mt-6 max-w-md">
+      {deRegalo && (
+        <p className="mb-2 rounded-2xl bg-brand-soft px-4 py-3 text-center text-sm text-brand-deep">
+          Tu código de regalo ya está puesto. {user ? 'Toca «Canjear».' : 'Escribe tu correo y toca «Canjear».'}
+        </p>
+      )}
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           type="text"

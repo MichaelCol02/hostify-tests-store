@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import AuthModal from './AuthModal'
+import { codigoDelEnlace } from '@/lib/codigo-regalo'
 
 type AuthMode = 'login' | 'signup'
 
@@ -30,6 +31,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const value = error ? null : (data as number)
     setCredits(value)
     return value
+  }, [])
+
+  // Quien llega con un enlace de regalo conserva su código mientras elige el test.
+  useEffect(() => {
+    codigoDelEnlace()
   }, [])
 
   useEffect(() => {
