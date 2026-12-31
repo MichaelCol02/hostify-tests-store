@@ -6,6 +6,7 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import BarraCampana from '@/components/BarraCampana'
 import Medicion from '@/components/Medicion'
 import Asesor from '@/components/Asesor'
+import Vida from '@/components/Vida'
 import { SITIO } from '@/lib/sitio'
 import { CREDIT_PACKS, textosPrecio } from '@/lib/pricing'
 
@@ -31,14 +32,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${display.variable} ${body.variable} ${anton.variable} ${serif.variable} ${script.variable} ${archivo.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${display.variable} ${body.variable} ${anton.variable} ${serif.variable} ${script.variable} ${archivo.variable}`}>
       <body>
+        {/* Marca que hay JS antes de pintar, para que los bloques con data-vida aparezcan al llegar; si algo falla, a los 4 s se muestran todos. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('vida-ya')},4000)" }} />
         <AuthProvider>
           <BarraCampana />
           <div className="flex min-h-screen flex-col">{children}</div>
           <WhatsAppButton />
           <Asesor />
         </AuthProvider>
+        <Vida />
         <Medicion />
       </body>
     </html>

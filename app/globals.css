@@ -136,3 +136,38 @@
   .rota > span { animation: none !important; }
   .rota > span:first-child { opacity: 1; }
 }
+
+/* ── Vida: aparecer al llegar, luces que derivan y los tres pasos ── */
+html.js [data-vida] { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0ms); }
+html.js [data-vida].visto, html.js.vida-ya [data-vida] { opacity: 1; transform: none; }
+@media print { html.js [data-vida] { opacity: 1; transform: none; } }
+
+@keyframes deriva { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(48px, -32px) scale(1.08); } 66% { transform: translate(-32px, 24px) scale(0.96); } }
+@keyframes deriva-b { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(-48px, 32px) scale(0.94); } 66% { transform: translate(32px, -24px) scale(1.08); } }
+
+@keyframes paso-turno { 0%, 30% { transform: translateY(-8px); box-shadow: 0 24px 64px -16px color-mix(in srgb, var(--c) 55%, transparent); } 40%, 100% { transform: none; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06); } }
+@keyframes pasos-riel { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes pasos-nodo { 0%, 30% { transform: translate(-50%, -50%) scale(1.5); box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 25%, transparent); } 40%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 transparent; } }
+@keyframes p1-elige { 0%, 35% { transform: none; } 45%, 85% { transform: translateY(-8px) scale(1.14); } 100% { transform: none; } }
+@keyframes p1-visto { 0%, 45% { opacity: 0; transform: scale(0.4); } 52%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes p2-avance { 0% { transform: scaleX(1); } 4% { transform: scaleX(0.15); } 100% { transform: scaleX(1); } }
+@keyframes p2-opcion { 0%, 4% { background: rgba(255,255,255,0.8); color: #3f3f46; transform: none; } 8%, 30% { background: var(--c); color: #fff; transform: scale(1.03); } 34%, 100% { background: rgba(255,255,255,0.8); color: #3f3f46; transform: none; } }
+@keyframes p3-barra { 0% { transform: scaleX(1); } 6% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+@keyframes p3-aro { 0% { stroke-dashoffset: 21; } 6% { stroke-dashoffset: 163.4; } 45%, 100% { stroke-dashoffset: 21; } }
+
+.paso-tarjeta { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+html.js .paso-tarjeta.visto, html:not(.js) .paso-tarjeta { animation: paso-turno 9s cubic-bezier(0.45, 0, 0.2, 1) var(--turno, 0s) infinite; }
+.pasos-riel { animation: pasos-riel 9s linear infinite; }
+.pasos-nodo { animation: pasos-nodo 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.p1-elige { animation: p1-elige 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.p1-visto { animation: p1-visto 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.p2-avance { animation: p2-avance 6s linear infinite; }
+.p2-opcion { animation: p2-opcion 6s ease-in-out infinite; }
+.p3-barra { animation: p3-barra 6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.p3-aro { stroke-dashoffset: 21; animation: p3-aro 6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+/* Tarjetas y botones responden al pasar el cursor. */
+@media (hover: hover) {
+  .vida-sube { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; }
+  .vida-sube:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 24px 60px -12px rgba(0,0,0,0.18); }
+}

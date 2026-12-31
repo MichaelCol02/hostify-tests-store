@@ -68,8 +68,8 @@ export default async function TestsPage() {
 
         {/* Antes del catálogo completo, dos atajos para no perderse entre tantos. */}
         <section className="relative overflow-hidden pb-16 pt-8">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.autoconocimiento.c }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-64 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.amor.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: TONOS.autoconocimiento.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-64 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: TONOS.amor.c }} />
           <div className="container-x relative space-y-16">
             <Elegidor />
             <Top10 datos={datos} />

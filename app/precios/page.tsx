@@ -69,8 +69,8 @@ export default function PreciosPage() {
         </section>
 
         <section className="relative overflow-hidden pb-24 pt-8">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: '#FF6B2C' }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-48 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.liderazgo.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: '#FF6B2C' }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-48 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: TONOS.liderazgo.c }} />
           <div className="container-x delay-3 relative animate-fade-up">
             <div className="mb-16">
               <PaseTotal />

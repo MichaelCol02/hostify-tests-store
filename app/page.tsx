@@ -17,6 +17,7 @@ import Temporada from '@/components/Temporada'
 import { temporadaActiva } from '@/lib/temporada'
 import Trayectoria from '@/components/Trayectoria'
 import TresPuertas from '@/components/TresPuertas'
+import TresPasos from '@/components/TresPasos'
 import { esNuevo, fechaLarga, proximos, publicados } from '@/lib/catalog'
 import { PASARELA, textosPrecio } from '@/lib/pricing'
 import { TONOS } from '@/lib/tonos'
@@ -27,30 +28,6 @@ import { TONOS } from '@/lib/tonos'
 export const revalidate = 600
 const PALABRAS = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince']
 
-// Los tres pasos, cada uno con el color de una familia de tests.
-const STEPS = [
-  {
-    n: '1',
-    c: TONOS.amor.c,
-    title: 'Elige tu test',
-    body: 'El que más te hable hoy: sobre ti, tu pareja, tus hijos o tu equipo. Pagas una sola vez, sin suscripción.',
-    icon: 'M4 6h16M4 12h10M4 18h7',
-  },
-  {
-    n: '2',
-    c: TONOS.familia.c,
-    title: 'Responde con calma',
-    body: 'Desde tu celular, a tu ritmo. Tienes 24 horas: puedes cerrar y volver sin pagar otra vez.',
-    icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
-  },
-  {
-    n: '3',
-    c: TONOS.autoconocimiento.c,
-    title: 'Recibe tu lectura',
-    body: 'Apenas terminas: tu resultado explicado en palabras sencillas y pasos concretos para vivirlo en casa.',
-    icon: 'M5 12l4 4L19 6',
-  },
-]
 
 const FAQ = [
   { q: '¿Es un diagnóstico psicológico?', a: 'No. Son herramientas de autoconocimiento basadas en modelos reconocidos, como los de Gary Chapman o Howard Gardner, explicadas en palabras sencillas. Si estás pasando por un momento difícil, te recomendamos buscar acompañamiento profesional.' },
@@ -157,10 +134,10 @@ export default async function Home() {
 
         {/* Tests */}
         <section className="relative overflow-hidden py-24 sm:py-32">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.amor.c }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.familia.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: TONOS.amor.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: TONOS.familia.c }} />
           <div className="container-x relative">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl" data-vida>
               <p className="eyebrow">Los tests</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
                 ¿Para quién es?
@@ -168,11 +145,11 @@ export default async function Home() {
                 <span className="text-ink-400">Empieza por tu puerta.</span>
               </h2>
             </div>
-            <div className="mt-16">
+            <div className="mt-16" data-vida>
               <TresPuertas />
             </div>
 
-            <div className="mt-24">
+            <div className="mt-24" data-vida>
               <Top10 datos={datos} />
             </div>
             <div className="mt-8 text-center">
@@ -198,8 +175,8 @@ export default async function Home() {
 
         {/* Elegir en tres toques */}
         <section className="relative overflow-hidden py-24 sm:py-32">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.autoconocimiento.c }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: '#FF6B2C' }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: TONOS.autoconocimiento.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: '#FF6B2C' }} />
           <div className="container-x relative">
             <Elegidor />
           </div>
@@ -208,7 +185,7 @@ export default async function Home() {
         {/* Para equipos */}
         <section id="equipos" className="scroll-mt-20 bg-white py-24 sm:py-28">
           <div className="container-x">
-            <div className="relative overflow-hidden rounded-[2.5rem] bg-ink-900 p-8 text-white sm:p-14">
+            <div data-vida className="relative overflow-hidden rounded-[2.5rem] bg-ink-900 p-8 text-white sm:p-14">
               <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-brand/40 blur-[96px]" />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-[32rem] rounded-full opacity-30 blur-[128px]" style={{ background: TONOS.liderazgo.c }} />
               <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr,1fr]">
@@ -253,33 +230,17 @@ export default async function Home() {
 
         {/* Cómo funciona */}
         <section className="relative overflow-hidden bg-white py-24 sm:py-32">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: STEPS[0].c }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: STEPS[2].c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: TONOS.amor.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: TONOS.autoconocimiento.c }} />
           <div className="container-x relative">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="mx-auto max-w-2xl text-center" data-vida>
               <p className="eyebrow">Cómo funciona</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">Tres pasos. Nada más.</h2>
             </div>
-            <ol className="relative mt-16 grid gap-6 md:grid-cols-3">
-              {STEPS.map((s) => (
-                <li key={s.n} className="relative overflow-hidden rounded-4xl bg-white/60 p-8 shadow-soft ring-1 ring-white/80 backdrop-blur-xl">
-                  {/* Cada paso lleva la luz de su color y su numero en grande. */}
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-30 blur-3xl" style={{ background: s.c }} />
-                  <div className="relative flex items-start justify-between">
-                    <span className="font-display text-8xl font-semibold leading-none tracking-tightest" style={{ color: s.c }}>{s.n}</span>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white" style={{ background: s.c }}>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d={s.icon} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                  </div>
-                  <p className="relative mt-8 text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: s.c }}>Paso {s.n}</p>
-                  <h3 className="relative mt-2 text-2xl font-semibold">{s.title}</h3>
-                  <p className="relative mt-4 text-base leading-relaxed text-ink-500">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-16 text-center">
+            <div className="mt-8">
+              <TresPasos />
+            </div>
+            <div className="mt-16 text-center" data-vida>
               <Link href="/tests" className="btn-primary px-8 py-4 text-base">
                 Elegir mi test
               </Link>
@@ -289,20 +250,20 @@ export default async function Home() {
 
         {/* Pricing */}
         <section id="precios" className="relative overflow-hidden py-24 sm:py-32">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: '#FF6B2C' }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.liderazgo.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: '#FF6B2C' }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: TONOS.liderazgo.c }} />
           <div className="container-x relative">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="mx-auto max-w-2xl text-center" data-vida>
               <p className="eyebrow">Precios</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
                 Más tests. <span className="text-gradient">Menos por cada uno.</span>
               </h2>
               <p className="mt-6 text-base leading-relaxed text-ink-500">Pagas una sola vez, sin suscripción. Si compras varios, para ti, tu pareja o tus hijos, cada test sale más barato.</p>
             </div>
-            <div className="mt-16">
+            <div className="mt-16" data-vida>
               <PaseTotal />
             </div>
-            <div className="mt-16">
+            <div className="mt-16" data-vida>
               <PricingCards />
             </div>
           </div>
@@ -310,8 +271,8 @@ export default async function Home() {
 
         {/* FAQ */}
         <section className="relative overflow-hidden bg-white py-24 sm:py-32">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.familia.c }} />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.autoconocimiento.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva" style={{ background: TONOS.familia.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px] motion-safe:animate-deriva-b" style={{ background: TONOS.autoconocimiento.c }} />
           <div className="container-x relative grid gap-12 lg:grid-cols-[1fr,1.4fr]">
             <div>
               <p className="eyebrow">Preguntas</p>
@@ -321,7 +282,7 @@ export default async function Home() {
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">respuestas claras</span>
               </p>
             </div>
-            <div className="divide-y divide-black/[0.07] rounded-4xl bg-white/60 px-6 shadow-soft ring-1 ring-white/80 backdrop-blur-xl sm:px-8">
+            <div data-vida className="divide-y divide-black/[0.07] rounded-4xl bg-white/60 px-6 shadow-soft ring-1 ring-white/80 backdrop-blur-xl sm:px-8">
               {FAQ.map((f) => (
                 <details key={f.q} className="group py-6 [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">

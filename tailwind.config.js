@@ -62,6 +62,8 @@ module.exports = {
         'fade-up': 'fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
         float: 'float 6s ease-in-out infinite',
         marquee: 'marquee 60s linear infinite',
+        deriva: 'deriva 22s ease-in-out infinite',
+        'deriva-b': 'deriva-b 26s ease-in-out infinite',
         'bar-grow': 'bar-grow 1.2s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
