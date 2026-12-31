@@ -11,6 +11,7 @@ const NAV = [
   { href: '/#equipos', label: 'Para equipos' },
   { href: '/guias', label: 'Guías gratis' },
   { href: '/precios', label: 'Precios' },
+  { href: '/crecimiento', label: 'Crecimiento' },
 ]
 
 export default function Header({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
@@ -101,6 +102,9 @@ export default function Header({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
                     </Link>
                     <Link href="/tests" onClick={() => setMenuOpen(false)} className="block rounded-2xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-ink-100 sm:hidden">
                       Tests
+                    </Link>
+                    <Link href="/crecimiento" onClick={() => setMenuOpen(false)} className="block rounded-2xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-ink-100 sm:hidden">
+                      Crecimiento gratis
                     </Link>
                     <Link href="/precios" onClick={() => setMenuOpen(false)} className="block rounded-2xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-ink-100">
                       Comprar créditos

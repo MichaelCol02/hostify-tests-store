@@ -157,6 +157,16 @@ export default async function Home() {
                 Ver los {CATALOGO.length} tests
               </Link>
             </div>
+            <Link
+              href="/crecimiento"
+              className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-4xl bg-white/70 p-6 shadow-soft ring-1 ring-black/[0.05] backdrop-blur-xl transition hover:bg-white sm:px-8"
+            >
+              <span>
+                <span className="block font-display text-2xl font-semibold tracking-tight">Una palabra para tu día</span>
+                <span className="mt-2 block text-[15px] text-ink-500">Elige un área de tu vida y recibe una declaración inspirada en la Biblia. Gratis y sin registro.</span>
+              </span>
+              <span className="text-sm font-semibold text-brand-deep">Recibir la mía</span>
+            </Link>
             {siguiente && (
               <Link
                 href={`/tests/${siguiente.id}`}

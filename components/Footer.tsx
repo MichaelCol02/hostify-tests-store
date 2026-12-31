@@ -58,6 +58,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link href="/precios" className="text-ink-500 transition hover:text-ink">Precios</Link></li>
             <li><Link href="/guias" className="text-ink-500 transition hover:text-ink">Guías gratuitas</Link></li>
+            <li><Link href="/crecimiento" className="text-ink-500 transition hover:text-ink">Crecimiento gratis</Link></li>
             <li><Link href="/dashboard" className="text-ink-500 transition hover:text-ink">Mi panel</Link></li>
             <ContactLink />
             <li><a href="mailto:michael2colmenares@gmail.com" className="text-ink-500 transition hover:text-ink">Correo</a></li>
