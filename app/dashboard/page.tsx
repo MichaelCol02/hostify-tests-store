@@ -10,6 +10,7 @@ import { supabase } from '@/lib/supabase'
 import { getCatalogTest } from '@/lib/catalog'
 import { getPack } from '@/lib/pricing'
 import MisCodigosPase from '@/components/MisCodigosPase'
+import CambiarClave from '@/components/CambiarClave'
 
 interface AttemptRow {
   id: string
@@ -171,6 +172,12 @@ export default function DashboardPage() {
                   </List>
                 )}
               </Section>
+
+              <div id="clave" className="scroll-mt-24">
+                <Section title="Tu contraseña">
+                  <CambiarClave email={user.email ?? ''} />
+                </Section>
+              </div>
             </>
           )}
         </div>

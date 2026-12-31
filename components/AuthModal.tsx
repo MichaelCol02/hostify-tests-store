@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import Logo from './Logo'
+import { AVISO_CLAVE } from './CambiarClave'
 
 interface AuthModalProps {
   mode: 'login' | 'signup' | null
@@ -50,7 +51,7 @@ export default function AuthModal({ mode, onModeChange, onClose }: AuthModalProp
 
   /** Para quien nunca definió contraseña o la olvidó. El aviso es el mismo exista o no
    *  la cuenta, y nunca crea una: así este botón no revela quién está registrado. */
-  const enviarEnlace = async () => {
+  const enviarEnlace = async (olvido = false) => {
     setError('')
     setNotice('')
     if (!email) {
@@ -61,7 +62,8 @@ export default function AuthModal({ mode, onModeChange, onClose }: AuthModalProp
     try {
       const { error: err } = await supabase.auth.signInWithOtp({
         email,
-        options: { shouldCreateUser: false, emailRedirectTo: window.location.href },
+        // Quien olvidó la contraseña llega al panel, donde puede crear una nueva.
+        options: { shouldCreateUser: false, emailRedirectTo: olvido ? `${window.location.origin}/dashboard#clave` : window.location.href },
       })
       // "Esa cuenta no existe" se calla a propósito; un fallo del envío, no.
       if (err && (esFalloDeConexion(err.message) || (err.status ?? 0) >= 500)) throw err
@@ -69,7 +71,16 @@ export default function AuthModal({ mode, onModeChange, onClose }: AuthModalProp
         setError('Ya pedimos varios enlaces. Espera unos minutos o escríbenos por WhatsApp.')
         return
       }
-      setNotice('Si ese correo tiene cuenta, te enviamos un enlace para entrar. Revisa también el correo no deseado.')
+      if (olvido) {
+        try {
+          localStorage.setItem(AVISO_CLAVE, '1')
+        } catch {}
+      }
+      setNotice(
+        olvido
+          ? 'Si ese correo tiene cuenta, te enviamos un enlace. Ábrelo: entras sin contraseña y, en «Mi panel», creas una nueva. Revisa también el correo no deseado.'
+          : 'Si ese correo tiene cuenta, te enviamos un enlace para entrar. Revisa también el correo no deseado.',
+      )
     } catch {
       setError('No pudimos enviar el enlace. Intenta en unos minutos o escríbenos por WhatsApp.')
     } finally {
@@ -194,6 +205,14 @@ export default function AuthModal({ mode, onModeChange, onClose }: AuthModalProp
             </button>
           </div>
 
+          {isLogin && (
+            <p className="text-right">
+              <button type="button" onClick={() => enviarEnlace(true)} disabled={loading} className="text-sm font-semibold text-brand-deep hover:underline">
+                ¿Olvidaste tu contraseña?
+              </button>
+            </p>
+          )}
+
           {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
           {notice && <p className="rounded-2xl bg-brand-soft px-4 py-3 text-sm text-brand-deep">{notice}</p>}
 
@@ -205,11 +224,11 @@ export default function AuthModal({ mode, onModeChange, onClose }: AuthModalProp
         {isLogin && (
           <button
             type="button"
-            onClick={enviarEnlace}
+            onClick={() => enviarEnlace(false)}
             disabled={loading}
             className="mt-4 w-full text-center text-sm font-medium text-ink-500 transition hover:text-ink"
           >
-            ¿No tienes o no recuerdas tu contraseña? Envíame un enlace
+            ¿Nunca creaste contraseña? Envíame un enlace para entrar
           </button>
         )}
 
