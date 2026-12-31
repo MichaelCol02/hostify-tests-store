@@ -61,13 +61,14 @@ export const FICHAS: Record<string, Ficha> = {
     dolor: {
       titulo: 'Si cada enero prometen organizarse y en marzo ya nadie se acuerda, este taller es para los dos.',
       parrafos: [
-        'Entre el trabajo, la casa y los niños, la conversación sobre «qué queremos este año» nunca llega. O llega a las once de la noche, con sueño, y termina en una lista de pendientes.',
+        'Entre el trabajo, la casa y el día a día, la conversación sobre «qué queremos este año» nunca llega. O llega a las once de la noche, con sueño, y termina en una lista de pendientes.',
         'No les faltan ganas. Les falta un rato bien guiado y una forma sencilla de volver sobre lo que dijeron.',
-        'Nuestro 2027 es una cita de 90 minutos desde un solo celular. Empieza con un juego, pasa por lo que agradecen y lo que sueñan, y termina con tres metas que se pueden medir.',
+        'Nuestro 2027 es una cita de 90 minutos desde un solo celular. Sirve igual si llevan tres meses de novios o quince años de casados. Empieza con un juego, pasa por lo que agradecen y lo que sueñan, y termina con tres metas que se pueden medir.',
       ],
       frase: 'Un buen año no se improvisa. Se sueña entre dos.',
     },
     descubres: [
+      'Un taller que se adapta a ustedes: novios o casados, con hijos, con mascotas o solo los dos',
       'Qué tanto se conocen hoy, con un juego de adivinar',
       'Cómo ve cada uno doce áreas de su vida, lado a lado',
       'Los sueños que quieren los dos, sin tener que negociar',

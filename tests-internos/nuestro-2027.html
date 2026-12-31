@@ -68,6 +68,8 @@ ol,ul{margin:0 0 16px;padding-left:24px}li{margin:8px 0}
 .lat button{aspect-ratio:1;border:0;border-radius:50%;color:#0a1626;font-weight:700;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .6s;overflow:hidden;position:relative;opacity:.94}
 .lat button:before{content:"";position:absolute;inset:100% 0 0;background:#fff8;transition:inset .2s}.lat button.h:before{inset:0;transition:inset 1.5s linear}.lat button.y:before{inset:0}
 .lat span{position:relative}.lat.ya button:first-child{transform:translateX(12%)}.lat.ya button:last-child{transform:translateX(-12%)}
+.st{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #ffffff24}.st:first-of-type{border:0;padding-top:0}.st span{display:flex;align-items:center;gap:8px}.st button{width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--tile);font-size:24px;line-height:1}.st button:disabled{opacity:.35}.st output{min-width:32px;text-align:center;font:400 32px/1 var(--ser)}
+.fam{display:block;width:100%;height:auto;color:var(--cream);margin-bottom:16px}
 .err{font-weight:700;color:#ffc2b0;margin:16px 0 0}.err:empty{display:none}
 @media(max-width:480px){.mes{grid-template-columns:repeat(4,minmax(0,1fr))}.big{font-size:80px;line-height:80px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -83,8 +85,7 @@ ol,ul{margin:0 0 16px;padding-left:24px}li{margin:8px 0}
 <circle cx="600" cy="666" r="64" fill="url(#g2)"/>
 <rect x="540" y="628" width="120" height="78" fill="#0e1a28"/><path d="M600 628h60v78h-60z" fill="#172536"/><rect x="630" y="578" width="14" height="34" fill="#0a121c"/><path d="M522 632l78-62 78 62z" fill="#0a121c"/><path d="M600 570l78 62" stroke="#ffb07a" stroke-opacity=".7" stroke-width="2"/>
 <rect x="586" y="648" width="28" height="36" rx="2" fill="#ffd98a"/><path d="M600 648v36M586 666h28" stroke="#0e1a28" stroke-width="2"/>
-<g fill="#0a121c"><circle cx="704" cy="644" r="9"/><rect x="695" y="655" width="18" height="50" rx="9"/><circle cx="756" cy="650" r="8"/><path d="M756 659l14 48h-28z"/><circle cx="724" cy="674" r="6"/><rect x="718" y="681" width="12" height="25" rx="6"/><circle cx="739" cy="684" r="5"/><rect x="734" y="690" width="10" height="17" rx="5"/></g>
-<path d="M711 640a9 9 0 0 1 2 8M763 646a8 8 0 0 1 1 7" fill="none" stroke="#ffb07a" stroke-opacity=".8" stroke-width="1.5"/></svg>
+<g id="fam" fill="#0a121c"></g></svg>
 <header id="nav" aria-label="Momentos del taller"></header><main id="m"></main>
 <script>
 {
@@ -115,19 +116,48 @@ const AR=[
 ['Profesión',['Dar un salto en el trabajo o la empresa','Llegar a casa con energía para la familia'],'días por semana que cerramos a tiempo',4,['Fijar una hora de cierre','Elegir la tarea más importante del lunes','Revisar juntos la semana cada domingo'],'Tu trabajo y cómo te sientes en él'],
 ['Finanzas',['Tener un fondo para imprevistos','Salir de una deuda este año'],'% del ahorro que soñamos ya logrado',100,['Apartar el ahorro el día de pago','Revisar gastos 15 minutos los domingos','Pasar una semana sin compras de más'],'Orden, ahorro y tranquilidad con el dinero'],
 ['Calidad de vida',['Dejar bonito un rincón de la casa','Conocer un lugar nuevo los cuatro'],'planes nuevos en el año',6,['Soltar una cosa que sobra en casa','Separar una tarde sin compromisos','Ahorrar un poco para el paseo'],'Descanso, disfrute y el lugar donde viven']];
-const OBS={'Cansancio':'la hacemos más corta: 10 minutos cuentan','Se nos olvida':'ponemos una alarma ahora mismo','Los niños se enferman':'la pasamos a la semana siguiente, sin culpa','Falta de plata':'buscamos la versión gratis en casa','Mucho trabajo':'la agendamos antes que las reuniones'};
-const CARTA=[['Brindo porque este año nosotros dos…',['volvimos a tener citas','nos reímos más','aprendimos a escucharnos']],['Brindo porque nuestros hijos…',['nos tuvieron presentes','crecieron sanos y felices','nos vieron amarnos']],['Brindo porque por fin logramos…',['ordenar nuestras finanzas','hacer ese viaje soñado','empezar el proyecto']],['Brindo porque dejamos atrás…',['las carreras de cada día','las deudas','las discusiones por cansancio']]];
+let OBS={'Cansancio':'la hacemos más corta: 10 minutos cuentan','Se nos olvida':'ponemos una alarma ahora mismo','Los niños se enferman':'la pasamos a la semana siguiente, sin culpa','Falta de plata':'buscamos la versión gratis en casa','Mucho trabajo':'la agendamos antes que las reuniones'};
+const CARTA=[['Brindo porque este año nosotros dos…',['volvimos a tener citas','nos reímos más','aprendimos a escucharnos']],['Brindo porque nuestros hijos…',['nos tuvieron presentes','crecieron con salud y alegría','nos vieron amarnos']],['Brindo porque por fin logramos…',['ordenar nuestras finanzas','hacer ese viaje soñado','empezar el proyecto']],['Brindo porque dejamos atrás…',['las carreras de cada día','las deudas','las discusiones por cansancio']]];
 const PAL=['Presencia','Orden','Raíces','Gozo','Avance','Descanso'];
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const vacio=()=>({v:1,t:0,n:['',''],step:'inicio',sub:0,q:0,visto:{},own:[[],[]],gue:[[],[]],notas:[[],[]],notas2:[[],[]],rep:0,si:[[],[]],mio:['',''],carta:['','','',''],sel:[],metas:{},palabra:'',firma:[0,0],mes:{},vm:null});
+const vacio=()=>({v:1,t:0,n:['',''],step:'inicio',sub:0,q:0,visto:{},fam:{h:[],p:0,g:0,o:0},own:[[],[]],gue:[[],[]],notas:[[],[]],notas2:[[],[]],rep:0,si:[[],[]],mio:['',''],carta:['','','',''],sel:[],metas:{},palabra:'',firma:[0,0],mes:{},vm:null});
 const LS='hostify_nuestro_2027_v1';let s=vacio(),db=null,listo=false,guard=0,tick=0,estado='',turno='';
 try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.v)s={...vacio(),...x}}catch(e){}
+const sana=()=>{const f=s.fam;if(!f||!Array.isArray(f.h))s.fam=vacio().fam};sana();
 const nom=i=>s.n[i].trim()||['Persona 1','Persona 2'][i],N=i=>esc(nom(i)),L=i=>'AB'[i],T=i=>(turno=L(i),'');
+// La familia: ustedes dos, hijos y mascotas. Con eso cambian el dibujo, los sueños y los ejemplos.
+const NUM=['','un','dos','tres','cuatro','cinco'],cap=t=>t[0].toUpperCase()+t.slice(1);
+const fam=()=>{const f=s.fam,n=f.h.length,ni=n>0&&f.h.every(x=>x==='a'),pl=n>1;return{n,pl,los:pl?(ni?'las niñas':'los niños'):ni?'la niña':'el niño',aLos:pl?(ni?'a las niñas':'a los niños'):ni?'a la niña':'al niño',hijos:pl?(ni?'nuestras hijas':'nuestros hijos'):ni?'nuestra hija':'nuestro hijo',todos:['los dos','los tres','los cuatro','los cinco','los seis','los siete'][n]}};
+function resumen(){const f=s.fam,a=f.h.filter(x=>x==='a').length,o=f.h.length-a,c=(n,u,v,fe)=>n?[(n===1?(fe?'una':'un'):NUM[n])+' '+(n===1?u:v)]:[];
+ const p=['Ustedes dos',...c(a,'niña','niñas',1),...c(o,'niño','niños'),...c(f.p,'perro','perros'),...c(f.g,'gato','gatos'),...(f.o?[f.o===1?'otra mascota':NUM[f.o]+' mascotas más']:[])];return p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1)+'.':'Ustedes dos.'}
+function famG(x,y,avail,centro){const f=s.fam,o=[];let c=10;
+ o.push(`<circle cx="${c}" cy="-61" r="9"/><rect x="${c-9}" y="-50" width="18" height="50" rx="9"/>`);c+=20;
+ f.h.forEach((g,i)=>{const k=Math.max(.6,1-i*.12),h=31*k,r=6*k;o.push(`<circle cx="${c}" cy="${-h-r+2}" r="${r}"/>`+(g==='a'?`<path d="M${c} ${-h+3}l${8*k} ${h-3}h${-16*k}z"/>`:`<rect x="${c-6*k}" y="${-h+2}" width="${12*k}" height="${h-2}" rx="${6*k}"/>`));c+=16});
+ c+=6;o.push(`<circle cx="${c}" cy="-55" r="8"/><path d="M${c} -46l14 46h-28z"/>`);c+=26;
+ for(let i=0;i<f.p;i++){o.push(`<rect x="${c-9}" y="-14" width="19" height="8" rx="4"/><rect x="${c-8}" y="-9" width="3" height="9" rx="1.5"/><rect x="${c+6}" y="-9" width="3" height="9" rx="1.5"/><circle cx="${c+11}" cy="-16" r="4.5"/><path d="M${c+13} -20l4 -3l-1 6zM${c-8} -11l-5 -8l3 -1l4 7z"/>`);c+=28}
+ for(let i=0;i<f.g;i++){o.push(`<ellipse cx="${c}" cy="-6" rx="5" ry="6"/><circle cx="${c}" cy="-14" r="4"/><path d="M${c-4} -16l1 -5l3 3zM${c+4} -16l-1 -5l-3 3zM${c+4} -1q8 0 7 -8l-2 0q1 6 -5 6z"/>`);c+=18}
+ for(let i=0;i<f.o;i++){o.push(`<ellipse cx="${c}" cy="-5" rx="5.5" ry="5"/><circle cx="${c+4}" cy="-10" r="3.5"/><path d="M${c+3} -12l-2 -8l3 1l1 7zM${c+6} -12l1 -8l2 2l-1 6z"/>`);c+=16}
+ const w=c-8,k=Math.max(.5,Math.min(1.2,avail/w));if(centro)x-=w*k/2;return `<g transform="translate(${x} ${y}) scale(${k})">${o.join('')}</g>`}
+function armar(){const F=fam(),k=(a,b)=>F.n?a:b,pe=s.fam.p;
+ JUEGO[6][0]=k('Una mañana sin '+F.los,'Una mañana libre');
+ AR[0][1][1]=k('Tener un momento de fe con '+F.los+' cada semana','Tener un momento de fe juntos cada semana');
+ AR[0][4][0]=k('Orar 5 minutos al acostar '+F.aLos,'Orar 5 minutos antes de dormir');
+ AR[3][4][0]=k('Conversar 10 minutos al dormir '+F.aLos,'Conversar 10 minutos antes de dormir');
+ AR[4][1][0]=k('Dormir mejor, aun con '+F.los+' en casa','Dormir mejor entre semana');
+ AR[4][4][0]=pe?'Salir a caminar con '+(pe>1?'los perros':'el perro'):k('Salir a caminar con '+F.los,'Caminar juntos después de comer');
+ AR[6][1][0]=k('Una mañana a la semana solo para '+F.todos,'Una mañana a la semana solo para nosotros');
+ AR[6][1][1]=k('Crear una tradición nuestra con '+F.los,'Crear una tradición solo nuestra');
+ AR[6][4][2]=k('Dejar que '+F.los+' elija'+(F.pl?'n':'')+' el plan','Turnarnos para elegir el plan');
+ AR[7][4][1]=k('Pedir ayuda con '+F.los+' cada quince días','Apartar una noche cada quince días');
+ AR[11][1][1]='Conocer un lugar nuevo '+F.todos;
+ CARTA[1]=F.n?['Brindo porque '+F.hijos+'…',F.pl?['nos tuvieron presentes','crecieron con salud y alegría','nos vieron amarnos']:['nos tuvo presentes','creció feliz y con salud','nos vio amarnos']]:['Brindo porque en nuestra casa…',['se respiró paz','nunca faltaron las risas','recibimos a quienes queremos']];
+ OBS={'Cansancio':'la hacemos más corta: 10 minutos cuentan','Se nos olvida':'ponemos una alarma ahora mismo',[k(cap(F.los)+' se enferma'+(F.pl?'n':''),'Un imprevisto')]:'la pasamos a la semana siguiente, sin culpa','Falta de plata':'buscamos la versión gratis en casa','Mucho trabajo':'la agendamos antes que las reuniones'};
+ $('#fam').innerHTML=famG(690,706,104)}
 const ver=t=>{estado=t;const e=$('#est');if(e)e.textContent=t};
 let cola=Promise.resolve();
 function subir(){if(!db||!listo)return;const c=JSON.parse(JSON.stringify(s));cola=cola.then(()=>db.doc('planes/actual').set({json:JSON.stringify(c),t:c.t})).then(()=>ver('Guardado.'),()=>ver('Guardado solo en este aparato.'))}
 function save(){s.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}clearTimeout(guard);guard=setTimeout(subir,700)}
-async function traer(){if(!db)return;try{const r=await db.doc('planes/actual').get();if(r.metadata&&r.metadata.fromCache)return;listo=true;const d=r.exists&&r.data();if(d&&d.t>s.t){s={...vacio(),...JSON.parse(d.json)};try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}draw()}else if(s.t&&(!d||d.t<s.t))subir();ver('Guardado.')}catch(e){ver('Guardado solo en este aparato.')}}
+async function traer(){if(!db)return;try{const r=await db.doc('planes/actual').get();if(r.metadata&&r.metadata.fromCache)return;listo=true;const d=r.exists&&r.data();if(d&&d.t>s.t){s={...vacio(),...JSON.parse(d.json)};sana();try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}draw()}else if(s.t&&(!d||d.t<s.t))subir();ver('Guardado.')}catch(e){ver('Guardado solo en este aparato.')}}
 const btn=(d,t,c='go')=>`<button class="${c}" data-do="${d}">${t}</button>`;
 const av=(k,n)=>`<div class="av"><i style="width:${100*k/n}%"></i></div>`;
 const pase=(i,t)=>`${T(i)}<section class="card pase"><div class="orb" style="--c:var(--${'ab'[i]});background:radial-gradient(circle at 35% 30%,#fff,var(--${'ab'[i]}) 55%)"></div><p class="eb">Pásale el celular a</p><h2>${N(i)}</h2><p>${t}</p>${btn('sub','Ya lo tengo')}</section>`;
@@ -147,9 +177,12 @@ const metas=()=>s.sel.map(a=>[a,s.metas[a]]).filter(x=>x[1]&&x[1].txt);
 function intro(k){const x=INTRO[k],i=PASOS.findIndex(p=>p[0]===k);return `<p class="eb">Momento ${i} de 7 · ${x[1]} minutos</p><h2>${x[0]}</h2><p class="lead">${x[2]}</p><section class="card"><h3>Cómo se juega</h3><ol>${x[3].map(t=>'<li>'+t+'</li>').join('')}</ol><p class="sm"><b>Necesitan:</b> ${x[4]}</p></section>${btn('visto','Empezar')}`}
 const V={
 inicio(){if(!s.sub)return `<section class="hero"><p class="eb">Una cita para soñar el año</p><h1>Nuestro 2027</h1><p class="lead" style="margin-top:16px">Un celular, ustedes dos y 90 minutos para jugar, soñar y salir con un plan.</p>${btn('sub','Empezar la cita')}</section>`;
- return `<p class="eb">Antes de empezar</p><h2>¿Quiénes juegan?</h2><section class="card"><div class="two"><div>${campo('n0','Empieza',s.n[0],'Nombre')}</div><div>${campo('n1','Sigue',s.n[1],'Nombre')}</div></div></section>
- <section class="card"><h3>Así va la noche</h3>${PASOS.slice(1,8).map(p=>`<div class="ag"><span>${INTRO[p[0]][1]} min</span><b>${INTRO[p[0]][0]}</b><small>${INTRO[p[0]][3][2]}</small></div>`).join('')}</section>
- <p class="sm">¿Se despertó un niño? Pausen sin afán: todo queda guardado. Si queda poco tiempo, hagan solo «Sí o no» y «Tres metas».</p>${btn('ir:juego','Vamos')}`},
+ if(s.sub===1)return `<p class="eb">Antes de empezar · 1 de 3</p><h2>¿Quiénes juegan?</h2><section class="card"><div class="two"><div>${campo('n0','Empieza',s.n[0],'Nombre')}</div><div>${campo('n1','Sigue',s.n[1],'Nombre')}</div></div></section>${btn('sub','Seguir')}`;
+ const f=s.fam,F=fam(),st=(l,k,v,max)=>`<div class="st"><b>${l}</b><span><button data-do="fm:${k}-" aria-label="Quitar" ${v?'':'disabled'}>−</button><output>${v}</output><button data-do="fm:${k}+" aria-label="Agregar" ${v<max?'':'disabled'}>+</button></span></div>`;
+ if(s.sub===2)return `<p class="eb">Antes de empezar · 2 de 3</p><h2>¿Cómo es su familia?</h2><p class="lead">Así los sueños y los ejemplos de la noche se parecen a su casa.</p><section class="card"><svg class="fam" viewBox="0 0 320 88" role="img" aria-label="${esc(resumen())}"><g fill="currentColor">${famG(160,84,280,1)}</g></svg><p class="c"><b>${esc(resumen())}</b></p>
+ ${st('Hijos','h',f.h.length,5)}${f.h.length?`<div class="ch" style="margin:0 0 16px">${f.h.map((g,i)=>`<button data-do="fx:${i}">${i+1}. ${g==='a'?'Niña':'Niño'}</button>`).join('')}</div><p class="sm">Toquen cada uno para cambiar entre niño y niña.</p>`:''}${st('Perros','p',f.p,3)}${st('Gatos','g',f.g,3)}${st('Otras mascotas','o',f.o,3)}</section>${btn('sub','Así somos')}${btn('ir:inicio','Volver','lk')}`;
+ return `<p class="eb">Antes de empezar · 3 de 3</p><h2>Así va la noche</h2><section class="card">${PASOS.slice(1,8).map(p=>`<div class="ag"><span>${INTRO[p[0]][1]} min</span><b>${INTRO[p[0]][0]}</b><small>${INTRO[p[0]][3][2]}</small></div>`).join('')}</section>
+ <p class="sm">${F.n?'¿Los necesita'+(F.pl?'n ':' ')+F.los+'?':'¿Los interrumpieron?'} Pausen sin afán: todo queda guardado. Si queda poco tiempo, hagan solo «Sí o no» y «Tres metas».</p>${btn('ir:juego','Vamos')}`},
 juego(){const i=s.sub<2?0:1;if(s.sub===0||s.sub===2)return pase(i,`Vas a elegir por ti y a adivinar qué elige ${N(1-i)}. Que no te vea la pantalla.`);
  if(s.sub<4){const q=JUEGO[s.q],o=(k,l)=>`<h3>${l}</h3><div class="two">${[1,2].map(j=>`<button class="op" data-do="${k}:${j}" aria-pressed="${s[k][i][s.q]===j}">${q[j]}</button>`).join('')}</div>`;
  return `${T(i)}<section data-p="${L(i)}">${av(s.q+1,JUEGO.length)}<p class="eb">Pregunta ${s.q+1} de ${JUEGO.length} · ${N(i)}</p><h2>${q[0]}</h2><div class="card">${o('own','Yo elijo')}<div style="height:32px"></div>${o('gue','Creo que '+N(1-i)+' elige')}</div></section>`}
@@ -188,13 +221,14 @@ tablero(){const ms=metas();if(!ms.length)return `<p class="eb">Todavía vacío</
  ${ms.map(([a,m])=>`<section class="card"><p class="eb">${AR[a][0]}</p><h3>${esc(m.txt)}</h3><div class="bar"><i id="ba${a}" style="width:${pct(m,v[a])}%"></i></div><p class="sm"><span id="pc${a}">${pct(m,v[a])}</span>% del camino · de ${esc(m.de)} a ${esc(m.a)} ${esc(m.med)}</p>${campo('v'+a,'En '+MES[s.vm]+' vamos en',v[a]??'','',undefined,num)}<p class="sm" style="margin-top:16px"><b>Cada semana:</b> ${esc(m.paso)}${m.obs?`<br><b>Si aparece «${esc(m.obs)}»:</b> ${esc(m.plan)}`:''}<br><b>Lo recuerda:</b> ${[N(0),N(1),'los dos'][m.q]}</p></section>`).join('')}
  <section class="card"><h3>La cita del mes, en 10 minutos</h3><ol><li>¿Qué celebramos este mes?</li><li>Anotamos el número de cada meta.</li><li>¿Qué necesitas de mí el próximo mes?</li></ol>${campo('aj','¿Qué ajustamos?',v.aj??'','Una sola cosa','area')}<p class="sm" style="margin-top:16px">Dos meses sin avanzar no es fallar: hagan la meta más pequeña.</p></section>
  <div class="two">${btn('copiar','Copiar el plan')}${btn('rep','Repetir el mapa')}</div>${btn('ir:plan','Cambiar las metas','lk')}${btn('borrar','Empezar de cero','lk')}<p id="er" class="sm c" role="status"></p><p class="sm c" id="est">${estado}</p>`}};
-function draw(){clearInterval(tick);tick=0;turno='';const h=INTRO[s.step]&&!s.visto[s.step]?intro(s.step):V[s.step]();document.body.className=s.step==='inicio'&&!s.sub?'home':'in';document.body.dataset.t=turno;$('#nav').innerHTML=PASOS.map(p=>`<button data-do="ir:${p[0]}" ${p[0]===s.step?'aria-current="step"':''}>${p[1]}</button>`).join('');$('#m').innerHTML=h;const c=$('#nav [aria-current]');$('#nav').scrollLeft=c.offsetLeft-96;scrollTo(0,0)}
+function draw(quieto){clearInterval(tick);tick=0;turno='';armar();const h=INTRO[s.step]&&!s.visto[s.step]?intro(s.step):V[s.step]();document.body.className=s.step==='inicio'&&!s.sub?'home':'in';document.body.dataset.t=turno;$('#nav').innerHTML=PASOS.map(p=>`<button data-do="ir:${p[0]}" ${p[0]===s.step?'aria-current="step"':''}>${p[1]}</button>`).join('');$('#m').innerHTML=h;const c=$('#nav [aria-current]');$('#nav').scrollLeft=c.offsetLeft-96;if(!quieto)scrollTo(0,0)}
 const er=t=>{$('#er').textContent=t},mm=()=>s.metas[s.sel[s.sub-1]],pon=(id,v)=>{const e=$('#'+id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
 const marca=b=>b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 let borra=0;
 const D={
 ir(p){s.step=p;s.q=0;s.rep=0;s.sub=0;if(p==='juego'&&[0,1].every(i=>JUEGO.every((_,q)=>s.own[i][q]&&s.gue[i][q])))s.sub=4;if(p==='mapa'&&comp('notas'))s.sub=4;if(p==='suenos'&&[0,1].every(i=>s.si[i].filter(x=>x!=null).length===24))s.sub=4;if(p==='carta'&&s.carta.every(x=>x.trim()))s.sub=1;return 1},
-visto(){s.visto[s.step]=1;return 1},sub(){s.sub++;s.q=0;return 1},q(x){s.q=+x;return 1},brv(){s.sub=0;s.q=0;return 1},
+visto(){s.visto[s.step]=1;return 1},
+fm(x){const k=x[0],d=x[1]==='+'?1:-1,f=s.fam;if(k==='h'){if(d>0){if(f.h.length<5)f.h.push(f.h.length%2?'a':'o')}else f.h.pop()}else f[k]=Math.max(0,Math.min(3,f[k]+d));return 2},fx(i){s.fam.h[i]=s.fam.h[i]==='a'?'o':'a';return 2},sub(){s.sub++;s.q=0;return 1},q(x){s.q=+x;return 1},brv(){s.sub=0;s.q=0;return 1},
 own(j,b){return D.jug('own',j,b)},gue(j,b){return D.jug('gue',j,b)},
 jug(k,j,b){const i=s.sub<2?0:1;s[k][i][s.q]=+j;marca(b);if(s.own[i][s.q]&&s.gue[i][s.q]){if(s.q<JUEGO.length-1)s.q++;else{s.sub++;s.q=0}return 1}},
 nota(x){const k=s.rep?'notas2':'notas',i=s.sub<2?0:1;s[k][i][s.q]=+x;if(s.q<11)s.q++;else{s.sub++;s.q=0}return 1},
@@ -207,10 +241,10 @@ obs(i,b){const k=Object.keys(OBS)[i];pon('obs',k);pon('plan',OBS[k]);marca(b)},q
 metaok(){const m=mm();if(s.q===0&&!m.txt.trim())return void er('Escriban su sueño o toquen una idea.');if(s.q===1&&(m.de===''||m.a===''||+m.de===+m.a))return void er('Los dos números deben ser distintos para poder medir.');if(s.q===2&&!m.paso.trim())return void er('Falta el paso de cada semana.');if(s.q<2)s.q++;else if(s.sub<s.sel.length){s.sub++;s.q=0}else D.ir('cierre');return 1},
 metaat(){if(s.q)s.q--;else{s.sub--;s.q=s.sub?2:0}return 1},mes(i){s.vm=+i;return 1},
 rep(){s.step='mapa';s.rep=1;s.sub=0;s.q=0;s.notas2=[[],[]];return 1},
-borrar(x,b){if(!borra){borra=1;b.textContent='Toca otra vez para borrar todo';setTimeout(()=>{borra=0;if(b.isConnected)b.textContent='Empezar de cero'},5000);return}borra=0;const n=s.n;s=vacio();s.n=n;return 1},
+borrar(x,b){if(!borra){borra=1;b.textContent='Toca otra vez para borrar todo';setTimeout(()=>{borra=0;if(b.isConnected)b.textContent='Empezar de cero'},5000);return}borra=0;const n=s.n,f=s.fam;s=vacio();s.n=n;s.fam=f;return 1},
 reloj(m,b){if(tick){clearInterval(tick);tick=0;b.textContent='Iniciar otra vez';return}const f=Date.now()+m*1000,p=()=>{const r=Math.max(0,Math.ceil((f-Date.now())/1000));b.textContent=r?`${r/60|0}:${String(r%60).padStart(2,'0')} · tocar para parar`:'¡Tiempo! Ahora cambian';if(!r){clearInterval(tick);tick=0}};tick=setInterval(p,250);p()},
 copiar(){const t=['NUESTRO 2027'+(s.palabra?' · '+s.palabra:''),...metas().map(([a,m],i)=>`\n${i+1}. ${AR[a][0]}: ${m.txt}\nMedida: de ${m.de} a ${m.a} ${m.med}\nCada semana: ${m.paso}${m.obs?`\nSi aparece «${m.obs}»: ${m.plan}`:''}`),...(s.carta.some(x=>x.trim())?['\nNUESTRO BRINDIS',...CARTA.map((c,i)=>s.carta[i].trim()?c[0].replace('…',' ')+s.carta[i].trim():'').filter(Boolean)]:[])].join('\n');navigator.clipboard.writeText(t).then(()=>er('Copiado. Péguenlo en su chat.'),()=>er('No se pudo copiar en este navegador.'))}};
-document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&e.detail===0)return firmar(+f.dataset.f);const b=e.target.closest('[data-do]');if(!b)return;const[d,x]=b.dataset.do.split(':'),r=D[d](x,b);if(d!=='reloj'&&d!=='copiar')save();if(r)draw()});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&e.detail===0)return firmar(+f.dataset.f);const b=e.target.closest('[data-do]');if(!b)return;const[d,x]=b.dataset.do.split(':'),r=D[d](x,b);if(d!=='reloj'&&d!=='copiar')save();if(r)draw(r===2)});
 document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(/^n\d$/.test(i))s.n[+i[1]]=v;else if(/^mio/.test(i))s.mio[+i[3]]=v;else if(/^c\d$/.test(i))s.carta[+i[1]]=v;else if(i==='pal')s.palabra=v;
  else if(/^v\d+$/.test(i)||i==='aj'){const k=i==='aj'?'aj':i.slice(1),o=s.mes[s.vm]||(s.mes[s.vm]={});o[k]=v;if(k!=='aj'){const p=pct(s.metas[k],v);$('#ba'+k).style.width=p+'%';$('#pc'+k).textContent=p}}
  else if(s.step==='plan'&&mm())mm()[i==='aa'?'a':i]=v;save()});

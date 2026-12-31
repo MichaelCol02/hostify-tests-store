@@ -28,7 +28,7 @@ export const TEMPORADAS: Temporada[] = [
     titulo: 'Empiecen 2027 con una cita, no con una lista de pendientes.',
     texto:
       'Un taller para hacer en pareja desde un solo celular. En 90 minutos juegan, agradecen, sueñan y salen con tres metas que se pueden medir.',
-    puntos: ['Siete momentos guiados, paso a paso', 'Tres metas con número y plan B', 'Tablero para revisar cada mes del año'],
+    puntos: ['Para novios y matrimonios, con o sin hijos', 'Tres metas con número y plan B', 'Tablero para revisar cada mes del año'],
     boton: 'Ver el taller',
     cierre: 'En portada hasta el 28 de febrero',
   },

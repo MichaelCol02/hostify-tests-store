@@ -336,10 +336,8 @@ function Dibujo({ m }: { m: Marca }) {
           <path d="M123 66.6L130.5 60L138 66.6Z" />
           <circle cx={141} cy={68.6} r={1} />
           <rect x={140} y={69.8} width={2} height={5.6} rx={1} />
-          <circle cx={145.6} cy={69.2} r={0.9} />
-          <path d="M145.6 70.2l1.6 5.2h-3.2z" />
-          <circle cx={143.2} cy={72.2} r={0.6} />
-          <rect x={142.7} y={72.9} width={1} height={2.5} rx={0.5} />
+          <circle cx={143.6} cy={69.2} r={0.9} />
+          <path d="M143.6 70.2l1.6 5.2h-3.2z" />
         </g>
         <rect className="n27-luz" x={129.2} y={68.4} width={2.6} height={3.4} fill="#FFD98A" />
       </g>
