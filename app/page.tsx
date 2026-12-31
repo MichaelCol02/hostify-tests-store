@@ -79,7 +79,23 @@ export default async function Home() {
 
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink-900 pb-24 pt-16 text-white sm:pb-32 sm:pt-24">
-          <div aria-hidden="true" className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
+          {/* Imagen a pantalla completa: un muro con las portadas de los tests, en movimiento lento. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[56rem] overflow-hidden">
+            <div className="absolute -inset-x-16 -top-8 flex -rotate-3 flex-col gap-4 opacity-45 blur-[3px] sm:opacity-60 sm:blur-[2px]">
+              {[0, 1, 2, 3, 4].map((f) => {
+                const fila = CATALOGO.filter((_, i) => i % 5 === f)
+                return (
+                  <div key={f} className="flex w-max gap-4 motion-safe:animate-marquee" style={{ animationDirection: f % 2 ? 'reverse' : 'normal', animationDuration: `${96 + f * 16}s` }}>
+                    {[...fila, ...fila, ...fila, ...fila].map((t, i) => (
+                      <Portada key={t.id + i} id={t.id} nombre={t.name} className="aspect-[16/10] w-56 shrink-0 rounded-2xl sm:w-72" />
+                    ))}
+                  </div>
+                )
+              })}
+            </div>
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(10,10,10,.96)_0%,rgba(10,10,10,.88)_50%,rgba(10,10,10,.6)_100%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-ink-900" />
+          </div>
 
           <div className="container-x relative text-center">
             <Link
@@ -94,19 +110,19 @@ export default async function Home() {
             </Link>
 
             <TituloRotativo />
-            <p className="delay-2 mx-auto mt-7 max-w-2xl animate-fade-up text-lg leading-relaxed text-white/60 sm:text-xl">
+            <p className="delay-2 mx-auto mt-8 max-w-2xl animate-fade-up text-lg leading-relaxed text-white/70">
               {Cuantos} tests profundos para entenderte a ti y a los que amas: tu pareja, tus hijos y tu equipo. Cada uno con
               una lectura amplia, guías prácticas y un plan de 21 días. La mayoría toma menos de 25 minutos.
             </p>
-            <div className="delay-3 mt-10 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href="/tests" className="btn-primary px-7 py-3.5 text-base">
+            <div className="delay-3 mt-8 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href="/tests" className="btn-primary px-8 py-4 text-base">
                 Hacer un test
               </Link>
-              <Link href="#equipos" className="btn-ghost-dark px-7 py-3.5 text-base">
+              <Link href="#equipos" className="btn-ghost-dark px-8 py-4 text-base backdrop-blur-md">
                 Para equipos
               </Link>
             </div>
-            <ul className="delay-4 mt-7 flex animate-fade-up flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/45">
+            <ul className="delay-4 mt-8 flex animate-fade-up flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/55">
               {['Resultados al instante', 'Tus créditos no vencen', `Pago seguro con ${PASARELA}`].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span aria-hidden="true" className="h-1 w-1 rounded-full bg-brand" />
@@ -115,7 +131,31 @@ export default async function Home() {
               ))}
             </ul>
 
-            <div className="delay-4 mt-20 animate-fade-up">
+            {/* Vidrio en capas: los datos flotan sobre el muro; el numero que importa va primero y mas grande. */}
+            <div className="delay-4 relative mx-auto mt-16 max-w-4xl animate-fade-up">
+              <div aria-hidden="true" className="pointer-events-none absolute -inset-x-8 -bottom-16 top-8 rounded-full bg-brand opacity-25 blur-[96px]" />
+              <div className="relative grid gap-2 rounded-[2rem] bg-white/[0.07] p-2 text-left shadow-[0_32px_96px_-24px_rgba(0,0,0,.8)] ring-1 ring-white/15 backdrop-blur-2xl sm:grid-cols-[1.3fr,2fr]">
+                <div className="rounded-3xl bg-white/[0.09] p-6 ring-1 ring-white/20 sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Tests para conocerte</p>
+                  <p className="mt-2 font-display text-7xl font-semibold leading-none tracking-tightest text-white sm:text-8xl">{CATALOGO.length}</p>
+                  <p className="mt-4 text-xs text-white/55">Para ti, tu pareja, tus hijos y tu equipo</p>
+                </div>
+                <dl className="grid grid-cols-3 divide-x divide-white/10 p-4 sm:p-6">
+                  {[
+                    { k: '< 25 min', v: 'la mayoría de los tests' },
+                    { k: '24 h', v: 'para terminar a tu ritmo' },
+                    { k: precio.porPersonaEquipo, v: 'por test en paquete Equipo' },
+                  ].map((s) => (
+                    <div key={s.v} className="flex flex-col justify-center px-3 sm:px-6">
+                      <dd className="font-display text-lg font-semibold tracking-tight text-white sm:text-3xl">{s.k}</dd>
+                      <dt className="mt-2 text-xs leading-snug text-white/55">{s.v}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+
+            <div className="delay-4 mt-16 animate-fade-up">
               <ReportPreview />
             </div>
           </div>
@@ -126,23 +166,6 @@ export default async function Home() {
         <Trayectoria />
 
         <BannerLanzamiento />
-
-        {/* Stats */}
-        <section className="border-b border-black/[0.06] bg-white">
-          <div className="container-x grid grid-cols-2 gap-y-8 py-12 text-center lg:grid-cols-4">
-            {[
-              { k: String(CATALOGO.length), v: 'tests para conocerte' },
-              { k: '< 25 min', v: 'la mayoría de los tests' },
-              { k: '24 h', v: 'para terminar a tu ritmo' },
-              { k: precio.porPersonaEquipo, v: 'por test en paquete Equipo' },
-            ].map((s) => (
-              <div key={s.v}>
-                <p className="font-display text-4xl font-semibold tracking-tightest sm:text-5xl">{s.k}</p>
-                <p className="mt-2 text-sm text-ink-500">{s.v}</p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* Tests */}
         <section className="py-24 sm:py-32">
