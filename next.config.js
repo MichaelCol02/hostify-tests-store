@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
     domains: ['localhost', 'vercel.app'],
   },
@@ -13,6 +14,10 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          { key: 'Permissions-Policy', value: 'geolocation=(), camera=(self), microphone=(self), payment=(self)' },
+          // Nadie puede incrustar la tienda en otra página ni cargarle complementos o cambiarle la base.
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
         ],
       },
       // Que ningún CDN guarde respuestas de la tienda (créditos, pagos, canjes).

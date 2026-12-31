@@ -8,14 +8,14 @@ SELECT au.id,
        au.email,
        COALESCE(au.raw_user_meta_data ->> 'name', split_part(au.email, '@', 1))
 FROM auth.users au
-WHERE lower(au.email) = lower('lauracorrea9310@gmail.com')   -- correo
+WHERE lower(au.email) = lower('correo@ejemplo.com')   -- correo
 ON CONFLICT (id) DO NOTHING;
 
 -- 2) Entrega el crédito de cortesía.
 INSERT INTO credit_transactions (user_id, delta, reason)
 SELECT u.id, 1, 'grant'
 FROM users u
-WHERE lower(u.email) = lower('lauracorrea9310@gmail.com')    -- correo
+WHERE lower(u.email) = lower('correo@ejemplo.com')    -- correo
   AND NOT EXISTS (
     SELECT 1 FROM credit_transactions t
     WHERE t.user_id = u.id AND t.reason = 'grant'
@@ -26,5 +26,5 @@ SELECT u.email,
        COALESCE(SUM(t.delta), 0) AS creditos_disponibles
 FROM users u
 LEFT JOIN credit_transactions t ON t.user_id = u.id
-WHERE lower(u.email) = lower('lauracorrea9310@gmail.com')    -- correo
+WHERE lower(u.email) = lower('correo@ejemplo.com')    -- correo
 GROUP BY u.email;

@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { buscarOCrearCuenta } from '@/lib/account'
 import { getCatalogTest } from '@/lib/catalog'
+import { ipDe, permitido } from '@/lib/limite'
 
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -15,8 +16,12 @@ export async function POST(req: NextRequest) {
   // El test en cuya ficha se canjea: los códigos de lanzamiento solo sirven ahí.
   const testId = typeof body.testId === 'string' ? body.testId : null
 
-  if (!codigo) {
+  if (!codigo || codigo.length > 40) {
     return NextResponse.json({ error: 'codigo_invalido' }, { status: 400 })
+  }
+  // Contra quien prueba códigos al azar: pocas tentativas por hora desde una conexión.
+  if (!(await permitido(`cupon:${ipDe(req)}`, 15, 3600))) {
+    return NextResponse.json({ error: 'cupon_no_valido' }, { status: 429 })
   }
 
   // Si ya tiene sesión, los créditos van a su cuenta; si no, el correo es su identidad.

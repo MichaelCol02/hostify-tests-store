@@ -1,11 +1,13 @@
 import { NextResponse, NextRequest } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { CATALOG } from '@/lib/catalog'
+import { ipDe, permitido } from '@/lib/limite'
 
 /** Recibe la calificación de quien acaba de hacer un test. No pide cuenta:
  *  exigir sesión aquí costaría más opiniones de las que ganaría honestidad,
  *  y lo único que se guarda es lo que la persona escribe. */
 export async function POST(req: NextRequest) {
+  if (!(await permitido(`opinion:${ipDe(req)}`, 12, 3600))) return NextResponse.json({ error: 'espera' }, { status: 429 })
   const cuerpo = await req.json().catch(() => ({}))
 
   const estrellas = Number(cuerpo.rating)

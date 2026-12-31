@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from 'crypto'
+import { createHash, randomBytes, timingSafeEqual } from 'crypto'
 
 /** Wompi cobra en pesos y liquida a una cuenta colombiana, que es lo que Stripe
  *  no puede hacer. Queda apagado mientras no existan las llaves. */
@@ -35,7 +35,7 @@ const sha256 = (texto: string) => createHash('sha256').update(texto, 'utf8').dig
 
 /** Referencia única del pago. Wompi rechaza referencias repetidas, así que lleva azar. */
 export function nuevaReferencia(packId: string) {
-  const azar = Math.random().toString(36).slice(2, 10).toUpperCase()
+  const azar = randomBytes(8).toString('hex').toUpperCase()
   return `HT-${packId.toUpperCase()}-${Date.now().toString(36).toUpperCase()}-${azar}`
 }
 

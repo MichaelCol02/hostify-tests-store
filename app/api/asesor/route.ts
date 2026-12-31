@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { NextResponse, type NextRequest } from 'next/server'
 import { instruccionesAsesor } from '@/lib/asesor'
+import { ipDe, permitido } from '@/lib/limite'
 
 /** El asesor del chat. Solo funciona si en Netlify existe ANTHROPIC_API_KEY;
  *  sin ella responde 503 y el botón del chat no aparece. */
@@ -25,8 +26,12 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ error: 'inactivo' }, { status: 503 })
-  const ip = req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'anon'
+  const ip = ipDe(req)
   if (demasiadas(ip)) return NextResponse.json({ error: 'espera' }, { status: 429 })
+  // Tope por conexión y tope del día para todo el sitio: el chat no puede vaciar el saldo de la IA.
+  if (!(await permitido(`asesor:${ip}`, 40, 3600)) || !(await permitido('asesor:todos', 600, 86400))) {
+    return NextResponse.json({ error: 'espera' }, { status: 429 })
+  }
 
   const body = await req.json().catch(() => null)
   const entrada: unknown[] = Array.isArray(body?.mensajes) ? body.mensajes : []

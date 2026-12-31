@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { ipDe, permitido } from '@/lib/limite'
 
 /** Recibe testimonios de personas que han trabajado con Michael. Se guardan en
  *  un espacio privado (no en la página): él decide cuáles se publican. */
@@ -18,8 +19,8 @@ function demasiadas(ip: string) {
 const texto = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'anon'
-  if (demasiadas(ip)) return NextResponse.json({ error: 'espera' }, { status: 429 })
+  const ip = ipDe(req)
+  if (demasiadas(ip) || !(await permitido(`testimonio:${ip}`, 6, 3600))) return NextResponse.json({ error: 'espera' }, { status: 429 })
 
   const b = await req.json().catch(() => null)
   const nombre = texto(b?.nombre, 80)

@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { firmaValida, nombreCookie } from '@/lib/intento'
 import { ESQUEMAS, INSTRUCCIONES, mensajeDatos, type Parte } from '@/lib/oratoria-ia'
+import { ipDe, permitido } from '@/lib/limite'
 
 /** Análisis con IA del test de oratoria. Solo lo usa quien tiene abierto ese
  *  test en su navegador: la misma cookie firmada que deja ver el test. Las
@@ -39,6 +40,7 @@ export async function POST(req: NextRequest) {
   const veces = (usos.get(intento) ?? 0) + 1
   if (veces > USOS_POR_INTENTO) return NextResponse.json({ error: 'limite' }, { status: 429 })
   usos.set(intento, veces)
+  if (!(await permitido(`oratoria:${intento}`, USOS_POR_INTENTO, 30 * 86400))) return NextResponse.json({ error: 'limite' }, { status: 429 })
 
   const contenido = mensajeDatos(body?.datos)
   if (!contenido) return NextResponse.json({ error: 'sin_datos' }, { status: 400 })

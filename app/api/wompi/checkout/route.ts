@@ -3,6 +3,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { getPack } from '@/lib/pricing'
+import { ipDe, permitido } from '@/lib/limite'
 import { CHECKOUT_URL, WOMPI_ACTIVO, WOMPI_PUBLIC_KEY, firmaIntegridad, nuevaReferencia } from '@/lib/wompi'
 
 export async function POST(req: NextRequest) {
@@ -10,6 +11,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'wompi_no_configurado' }, { status: 503 })
   }
 
+  if (!(await permitido(`checkout:${ipDe(req)}`, 40, 3600))) return NextResponse.json({ error: 'espera' }, { status: 429 })
   const body = await req.json().catch(() => ({}))
   // El precio sale de la tabla del servidor, nunca del navegador.
   const pack = getPack(body.packId)
@@ -33,7 +35,7 @@ export async function POST(req: NextRequest) {
 
   const appUrl = SITIO
   const returnTo =
-    typeof body.returnTo === 'string' && body.returnTo.startsWith('/') && !body.returnTo.startsWith('//')
+    typeof body.returnTo === 'string' && /^\/(?![\/\\])/.test(body.returnTo)
       ? body.returnTo
       : '/tests'
 

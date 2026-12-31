@@ -33,6 +33,8 @@ try{Object.defineProperty(window,'localStorage',{value:s,configurable:true})}cat
   return new NextResponse(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
+      // El informe trae datos escritos por quien lo envió: se dibuja aislado, sin acceso a la sesión de la tienda.
+      'Content-Security-Policy': 'sandbox allow-scripts allow-modals allow-popups allow-downloads',
       'Cache-Control': 'private, no-store, max-age=0',
       'X-Robots-Tag': 'noindex, nofollow',
     },

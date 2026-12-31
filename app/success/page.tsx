@@ -16,7 +16,7 @@ function SuccessContent() {
   const referencia = params.get('ref')   // compras con Wompi
   const idTransaccion = params.get('id') // lo agrega Wompi al devolver a la persona
   const nextParam = params.get('next') || '/tests'
-  const next = nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '/tests'
+  const next = /^\/(?![\/\\])/.test(nextParam) ? nextParam : '/tests'
   const { user, loading, credits, refreshCredits, openAuth } = useAuth()
   const [requiereIngreso, setRequiereIngreso] = useState(false)
   const [added, setAdded] = useState<number | null>(null)

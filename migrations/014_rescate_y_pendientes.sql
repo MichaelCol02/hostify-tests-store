@@ -10,13 +10,13 @@
 INSERT INTO credit_transactions (user_id, delta, reason, pack_id, amount, currency, provider, wompi_reference)
 SELECT u.id, 1, 'purchase', 'single', 20000, 'COP', 'wompi', 'HT-SINGLE-MV74EWDM-51YV0WYD'
 FROM users u
-WHERE lower(u.email) = 'michael2colmenares@gmail.com'
+WHERE lower(u.email) = 'correo@ejemplo.com'
 ON CONFLICT (wompi_reference) DO NOTHING;
 
 UPDATE wompi_orders
 SET status = 'APPROVED',
     credited_at = COALESCE(credited_at, now()),
-    user_id = COALESCE(user_id, (SELECT id FROM users WHERE lower(email) = 'michael2colmenares@gmail.com' LIMIT 1))
+    user_id = COALESCE(user_id, (SELECT id FROM users WHERE lower(email) = 'correo@ejemplo.com' LIMIT 1))
 WHERE reference = 'HT-SINGLE-MV74EWDM-51YV0WYD';
 
 -- ============================================================
@@ -88,8 +88,8 @@ GRANT EXECUTE ON FUNCTION store_redeem_credit(TEXT) TO authenticated;
 -- ============================================================
 
 SELECT
-  (SELECT count(*) FROM users WHERE lower(email) = 'michael2colmenares@gmail.com') AS tienes_cuenta,
+  (SELECT count(*) FROM users WHERE lower(email) = 'correo@ejemplo.com') AS tienes_cuenta,
   (SELECT COALESCE(sum(ct.delta), 0) FROM credit_transactions ct
      JOIN users u ON u.id = ct.user_id
-    WHERE lower(u.email) = 'michael2colmenares@gmail.com') AS tus_creditos,
+    WHERE lower(u.email) = 'correo@ejemplo.com') AS tus_creditos,
   (SELECT credit_cost FROM store_tests WHERE id = 'eneagrama-pareja') AS cuesta_pareja;
