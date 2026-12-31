@@ -40,53 +40,62 @@ const CLIENTES = [
 
 export default function Trayectoria({ logos = true }: { logos?: boolean } = {}) {
   return (
-    <section className="border-b border-black/[0.06] bg-white py-16 sm:py-20">
-      <div className="container-x">
-        {/* Quién está detrás */}
-        <div className="overflow-hidden rounded-[2.5rem] bg-ink-900 text-white shadow-lift">
-          <div className="grid lg:grid-cols-[0.9fr,1.1fr]">
-            <div className="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[560px]">
-              <Image
-                src="/michael-colmenares.jpg"
-                alt="Michael Colmenares dando una conferencia con micrófono en mano"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover object-[50%_25%]"
-              />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-ink-900/40" />
+    <>
+    {/* Quién está detrás: la foto de borde a borde, y sobre ella un panel de vidrio. */}
+    <section className="relative overflow-hidden bg-ink-900 text-white">
+      {/* Luz ambiental: la misma foto, desenfocada, tiñe todo el fondo. */}
+      <Image src="/michael-colmenares.jpg" alt="" aria-hidden="true" fill sizes="100vw" className="scale-125 object-cover opacity-50 blur-3xl" />
+      <div aria-hidden="true" className="absolute inset-0 bg-ink-900/50" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-[#C9A45C] opacity-20 blur-[128px]" />
+
+      <div className="relative grid lg:min-h-[88svh] lg:grid-cols-[0.85fr,1.15fr]">
+        <div className="relative h-[72svh] min-h-[28rem] lg:h-auto">
+          <Image
+            src="/michael-colmenares.jpg"
+            alt="Michael Colmenares dando una conferencia con micrófono en mano"
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover object-[50%_20%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-ink-900/80" />
+        </div>
+
+        <div className="relative -mt-40 flex items-center px-5 pb-16 sm:px-8 lg:-ml-24 lg:mt-0 lg:py-24 lg:pl-0 lg:pr-16">
+          <div className="w-full max-w-2xl rounded-[2rem] bg-white/[0.07] p-2 shadow-[0_32px_96px_-24px_rgba(0,0,0,.8)] ring-1 ring-white/15 backdrop-blur-2xl">
+            {/* El número que importa va primero, en su propia capa de vidrio. */}
+            <div className="flex items-center gap-6 rounded-3xl bg-white/[0.09] p-6 ring-1 ring-white/20 sm:p-8">
+              <p className="font-display text-7xl font-bold leading-none tracking-tightest sm:text-8xl">
+                <span className="align-top text-5xl font-medium text-[#C9A45C] sm:text-6xl">+</span>10
+              </p>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C9A45C]">Años</p>
+                <p className="mt-2 max-w-[16rem] text-base leading-snug text-white/80">trabajando con empresas y su personal</p>
+              </div>
             </div>
-            <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
-              <p className="eyebrow">Quién está detrás</p>
+            <div className="p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Quién está detrás</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">Michael Colmenares</h2>
-              <p className="mt-3 text-lg text-white/70">Comunicador social · Life coach de Unilead · Miembro del John Maxwell Team</p>
-              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base">
+              <p className="mt-4 text-base text-white/75">Comunicador social · Life coach de Unilead · Miembro del John Maxwell Team</p>
+              <p className="mt-6 text-base leading-relaxed text-white/65">
                 Llevo más de 10 años dedicado al desarrollo de empresas y de su personal. Trabajo de cerca con directivos y
                 equipos en hospitalidad, en el área comercial y en desarrollo humano, con foco en las habilidades blandas que
                 más mueven resultados: comunicación, oratoria y liderazgo. Cada test de esta tienda nace de ese trabajo.
               </p>
-              <ul className="mt-7 flex flex-wrap gap-2">
+              <ul className="mt-8 flex flex-wrap gap-2">
                 {['Hospitalidad', 'Ventas y equipos comerciales', 'Desarrollo humano', 'Comunicación', 'Oratoria', 'Liderazgo'].map((t) => (
-                  <li key={t} className="rounded-full bg-white/[0.08] px-3.5 py-1.5 text-sm text-white/80 ring-1 ring-white/10">{t}</li>
+                  <li key={t} className="rounded-full bg-white/[0.08] px-4 py-2 text-xs font-medium text-white/80 ring-1 ring-white/10">{t}</li>
                 ))}
               </ul>
-              <div className="mt-9 flex items-center gap-5 border-t border-white/10 pt-8">
-                <p className="font-display text-7xl font-bold leading-none tracking-tightest sm:text-8xl">
-                  <span className="align-top text-5xl font-medium text-[#C9A45C] sm:text-6xl">+</span>10
-                </p>
-                <div>
-                  <p className="text-3xl font-bold tracking-wide text-[#C9A45C] sm:text-4xl">AÑOS</p>
-                  <p className="mt-1 max-w-[15rem] text-[15px] leading-snug text-white/75 sm:text-base">
-                    trabajando con empresas y su personal
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        {logos && (
-          <>
-        <div className="mt-16 text-center">
+    {logos && (
+    <section className="border-b border-black/[0.06] bg-white py-16 sm:py-24">
+      <div className="container-x">
+        <div className="text-center">
           <p className="eyebrow">Nuestra trayectoria</p>
           <h2 className="mt-3 text-3xl font-semibold leading-[1.1] sm:text-4xl">Empresas que han confiado en nuestro trabajo.</h2>
           <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-500 sm:text-base">
@@ -110,9 +119,9 @@ export default function Trayectoria({ logos = true }: { logos?: boolean } = {}) 
             </li>
           ))}
         </ul>
-          </>
-        )}
       </div>
     </section>
+    )}
+    </>
   )
 }

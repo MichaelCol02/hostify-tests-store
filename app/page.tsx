@@ -217,21 +217,22 @@ export default async function Home() {
         <section id="equipos" className="scroll-mt-20 bg-white py-24 sm:py-28">
           <div className="container-x">
             <div className="relative overflow-hidden rounded-[2.5rem] bg-ink-900 p-8 text-white sm:p-14">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-brand/30 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-brand/40 blur-[96px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-[32rem] rounded-full opacity-30 blur-[128px]" style={{ background: TONOS.liderazgo.c }} />
               <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr,1fr]">
                 <div>
                   <p className="eyebrow">Para empresas y equipos</p>
                   <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
                     Conoce al equipo que ya tienes.
                   </h2>
-                  <p className="mt-5 max-w-xl text-lg text-white/60">
+                  <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">
                     Saber cómo decide, se relaciona y lidera cada persona cambia la forma de dirigirlas: a quién delegar,
                     a quién acompañar y quién está listo para crecer.
                   </p>
                   <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                     {[
                       'Créditos que reparte quien tú quieras',
-                      `Desde ${precio.porPersonaEquipo} por persona`,
+                      'Un solo pago para todo el equipo',
                       'Responden desde el celular',
                       'Sin vencimiento ni mensualidad',
                     ].map((t) => (
@@ -242,11 +243,16 @@ export default async function Home() {
                     ))}
                   </ul>
                 </div>
-                <div className="flex flex-col gap-3">
-                  <TeamContactButton />
-                  <Link href="/precios" className="btn-ghost-dark py-3.5">
-                    Ver paquetes
-                  </Link>
+                <div className="rounded-3xl bg-white/[0.08] p-6 ring-1 ring-white/20 backdrop-blur-xl sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Desde</p>
+                  <p className="mt-2 font-display text-6xl font-semibold leading-none tracking-tightest text-white sm:text-7xl">{precio.porPersonaEquipo}</p>
+                  <p className="mt-2 text-xs text-white/55">por persona, en el paquete Equipo</p>
+                  <div className="mt-8 flex flex-col gap-2">
+                    <TeamContactButton />
+                    <Link href="/precios" className="btn-ghost-dark py-4">
+                      Ver paquetes
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -327,8 +333,8 @@ export default async function Home() {
         </section>
 
         {/* Cierre */}
-        <section className="px-5 py-24 sm:px-8">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink-900 pb-20 pt-16 text-center text-white sm:pb-24">
+        <section>
+          <div className="relative overflow-hidden bg-ink-900 pb-24 pt-16 text-center text-white sm:pb-32 sm:pt-24">
             {/* Resplandor con los colores de las familias de tests. */}
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-[10%] h-80 w-[40%] rounded-full opacity-40 blur-[110px]" style={{ background: TONOS.amor.c }} />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-[10%] h-80 w-[40%] rounded-full opacity-40 blur-[110px]" style={{ background: TONOS.autoconocimiento.c }} />
@@ -337,7 +343,7 @@ export default async function Home() {
             <div aria-hidden="true" className="relative mb-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
               <div className="flex w-max gap-4 motion-safe:animate-marquee">
                 {[...CATALOGO, ...CATALOGO].map((t, i) => (
-                  <Portada key={t.id + i} id={t.id} nombre={t.name} className="aspect-[16/10] w-48 shrink-0 rounded-2xl opacity-80 sm:w-56" />
+                  <Portada key={t.id + i} id={t.id} nombre={t.name} className="aspect-[16/10] w-56 shrink-0 rounded-2xl opacity-80 sm:w-72" />
                 ))}
               </div>
             </div>
@@ -349,9 +355,15 @@ export default async function Home() {
             <p className="relative mx-auto mt-6 max-w-xl px-6 text-lg text-white/60">
               Empieza hoy con el test que más te hable. Resultado al terminar y un plan para vivirlo.
             </p>
-            <Link href="/tests" className="relative mt-10 inline-flex rounded-full bg-white px-8 py-4 text-base font-semibold text-ink transition hover:bg-white/90">
-              Elegir mi test
-            </Link>
+            <div className="relative mx-auto mt-8 inline-flex flex-col items-center gap-4 rounded-[2rem] bg-white/[0.07] p-2 ring-1 ring-white/15 backdrop-blur-2xl sm:flex-row sm:gap-6 sm:pl-8">
+              <p className="px-6 pt-4 text-left sm:p-0">
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Tests desde</span>
+                <span className="font-display text-4xl font-semibold leading-none tracking-tightest text-white">{precio.desde}</span>
+              </p>
+              <Link href="/tests" className="inline-flex rounded-full bg-white px-8 py-4 text-base font-semibold text-ink transition hover:bg-white/90">
+                Elegir mi test
+              </Link>
+            </div>
           </div>
         </section>
       </main>
