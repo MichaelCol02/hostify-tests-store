@@ -13,6 +13,7 @@ import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
 import Portada from '@/components/Portada'
 import MuroPortadas from '@/components/MuroPortadas'
+import { Bienvenida2027 } from '@/components/Festivo'
 import Temporada from '@/components/Temporada'
 import { temporadaActiva } from '@/lib/temporada'
 import Trayectoria from '@/components/Trayectoria'
@@ -54,6 +55,7 @@ export default async function Home() {
       <Header tone="dark" />
       <main className="flex-grow">
         <BannerBlackFriday />
+        <Bienvenida2027 />
 
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink-900 pb-24 pt-16 text-white sm:pb-32 sm:pt-24">

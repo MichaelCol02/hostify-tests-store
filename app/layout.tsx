@@ -6,6 +6,7 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import BarraCampana from '@/components/BarraCampana'
 import Medicion from '@/components/Medicion'
 import Asesor from '@/components/Asesor'
+import { Nieve } from '@/components/Festivo'
 import Vida from '@/components/Vida'
 import { SITIO } from '@/lib/sitio'
 import { CREDIT_PACKS, textosPrecio } from '@/lib/pricing'
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <WhatsAppButton />
           <Asesor />
         </AuthProvider>
+        <Nieve />
         <Vida />
         <Medicion />
       </body>
