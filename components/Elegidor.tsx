@@ -32,13 +32,16 @@ export default function Elegidor() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-[2.5rem] bg-white p-6 shadow-lift ring-1 ring-black/[0.05] sm:p-10">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
+    <div className="relative overflow-hidden rounded-[2.5rem] bg-white/60 p-6 shadow-lift ring-1 ring-white/80 backdrop-blur-2xl sm:p-10">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand/15 blur-3xl" />
 
       <div className="relative flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="eyebrow">¿No sabes cuál elegir?</p>
-          <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">Te lo decimos en 3 toques.</h2>
+        <div className="flex items-center gap-6">
+          <span aria-hidden="true" className="text-gradient font-display text-7xl font-semibold leading-none tracking-tightest sm:text-8xl">3</span>
+          <div>
+            <p className="eyebrow">¿No sabes cuál elegir?</p>
+            <h2 className="mt-2 text-2xl font-semibold leading-tight sm:text-4xl">Te lo decimos en 3 toques.</h2>
+          </div>
         </div>
         <div className="flex items-center gap-1.5" aria-label={`Paso ${Math.min(paso + 1, 3)} de 3`}>
           {[0, 1, 2].map((i) => (
@@ -141,9 +144,11 @@ export default function Elegidor() {
       <style jsx>{`
         :global(.opcion) {
           border-radius: 1.5rem;
-          background: #fbfbfd;
-          padding: 1.25rem;
-          box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+          background: rgba(255, 255, 255, 0.6);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          padding: 1.5rem;
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 8px 24px -16px rgba(0, 0, 0, 0.25);
           transition: box-shadow 0.25s, transform 0.25s, background 0.25s;
         }
         :global(.opcion:hover) {

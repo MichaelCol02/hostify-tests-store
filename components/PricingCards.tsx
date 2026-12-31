@@ -41,7 +41,7 @@ export default function PricingCards({
       {/* Tres columnas desde tablet: los paquetes solo venden si se comparan de un vistazo. */}
       <div
         className={`grid gap-4 ${
-          packs.length > 3 ? 'sm:grid-cols-2 lg:grid-cols-4' : compact ? 'md:grid-cols-3' : 'gap-5 md:grid-cols-3'
+          packs.length > 3 ? 'sm:grid-cols-2 lg:grid-cols-4' : compact ? 'md:grid-cols-3' : 'gap-6 md:grid-cols-3'
         }`}
       >
         {packs.map((pack) => {
@@ -53,11 +53,11 @@ export default function PricingCards({
             <div
               key={pack.id}
               className={`relative flex flex-col overflow-hidden rounded-4xl transition-all duration-500 ${
-                compact ? 'p-6' : 'p-8 sm:p-9'
+                compact ? 'p-6' : 'p-8'
               } ${
                 highlight
                   ? 'bg-ink-900 text-white shadow-lift md:-my-3'
-                  : 'bg-white shadow-soft ring-1 ring-black/[0.05]'
+                  : 'bg-white/70 shadow-soft ring-1 ring-white/80 backdrop-blur-xl'
               }`}
             >
               {highlight && (
@@ -96,7 +96,7 @@ export default function PricingCards({
                 )}
               </div>
 
-              <ul className={`relative mt-6 space-y-2.5 text-[15px] ${highlight ? 'text-white/80' : 'text-ink-700'}`}>
+              <ul className={`relative mt-6 space-y-2 text-base ${highlight ? 'text-white/80' : 'text-ink-700'}`}>
                 <li className="flex items-center gap-2.5">
                   <Check highlight={highlight} />
                   <span>
@@ -123,7 +123,7 @@ export default function PricingCards({
                 type="button"
                 onClick={() => buy(pack.id)}
                 disabled={pending !== null}
-                className={`relative mt-8 w-full py-3.5 ${highlight ? 'btn-primary' : 'btn-dark'}`}
+                className={`relative mt-8 w-full py-4 ${highlight ? 'btn-primary' : 'btn-dark'}`}
               >
                 {pending === pack.id
                   ? 'Abriendo pago seguro…'

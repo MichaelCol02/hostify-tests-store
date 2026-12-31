@@ -168,8 +168,10 @@ export default async function Home() {
         <BannerLanzamiento />
 
         {/* Tests */}
-        <section className="py-24 sm:py-32">
-          <div className="container-x">
+        <section className="relative overflow-hidden py-24 sm:py-32">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.amor.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.familia.c }} />
+          <div className="container-x relative">
             <div className="max-w-2xl">
               <p className="eyebrow">Los tests</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
@@ -178,7 +180,7 @@ export default async function Home() {
                 <span className="text-ink-400">Empieza por tu puerta.</span>
               </h2>
             </div>
-            <div className="mt-14">
+            <div className="mt-16">
               <TresPuertas />
             </div>
 
@@ -186,7 +188,7 @@ export default async function Home() {
               <Top10 datos={datos} />
             </div>
             <div className="mt-8 text-center">
-              <Link href="/tests" className="btn-dark px-7 py-3.5 text-base">
+              <Link href="/tests" className="btn-dark px-8 py-4 text-base">
                 Ver los {CATALOGO.length} tests
               </Link>
             </div>
@@ -207,8 +209,10 @@ export default async function Home() {
         </section>
 
         {/* Elegir en tres toques */}
-        <section className="py-24 sm:py-28">
-          <div className="container-x">
+        <section className="relative overflow-hidden py-24 sm:py-32">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.autoconocimiento.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: '#FF6B2C' }} />
+          <div className="container-x relative">
             <Elegidor />
           </div>
         </section>
@@ -260,30 +264,35 @@ export default async function Home() {
         </section>
 
         {/* Cómo funciona */}
-        <section className="bg-white py-24 sm:py-32">
-          <div className="container-x">
+        <section className="relative overflow-hidden bg-white py-24 sm:py-32">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: STEPS[0].c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: STEPS[2].c }} />
+          <div className="container-x relative">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow">Cómo funciona</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">Tres pasos. Nada más.</h2>
             </div>
-            <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-              {/* La línea que une los pasos, solo en pantallas anchas. */}
-              <div aria-hidden="true" className="absolute left-[16%] right-[16%] top-8 hidden h-0.5 md:block" style={{ background: `linear-gradient(90deg, ${STEPS[0].c}, ${STEPS[1].c}, ${STEPS[2].c})`, opacity: 0.35 }} />
+            <ol className="relative mt-16 grid gap-6 md:grid-cols-3">
               {STEPS.map((s) => (
-                <li key={s.n} className="relative text-center">
-                  <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lift ring-8 ring-white" style={{ background: s.c }}>
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d={s.icon} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: s.c }}>Paso {s.n}</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
-                  <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-ink-500">{s.body}</p>
+                <li key={s.n} className="relative overflow-hidden rounded-4xl bg-white/60 p-8 shadow-soft ring-1 ring-white/80 backdrop-blur-xl">
+                  {/* Cada paso lleva la luz de su color y su numero en grande. */}
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-30 blur-3xl" style={{ background: s.c }} />
+                  <div className="relative flex items-start justify-between">
+                    <span className="font-display text-8xl font-semibold leading-none tracking-tightest" style={{ color: s.c }}>{s.n}</span>
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white" style={{ background: s.c }}>
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d={s.icon} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p className="relative mt-8 text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: s.c }}>Paso {s.n}</p>
+                  <h3 className="relative mt-2 text-2xl font-semibold">{s.title}</h3>
+                  <p className="relative mt-4 text-base leading-relaxed text-ink-500">{s.body}</p>
                 </li>
               ))}
             </ol>
-            <div className="mt-14 text-center">
-              <Link href="/tests" className="btn-primary px-7 py-3.5 text-base">
+            <div className="mt-16 text-center">
+              <Link href="/tests" className="btn-primary px-8 py-4 text-base">
                 Elegir mi test
               </Link>
             </div>
@@ -291,14 +300,16 @@ export default async function Home() {
         </section>
 
         {/* Pricing */}
-        <section id="precios" className="py-24 sm:py-32">
-          <div className="container-x">
+        <section id="precios" className="relative overflow-hidden py-24 sm:py-32">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: '#FF6B2C' }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.liderazgo.c }} />
+          <div className="container-x relative">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow">Precios</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
                 Más tests. <span className="text-gradient">Menos por cada uno.</span>
               </h2>
-              <p className="mt-5 text-lg text-ink-500">Pagas una sola vez, sin suscripción. Si compras varios, para ti, tu pareja o tus hijos, cada test sale más barato.</p>
+              <p className="mt-6 text-base leading-relaxed text-ink-500">Pagas una sola vez, sin suscripción. Si compras varios, para ti, tu pareja o tus hijos, cada test sale más barato.</p>
             </div>
             <div className="mt-16">
               <PaseTotal />
@@ -310,13 +321,19 @@ export default async function Home() {
         </section>
 
         {/* FAQ */}
-        <section className="bg-white py-24 sm:py-28">
-          <div className="container-x grid gap-12 lg:grid-cols-[1fr,1.4fr]">
+        <section className="relative overflow-hidden bg-white py-24 sm:py-32">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.familia.c }} />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-16 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[128px]" style={{ background: TONOS.autoconocimiento.c }} />
+          <div className="container-x relative grid gap-12 lg:grid-cols-[1fr,1.4fr]">
             <div>
               <p className="eyebrow">Preguntas</p>
-              <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-5xl">Lo que suelen preguntarnos.</h2>
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">Lo que suelen preguntarnos.</h2>
+              <p className="mt-8 flex items-baseline gap-2">
+                <span className="text-gradient font-display text-8xl font-semibold leading-none tracking-tightest">{FAQ.length}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">respuestas claras</span>
+              </p>
             </div>
-            <div className="divide-y divide-black/[0.07]">
+            <div className="divide-y divide-black/[0.07] rounded-4xl bg-white/60 px-6 shadow-soft ring-1 ring-white/80 backdrop-blur-xl sm:px-8">
               {FAQ.map((f) => (
                 <details key={f.q} className="group py-6 [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
@@ -325,7 +342,7 @@ export default async function Home() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-500">{f.a}</p>
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-500">{f.a}</p>
                 </details>
               ))}
             </div>
