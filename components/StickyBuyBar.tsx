@@ -32,7 +32,7 @@ export default function StickyBuyBar({ test }: { test: CatalogTest }) {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{test.name}</p>
           <p className="text-xs text-ink-500">
-            {formatPrecio(precio)} {MONEDA}{test.people > 1 && ' · para los dos'}
+            {formatPrecio(precio)} {MONEDA}{test.people > 1 && ' · para los dos'}{test.grupo && ' · para todo el grupo'}
           </p>
         </div>
         <a href="#empezar" className="btn-primary shrink-0 px-5 py-3 text-sm">

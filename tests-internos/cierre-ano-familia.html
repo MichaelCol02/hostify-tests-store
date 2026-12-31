@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Cierre de año en familia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff6e0;--dim:#fff6e0c7;--oro:#f6c453;--cream:#f6c453;--night:#071a16;--glass:#0b2420c7;--tile:#ffffff14;--edge:#ffffff30;--ser:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/24px 'DM Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.sky{position:fixed;inset:0;background:radial-gradient(80% 40% at 50% 104%,#f6c45366,transparent 70%),radial-gradient(64% 40% at 8% 16%,#1f8a6f66,transparent 70%),radial-gradient(56% 40% at 96% 40%,#e85d4a40,transparent 70%),linear-gradient(#071a16,#0e2f28 56%,#3a2416 88%,#6b3418)}
+.stars{position:fixed;inset:0;width:100%;height:100%}
+.stars path{fill:none;stroke:#ffffff38;stroke-width:1}.stars circle{fill:currentColor;opacity:.3;transition:opacity 1s}.stars circle.on{opacity:1;filter:drop-shadow(0 0 8px currentColor)}
+header,main{position:relative}
+h1,h2{font-family:var(--ser);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,15vw,80px);line-height:1}
+h2{font-size:40px;line-height:40px;margin-bottom:16px}
+p{margin:0 0 16px;max-width:60ch}
+.eb{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);margin:0 0 8px}
+.lead{font-size:20px;line-height:32px;color:var(--dim);margin-bottom:24px}
+.big{font:500 32px/40px var(--ser);text-wrap:balance;margin:0 0 16px}
+.sm{font-size:14px;color:var(--dim)}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:8px 16px;min-height:56px;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--edge)}
+header[hidden]{display:none}
+header b{flex:1;font-size:14px}header span{font-weight:700;color:var(--oro)}
+header button{height:40px;padding:0 16px;border:1px solid var(--edge);border-radius:20px;background:var(--tile);font-size:14px;font-weight:600}
+.bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--oro);transition:width .6s}
+main{max-width:592px;margin:auto;padding:32px 16px 96px}
+.hero{min-height:calc(100svh - 64px);padding-top:48px;text-align:center}.hero p{margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.go{display:block;width:100%;min-height:56px;margin-top:24px;border:0;border-radius:16px;background:var(--cream);color:#1a1410;font-weight:700;font-size:16px;padding:8px 24px;box-shadow:0 16px 32px #0006,inset 0 -3px 0 #0002}
+.go.alt{background:var(--tile);color:var(--ink);border:1px solid var(--edge);box-shadow:none}
+.lk{display:block;margin:8px auto 0;background:none;border:0;text-decoration:underline;min-height:48px;padding:0 16px;font-weight:600;color:var(--dim)}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--edge);border-radius:24px;padding:24px;margin:24px 0;box-shadow:inset 0 1px 0 #ffffff40,0 24px 48px #0005}
+.card>:last-child{margin-bottom:0}
+.in2{background:#ffffff14;border:1px solid #ffffff40;border-radius:16px;padding:16px;margin:16px 0}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.ch button{min-height:48px;padding:8px 16px;border:1px solid var(--edge);border-radius:16px;background:var(--tile);font-weight:600}
+.ch button[aria-pressed=true]{background:var(--cream);color:#1a1410;border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+.grid button{min-height:88px;border:1px solid var(--edge);border-radius:16px;background:var(--tile);font-weight:600;font-size:14px;line-height:16px;padding:8px}
+.grid button i{display:block;font-style:normal;font-size:28px;line-height:40px}
+.grid button[aria-pressed=true]{background:var(--cream);color:#1a1410}
+label{display:block;font-weight:700;margin:24px 0 8px}label:first-child{margin-top:0}
+input[type=text]{width:100%;min-height:56px;border:1px solid var(--edge);border-radius:16px;background:#00000040;color:var(--ink);font:inherit;font-size:18px;padding:8px 16px}
+.pers{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:16px 0;border-top:1px solid #ffffff24}.pers:first-of-type{border:0;padding-top:0}
+.pers .ch{grid-column:1/-1;margin:0}.pers .ch button{min-height:40px;padding:4px 12px;font-size:14px}
+.x{width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--tile);font-size:20px}
+.err{font-weight:700;color:#ffd0c4;margin:16px 0 0}
+.reloj{height:4px;border-radius:2px;background:#ffffff26;overflow:hidden;margin:0 0 24px}.reloj i{display:block;height:100%;width:0;background:var(--oro);animation:llena linear forwards}
+@keyframes llena{to{width:100%}}
+.cuenta{font:700 120px/1 var(--ser);text-align:center;color:var(--oro);margin:16px 0;animation:pop .9s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}30%{transform:scale(1.1);opacity:1}to{transform:scale(1)}}
+.hoja{display:block;width:160px;margin:8px auto 16px}.hoja.ida{animation:ida 2.4s ease-in forwards}
+@keyframes ida{to{transform:translate(120px,-200px) rotate(70deg) scale(.2);opacity:0;filter:blur(6px)}}
+.resp{width:160px;height:160px;border-radius:50%;margin:32px auto;background:radial-gradient(circle,#f6c45355,#f6c45311 60%,transparent 70%);border:1px solid #f6c45366;animation:resp 9s ease-in-out infinite}
+@keyframes resp{0%,100%{transform:scale(.7)}45%,55%{transform:scale(1.1)}}
+.calma main{max-width:520px;text-align:center}.calma .card{background:#04100dcc}
+.linea{font:500 28px/40px var(--ser);min-height:160px;text-wrap:balance;animation:pop 1.2s both}
+.decl{font:500 24px/36px var(--ser)}.decl b{font-family:'DM Sans',sans-serif;font-size:20px;color:var(--oro)}
+.prom{border-color:#f6c45388;background:linear-gradient(#f6c45326,#f6c4530a)}
+.dato{display:grid;gap:8px;padding:8px;text-align:left;max-width:400px;margin:32px auto 0}.dato .in2{margin:0;padding:16px 24px}.juego .stars{opacity:.4}
+.dato b{display:block;font:700 96px/104px var(--ser);margin-bottom:8px;letter-spacing:-.04em;color:var(--oro)}.dato ul{list-style:none;margin:0;padding:8px 24px 16px;display:grid;gap:8px}.dato li{display:flex;justify-content:space-between;gap:16px;font-weight:700}.dato li span{font-weight:400;color:var(--dim)}
+.tab{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:start;padding:16px 0;border-top:1px solid #ffffff24}.tab:first-of-type{border:0}
+.tab i{font-style:normal;font-size:32px;line-height:40px}
+.const{display:block;width:100%;height:auto;margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+@media(min-width:900px){body{font-size:18px}.big{font-size:40px;line-height:48px}}
+</style></head>
+<body>
+<div class="sky"></div>
+<svg class="stars" id="stars" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<header id="hd" hidden><b id="hm"></b><span id="hc"></span><button data-do="menu" id="bm">Saltar</button><i class="bar" id="hb"></i></header>
+<main id="m"></main>
+<script>
+// ---------- Contenido (separado de la lógica, para editarlo y traducirlo después) ----------
+const EDADES=[['B','0 a 3'],['P','4 a 6'],['N','7 a 11'],['J','12 a 17'],['A','Adulto'],['M','Adulto mayor']];
+const PLANT=[['pareja','Solo nosotros dos','AA'],['hijos','Pareja con hijos','AANP'],['hijos','Mamá o papá con hijos','AJ'],['extendida','Familia con abuelos o suegros','AANMM'],['extendida','Familia grande','AAAAJNMM'],['amigos','Amigos','AAAA'],['todos','Mixto','AAA']];
+const QUIEN=[
+ ['…se rió más duro este año?','todos'],['…llegaría tarde a su propia fiesta?','todos'],['…es el primero en ayudar cuando alguien está mal?','todos'],['…se quedaría dormido antes de las doce?','todos'],['…fue más valiente en 2026?','todos'],['…sobreviviría menos tiempo sin celular?','todos'],['…da los mejores abrazos?','todos'],['…va a sorprendernos en 2027?','todos'],
+ ['…haría el mejor sonido de dinosaurio?','ninos'],['…se comería el último pedazo de postre sin avisar?','ninos'],['…inventa los mejores juegos?','ninos'],
+ ['…dijo primero «perdón» más veces este año?','pareja'],['…escoge la película y se duerme a los diez minutos?','pareja'],
+ ['…contesta el mensaje tres días después?','amigos'],['…organizaría el viaje que siempre aplazamos?','amigos']];
+// [pregunta, edades, grupo, tema]
+const CONOCE=[
+ ['¿Qué animal le gustaría ser a {n}?','P'],['¿Qué comida pediría {n} todos los días?','P'],['¿Qué quiere ser {n} cuando sea grande?','P'],
+ ['¿Qué fue lo más divertido que hizo {n} este año?','N'],['Si {n} tuviera un superpoder, ¿cuál escogería?','N'],['¿Qué le gustaría aprender a {n} en 2027?','N'],
+ ['¿Qué canción define el 2026 de {n}?','J'],['¿En qué mejoró {n} este año y casi nadie lo notó?','J'],['¿Qué le gustaría a {n} que le preguntáramos más seguido?','J'],
+ ['¿Cuál fue el día más feliz de {n} en 2026?','A'],['¿Qué haría {n} con un mes libre y todo pago?','A','','dinero'],['¿Qué sueño tiene {n} desde la infancia y todavía no ha cumplido?','A'],['¿Qué le quita el sueño a {n} y qué se lo devuelve?','A'],['¿Qué le da más orgullo a {n} de este año?','A'],
+ ['¿Qué soñaba {n} cuando tenía 20 años?','M'],['¿Qué tradición quiere {n} que nunca se pierda?','M'],['¿Cuál es el mejor consejo que le dieron a {n}?','M'],
+ ['¿En qué momento de este año {n} se sintió más amado por ti?','AM','pareja','pareja'],['¿Qué aventura quiere vivir {n} contigo en 2027?','AM','pareja','pareja'],
+ // Añadidas para que nunca falten: sirven para cualquier edad con turno.
+ ['¿Qué hace reír a {n} sin falla?','PNJAM'],['¿A qué lugar volvería {n} mañana mismo?','NJAM'],['¿Qué fue lo mejor que le pasó a {n} este año?','PNJAM'],['¿Qué plan haría feliz a {n} este fin de semana?','PNJAM'],['¿Qué canción no puede dejar de cantar {n}?','PNJAM'],['¿Cuál es el postre favorito de {n}?','PNJAM']];
+const GRACIAS=['Algo que hiciste por mí y quizá ya olvidaste…','Un día difícil en el que estuviste…','Algo que aprendí de ti este año…','Una vez que me hiciste reír cuando lo necesitaba…'];
+const AREAS=[['familia','👨‍👩‍👧','Familia'],['salud','💪','Salud','salud'],['estudio','📚','Estudio','estudio'],['trabajo','💼','Trabajo o negocio','trabajo'],['dinero','💰','Dinero','dinero'],['viajes','✈️','Viajes'],['hogar','🏡','Hogar'],['amistad','🤝','Amistad'],['fe','✨','Fe o espíritu'],['crear','🎨','Crear algo'],['aprender','🌱','Aprender algo'],['descansar','🌙','Descansar']];
+const PASOS={familia:['Proponer un plan juntos','Guardar el celular en la cena'],salud:['Caminar 15 minutos','Pedir la cita médica'],estudio:['Averiguar dónde inscribirme','Separar un horario fijo'],trabajo:['Escribir la idea en una hoja','Hablar con alguien que ya lo hizo'],dinero:['Anotar lo que gasto una semana','Abrir un ahorro aparte'],viajes:['Escoger la fecha','Abrir un ahorro para el viaje'],hogar:['Hacer la lista de lo que falta','Ordenar un rincón'],amistad:['Escribirle hoy a esa persona','Proponer una fecha para vernos'],fe:['Separar 10 minutos de silencio','Buscar con quién compartirlo'],crear:['Empezar un borrador feo','Reservar una hora a la semana'],aprender:['Ver la primera lección','Conseguir lo que necesito'],descansar:['Dormir media hora antes','Apartar una tarde libre']};
+// Una palabra de aliento por área: desea, no garantiza.
+const PROMESA={familia:'Que tu casa sea el lugar al que todos quieren volver, y que nunca te falte una mesa llena.',salud:'Que tu cuerpo te acompañe con fuerza, y que cada paso pequeño cuente a tu favor.',estudio:'Que lo que aprendas te abra puertas, y que nadie te quite las ganas de preguntar.',trabajo:'Que tu esfuerzo dé fruto, y que encuentres gente buena en el camino.',dinero:'Que nunca falte lo necesario en tu mesa, y que sepas disfrutar y compartir lo que llega.',viajes:'Que conozcas lugares que te cambien la mirada, y que siempre tengas a dónde regresar.',hogar:'Que tu hogar sea refugio y fiesta, y que haya paz bajo tu techo.',amistad:'Que tengas a quién llamar a cualquier hora, y que tú también seas ese amigo.',fe:'Que encuentres silencio para escuchar, y que no camines solo.',crear:'Que lo que llevas adentro vea la luz, y que te atrevas a mostrarlo.',aprender:'Que te sorprendas de lo que eres capaz, y que disfrutes el camino de aprender.',descansar:'Que encuentres descanso sin culpa, y que el año te trate con suavidad.'};
+const OBST=[['el tiempo','separar 15 minutos fijos'],['el cansancio','hacer una versión más corta'],['el miedo','dar solo el paso más pequeño'],['la plata','buscar la versión que no cuesta'],['la distracción','dejar el celular lejos mientras lo hago'],['empezar tarde','empezar igual, ese mismo día']];
+const FECHAS=['esta semana','antes del 15 de enero','en enero'];
+const APOYO=['me recuerde','me acompañe','me escuche','me enseñe','celebre conmigo'];
+const PLANES={pareja:['Una cita al mes, por turnos para organizarla','Un viaje de los dos, con fecha'],hijos:['Una noche al mes sin celulares','Cocinar juntos un domingo','Que cada hijo escoja un plan del año'],extendida:['Un almuerzo cada tres meses','Grabar las historias de los abuelos','Un paseo de todos'],amigos:['El viaje que siempre aplazamos','Una llamada de grupo al mes','Ayudar juntos a alguien'],todos:['Una comida juntos cada mes','Un paseo de todos, con fecha']};
+const PALABRAS=['Juntos','Valientes','Gratitud','Paz','Constancia','Alegría'];
+const GUION=[['Pónganse cómodos. Si quieren, cierren los ojos; si no, miren un punto fijo.',3],['Tomen aire despacio… y suéltenlo.',5],['Otra vez. Aire… y suelten los hombros.',8],['Imaginen que ha pasado un año. Es 31 de diciembre de 2027.',8],['¿Dónde están? Miren alrededor. ¿Qué ven? ¿A qué huele?',15],['¿Quién está a su lado? Mírenle la cara.',12],['Este año pasó algo que les importaba mucho. Algo que hoy es apenas un sueño.',8],['¿Qué fue? Véanlo como si estuviera pasando ahora.',25],['Ahora devuélvanse unos meses. Es un día cualquiera y están trabajando por ese sueño. ¿Qué están haciendo?',20],['Hubo un momento en que casi lo dejan. ¿Qué se atravesó?',12],['¿Y qué los hizo seguir?',15],['Alguien los acompañó. ¿Quién fue?',10],['Vuelvan a esa noche, un año después. ¿Qué se dirían a ustedes mismos?',20],['Guarden esa frase. Tomen aire… y suéltenlo.',5],['Cuando quieran, abran los ojos.',3]];
+const GUION_P=[['Vamos a montarnos en una nube mágica. Cierra los ojitos si quieres.',3],['Infla la barriga como un globo… y desínflala.',5],['¡Otra vez!',5],['La nube nos lleva al próximo año. ¡Ya creciste un poquito!',8],['Mira: estás haciendo algo que te encanta. ¿Qué es?',15],['¿Quién está contigo?',10],['Al principio era difícil, pero lo intentaste otra vez.',8],['Dale un abrazo a ese niño o niña grande que eres tú.',8],['La nube baja despacito… y abrimos los ojos.',3]];
+const BRINDIS='Por lo que vivimos en 2026, incluso lo que dolió. Por los que estamos y por los que llevamos en el corazón. Por los sueños que hoy dijimos en voz alta. En 2027, contamos los unos con los otros. ¡Por nosotros!';
+const ORACION='Gracias, Dios, por este año y por cada persona en esta mesa. Te entregamos lo que nos pesó y ponemos en tus manos lo que soñamos. Danos amor para acompañarnos y constancia para dar el primer paso. Amén.';
+const TEMAS=['pareja','dinero','trabajo','estudio','salud','hijos'];
+const MOM=['','¿Quién de nosotros?','¿Cuánto nos conocemos?','La ronda de gracias','Lo que dejamos en 2026','Cierra los ojos','Mi sueño en el tablero','Lo digo en voz alta','Nuestra meta y brindis'];
+
+// ---------- Estado ----------
+const LS='hostify_los_nuestros_2027_v1',$=q=>document.querySelector(q);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vacio=()=>({v:1,fase:'inicio',grupo:'todos',gente:[],op:{silla:false,oracion:true,evita:[]},pant:[],i:0,chispas:0,sue:{},dec:{},gra:[],plan:{},palabra:'',sub:0});
+let s=vacio(),err='',tick=0,aviso='',arma='',foto='';const ART=!!self.claude;
+try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.v===1)s={...vacio(),...x}}catch(e){}
+const guardar=()=>{try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}};
+const per=id=>s.gente.find(p=>p.id===id)||{n:'',e:'A'};
+const conTurno=()=>{const t=s.gente.filter(p=>p.e!=='B');return t.length<2?s.gente:t};
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- Duración adaptativa (función pura) ----------
+function calcularAgenda(gente,op){
+ let T=gente.filter(p=>p.e!=='B');if(T.length<2)T=gente;const n=T.length,f=n===2?2:n===3?1.5:1,gr=n>=7,mu=n>=13;
+ const peques=gente.some(p=>p.e==='P');
+ const t={m2:60*f,m3:(gr?30:45)*f,m6:75*f,m7:(gr?30:40)*f};
+ const seg={reglas:60,m1:op.silla?60:180,silla:op.silla?120:0,m2:t.m2*(gr?4:n),m3:mu?120:t.m3*n,m4:120,m5:peques?180:240,m6:gr?300:t.m6*n,m7:(mu?15:t.m7)*n,m8:360,transiciones:120};
+ return{n,muchos:mu,rondas:op.silla?2:6,turno:t,seg,total:Object.values(seg).reduce((a,b)=>a+b,0)};
+}
+// ---------- Armar la partida: una lista de pantallas, para retomar donde quedó ----------
+function armar(){
+ const T=conTurno(),ag=calcularAgenda(s.gente,s.op),ev=s.op.evita,solos=s.gente.length===2&&s.grupo==='pareja',hayNinos=s.gente.some(p=>'BPN'.includes(p.e)),P=[];
+ const intro=(n,texto)=>P.push({t:'intro',n,texto});
+ P.push({t:'reglas'});
+ intro(1,solos?'Sale una frase. A la cuenta de tres, cada uno señala: ¿tú o yo? Luego cuenten la historia en una frase.':'Sale una frase. A la cuenta de tres, todos señalan a alguien. El más señalado cuenta la historia en una frase.');
+ const fr=mezcla(QUIEN.filter(q=>q[1]==='todos'||(q[1]==='ninos'&&hayNinos)||(q[1]==='pareja'&&solos&&!ev.includes('pareja'))||(q[1]==='amigos'&&s.grupo==='amigos'))).slice(0,ag.rondas);
+ fr.forEach(q=>P.push({t:'quien',f:q[0]}));
+ intro(2,'A una persona le sale una pregunta sobre ella. Los demás responden primero; después, ella dice la verdad.');
+ const usadas=new Set(),prot=ag.n>=7?mezcla(T).slice(0,4):T;
+ prot.forEach(p=>{const e=p.e==='B'?'P':p.e;let op=CONOCE.filter(q=>q[1].includes(e)&&!usadas.has(q[0])&&(!q[2]||solos)&&!(q[3]&&ev.includes(q[3])));
+  if(!op.length)op=CONOCE.filter(q=>q[1].includes(e)&&!q[2]&&!(q[3]&&ev.includes(q[3])));
+  const propias=op.filter(q=>q[1].length<=2),q=mezcla(propias.length?propias:op)[0];usadas.add(q[0]);P.push({t:'conoce',p:p.id,q:q[0],seg:ag.turno.m2})});
+ intro(3,'Cada uno le agradece algo concreto a otra persona. Quien recibe solo dice: «gracias, lo recibo».');
+ s.corta=ag.muchos;
+ const orden=mezcla(T);if(ag.muchos)P.push({t:'graciasTodos'});else orden.forEach((p,i)=>P.push({t:'gracias',de:p.id,a:orden[(i+1)%orden.length].id,e:'N'.includes(p.e)||p.e==='P'?'Me gusta cuando tú…':GRACIAS[i%GRACIAS.length],seg:ag.turno.m3}));
+ if(!ag.muchos)s.gente.filter(p=>p.e==='B'&&T.indexOf(p)<0).forEach(p=>P.push({t:'graciasBebe',a:p.id}));
+ if(s.op.silla)P.push({t:'silla'});
+ P.push({t:'soltar',n:4});
+ P.push({t:'imagina',n:5,corta:s.gente.some(p=>p.e==='P')});
+ intro(6,ag.n>=7?'Júntense de a tres o cuatro. Cada uno cuenta su sueño para 2027. Los demás solo preguntan: «¿Qué es lo que más te emociona de eso?». Tienen cinco minutos.':'Cada uno pone su sueño para 2027 en el tablero. Los demás solo hacen una pregunta: «¿Qué es lo que más te emociona de eso?». Nada de consejos.');
+ if(ag.n<7)s.gente.forEach(p=>P.push({t:'sueno',p:p.id,seg:ag.turno.m6}));
+ intro(7,'Cada uno arma su declaración y la lee de pie. Todos responden juntos: «¡Contamos contigo!». Después le leemos su promesa.');
+ s.gente.forEach(p=>{if(ag.n>=7)P.push({t:'sueno',p:p.id});if(!ag.muchos){if('JAM'.includes(p.e))P.push({t:'declF',p:p.id});else if(p.e!=='B')P.push({t:'declN',p:p.id})}P.push({t:'declL',p:p.id,seg:ag.muchos?15:ag.turno.m7})});
+ intro(8,'Para cerrar: un plan de todos, una palabra para el año y el brindis.');
+ P.push({t:'plan'},{t:'palabra'},{t:'brindis'});if(s.op.oracion)P.push({t:'oracion'});
+ s.pant=P;s.i=0;s.chispas=0;s.fase='juego';
+}
+
+// ---------- Piezas ----------
+const btn=(d,t,c='')=>`<button class="go ${c}" data-do="${d}">${t}</button>`;
+const chips=(d,ops,sel)=>`<div class="ch">${ops.map((o,i)=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<button data-do="${d}:${esc(v)}" aria-pressed="${sel===v||(Array.isArray(sel)&&sel.includes(v))}">${esc(l)}</button>`}).join('')}</div>`;
+const campo=(k,l,v,ph,max=80)=>`<label for="${k}">${l}</label><input type="text" id="${k}" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph)}" maxlength="${max}" autocomplete="off">`;
+const reloj=seg=>seg?`<div class="reloj" aria-hidden="true"><i style="animation-duration:${seg}s"></i></div>`:'';
+const N=id=>`<b>${esc(per(id).n)}</b>`;
+const areaDe=id=>AREAS.find(a=>a[0]===(s.sue[id]||{}).area);
+function declaracion(id){const p=per(id),su=s.sue[id]||{},d=s.dec[id]||{},a=areaDe(id),que=esc(su.txt||(a?'cuidar mi '+a[2].toLowerCase():'cumplir mi sueño'));
+ if(p.e==='B')return`Para ${N(id)} soñamos que <b>${esc(su.txt||'crezca feliz y rodeado de amor')}</b>. ¡Y entre todos lo vamos a cuidar!`;
+ if(s.corta)return`En 2027 yo, ${N(id)}, voy a <b>${que}</b>. ¡Y cuento con ustedes!`;
+ if('PN'.includes(p.e))return`En 2027 yo, ${N(id)}, voy a <b>${que}</b>. ¡Y ${d.quien?N(d.quien):'<b>todos</b>'} me va a ayudar!`;
+ return`En 2027 yo, ${N(id)}, voy a <b>${que}</b>. Si se me atraviesa <b>${esc(d.obs||'algo')}</b>, entonces voy a <b>${esc(d.plan||'dar el paso más pequeño')}</b>. Mi primer paso es <b>${esc(d.paso||'empezar')}</b> y lo hago <b>${esc(d.fecha||'esta semana')}</b>.${d.quien?` Le pido a ${N(d.quien)} que <b>${esc(d.apoyo||'me acompañe')}</b>.`:''}`}
+const plano=h=>h.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+
+// ---------- Pantallas ----------
+const V={
+inicio(){return`<div class="hero"><p class="eb">Una noche con los tuyos</p><h1>Cierre de año en familia</h1><p class="lead" style="margin-top:16px">Todos en la mesa, del más pequeño al más grande, para reír, agradecer y soñar el año juntos.</p><section class="card dato"><div class="in2"><p class="eb">Una sola noche</p><b>35</b><p class="sm" style="margin:0">minutos, con un solo celular</p></div><ul><li>2 a 30 <span>personas</span></li><li>8 <span>momentos</span></li><li>1 <span>promesa para cada uno</span></li></ul></section><div style="max-width:400px;margin:auto">${btn('fase:quienes',s.gente.length?'Seguir armando la mesa':'Empezar')}${s.pant.length?btn('fase:juego','Volver a la partida','alt'):''}</div></div>`},
+quienes(){return`<p class="eb">Antes de empezar · 1 de 3</p><h2>¿Quiénes están?</h2><p class="lead">Elijan lo que más se parezca. Después pueden agregar o quitar.</p><div class="ch" style="flex-direction:column">${PLANT.map((p,i)=>`<button data-do="plant:${i}" style="text-align:left">${p[1]}</button>`).join('')}</div>`},
+gente(){const ag=calcularAgenda(s.gente,s.op);return`<p class="eb">Antes de empezar · 2 de 3</p><h2>La mesa</h2><p class="lead">Solo el nombre o apodo y la edad. Del más pequeño al más grande, todos juegan.</p><section class="card">${s.gente.map((p,i)=>`<div class="pers"><input type="text" data-k="gente.${i}.n" value="${esc(p.n)}" placeholder="Nombre o apodo" maxlength="20" autocomplete="off" aria-label="Nombre ${i+1}"><button class="x" data-do="quita:${i}" aria-label="Quitar">×</button>${chips('edad:'+i,EDADES,p.e)}</div>`).join('')}${btn('mas','+ Agregar a alguien','alt')}</section><p class="sm">Los menores de 4 no tienen turno: un adulto habla por ellos y también salen en el tablero.</p>${err?`<p class="err" role="alert">${err}</p>`:''}${btn('aTono','Seguir')}${btn('fase:quienes','Volver','lk')}`},
+tono(){const ag=calcularAgenda(s.gente,s.op);return`<p class="eb">Antes de empezar · 3 de 3</p><h2>La noche</h2><section class="card"><label>¿Extrañan a alguien este año?</label><p class="sm">Si dicen que sí, hay un momento tranquilo para nombrarlo.</p>${chips('silla',[['1','Sí'],['0','No']],s.op.silla?'1':'0')}<label>¿Cómo cerramos?</label>${chips('ora',[['1','Brindis y oración'],['0','Solo brindis']],s.op.oracion?'1':'0')}<label>¿Algún tema que prefieran no tocar?</label>${chips('evita',TEMAS.map(t=>[t,t[0].toUpperCase()+t.slice(1)]),s.op.evita)}</section><section class="card"><p class="eb">Duración estimada</p><p class="big" style="font-size:56px;line-height:56px">${Math.round(ag.total/60)} min</p><p class="sm">Guarden los demás celulares y pongan algo rico en la mesa. Una persona sostiene este celular, lee en voz alta y toca «Siguiente».</p></section><label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="ok" ${s.ok?'checked':''} style="width:24px;height:24px;flex:none"> Soy mayor de edad y los menores juegan con permiso de sus papás o acudientes.</label>${err?`<p class="err" role="alert">${err}</p>`:''}${btn('empezar','Empezar la noche')}${btn('fase:gente','Volver','lk')}`},
+reglas(){return`<p class="eb">Bienvenida</p><h2>Tres reglas</h2><section class="card"><p class="big">Aquí nadie corrige.</p><p class="big">Aquí se puede pasar.</p><p class="big">Lo que se cuenta en esta mesa, se queda en esta mesa.</p></section>${btn('sig','Listos')}`},
+intro(x){return`<p class="eb">Momento ${x.n} de 8</p><h2>${MOM[x.n]}</h2><section class="card"><p class="lead" style="color:var(--ink)">${x.texto}</p></section>${btn('sig','Vamos')}`},
+quien(x){const solos=s.gente.length===2;return`<p class="eb">${solos?'¿Tú o yo?':'¿Quién de nosotros…'}</p><p class="big" style="font-size:40px;line-height:48px">${esc(solos?x.f.replace('…','¿Quién '):x.f)}</p>${s.sub===1?'<p class="cuenta" data-cuenta>3</p>':s.sub===2?`<section class="card"><p class="lead" style="color:var(--ink)">¡Señalen! El más señalado cuenta la historia en una frase.</p></section>${btn('chispa:1','Siguiente ✦')}`:btn('cuenta','Contar 3, 2, 1')}${btn('sig','Paso','lk')}`},
+conoce(x){return`${reloj(x.seg)}<p class="eb">La pregunta es sobre ${esc(per(x.p).n)}</p><p class="big">${esc(x.q).replace('{n}',N(x.p))}</p><section class="card"><p>Los demás responden primero. Al final, ${N(x.p)} cuenta la verdad.</p></section>${btn('chispa:1','Alguien acertó ✦')}${btn('chispa:2','Nadie acertó: descubrimos algo nuevo ✦✦','alt')}${btn('sig','Paso','lk')}`},
+gracias(x){return`${reloj(x.seg)}<p class="eb">Gracias</p><p class="big">${N(x.de)} le agradece a ${N(x.a)}</p><section class="card"><p class="lead" style="color:var(--ink)">«Gracias, ${esc(per(x.a).n)}, por ___. Me hizo sentir ___.»</p><p class="sm">Una idea para empezar: ${esc(x.e)}</p><p class="sm">${esc(per(x.a).n)} solo responde: «gracias, lo recibo».</p>${campo('gra.'+s.i,'¿Guardamos una frase? (opcional)',s.gra[s.i]||'','Gracias por…',90)}</section>${btn('chispa:1','Siguiente ✦')}${btn('sig','Paso','lk')}`},
+graciasTodos(){return`<p class="eb">Gracias</p><p class="big">Cada uno le agradece algo a quien tiene a su derecha.</p><section class="card"><p class="lead" style="color:var(--ink)">«Gracias por ___. Me hizo sentir ___.»</p><p class="sm">Todos al tiempo, en voz baja. Quien recibe solo dice: «gracias, lo recibo». Así nadie se queda sin su gracias.</p></section>${btn('chispa:3','Siguiente ✦')}`},
+graciasBebe(x){return`<p class="eb">Gracias</p><p class="big">Entre todos: ¿qué le agradecemos a ${N(x.a)}?</p><section class="card"><p>Cada uno dice una cosa cortica. Vale «por tu risa».</p></section>${btn('chispa:1','Siguiente ✦')}`},
+silla(){return`<p class="eb">La silla que extrañamos</p><section class="card"><p class="big">Digan en voz alta el nombre de quien extrañan.</p><p class="lead">Quien quiera, cuente un recuerdo que lo haga sonreír. Sin afán.</p></section>${btn('sig','Seguimos cuando quieran','alt')}`},
+soltar(){return`<p class="eb">Momento 4 de 8</p><h2>${MOM[4]}</h2>${s.sub<2?`<section class="card"><p class="lead" style="color:var(--ink)">Para quien quiera responder: ¿qué nos enseñó lo más difícil del año?</p><p>Ahora, en silencio, cada uno piense en algo que no quiere llevarse a 2027. No hay que decirlo.</p></section>`:''}<svg class="hoja ${s.sub===2?'ida':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C22 26 14 60 50 92 86 60 78 26 50 8Z" fill="#c98a4a"/><path d="M50 14V90M50 40 32 30M50 54 70 44M50 68 34 60" stroke="#7a4a22" stroke-width="2" fill="none"/></svg>${s.sub===1?'<p class="cuenta" data-cuenta>3</p>':s.sub===2?`<section class="card"><p class="big">Ya no viene con nosotros.</p></section>${btn('sig','Siguiente')}`:btn('cuenta','A la cuenta de tres, soplen todos')}`},
+imagina(x){const g=x.corta?GUION_P:GUION;if(s.sub===0)return`<p class="eb">Momento 5 de 8</p><h2>${x.corta?'La nube mágica':'Cierra los ojos: es 31 de diciembre de 2027'}</h2><section class="card"><p class="lead" style="color:var(--ink)">Quien tiene el celular lee despacio, en voz baja. La pantalla le va mostrando cada frase y le marca el silencio.</p><p class="sm">Dura unos ${x.corta?2:4} minutos.</p></section>${btn('lin','Empezar')}${btn('sig','Saltar este momento','lk')}`;
+ const l=g[s.sub-1];return`<div class="resp" aria-hidden="true"></div><p class="linea" data-linea="${l[1]}">${esc(l[0])}</p><p class="sm" id="sil"></p>${btn('lin',s.sub>=g.length?'Terminar':'Siguiente frase','alt')}`},
+sueno(x){const p=per(x.p),su=s.sue[x.p]||{},b=p.e==='B',ar=AREAS.filter(a=>!a[3]||!s.op.evita.includes(a[3]));return`${reloj(x.seg)}<p class="eb">El sueño de ${esc(p.n)}</p><p class="big">${b?`¿Qué soñamos para ${N(x.p)} en 2027?`:`${N(x.p)}, ¿en qué va tu sueño de 2027?`}</p><div class="grid">${ar.map(a=>`<button data-do="area:${a[0]}" aria-pressed="${su.area===a[0]}"><i>${a[1]}</i>${a[2]}</button>`).join('')}</div>${campo('sue.'+x.p+'.txt',b?'Soñamos que… (opcional)':'Completa: «En 2027 voy a…» (opcional)',su.txt||'',b?'dé sus primeros pasos':'aprender a nadar')}${err?`<p class="err" role="alert">${err}</p>`:''}${btn('sueOk','Al tablero ✦')}${btn('sig','Paso','lk')}`},
+declF(x){const d=s.dec[x.p]||{},a=areaDe(x.p),otros=s.gente.filter(p=>p.id!==x.p&&p.e!=='B');return`<p class="eb">La declaración de ${esc(per(x.p).n)}</p><p class="big">Toca y queda lista</p><section class="card"><label>Lo que se me puede atravesar</label>${chips('obs',OBST.map(o=>o[0]),d.obs)}${d.obs?`<p class="sm">Entonces voy a: <b style="color:var(--ink)">${esc(d.plan)}</b></p>`:''}<label>Mi primer paso</label>${chips('paso',PASOS[a?a[0]:'familia'],d.paso)}${campo('dec.'+x.p+'.paso','o escríbelo',PASOS[a?a[0]:'familia'].includes(d.paso)?'':d.paso||'','mi primer paso',60)}<label>Lo hago</label>${chips('fecha',FECHAS,d.fecha)}<label>Le pido ayuda a</label>${chips('quien',otros.map(p=>[p.id,p.n]),d.quien)}${d.quien?chips('apoyo',APOYO.map(t=>[t,'que '+t]),d.apoyo):''}</section>${btn('sig','Ver mi declaración')}${btn('sig','Paso','lk')}`},
+declN(x){const d=s.dec[x.p]||{},otros=s.gente.filter(p=>p.id!==x.p&&p.e!=='B');return`<p class="eb">La declaración de ${esc(per(x.p).n)}</p><p class="big">${N(x.p)}, ¿quién te va a ayudar con tu sueño?</p>${chips('quien',otros.map(p=>[p.id,p.n]),d.quien)}${btn('sig','Listo')}`},
+declL(x){const p=per(x.p),a=areaDe(x.p);return`${reloj(x.seg)}<p class="eb">${p.e==='B'?'La leemos entre todos':esc(p.n)+', de pie y en voz alta'}</p><section class="card"><p class="decl">${a?a[1]+' ':''}${declaracion(x.p)}</p></section>${s.sub===0?btn('sub','Todos: «¡Contamos contigo!»'):`<p class="eb">Ahora todos le leen su promesa</p><section class="card prom"><p class="decl">${N(x.p)}: no vas a caminar este sueño a solas. ${esc(PROMESA[a?a[0]:'familia'])}</p></section>${btn('chispa:1','Siguiente ✦')}`}`},
+plan(){const pl=s.plan,ad=s.gente.filter(p=>'JAM'.includes(p.e));return`<p class="eb">Un plan juntos</p><p class="big">¿Qué vamos a hacer todos en 2027?</p><section class="card">${chips('planQ',PLANES[s.grupo]||PLANES.todos,pl.que)}${campo('plan.que','o escriban el suyo',(PLANES[s.grupo]||PLANES.todos).includes(pl.que)?'':pl.que||'','nuestro plan')}${campo('plan.cuando','¿Cuándo?',pl.cuando||'','el primer viernes de cada mes',60)}<label>¿Quién lo organiza?</label>${chips('planO',ad.map(p=>[p.id,p.n]),pl.quien)}</section>${btn('sig','Siguiente')}`},
+palabra(){return`<p class="eb">La palabra del año</p><p class="big">Cada uno propone una. Elijan entre todos.</p><section class="card">${chips('pal',PALABRAS,s.palabra)}${campo('palabra','o la de ustedes',PALABRAS.includes(s.palabra)?'':s.palabra,'nuestra palabra',24)}</section>${btn('sig','Al brindis')}`},
+brindis(){return`<p class="eb">Brindis</p><section class="card"><p class="decl">${BRINDIS}</p></section><p class="sm">Con lo que haya en el vaso. Léanlo y choquen los vasos.</p>${btn('sig',s.op.oracion?'Seguimos':'Ver nuestro tablero')}`},
+oracion(){return`<p class="eb">Para cerrar</p><section class="card prom"><p class="decl">${ORACION}</p></section><p class="sm">Si quieren, tómense de las manos. Quien prefiera, acompaña en silencio.</p>${btn('sig','Ver nuestro tablero')}`},
+fin(){const n=s.gente.length,pl=s.plan;return`<p class="eb">Lo que se llevan</p><h2>Nuestro tablero 2027</h2><section class="card">${constelacion()}${s.palabra?`<p class="eb">Nuestra palabra</p><p class="big" style="font-size:56px;line-height:56px">${esc(s.palabra)}</p>`:''}${pl.que?`<p class="eb">Nuestro plan</p><p>${esc(pl.que)}${pl.cuando?', '+esc(pl.cuando):''}${pl.quien?'. Organiza '+esc(per(pl.quien).n):''}.</p>`:''}</section><section class="card">${s.gente.map(p=>{const a=areaDe(p.id);return`<div class="tab"><i>${a?a[1]:'⭐'}</i><div><b>${esc(p.n)}</b><p class="sm" style="margin:0">${plano(declaracion(p.id)).replace(/^En 2027 yo, [^,]+, /,'').replace(/^Para .+? soñamos que /,'')}</p></div></div>`}).join('')}</section>${s.gra.filter(Boolean).length?`<section class="card"><p class="eb">Las gracias que guardamos</p>${s.gra.filter(Boolean).map(g=>`<p>«${esc(g)}»</p>`).join('')}</section>`:''}${btn('copiar','Copiar todo para enviarlo')}${btn('img','Guardar imagen para compartir','alt')}${foto?`<section class="card"><img src="${foto}" alt="Imagen para compartir con la palabra del año y una constelación" style="display:block;width:100%;border-radius:16px"><p class="sm" style="margin-top:16px">Mantén el dedo sobre la imagen para guardarla.</p></section>`:''}${ART?'':btn('ics','Poner tres fechas en el calendario','alt')}${aviso?`<p class="err" role="status">${aviso}</p>`:''}<p class="sm" style="margin-top:16px">La imagen solo lleva la palabra del año y las estrellas: sin nombres ni sueños. Todo queda guardado solo en este celular.</p>${btn('borrar',arma==='borrar'?'¿Seguro? Toca otra vez para borrar':'Borrar todo','lk')}`}
+};
+function constelacion(){const n=s.gente.length,pts=s.gente.map((p,i)=>{const a=i/n*6.283+.6,r=70+((i*37)%40);return[160+Math.cos(a)*r*1.5,110+Math.sin(a)*r*.8]});
+ return`<svg class="const" viewBox="0 0 320 220" role="img" aria-label="Una constelación con ${n} estrellas, una por persona"><polyline points="${pts.map(p=>p.join(',')).join(' ')} ${pts[0].join(',')}" fill="none" stroke="#f6c45355" stroke-width="1"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#f6c453"/><text x="${p[0]}" y="${p[1]+20}" text-anchor="middle" font-size="11" fill="#f6f1ea">${esc(s.gente[i].n)}</text>`).join('')}</svg>`}
+
+// ---------- Dibujo ----------
+const LUZ=['#f6c453','#ff8a6b','#7fe0b8','#fff6e0'];
+function cielo(){const st=$('#stars');if(!st.children.length){let h='',n=0;[[24,56],[104,40],[176,64]].forEach(([y0,sag],k)=>{const y=x=>y0+sag*(1-((x-200)/230)**2)*(k%2?.8:1)+(k%2?(x-200)*.06:(200-x)*.05);h+=`<path d="M-30 ${y(-30)} Q200 ${2*y(200)-(y(-30)+y(430))/2} 430 ${y(430)}"/>`;for(let i=0;i<12;i++){const x=6+i*35+(k%2?17:0);h+=`<circle cx="${x}" cy="${y(x)+5}" r="4" style="color:${LUZ[n++%4]}"/>`}});st.innerHTML=h}[...st.querySelectorAll('circle')].forEach((c,i)=>c.classList.toggle('on',i<4+s.chispas*2))}
+function draw(quieto){clearTimeout(tick);const juego=s.fase==='juego',x=juego?s.pant[s.i]||{t:'fin'}:null,t=juego?x.t:s.fase;
+ document.body.className=(t==='imagina'||t==='silla'?'calma ':'')+(juego&&t!=='fin'?'juego':'');
+ $('#hd').hidden=!juego||t==='fin';if(juego){const n=x.n||(s.pant.slice(0,s.i+1).reverse().find(p=>p.n)||{}).n;$('#hm').textContent=n?`${n} de 8 · ${MOM[n]}`:'Bienvenida';$('#hc').textContent='✦ '+s.chispas;$('#bm').textContent=arma==='menu'?'¿Saltar? Toca otra vez':'Saltar';$('#hb').style.width=Math.round(s.i/s.pant.length*100)+'%'}
+ $('#m').innerHTML=V[t](x);cielo();guardar();if(!quieto)scrollTo(0,0);
+ const c=$('[data-cuenta]');if(c){let k=3;const paso=()=>{k--;if(k>0){c.textContent=k;c.style.animation='none';c.offsetWidth;c.style.animation='';tick=setTimeout(paso,900)}else{s.sub=2;draw(1)}};tick=setTimeout(paso,900)}
+ const l=$('[data-linea]');if(l){const seg=+l.dataset.linea,lee=1500+l.textContent.length*70;tick=setTimeout(()=>{let r=seg;const sil=$('#sil'),f=()=>{if(!sil)return;sil.textContent=r>0?`Silencio… ${r}`:'Sigue cuando quieras.';if(r-->0)tick=setTimeout(f,1000)};f()},lee)}
+}
+const set=(k,v)=>{const p=k.split('.');let o=s;for(let i=0;i<p.length-1;i++)o=o[p[i]]=o[p[i]]??{};o[p.at(-1)]=v};
+const id=()=>Math.random().toString(36).slice(2,8);
+const sig=()=>{s.i++;s.sub=0;err=''};
+const actual=()=>s.pant[s.i]||{};
+const A={
+fase(f){s.fase=f;err=''},
+plant(i){const p=PLANT[i];s.grupo=p[0];if(!s.gente.length||!s.gente.some(g=>g.n))s.gente=[...p[2]].map(e=>({id:id(),n:'',e}));s.fase='gente'},
+mas(){s.gente.push({id:id(),n:'',e:'A'});return 2},quita(i){s.gente.splice(i,1);return 2},
+edad(x){const[i,e]=x.split(':');s.gente[i].e=e;return 2},
+aTono(){s.gente=s.gente.filter(p=>p.n.trim());if(s.gente.length<2){err='Pongan el nombre de al menos dos personas.';if(!s.gente.length)s.gente=[{id:id(),n:'',e:'A'},{id:id(),n:'',e:'A'}];return}if(!s.gente.some(p=>'AM'.includes(p.e))){err='Hace falta al menos un adulto en la mesa.';return}s.fase='tono';err=''},
+silla(v){s.op.silla=v==='1';return 2},ora(v){s.op.oracion=v==='1';return 2},evita(t){const e=s.op.evita,i=e.indexOf(t);i<0?e.push(t):e.splice(i,1);return 2},
+empezar(){s.ok=$('#ok').checked;if(!s.ok){err='Marquen la casilla para empezar.';return 2}err='';s.sue={};s.dec={};s.gra=[];s.plan={};s.palabra='';armar();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}},
+sig,sub(){s.sub=1;return 2},cuenta(){s.sub=1;return 2},
+chispa(n){s.chispas+=+n;sig()},
+lin(){const x=actual(),g=x.corta?GUION_P:GUION;if(s.sub>=g.length)sig();else s.sub++},
+area(a){const p=actual().p;s.sue[p]={...(s.sue[p]||{}),area:a};err='';return 2},
+sueOk(){const p=actual().p;if(!(s.sue[p]||{}).area){err='Toquen un área para ponerlo en el tablero.';return 2}s.chispas++;sig()},
+obs(o){const p=actual().p;s.dec[p]={...(s.dec[p]||{}),obs:o,plan:OBST.find(x=>x[0]===o)[1]};return 2},
+paso(v){set('dec.'+actual().p+'.paso',v);return 2},fecha(v){set('dec.'+actual().p+'.fecha',v);return 2},
+quien(v){const p=actual().p;s.dec[p]={...(s.dec[p]||{}),quien:v,apoyo:(s.dec[p]||{}).apoyo||'me acompañe'};return 2},apoyo(v){set('dec.'+actual().p+'.apoyo',v);return 2},
+planQ(v){s.plan.que=v;return 2},planO(v){s.plan.quien=v;return 2},pal(v){s.palabra=v;return 2},
+menu(){const x=actual();if(arma!=='menu'){arma='menu';return 3}arma='';{let j=s.i+1;while(j<s.pant.length&&!s.pant[j].n&&s.pant[j].t!=='plan')j++;if((x.n||0)&&s.pant[j]&&s.pant[j].n===x.n)j++;s.i=Math.min(j,s.pant.length);s.sub=0}},
+copiar(){const pl=s.plan,t=['CIERRE DE AÑO EN FAMILIA',s.palabra?'Nuestra palabra: '+s.palabra:'',pl.que?'Nuestro plan: '+pl.que+(pl.cuando?', '+pl.cuando:''):'','',...s.gente.map(p=>plano(declaracion(p.id))),'',...s.gra.filter(Boolean).map(g=>'Gracias: '+g)].filter((l,i,a)=>l||a[i-1]).join('\n');const fin=m=>{aviso=m;draw(1)};try{navigator.clipboard.writeText(t).then(()=>fin('Copiado. Pégalo en el chat de la familia.'),()=>fin('No se pudo copiar desde aquí.'))}catch(e){aviso='No se pudo copiar desde aquí.'}return 2},
+img(){const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,1920);gr.addColorStop(0,'#071a16');gr.addColorStop(.6,'#0e2f28');gr.addColorStop(1,'#6b3418');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+ for(let i=0;i<90;i++){g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc((i*197+61)%1080,(i*431+29)%1500,1+i%3,0,7);g.fill()}
+ const n=s.gente.length,pts=s.gente.map((p,i)=>{const a=i/n*6.283+.6,r=230+((i*37)%120);return[540+Math.cos(a)*r,760+Math.sin(a)*r*.8]});g.strokeStyle='rgba(246,196,83,.4)';g.lineWidth=3;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();
+ pts.forEach(p=>{g.fillStyle='#f6c453';g.shadowColor='#f6c453';g.shadowBlur=30;g.beginPath();g.arc(p[0],p[1],14,0,7);g.fill()});g.shadowBlur=0;g.textAlign='center';g.fillStyle='#f6f1ea';g.font='44px Georgia,serif';g.fillText('Nuestra palabra para 2027',540,1280);g.fillStyle='#fff3df';g.font='150px Georgia,serif';g.fillText(s.palabra||'Juntos',540,1440,960);g.fillStyle='rgba(246,241,234,.7)';g.font='40px sans-serif';g.fillText('Cierre de año en familia',540,1780);
+ foto=c.toDataURL('image/jpeg',.9);if(!ART){const a=document.createElement('a');a.download='cierre-de-ano-en-familia.jpg';a.href=foto;a.click()}return 2},
+ics(){const ev=(d,i)=>`BEGIN:VEVENT\r\nUID:losnuestros2027-${i}@hostify\r\nDTSTAMP:20261231T000000Z\r\nDTSTART;VALUE=DATE:${d}\r\nSUMMARY:¿Cómo van los sueños de la mesa?\r\nEND:VEVENT\r\n`,t='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Hostify//Cierre de año en familia//ES\r\n'+['20270131','20270630','20271231'].map(ev).join('')+'END:VCALENDAR\r\n',a=document.createElement('a');a.download='cierre-de-ano-en-familia.ics';a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.click();return 2},
+borrar(){if(arma!=='borrar'){arma='borrar';return 3}arma='';foto='';{try{localStorage.removeItem(LS)}catch(e){}s=vacio()}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do,i=d.indexOf(':'),k=i<0?d:d.slice(0,i),r=A[k](i<0?undefined:d.slice(i+1));if(r!==3)arma='';if(k!=='copiar')aviso='';draw(r===2||r===3)});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(k.startsWith('gra.'))s.gra[+k.slice(4)]=e.target.value;else set(k,e.target.value);guardar()});
+draw();
+</script>
+</body></html>

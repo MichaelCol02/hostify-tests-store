@@ -35,6 +35,8 @@ export interface CatalogTest {
   video?: { src: string; poster: string; titulo: string; texto: string }
   /** Es un taller guiado y no un test: «questions» cuenta sus momentos. */
   taller?: boolean
+  /** Un solo pago cubre a todo el grupo que se sienta a la mesa. */
+  grupo?: boolean
 }
 
 export type Audience = 'colaborador' | 'lider' | 'gerente'
@@ -516,6 +518,26 @@ export const CATALOG: CatalogTest[] = [
     suggestedPack: 'pareja',
     lanzamiento: '2026-12-29',
     taller: true,
+  },
+  {
+    id: 'cierre-ano-familia',
+    name: 'Cierre de año en familia: una noche para agradecer y soñar juntos',
+    kicker: 'Taller para familia y amigos',
+    description:
+      'Un juego guiado de 35 minutos, desde un solo celular que pasa por la mesa. Ríen, se conocen mejor, se dan las gracias y cada uno dice su sueño para 2027 en voz alta. Juegan todos, del más pequeño al más grande.',
+    duration: '30–40 min · una noche',
+    questions: 8,
+    modules: ['¿Quién de nosotros?', '¿Cuánto nos conocemos?', 'La ronda de gracias', 'Lo que dejamos en 2026', 'Cierra los ojos', 'Mi sueño en el tablero', 'Lo digo en voz alta', 'Nuestra meta y brindis'],
+    icon: 'couple',
+    measures: 'No mide nada: es un juego. Saca a la luz qué tanto se conocen, qué se agradecen y qué sueña cada uno para el año que empieza.',
+    idealFor: 'Familias, parejas y grupos de amigos de 2 a 30 personas que quieren cerrar el año con algo más que la cena. Al empezar dicen quiénes están y la edad de cada uno, y el juego se adapta: los niños tienen sus propias preguntas y un adulto habla por los bebés.',
+    deliver: 'Una declaración y una promesa para cada persona, un plan de todos, la palabra del año, el brindis (con oración de cierre si quieren), un tablero con los sueños de la mesa, el texto para enviar al chat y una imagen para compartir sin nombres. Queda abierto 90 días y todo se guarda solo en el celular donde lo jueguen.',
+    audience: [],
+    credits: 2,
+    people: 1,
+    lanzamiento: '2026-12-31',
+    taller: true,
+    grupo: true,
   },
   {
     id: 'areas-vida',

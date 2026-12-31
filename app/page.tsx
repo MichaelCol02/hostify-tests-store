@@ -85,11 +85,13 @@ export default async function Home() {
 
           <div className="container-x relative text-center">
             <Link
-              href={recien ? `/tests/${recien.id}` : '/precios'}
+              href={temporada && temporada.destacados.length > 1 ? '#temporada' : recien ? `/tests/${recien.id}` : '/precios'}
               className="inline-flex animate-fade-up items-center gap-2 rounded-full bg-white/[0.07] py-1.5 pl-1.5 pr-4 text-sm text-white/80 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/10"
             >
               <span className="rounded-full bg-gradient-to-b from-brand to-brand-deep px-2.5 py-0.5 text-xs font-semibold text-white">Nuevo</span>
-              {recien
+              {temporada && temporada.destacados.length > 1
+                ? `${temporada.temporada.etiqueta}: dos talleres para cerrar el año`
+                : recien
                 ? `${temporada ? temporada.temporada.etiqueta : 'Recién lanzado'}: ${temporada ? recien.name.split(':')[0] : recien.name}`
                 : `Tests desde ${precio.desde} · Equipos desde ${precio.porPersonaEquipo} por persona`}
               <span aria-hidden="true" className="text-white/40">→</span>

@@ -6,6 +6,7 @@ export type Fuente = 'anton' | 'serif' | 'script' | 'archivo'
 
 export type Motivo =
   | 'corazones'
+  | 'luces'
   | 'anillos'
   | 'raices'
   | 'arcoiris'
@@ -361,6 +362,18 @@ export const MARCAS: Record<string, Marca> = {
       { t: '2027', f: 'serif', s: 25 },
     ],
     rota: ['una cita para soñar juntos', 'tres metas que sí se miden', 'un tablero para todo el año'],
+  },
+  'cierre-ano-familia': {
+    fondo: ['#071A16', '#7A3B1E'],
+    tinta: '#FFF6E0',
+    acento: '#F6C453',
+    motivo: 'luces',
+    profundo: '#061511',
+    lineas: [
+      { t: 'CIERRE DE AÑO', f: 'archivo', s: 6, ls: 0.24 },
+      { t: 'en familia', f: 'script', s: 21 },
+    ],
+    rota: ['una noche para reír y agradecer', 'un sueño por cada persona', 'del más pequeño al más grande'],
   },
   'areas-vida': {
     fondo: ['#0C2818', '#2F9E5B'],

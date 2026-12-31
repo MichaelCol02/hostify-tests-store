@@ -108,7 +108,7 @@ export function getPublico(id: Publico['id']): Publico {
       testsEtiqueta: 'Los tests para familia',
       testsTitulo: 'Uno para conocerlo a él. Otros para conocerte a ti.',
       testsTexto: 'Si es tu primera vez, empieza por «El lenguaje del amor de tu hijo»: lo respondes tú pensando en él y te dice cómo hacer que tu amor le llegue.',
-      tests: ['amor-de-tu-hijo', 'temperamento-hijo', 'estilo-crianza', 'inteligencias-hijo', 'mama-hoy', 'papa-presente'],
+      tests: ['cierre-ano-familia', 'amor-de-tu-hijo', 'temperamento-hijo', 'estilo-crianza', 'inteligencias-hijo', 'mama-hoy', 'papa-presente'],
       paquetes: 'familia',
       logos: false,
       preciosTitulo: 'Un test para cada uno en casa.',

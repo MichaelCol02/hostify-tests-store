@@ -318,6 +318,34 @@ function Dibujo({ m }: { m: Marca }) {
         ))}
       </g>
     ),
+    // Guirnaldas de bombillos sobre el resplandor de una mesa. Titilan solas (globals.css).
+    luces: () => (
+      <g>
+        <ellipse cx={80} cy={104} rx={90} ry={34} fill={a} opacity={0.3} />
+        <ellipse cx={80} cy={104} rx={50} ry={18} fill="#FFF4D6" opacity={0.22} />
+        {[[6, 15, 0], [22, 12, 9]].map(([y0, sag, dx], k) => (
+          <g key={k}>
+            <path d={`M-6 ${y0} Q80 ${y0 + sag * 2} 166 ${y0 + 3}`} fill="none" stroke="#fff" strokeWidth={0.3} opacity={0.4} />
+            {Array.from({ length: 10 }, (_, i) => {
+              const x = 6 + dx + i * 16
+              const u = (x + 6) / 172
+              const y = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * (y0 + sag * 2) + u * u * (y0 + 3)
+              return (
+                <circle
+                  key={i}
+                  className="n27-st"
+                  cx={x}
+                  cy={y + 1.6}
+                  r={1.5}
+                  fill={['#F6C453', '#FF8A6B', '#7FE0B8', '#FFF6E0'][(i + k) % 4]}
+                  style={{ animationDelay: `${((i + k * 3) * 0.6) % 4}s` }}
+                />
+              )
+            })}
+          </g>
+        ))}
+      </g>
+    ),
     // Dos luces que se encuentran sobre una casa al atardecer. Se mueve solo (globals.css).
     atardecer: () => (
       <g>

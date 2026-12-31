@@ -51,7 +51,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
   const faq = [
     {
       q: '¿Cuánto cuesta este test?',
-      a: `${formatPrecio(precio)} ${MONEDA}${test.people > 1 ? ', e incluye a las dos personas' : ''}. Si compras varios de una vez, el precio por test baja hasta ${formatPrecio(getCheapestPerTest())}.`,
+      a: `${formatPrecio(precio)} ${MONEDA}${test.people > 1 ? ', e incluye a las dos personas' : test.grupo ? ', un solo pago para todo el grupo' : ''}. Si compras varios de una vez, el precio por test baja hasta ${formatPrecio(getCheapestPerTest())}.`,
     },
     { q: '¿Cuánto tiempo tengo para responderlo?', a: `Al comenzar, el test queda abierto ${tiempoAbierto(test.id)}. Puedes cerrar la ventana y volver sin gastar otro crédito.` },
     { q: '¿Qué recibo al terminar?', a: test.deliver },
@@ -144,7 +144,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
                   <span className="text-xs font-semibold uppercase tracking-wider text-white/55">{MONEDA}</span>
                 </p>
                 <p className="mt-2 text-xs text-white/55">
-                  {test.people > 1 ? 'Incluye a los dos' : `o ${formatPrecio(getCheapestPerTest())} por test en el paquete Equipo`}
+                  {test.people > 1 ? 'Incluye a los dos' : test.grupo ? 'Un solo pago para todo el grupo' : `o ${formatPrecio(getCheapestPerTest())} por test en el paquete Equipo`}
                 </p>
                 <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
                   {[

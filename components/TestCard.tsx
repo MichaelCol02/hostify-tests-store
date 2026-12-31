@@ -44,6 +44,7 @@ export default function TestCard({ test }: { test: CatalogTest; featured?: boole
             <span className="mt-2 block text-xs text-ink-400">
               {test.questions} {test.taller ? 'momentos' : 'preguntas'}
               {test.people > 1 && ' · para los dos'}
+              {test.grupo && ' · para todo el grupo'}
             </span>
           </span>
           <span className="text-base font-semibold transition-transform duration-300 group-hover:translate-x-1" style={{ color: tono.texto }} aria-hidden="true">

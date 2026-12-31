@@ -13,6 +13,7 @@ import calidezFirmeza from '@/tests-internos/calidez-firmeza.html'
 import areasVida from '@/tests-internos/areas-vida.html'
 import vendedorAltoNivel from '@/tests-internos/vendedor-alto-nivel.html'
 import nuestro2027 from '@/tests-internos/nuestro-2027.html'
+import cierreAnoFamilia from '@/tests-internos/cierre-ano-familia.html'
 import oratoria from '@/tests-internos/oratoria.html'
 import caracterBerger from '@/tests-internos/caracter-berger.html'
 import asertividad from '@/tests-internos/asertividad.html'
@@ -63,6 +64,7 @@ const TESTS: Record<string, TestInterno> = {
   'vendedor-alto-nivel': { html: vendedorAltoNivel },
   oratoria: { html: oratoria },
   'nuestro-2027': { html: nuestro2027, taller: true },
+  'cierre-ano-familia': { html: cierreAnoFamilia, taller: true },
   'caracter-berger': { html: caracterBerger },
   asertividad: { html: asertividad },
   'tiempo-procrastinacion': { html: tiempoProcrastinacion },

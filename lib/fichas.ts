@@ -92,6 +92,41 @@ export const FICHAS: Record<string, Ficha> = {
     },
   },
 
+  'cierre-ano-familia': {
+    dolor: {
+      titulo: 'Si cada 31 terminan con cada uno mirando su celular, este juego es para su mesa.',
+      parrafos: [
+        'La familia se reúne, se come rico, se dan el abrazo de las doce… y casi nunca se dicen lo que de verdad importa. Lo que agradecen, lo que les dolió, lo que sueñan.',
+        'No es falta de cariño. Es que nadie sabe cómo empezar esa conversación sin que se sienta forzada o cursi.',
+        'Cierre de año en familia la empieza por ustedes. Un solo celular pasa por la mesa y los guía: primero risas, después preguntas para conocerse, una ronda de gracias y, al final, el sueño de cada uno dicho en voz alta.',
+      ],
+      frase: 'El mejor regalo de fin de año es que te escuchen los tuyos.',
+    },
+    descubres: [
+      'Un juego que se adapta a su mesa: pareja, familia con niños, abuelos o amigos',
+      'Preguntas distintas para cada edad, desde los 4 años hasta los abuelos',
+      'Qué tanto se conocen de verdad, entre risas',
+      'Una ronda de gracias en la que nadie se queda sin recibir',
+      'Un momento tranquilo para soltar lo que no quieren llevarse a 2027',
+      'El sueño de cada persona para el año que empieza',
+      'Una declaración y una promesa para cada uno',
+      'Brindis de cierre, con oración si quieren',
+    ],
+    resultado: [
+      { t: 'El tablero de la mesa', d: 'El sueño de cada persona para 2027, juntos en una sola pantalla.' },
+      { t: 'Una declaración por persona', d: 'Lo que va a hacer, qué se le puede atravesar, su primer paso y a quién le pide ayuda.' },
+      { t: 'Un plan de todos y una palabra', d: 'Algo que van a hacer juntos en 2027, con fecha y responsable, y la palabra que los acompaña.' },
+      { t: 'Para compartir', d: 'El texto listo para el chat de la familia y una imagen sin nombres ni datos de nadie.' },
+    ],
+    base: {
+      sello: 'RE',
+      autor: 'Robert Emmons',
+      quien: 'Psicólogo e investigador de la gratitud, Universidad de California en Davis',
+      texto: 'Sus estudios muestran que agradecer algo concreto a una persona concreta mejora el ánimo y acerca a quienes lo hacen. La ronda de gracias de este juego se inspira en esa idea; el contenido y las dinámicas son propios de Hostify.',
+      libro: '¡Gracias! De cómo la gratitud puede hacerte feliz',
+    },
+  },
+
   'lenguajes-amor-pareja': {
     dolor: {
       titulo: 'Si se aman pero se sienten lejos, este test es para los dos.',
