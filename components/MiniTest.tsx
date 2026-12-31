@@ -11,7 +11,6 @@ export default function MiniTest({
   testId,
   total,
   taller,
-  pdf,
   acento,
 }: {
   mini: MiniTestDatos
@@ -19,7 +18,6 @@ export default function MiniTest({
   /** Preguntas (o momentos) del test completo. */
   total: number
   taller: boolean
-  pdf: string | null
   acento: string
 }) {
   const [resp, setResp] = useState<number[]>([])
@@ -77,11 +75,9 @@ export default function MiniTest({
           <Link href={`/tests/${testId}#empezar`} className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-white/90">
             {taller ? 'Quiero hacer el taller completo' : 'Quiero mi resultado completo'}
           </Link>
-          {pdf && (
-            <a href={pdf} download className="inline-flex items-center gap-2 rounded-full px-6 py-4 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
-              Descargar la guía en PDF
-            </a>
-          )}
+          <a href="#guia" className="inline-flex items-center gap-2 rounded-full px-6 py-4 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
+            Leer la guía completa <span aria-hidden="true">↓</span>
+          </a>
           <button type="button" onClick={() => { setResp([]); setPaso(0) }} className="text-base font-semibold text-white/60 underline-offset-4 hover:text-white hover:underline">
             Repetir
           </button>

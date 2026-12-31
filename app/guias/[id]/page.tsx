@@ -5,6 +5,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Portada from '@/components/Portada'
 import MiniTest from '@/components/MiniTest'
+import IrAMuestra from '@/components/IrAMuestra'
 import { estaPublicado, getCatalogTest, publicados } from '@/lib/catalog'
 import { GUIAS, guiaDe } from '@/lib/guias'
 import { datosGuia } from '@/lib/guias-datos'
@@ -65,27 +66,98 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
                 <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: marca.acento }}>Guía gratuita · {test.kicker}</p>
                 <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tighter text-white sm:text-5xl">{guia.gancho}</h1>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">
-                  Lo esencial de «{test.name}» en tres minutos de lectura{mini ? ', y una muestra de 5 preguntas para que te veas ahí.' : '.'}
+                  Haz un test gratis de 5 preguntas sobre «{test.name}» y lee la guía completa aquí mismo, sin salir de la página.
                 </p>
               </div>
               <div className="rounded-3xl bg-white/[0.09] p-6 ring-1 ring-white/20 backdrop-blur-xl sm:p-8">
-                <p className="flex items-end gap-3">
-                  <span className="font-display text-8xl font-semibold leading-[0.8] tracking-tightest text-white">{mini ? 5 : 2}</span>
-                  <span className="pb-1 text-base font-semibold leading-tight text-white/65">
-                    {mini ? <>preguntas<br />y ya sabes algo de ti</> : <>páginas<br />en PDF</>}
-                  </span>
+                <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.16em]" style={{ color: marca.profundo }}>
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" /> Empieza aquí
                 </p>
-                <a href={mini ? '#muestra' : (pdf ?? '#')} className="mt-8 flex w-full items-center justify-center rounded-full bg-white px-6 py-4 text-base font-semibold transition hover:bg-white/90" style={{ color: marca.profundo }}>
-                  {mini ? 'Probar la muestra gratis' : 'Descargar la guía'}
+                <p className="mt-6 flex items-end gap-3">
+                  <span className="font-display text-8xl font-semibold leading-[0.8] tracking-tightest text-white">5</span>
+                  <span className="pb-1 text-base font-semibold leading-tight text-white/65">preguntas gratis<br />y ya sabes algo de ti</span>
+                </p>
+                <a href="#muestra" className="mt-8 flex w-full items-center justify-center gap-3 rounded-full bg-white px-6 py-4 text-base font-semibold transition hover:-translate-y-0.5 hover:bg-white/90" style={{ color: marca.profundo }}>
+                  Empezar el test gratis <span aria-hidden="true" className="motion-safe:animate-bounce">↓</span>
                 </a>
-                <p className="mt-4 text-center text-xs text-white/55">Sin correo, sin registro, sin pagar.</p>
+                <p className="mt-4 text-center text-xs text-white/55">1 minuto · sin correo, sin registro, sin pagar.</p>
               </div>
             </div>
           </div>
         </section>
 
+        {/* El camino en tres pasos */}
+        <section className="pt-12 sm:pt-16">
+          <div className="container-x">
+            <ol className="grid gap-3 sm:grid-cols-3">
+              {[
+                { n: 1, t: 'Haz el test gratis', d: '5 preguntas · 1 minuto', h: '#muestra', activo: true },
+                { n: 2, t: 'Lee la guía completa', d: 'Aquí mismo · 3 minutos', h: '#guia', activo: false },
+                { n: 3, t: taller ? 'Vive el taller completo' : 'Ve por tu resultado completo', d: `${test.questions} ${taller ? 'momentos' : 'preguntas'} · ${test.duration}`, h: '#completo', activo: false },
+              ].map((x) => (
+                <li key={x.n}>
+                  <a href={x.h} className={`group flex h-full items-center gap-4 rounded-3xl p-4 pr-6 transition hover:-translate-y-0.5 hover:shadow-lift ${x.activo ? 'bg-ink text-white shadow-lift' : 'bg-white/70 text-ink shadow-soft ring-1 ring-white backdrop-blur'}`}>
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-2xl font-semibold ${x.activo ? 'bg-brand text-white' : 'bg-ink-100 text-ink-500'}`}>{x.n}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold leading-snug">{x.t}</span>
+                      <span className={`block text-xs ${x.activo ? 'text-white/60' : 'text-ink-400'}`}>{x.d}</span>
+                    </span>
+                    <span aria-hidden="true" className={`transition-transform group-hover:translate-y-0.5 ${x.activo ? 'text-brand' : 'text-ink-300'}`}>↓</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* La muestra: cinco preguntas */}
+        {mini && (
+          <section id="muestra" className="scroll-mt-24 pb-16 pt-6 sm:pb-24">
+            <div className="container-x">
+              <p className="mb-4 flex items-center gap-3 text-base font-semibold text-ink">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">1</span>
+                Empieza aquí: toca una respuesta
+                <span aria-hidden="true" className="text-brand motion-safe:animate-bounce">↓</span>
+              </p>
+              <div className="relative overflow-hidden rounded-[2rem] p-6 shadow-lift sm:p-12" style={{ background: marca.profundo }}>
+                <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-50 blur-[96px] motion-safe:animate-deriva" style={{ background: marca.fondo[1] }} />
+                <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full opacity-30 blur-[96px] motion-safe:animate-deriva-b" style={{ background: marca.acento }} />
+                <div className="relative">
+                  <MiniTest mini={mini} testId={test.id} total={test.questions} taller={taller} acento={marca.acento} />
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* La guía completa, para leer aquí mismo */}
+        <section id="guia" className="scroll-mt-24 pb-12">
+          <div className="container-x">
+            <div data-vida className="flex flex-wrap items-end justify-between gap-6 border-t border-black/10 pt-12">
+              <div>
+                <p className="flex items-center gap-3 text-base font-semibold text-ink">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">2</span>
+                  La guía completa
+                </p>
+                <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tighter text-ink sm:text-6xl">Todo lo que necesitas entender, aquí mismo.</h2>
+              </div>
+              <p className="flex items-end gap-3">
+                <span className="text-gradient font-display text-7xl font-semibold leading-[0.8] tracking-tightest">6</span>
+                <span className="pb-1 text-base font-semibold leading-tight text-ink-500">partes<br />3 minutos de lectura</span>
+              </p>
+            </div>
+            <nav aria-label="Partes de la guía" className="mt-8 flex flex-wrap gap-2">
+              {[['Qué es', '#que-es'], ['Por qué importa', '#que-es'], [taller ? 'Los momentos' : 'Lo que mide', '#mide'], ['Señales', '#senales'], ['Mito y realidad', '#senales'], ['Ejercicio de 5 minutos', '#ejercicio']].map(([t, h], i) => (
+                <a key={t} href={h} className="rounded-full bg-white/70 px-4 py-2 text-xs font-semibold text-ink-700 shadow-soft ring-1 ring-white backdrop-blur transition hover:-translate-y-0.5 hover:text-brand-deep">
+                  <span className="mr-2 text-brand">{i + 1}</span>{t}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </section>
+
         {/* Lo esencial */}
-        <section className="py-16 sm:py-20">
+        <section id="que-es" className="scroll-mt-24 pb-16 sm:pb-20">
           <div className="container-x">
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
               <div data-vida>
@@ -100,22 +172,7 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
           </div>
         </section>
 
-        {/* La muestra: cinco preguntas */}
-        {mini && (
-          <section id="muestra" className="scroll-mt-24 pb-16 sm:pb-24">
-            <div className="container-x">
-              <div className="relative overflow-hidden rounded-[2rem] p-6 shadow-lift sm:p-12" style={{ background: marca.profundo }}>
-                <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-50 blur-[96px] motion-safe:animate-deriva" style={{ background: marca.fondo[1] }} />
-                <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full opacity-30 blur-[96px] motion-safe:animate-deriva-b" style={{ background: marca.acento }} />
-                <div className="relative">
-                  <MiniTest mini={mini} testId={test.id} total={test.questions} taller={taller} pdf={pdf} acento={marca.acento} />
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        <section className="pb-16 sm:pb-24">
+        <section id="mide" className="scroll-mt-24 pb-16 sm:pb-24">
           <div className="container-x">
             <div className="flex items-end gap-4" data-vida>
               <span className="text-gradient font-display text-8xl font-semibold leading-[0.8] tracking-tightest sm:text-9xl">{guia.dimensiones.length}</span>
@@ -134,7 +191,7 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
         </section>
 
         {/* Señales, mito y ejercicio */}
-        <section className="pb-16 sm:pb-24">
+        <section id="senales" className="scroll-mt-24 pb-16 sm:pb-24">
           <div className="container-x grid gap-8 lg:grid-cols-[1.2fr,1fr] lg:gap-16">
             <div data-vida>
               <p className="eyebrow">Reconócete</p>
@@ -161,7 +218,7 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
           </div>
         </section>
 
-        <section className="pb-16 sm:pb-24">
+        <section id="ejercicio" className="scroll-mt-24 pb-16 sm:pb-24">
           <div className="container-x">
             <div data-vida className="relative overflow-hidden rounded-[2rem] border border-white bg-white/70 p-6 shadow-soft backdrop-blur sm:p-12">
               <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
@@ -183,13 +240,13 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
         </section>
 
         {/* Siguiente paso */}
-        <section className="pb-16 sm:pb-24">
+        <section id="completo" className="scroll-mt-24 pb-16 sm:pb-24">
           <div className="container-x">
             <div className="relative overflow-hidden rounded-[2rem] bg-ink-900 p-6 text-white shadow-lift sm:p-12">
               <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand/40 blur-[96px]" />
               <div className="relative grid items-center gap-8 lg:grid-cols-[1.5fr,1fr]">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">El siguiente paso</p>
+                  <p className="flex items-center gap-3 text-base font-semibold text-white"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">3</span>El siguiente paso</p>
                   <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tighter text-white sm:text-5xl">
                     {taller ? 'Ahora imagina vivirlo completo, con los tuyos.' : 'Ahora imagina ver tu propio resultado, a detalle.'}
                   </h2>
@@ -199,9 +256,14 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
                   <Link href={`/tests/${test.id}`} className="btn-primary justify-center px-8 py-4 text-base">
                     {taller ? 'Empezar el taller' : 'Hacer el test'} · {test.duration}
                   </Link>
+                  {mini && (
+                    <a href="#muestra" className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
+                      Repetir el test gratis
+                    </a>
+                  )}
                   {pdf && (
-                    <a href={pdf} download className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
-                      Descargar esta guía en PDF
+                    <a href={pdf} target="_blank" rel="noopener" className="text-center text-xs font-semibold text-white/55 underline-offset-4 hover:text-white hover:underline">
+                      Guardar esta guía en PDF (se abre en otra pestaña)
                     </a>
                   )}
                 </div>
@@ -220,6 +282,7 @@ export default async function GuiaPage(props: { params: Promise<{ id: string }> 
           </div>
         </section>
       </main>
+      {mini && <IrAMuestra color={marca.profundo} />}
       <Footer />
     </>
   )
