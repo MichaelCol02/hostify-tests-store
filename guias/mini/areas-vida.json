@@ -1,0 +1,137 @@
+{
+  "titulo": "¿Qué parte de tu árbol pide atención hoy?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Es domingo en la noche. ¿Qué es lo que más te pesa de la semana que viene?",
+      "opciones": [
+        {
+          "t": "El trabajo y las cuentas que tengo pendientes.",
+          "k": "fruto"
+        },
+        {
+          "t": "No tener claro para qué hago todo esto.",
+          "k": "raiz"
+        },
+        {
+          "t": "Que otra vez voy a tener poco tiempo para los míos.",
+          "k": "ramas"
+        },
+        {
+          "t": "El cansancio: siento que no me da el cuerpo ni la cabeza.",
+          "k": "tronco"
+        }
+      ]
+    },
+    {
+      "q": "Si mañana te regalaran una tarde libre, ¿en qué la usarías?",
+      "opciones": [
+        {
+          "t": "En dormir, hacer ejercicio o ir por fin al médico.",
+          "k": "tronco"
+        },
+        {
+          "t": "En ver a alguien que quiero y tengo abandonado.",
+          "k": "ramas"
+        },
+        {
+          "t": "En estar en silencio, orar o pensar hacia dónde voy.",
+          "k": "raiz"
+        },
+        {
+          "t": "En adelantar trabajo u organizar mis cuentas.",
+          "k": "fruto"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué frase has dicho más en los últimos meses?",
+      "opciones": [
+        {
+          "t": "Siento que voy en automático.",
+          "k": "raiz"
+        },
+        {
+          "t": "No me alcanza el tiempo ni la plata.",
+          "k": "fruto"
+        },
+        {
+          "t": "Estoy agotado.",
+          "k": "tronco"
+        },
+        {
+          "t": "Tenemos que vernos, de verdad.",
+          "k": "ramas"
+        }
+      ]
+    },
+    {
+      "q": "Alguien cercano te dice una verdad incómoda. ¿Cuál te dolería más?",
+      "opciones": [
+        {
+          "t": "Nunca estás, aunque estés.",
+          "k": "ramas"
+        },
+        {
+          "t": "Te estás descuidando mucho.",
+          "k": "tronco"
+        },
+        {
+          "t": "Trabajas mucho y no se ve el resultado.",
+          "k": "fruto"
+        },
+        {
+          "t": "Ya no eres el de antes: perdiste el rumbo.",
+          "k": "raiz"
+        }
+      ]
+    },
+    {
+      "q": "Si pudieras arreglar una sola cosa este mes, ¿cuál escogerías?",
+      "opciones": [
+        {
+          "t": "Mi ánimo y mi salud.",
+          "k": "tronco"
+        },
+        {
+          "t": "Volver a tener claro en qué creo y qué quiero.",
+          "k": "raiz"
+        },
+        {
+          "t": "Mi trabajo o mis finanzas.",
+          "k": "fruto"
+        },
+        {
+          "t": "Una relación que se enfrió.",
+          "k": "ramas"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "raiz",
+      "titulo": "Tu raíz pide atención",
+      "definicion": "Lo que hoy más te pesa no se ve desde afuera: propósito, fe y carácter. Cuando la raíz está floja, todo lo demás cuesta el doble, aunque por fuera parezca que vas bien.",
+      "falta": "cuál de las tres áreas de tu raíz está más baja y qué otras áreas de tu vida dependen de ella."
+    },
+    {
+      "k": "tronco",
+      "titulo": "Tu tronco está cargando de más",
+      "definicion": "Tus emociones, tu cuerpo y tu mente están aguantando más peso del que pueden. No es flojera: es desgaste. Y un tronco cansado no deja que la fuerza llegue a las ramas ni al fruto.",
+      "falta": "cómo están tus 12 áreas una por una y cuál conviene mover primero para aliviar a las demás."
+    },
+    {
+      "k": "ramas",
+      "titulo": "Tus ramas piden compañía",
+      "definicion": "Lo que más extrañas hoy es gente: familia, pareja, amigos. Tus relaciones han recibido lo que sobra del día, y ya se siente. La buena noticia es que una rama responde rápido cuando la cuidas.",
+      "falta": "si la causa está en tus relaciones o en otra área que las está dejando sin tiempo, y tu ruta de 90 días."
+    },
+    {
+      "k": "fruto",
+      "titulo": "Tu fruto te tiene preocupado",
+      "definicion": "Tu atención está en lo que produces: trabajo, dinero y calidad de vida. Es lo que más se ve y lo que más afana. Ojo: el fruto casi nunca se arregla en el fruto, sino más abajo en el árbol.",
+      "falta": "qué área de más abajo está frenando tu fruto: el efecto dominó completo entre tus 12 áreas."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Qué tan presente estás con tus hijos?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Llegas del trabajo y tu hijo quiere mostrarte algo. ¿Qué pasa casi siempre?",
+      "opciones": [
+        {
+          "t": "Le digo que ya voy, y a veces se me pasa.",
+          "p": 1
+        },
+        {
+          "t": "Suelto lo que tengo y lo miro con atención.",
+          "p": 3
+        },
+        {
+          "t": "Llego tan cansado que le pido que sea mañana.",
+          "p": 0
+        },
+        {
+          "t": "Lo miro mientras termino de contestar un mensaje.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Sabes qué le preocupa a tu hijo esta semana?",
+      "opciones": [
+        {
+          "t": "Tengo una idea por lo que me contó la mamá.",
+          "p": 2
+        },
+        {
+          "t": "La verdad, no sabría decirlo.",
+          "p": 0
+        },
+        {
+          "t": "Sí, porque me lo contó él mismo.",
+          "p": 3
+        },
+        {
+          "t": "Sé cómo va en el colegio, no tanto cómo se siente.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Tu hijo te contesta feo o arma una pataleta. ¿Cómo sueles reaccionar?",
+      "opciones": [
+        {
+          "t": "Pongo el límite con calma y después hablamos.",
+          "p": 3
+        },
+        {
+          "t": "Subo la voz para que se acabe rápido.",
+          "p": 1
+        },
+        {
+          "t": "Lo corrijo firme, aunque a veces me paso de tono.",
+          "p": 2
+        },
+        {
+          "t": "Prefiero que lo maneje la mamá.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "La mamá y tú piensan distinto sobre un permiso. ¿Qué hacen?",
+      "opciones": [
+        {
+          "t": "Casi siempre decide ella y yo me entero después.",
+          "p": 0
+        },
+        {
+          "t": "Uno de los dos cede, aunque no quedemos convencidos.",
+          "p": 2
+        },
+        {
+          "t": "Lo hablamos aparte y damos una sola respuesta.",
+          "p": 3
+        },
+        {
+          "t": "Cada uno dice lo suyo delante del niño.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "¿Cuándo fue el último rato largo a solas con tu hijo, sin pantallas?",
+      "opciones": [
+        {
+          "t": "Este mes.",
+          "p": 2
+        },
+        {
+          "t": "Esta semana.",
+          "p": 3
+        },
+        {
+          "t": "En vacaciones o en una fecha especial.",
+          "p": 1
+        },
+        {
+          "t": "Hace tanto que no me acuerdo bien.",
+          "p": 0
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Papá intermitente",
+      "definicion": "Estás, pero a ratos: el trabajo y el cansancio se llevan casi toda tu atención. No es falta de amor. Tus hijos te tienen cerca en lo práctico y lejos en el día a día.",
+      "falta": "en cuál de las seis áreas un cambio pequeño se nota más, con frases para decirles a tus hijos."
+    },
+    {
+      "min": 7,
+      "titulo": "Papá en camino",
+      "definicion": "Hay ratos buenos y ganas de estar, pero todavía dependen de cómo te fue en el día. Ya tienes la base: falta volverla costumbre.",
+      "falta": "tu mapa en seis áreas, guías para las dos más bajas y consejos según la edad de tus hijos."
+    },
+    {
+      "min": 12,
+      "titulo": "Papá presente",
+      "definicion": "Tus hijos te buscan, te cuentan y saben a qué atenerse contigo. Eso se construye rato a rato, y en tus respuestas se nota que lo vienes haciendo.",
+      "falta": "tu nivel exacto, el área que más te sostiene y un plan de 21 días para la que tienes más floja."
+    }
+  ]
+}

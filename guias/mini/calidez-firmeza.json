@@ -1,0 +1,37 @@
+{
+  "titulo": "¿Qué impresión dejas cuando llegas?",
+  "tipo": "perfil",
+  "preguntas": [
+    { "q": "Llegas a una reunión donde no conoces a casi nadie. ¿Qué haces?", "opciones": [
+      { "t": "Busco conversación y hago sentir cómodo al que tengo al lado.", "k": "W" },
+      { "t": "Voy al grano: me presento y hablo de lo que vine a hablar.", "k": "F" },
+      { "t": "Observo un rato antes de decidir con quién hablar.", "k": "D" },
+      { "t": "Saludo con ganas y también digo lo que pienso cuando toca.", "k": "A" } ] },
+    { "q": "Un compañero te pide un favor y no tienes tiempo. ¿Qué respondes?", "opciones": [
+      { "t": "Que hoy no puedo, y le propongo otro momento.", "k": "A" },
+      { "t": "Que no puedo, sin darle muchas vueltas.", "k": "F" },
+      { "t": "Que voy a mirar, y espero que se resuelva por otro lado.", "k": "D" },
+      { "t": "Que sí; no me gusta dejar a nadie colgado.", "k": "W" } ] },
+    { "q": "No estás de acuerdo con lo que propone el grupo. ¿Qué haces?", "opciones": [
+      { "t": "Espero a ver si alguien más lo dice primero.", "k": "D" },
+      { "t": "Lo digo con respeto y pregunto por qué piensan distinto.", "k": "A" },
+      { "t": "Lo digo claro, aunque incomode a alguno.", "k": "F" },
+      { "t": "Me lo guardo para no dañar el ambiente.", "k": "W" } ] },
+    { "q": "Un amigo te cuenta un problema. ¿Cómo sueles reaccionar?", "opciones": [
+      { "t": "Lo acompaño y le doy ánimo; no es momento de opinar.", "k": "W" },
+      { "t": "Lo escucho completo y después le digo lo que veo.", "k": "A" },
+      { "t": "Lo escucho, pero no sé bien qué decirle.", "k": "D" },
+      { "t": "Le digo de una qué haría yo en su lugar.", "k": "F" } ] },
+    { "q": "¿Qué te han dicho más veces las personas que te conocen?", "opciones": [
+      { "t": "Que eres muy querido, aunque a veces cedes de más.", "k": "W" },
+      { "t": "Que eres mucho más de lo que muestras al principio.", "k": "D" },
+      { "t": "Que eres muy capaz, aunque al principio pareces serio.", "k": "F" },
+      { "t": "Que eres cercano y que se puede contar contigo.", "k": "A" } ] }
+  ],
+  "resultados": [
+    { "k": "A", "titulo": "Presencia cercana y confiable", "definicion": "La gente siente que le importas y que puede contar contigo. Muestras cariño y también sostienes tu palabra, y esa mezcla genera confianza.", "falta": "Tu lugar exacto en el mapa, cuál de las dos fuerzas te sale más natural y cómo cuidarla bajo presión." },
+    { "k": "W", "titulo": "Presencia cálida", "definicion": "La gente se siente a gusto contigo y te busca. Tu calidez abre puertas; lo que a veces se diluye es tu «no» y tu opinión cuando toca sostenerla.", "falta": "Tu lugar en el mapa de calidez y firmeza, qué área de firmeza trabajar primero y un plan de 21 días." },
+    { "k": "F", "titulo": "Presencia firme", "definicion": "Te respetan y confían en lo que haces. Tu claridad da seguridad; lo que a veces no se alcanza a ver es cuánto te importa la gente.", "falta": "Tu lugar en el mapa, qué área de calidez mostrar primero y guías para equilibrar sin perder firmeza." },
+    { "k": "D", "titulo": "Presencia en construcción", "definicion": "Tienes más calidez y más firmeza de las que hoy se alcanzan a ver. Te guardas mucho, y por eso la gente tarda en saber qué esperar de ti.", "falta": "Cuál de las dos fuerzas tienes más cerca, por cuál área empezar y un plan de 21 días para mostrarla." }
+  ]
+}

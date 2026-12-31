@@ -1,0 +1,137 @@
+{
+  "titulo": "¿Cuál es tu estilo cuando hay que actuar?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Hay que organizar un paseo con amigos. ¿Qué papel tomas?",
+      "opciones": [
+        {
+          "t": "Animo a todos y armo el ambiente.",
+          "k": "I"
+        },
+        {
+          "t": "Reviso precios, rutas y horarios.",
+          "k": "C"
+        },
+        {
+          "t": "Decido fecha y lugar para que se haga.",
+          "k": "D"
+        },
+        {
+          "t": "Pregunto qué prefiere cada uno para que todos queden bien.",
+          "k": "S"
+        }
+      ]
+    },
+    {
+      "q": "Te entregan un proyecto nuevo en el trabajo. ¿Qué haces primero?",
+      "opciones": [
+        {
+          "t": "Leo todo el detalle antes de mover un dedo.",
+          "k": "C"
+        },
+        {
+          "t": "Defino la meta y arranco.",
+          "k": "D"
+        },
+        {
+          "t": "Miro cómo afecta a los demás y me organizo con calma.",
+          "k": "S"
+        },
+        {
+          "t": "Lo converso con el equipo para sumar ideas.",
+          "k": "I"
+        }
+      ]
+    },
+    {
+      "q": "En una reunión larga, ¿qué te desespera más?",
+      "opciones": [
+        {
+          "t": "Que haya tensión o alguien salga maltratado.",
+          "k": "S"
+        },
+        {
+          "t": "Que sea fría y nadie participe.",
+          "k": "I"
+        },
+        {
+          "t": "Que se decida sin datos ni orden.",
+          "k": "C"
+        },
+        {
+          "t": "Que se hable mucho y no se decida nada.",
+          "k": "D"
+        }
+      ]
+    },
+    {
+      "q": "Un compañero comete un error que te afecta. ¿Cómo lo manejas?",
+      "opciones": [
+        {
+          "t": "Se lo digo de frente y pido que lo corrija.",
+          "k": "D"
+        },
+        {
+          "t": "Espero un buen momento y se lo digo con tacto.",
+          "k": "S"
+        },
+        {
+          "t": "Lo hablo con buen ánimo para que no quede mal ambiente.",
+          "k": "I"
+        },
+        {
+          "t": "Le muestro exactamente dónde estuvo la falla.",
+          "k": "C"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué te dicen más quienes trabajan contigo?",
+      "opciones": [
+        {
+          "t": "Que me cuesta decir que no.",
+          "k": "S"
+        },
+        {
+          "t": "Que soy muy detallista.",
+          "k": "C"
+        },
+        {
+          "t": "Que hablo bastante.",
+          "k": "I"
+        },
+        {
+          "t": "Que voy muy rápido.",
+          "k": "D"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "D",
+      "titulo": "Tu estilo fuerte: Determinación (D)",
+      "definicion": "Vas al punto y quieres que las cosas se resuelvan ya. Decides rápido y asumes el reto. Tu aporte es el movimiento; tu punto ciego, pasar por encima del ritmo de los demás.",
+      "falta": "en qué proporción usas los otros tres estilos y cómo cambia tu conducta cuando hay presión."
+    },
+    {
+      "k": "I",
+      "titulo": "Tu estilo fuerte: Influencia (I)",
+      "definicion": "Conectas fácil, contagias ánimo y necesitas conversar las ideas. Tu aporte es la energía que une al grupo; tu punto ciego, que el detalle y el seguimiento se te queden en el camino.",
+      "falta": "tu perfil completo con los cuatro estilos en proporción y en qué te conviertes bajo presión."
+    },
+    {
+      "k": "S",
+      "titulo": "Tu estilo fuerte: Serenidad (S)",
+      "definicion": "Eres paciente, constante y cuidas que nadie salga lastimado. Tu aporte es la calma que sostiene al equipo; tu punto ciego, callar lo que piensas con tal de evitar un roce.",
+      "falta": "qué estilo te acompaña de segundo, cuál usas menos y cómo reaccionas cuando la presión sube."
+    },
+    {
+      "k": "C",
+      "titulo": "Tu estilo fuerte: Corrección (C)",
+      "definicion": "Te importa que las cosas se hagan bien: datos, método y detalle. Tu aporte es la calidad; tu punto ciego, demorar la decisión esperando tener todo claro.",
+      "falta": "la medida exacta de tus cuatro estilos y cómo cambia tu perfil cuando trabajas bajo presión."
+    }
+  ]
+}

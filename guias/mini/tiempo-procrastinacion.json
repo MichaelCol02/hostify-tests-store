@@ -1,0 +1,137 @@
+{
+  "titulo": "¿Cómo te llevas de verdad con tu tiempo?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Es lunes por la mañana. ¿Cómo arranca tu semana?",
+      "opciones": [
+        {
+          "t": "Con un plan claro, y lo voy cumpliendo.",
+          "k": "ejecuta"
+        },
+        {
+          "t": "Sin plan, pero resuelvo bien lo que va saliendo.",
+          "k": "improvisa"
+        },
+        {
+          "t": "Apagando incendios desde temprano.",
+          "k": "supervivencia"
+        },
+        {
+          "t": "Con un buen plan que empiezo a aplazar desde el primer día.",
+          "k": "posterga"
+        }
+      ]
+    },
+    {
+      "q": "Tienes que entregar algo importante en dos semanas. ¿Qué pasa?",
+      "opciones": [
+        {
+          "t": "Lo divido por partes y avanzo un poco cada día.",
+          "k": "ejecuta"
+        },
+        {
+          "t": "Sé exactamente qué hacer, pero empiezo cuando falta poco.",
+          "k": "posterga"
+        },
+        {
+          "t": "No lo programo; un día me siento y lo saco completo.",
+          "k": "improvisa"
+        },
+        {
+          "t": "Se me junta con todo lo demás y lo entrego a las carreras.",
+          "k": "supervivencia"
+        }
+      ]
+    },
+    {
+      "q": "Tu lista de pendientes…",
+      "opciones": [
+        {
+          "t": "Está al día y la reviso seguido.",
+          "k": "ejecuta"
+        },
+        {
+          "t": "Crece más rápido de lo que alcanzo a tachar.",
+          "k": "supervivencia"
+        },
+        {
+          "t": "No existe: lo llevo en la cabeza y me funciona.",
+          "k": "improvisa"
+        },
+        {
+          "t": "Está muy bien hecha; lo difícil es empezar lo primero.",
+          "k": "posterga"
+        }
+      ]
+    },
+    {
+      "q": "Te queda una hora libre que no esperabas. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Adelanto algo que ya tenía previsto.",
+          "k": "ejecuta"
+        },
+        {
+          "t": "Pienso en adelantar algo y termino en el celular.",
+          "k": "posterga"
+        },
+        {
+          "t": "No sé por dónde empezar y se me va la hora.",
+          "k": "supervivencia"
+        },
+        {
+          "t": "Hago lo primero que se me ocurre, y queda hecho.",
+          "k": "improvisa"
+        }
+      ]
+    },
+    {
+      "q": "Al final del día, ¿cómo te sientes?",
+      "opciones": [
+        {
+          "t": "Con la tarea importante todavía pendiente.",
+          "k": "posterga"
+        },
+        {
+          "t": "Agotado y con la sensación de no haber avanzado.",
+          "k": "supervivencia"
+        },
+        {
+          "t": "Cansado pero cumplido, aunque no sé bien cómo.",
+          "k": "improvisa"
+        },
+        {
+          "t": "Tranquilo: hice lo que me propuse.",
+          "k": "ejecuta"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "ejecuta",
+      "titulo": "Planificas y ejecutas",
+      "definicion": "Tienes un sistema y lo usas: sabes qué hacer, cuándo, y lo haces. Tu palabra tiene valor. Lo que te toca cuidar es el descanso.",
+      "falta": "tus dos índices exactos, qué área de tu organización está más floja y cómo proteger tu equilibrio."
+    },
+    {
+      "k": "posterga",
+      "titulo": "Planificas, pero postergas",
+      "definicion": "Sabes muy bien qué tienes que hacer. Lo difícil no es planear: es empezar. No es pereza; algo te frena justo en el arranque.",
+      "falta": "tu motor de procrastinación: qué hay detrás cada vez que aplazas, y un plan de 21 días para el arranque."
+    },
+    {
+      "k": "improvisa",
+      "titulo": "Improvisas, pero cumples",
+      "definicion": "No planeas mucho y aun así sacas las cosas. Tienes capacidad de ejecutar; el costo es vivir con más carreras y más desgaste del necesario.",
+      "falta": "tus dos índices, qué área (planificación, prioridades, orden) te daría más aire y las herramientas para lograrlo."
+    },
+    {
+      "k": "supervivencia",
+      "titulo": "Estás en modo supervivencia",
+      "definicion": "Hoy el día te maneja a ti: mucho por hacer, poco orden y lo importante se queda atrás. No habla de tu capacidad, sino de un sistema que falta armar.",
+      "falta": "por dónde empezar: tu área más débil, lo que te lleva a aplazar y un plan de 21 días, paso a paso."
+    }
+  ]
+}

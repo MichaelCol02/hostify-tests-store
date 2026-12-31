@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Qué haces con lo que sientes?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Te llega un mensaje que te cae pésimo. ¿Qué haces en el primer minuto?",
+      "opciones": [
+        {
+          "t": "Escribo la respuesta, pero espero un rato antes de enviarla.",
+          "p": 2
+        },
+        {
+          "t": "Contesto de una, tal como me salió.",
+          "p": 0
+        },
+        {
+          "t": "Noto qué me dolió y decido cuándo y cómo responder.",
+          "p": 3
+        },
+        {
+          "t": "No contesto y me quedo de mal genio el resto del día.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Sientes un nudo en el estómago y no sabes por qué. ¿Qué pasa después?",
+      "opciones": [
+        {
+          "t": "Sé que algo me pasa, pero no logro ponerle nombre.",
+          "p": 1
+        },
+        {
+          "t": "Me distraigo con otra cosa hasta que se pase.",
+          "p": 0
+        },
+        {
+          "t": "Con un rato a solas termino entendiendo qué era.",
+          "p": 2
+        },
+        {
+          "t": "Paro, le pongo nombre y busco de dónde viene.",
+          "p": 3
+        }
+      ]
+    },
+    {
+      "q": "Tienes una conversación difícil pendiente con alguien cercano. ¿Cómo la llevas?",
+      "opciones": [
+        {
+          "t": "Busco un buen momento y digo lo que necesito, sin atacar.",
+          "p": 3
+        },
+        {
+          "t": "La voy aplazando, a ver si se arregla sola.",
+          "p": 0
+        },
+        {
+          "t": "La tengo, aunque me cuesta no subir el tono.",
+          "p": 2
+        },
+        {
+          "t": "Suelto indirectas para que la otra persona se dé cuenta.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Alguien del trabajo anda cortante hoy. ¿Qué piensas?",
+      "opciones": [
+        {
+          "t": "Algo le pasa; le pregunto si está bien.",
+          "p": 3
+        },
+        {
+          "t": "Seguro está molesto conmigo.",
+          "p": 0
+        },
+        {
+          "t": "Debe tener un mal día; le doy su espacio.",
+          "p": 2
+        },
+        {
+          "t": "No es mi problema; yo sigo con lo mío.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Te hacen una crítica que no esperabas. ¿Cuánto te dura?",
+      "opciones": [
+        {
+          "t": "Me incomoda un rato y después saco lo que me sirve.",
+          "p": 3
+        },
+        {
+          "t": "Me daña el día completo.",
+          "p": 0
+        },
+        {
+          "t": "Me defiendo de una y luego le doy vueltas.",
+          "p": 1
+        },
+        {
+          "t": "Me duele por dentro, aunque por fuera no se me nota.",
+          "p": 2
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Conciencia en despertar",
+      "definicion": "Sientes mucho y eso suele decidir por ti antes de que alcances a pensarlo. No es un defecto: es una habilidad que casi nadie aprendió en la casa y que se puede entrenar.",
+      "falta": "cuál de los cinco componentes te está fallando y frases concretas para los momentos difíciles."
+    },
+    {
+      "min": 7,
+      "titulo": "Equilibrio en construcción",
+      "definicion": "Ya te das cuenta de lo que sientes y muchas veces logras frenar a tiempo. Bajo presión todavía se te escapa: tienes la base, falta que te sostenga en los días duros.",
+      "falta": "la lectura de tus cinco componentes y guías para los dos más bajos, con un plan de 21 días."
+    },
+    {
+      "min": 12,
+      "titulo": "Inteligencia emocional sólida",
+      "definicion": "Nombras lo que sientes, haces la pausa y cuidas la relación aun cuando hay tensión. Eso no es carácter suave: es una habilidad que has trabajado.",
+      "falta": "tu nivel exacto, cuál componente te sostiene y cuál te conviene pulir para llegar a la madurez."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "titulo": "¿Qué papá o mamá eres cuando aprieta?",
+  "tipo": "perfil",
+  "preguntas": [
+    { "q": "Tu hijo hace un berrinche en el supermercado. ¿Qué haces?", "opciones": [
+      { "t": "Le doy lo que pide para que se calme.", "k": "A" },
+      { "t": "Me agacho, le nombro lo que siente y mantengo el «no».", "k": "G" },
+      { "t": "Sigo con las compras y espero a que se le pase.", "k": "E" },
+      { "t": "Le digo firme que pare, o nos vamos ya.", "k": "C" } ] },
+    { "q": "Es hora de dormir y pide «cinco minutos más». ¿Qué pasa?", "opciones": [
+      { "t": "Casi siempre termino cediendo un rato más.", "k": "A" },
+      { "t": "Le aviso antes, y cuando llega la hora se cumple con cariño.", "k": "G" },
+      { "t": "La hora es la hora: no se negocia.", "k": "C" },
+      { "t": "Depende de qué tan cansado esté yo esa noche.", "k": "E" } ] },
+    { "q": "Llega con una mala nota. ¿Cuál es tu primera reacción?", "opciones": [
+      { "t": "Le digo que después hablamos; ese día no me da la cabeza.", "k": "E" },
+      { "t": "Le recuerdo la consecuencia: menos pantalla hasta que suba.", "k": "C" },
+      { "t": "Lo consuelo: una nota no dice quién es.", "k": "A" },
+      { "t": "Le pregunto qué pasó y armamos un plan juntos.", "k": "G" } ] },
+    { "q": "Llegas agotado y tu hijo rompe una regla de la casa. ¿Qué haces?", "opciones": [
+      { "t": "Respiro y aplico la consecuencia que él ya conoce.", "k": "G" },
+      { "t": "Subo la voz para que entienda que es en serio.", "k": "C" },
+      { "t": "Hago como que no vi; no tengo energía para eso.", "k": "E" },
+      { "t": "Lo dejo pasar por hoy; no quiero terminar peleando.", "k": "A" } ] },
+    { "q": "Quiere hacer algo solo y tú sabes que le puede salir mal. ¿Qué haces?", "opciones": [
+      { "t": "Lo dejo intentar y me quedo cerca por si me necesita.", "k": "G" },
+      { "t": "Le explico cómo se hace y espero que lo haga así.", "k": "C" },
+      { "t": "Lo hago yo por él para que no se frustre.", "k": "A" },
+      { "t": "Que lo haga; ya aprenderá por su cuenta.", "k": "E" } ] }
+  ],
+  "resultados": [
+    { "k": "G", "titulo": "El Guía", "definicion": "Firme y cálido a la vez: tus hijos saben que los amas y saben dónde está el límite. Sostener las dos cosas cuesta energía, y en los días malos se nota.", "falta": "Tu perfil en ocho áreas, qué pasa con tu estilo cuando la situación aprieta y consejos según la edad de tus hijos." },
+    { "k": "C", "titulo": "El Capitán", "definicion": "En tu casa hay orden y reglas claras, y eso da seguridad. Lo que a veces no alcanza a llegar es el cariño que hay detrás de cada regla.", "falta": "Tu perfil en ocho áreas, guías para las dos más bajas y cómo acercar tu firmeza según la edad de tus hijos." },
+    { "k": "A", "titulo": "El Cómplice", "definicion": "Tus hijos se sienten muy queridos y saben que pueden contar contigo. Lo que les falta son bordes claros que los sostengan.", "falta": "En cuál de las ocho áreas se te escapa el límite, guías para las dos más bajas y un plan de 21 días." },
+    { "k": "E", "titulo": "El Espectador", "definicion": "Hoy hay menos cercanía y menos estructura de las que quisieras. No es falta de amor: casi siempre es cansancio, y el cansancio se puede atender.", "falta": "Por cuál de las ocho áreas empezar sin exigirte de más y consejos según la edad de tus hijos." }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "titulo": "¿Qué tan hospitalario eres hoy?",
+  "tipo": "nivel",
+  "preguntas": [
+    { "q": "Llega un huésped cansado y de mal genio. ¿Qué haces primero?", "opciones": [
+      { "t": "Sigo el proceso de registro lo más rápido posible.", "p": 1 },
+      { "t": "Le pregunto cómo estuvo el viaje y ajusto mi ritmo al suyo.", "p": 3 },
+      { "t": "Lo atiendo normal; el genio se le pasa solo.", "p": 0 },
+      { "t": "Soy amable, pero evito alargar la conversación.", "p": 2 } ] },
+    { "q": "Un huésped menciona de pasada que está celebrando algo. ¿Qué pasa después?", "opciones": [
+      { "t": "Lo felicito en el momento.", "p": 1 },
+      { "t": "Nada: no es mi área.", "p": 0 },
+      { "t": "Le aviso al equipo y preparamos un detalle pensado para esa persona.", "p": 3 },
+      { "t": "Lo anoto por si alguien quiere hacer algo.", "p": 2 } ] },
+    { "q": "Tuviste un mal día antes de llegar al turno. ¿Cómo se nota?", "opciones": [
+      { "t": "Se me nota en la cara y en el tono.", "p": 0 },
+      { "t": "Lo disimulo, pero ando en piloto automático.", "p": 1 },
+      { "t": "Me doy cuenta, respiro y entro al turno con intención.", "p": 3 },
+      { "t": "Trato de no pensar en eso y sigo.", "p": 2 } ] },
+    { "q": "Ves que un compañero atiende mal a alguien. ¿Qué haces?", "opciones": [
+      { "t": "No me meto: cada uno responde por lo suyo.", "p": 0 },
+      { "t": "Se lo comento al jefe.", "p": 1 },
+      { "t": "Apoyo al huésped y después hablo con mi compañero, sin exponerlo.", "p": 3 },
+      { "t": "Le hago una seña para que se dé cuenta.", "p": 2 } ] },
+    { "q": "Cuando el jefe no está, el servicio de tu equipo…", "opciones": [
+      { "t": "Baja bastante.", "p": 0 },
+      { "t": "Depende de quién esté de turno.", "p": 1 },
+      { "t": "Se mantiene casi igual.", "p": 2 },
+      { "t": "Es el mismo: así somos, nos miren o no.", "p": 3 } ] }
+  ],
+  "resultados": [
+    { "min": 0, "titulo": "Servicio correcto", "definicion": "Cumples con lo que toca, pero el huésped todavía no siente que lo vieron a él. Hay oficio; falta intención.", "falta": "En cuál de las cinco dimensiones se te está escapando y por dónde empezar." },
+    { "min": 7, "titulo": "Hospitalidad en camino", "definicion": "Ya lees a la gente y cuidas el trato, aunque depende de tu día y de quién esté al lado. Tienes la base.", "falta": "Qué dimensión te sostiene y cuál te frena para dar el siguiente salto." },
+    { "min": 12, "titulo": "Hospitalidad de adentro hacia afuera", "definicion": "Cuidas al huésped y al equipo con intención, te miren o no. Eso no se improvisa: se nota que lo has trabajado.", "falta": "Tu índice exacto por dimensión y el nivel que alcanzas frente a la escala completa." }
+  ]
+}

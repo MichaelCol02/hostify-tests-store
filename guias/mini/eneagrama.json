@@ -1,0 +1,111 @@
+{
+  "titulo": "¿Miras la vida desde el cuerpo, el corazón o la cabeza?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Recibes una noticia inesperada que te cambia los planes. ¿Qué pasa primero en ti?",
+      "opciones": [
+        {
+          "t": "Empiezo a analizar escenarios y qué podría pasar.",
+          "k": "mental"
+        },
+        {
+          "t": "Lo siento en el cuerpo: me tenso y quiero actuar ya.",
+          "k": "visceral"
+        },
+        {
+          "t": "Pienso en cómo afecta a mi gente y en lo que esperan de mí.",
+          "k": "emocional"
+        }
+      ]
+    },
+    {
+      "q": "Entras a un lugar lleno de gente que no conoces. ¿En qué te fijas primero?",
+      "opciones": [
+        {
+          "t": "En cómo me miran y con quién puedo conectar.",
+          "k": "emocional"
+        },
+        {
+          "t": "En entender cómo funciona todo antes de moverme.",
+          "k": "mental"
+        },
+        {
+          "t": "En el ambiente: siento de inmediato si estoy a gusto o no.",
+          "k": "visceral"
+        }
+      ]
+    },
+    {
+      "q": "Cuando algo te molesta, ¿qué es lo más común en ti?",
+      "opciones": [
+        {
+          "t": "Me da rabia, la muestre o me la guarde.",
+          "k": "visceral"
+        },
+        {
+          "t": "Me duele por lo que dice de mí o de la relación.",
+          "k": "emocional"
+        },
+        {
+          "t": "Me pongo a darle vueltas en la cabeza.",
+          "k": "mental"
+        }
+      ]
+    },
+    {
+      "q": "Tienes que tomar una decisión grande. ¿En qué te apoyas más?",
+      "opciones": [
+        {
+          "t": "En información, pros, contras y un plan B.",
+          "k": "mental"
+        },
+        {
+          "t": "En lo que siento y en cómo afecta a quienes me importan.",
+          "k": "emocional"
+        },
+        {
+          "t": "En lo que me dice la tripa: lo sé y ya.",
+          "k": "visceral"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué buscas en el fondo, casi sin darte cuenta?",
+      "opciones": [
+        {
+          "t": "Que me vean y me valoren.",
+          "k": "emocional"
+        },
+        {
+          "t": "Que nadie me imponga ni me invada: mi espacio y mi paz.",
+          "k": "visceral"
+        },
+        {
+          "t": "Sentirme seguro y saber a qué atenerme.",
+          "k": "mental"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "visceral",
+      "titulo": "Tu centro es el cuerpo (8, 9 o 1)",
+      "definicion": "Percibes primero con las tripas. Te mueven la autonomía y el sentido de lo justo. Aquí viven el Luchador, el Pacificador y el Organizador: uno muestra la rabia, otro la aplaza y otro la vuelve exigencia.",
+      "falta": "cuál de esas tres esencias es la tuya, con su ala, tu subtipo y tu grado de libertad frente al patrón."
+    },
+    {
+      "k": "emocional",
+      "titulo": "Tu centro es el corazón (2, 3 o 4)",
+      "definicion": "Percibes primero desde el vínculo: cómo te ven y qué lugar ocupas para los demás. Aquí viven el Servidor, el Realizador y el Creador. Tu pregunta de fondo es si te quieren por lo que eres.",
+      "falta": "tu tipo exacto dentro de este centro, el ala que le da color, tu subtipo y qué tanto te gobierna hoy."
+    },
+    {
+      "k": "mental",
+      "titulo": "Tu centro es la cabeza (5, 6 o 7)",
+      "definicion": "Percibes primero pensando: necesitas entender, prever y sentirte seguro. Aquí viven el Observador, el Colaborador y el Animador. Tu mente va un paso adelante, a veces más de lo que hace falta.",
+      "falta": "cuál de los tres tipos eres, contrastado con tres fuentes, más tu ala, tu subtipo y tu grado de libertad."
+    }
+  ]
+}

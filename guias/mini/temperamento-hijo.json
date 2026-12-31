@@ -1,0 +1,111 @@
+{
+  "titulo": "¿Con qué temperamento llegó tu hijo al mundo?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Llegan a una fiesta donde no conoce a nadie. ¿Qué hace?",
+      "opciones": [
+        {
+          "t": "Se suelta rápido y se va a jugar.",
+          "k": "flexible"
+        },
+        {
+          "t": "Se queda a tu lado mirando un buen rato antes de animarse.",
+          "k": "observador"
+        },
+        {
+          "t": "Entra con todo o no quiere entrar: no hay punto medio.",
+          "k": "intenso"
+        }
+      ]
+    },
+    {
+      "q": "Le cambias el plan a última hora. ¿Cómo reacciona?",
+      "opciones": [
+        {
+          "t": "Se queda callado y le toma tiempo aceptar el cambio.",
+          "k": "observador"
+        },
+        {
+          "t": "Protesta fuerte; le cuesta soltar lo que esperaba.",
+          "k": "intenso"
+        },
+        {
+          "t": "Pregunta por qué y se acomoda pronto.",
+          "k": "flexible"
+        }
+      ]
+    },
+    {
+      "q": "Cuando algo le sale mal…",
+      "opciones": [
+        {
+          "t": "Se retira en silencio y vuelve cuando se siente listo.",
+          "k": "observador"
+        },
+        {
+          "t": "Se molesta un momento y lo intenta otra vez.",
+          "k": "flexible"
+        },
+        {
+          "t": "Lo vive en grande: llanto, rabia o las dos cosas.",
+          "k": "intenso"
+        }
+      ]
+    },
+    {
+      "q": "Sus rutinas de sueño y de comida son…",
+      "opciones": [
+        {
+          "t": "Bastante parejas, casi como un reloj.",
+          "k": "flexible"
+        },
+        {
+          "t": "Difíciles de predecir; cada día es distinto.",
+          "k": "intenso"
+        },
+        {
+          "t": "Tranquilas, mientras nadie lo apure ni lo saque de su ritmo.",
+          "k": "observador"
+        }
+      ]
+    },
+    {
+      "q": "Cuando está contento, ¿cómo se le nota?",
+      "opciones": [
+        {
+          "t": "Salta, grita y se entera toda la cuadra.",
+          "k": "intenso"
+        },
+        {
+          "t": "Sonríe, conversa y contagia su buen ánimo.",
+          "k": "flexible"
+        },
+        {
+          "t": "Con una sonrisa suave; lo disfruta por dentro.",
+          "k": "observador"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "flexible",
+      "titulo": "Temperamento flexible",
+      "definicion": "Tu hijo fluye con los cambios, se acerca a lo nuevo y recupera la calma pronto. Como casi no protesta, a veces sus necesidades pasan sin que nadie las note.",
+      "falta": "su perfil con lectura amplia, si tiene rasgos de un temperamento mixto y frases para invitarlo a decir lo que no le gusta."
+    },
+    {
+      "k": "observador",
+      "titulo": "Temperamento observador",
+      "definicion": "Tu hijo necesita mirar antes de lanzarse y tiempo para acomodarse a lo nuevo. No es timidez ni terquedad: es su manera de sentirse seguro.",
+      "falta": "su perfil con lectura amplia, sus dos áreas más retadoras y frases para acompañarlo sin apurarlo."
+    },
+    {
+      "k": "intenso",
+      "titulo": "Temperamento intenso",
+      "definicion": "Tu hijo siente y expresa todo con fuerza, y los cambios le cuestan. No lo hace por llevarte la contraria: así viene. Bien acompañada, esa fuerza es un regalo.",
+      "falta": "su perfil con lectura amplia, sus dos áreas más retadoras, frases para calmarlo y un plan de 21 días."
+    }
+  ]
+}

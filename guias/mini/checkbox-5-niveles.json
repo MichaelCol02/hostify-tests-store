@@ -1,0 +1,111 @@
+{
+  "titulo": "¿Tu liderazgo pasa la prueba del sí o no?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Si le preguntan a tu equipo las prioridades de este mes, ¿dirían lo mismo que tú?",
+      "opciones": [
+        {
+          "t": "Creo que sí, pero no tengo un hecho que lo pruebe.",
+          "p": 1
+        },
+        {
+          "t": "Sí, y puedo dar un ejemplo de este mes.",
+          "p": 3
+        },
+        {
+          "t": "Todavía no.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "¿Alguien de tu equipo te dijo este mes, de frente, que no estaba de acuerdo contigo?",
+      "opciones": [
+        {
+          "t": "Todavía no.",
+          "p": 0
+        },
+        {
+          "t": "Creo que sí, pero no tengo un hecho que lo pruebe.",
+          "p": 1
+        },
+        {
+          "t": "Sí, y puedo dar un ejemplo de este mes.",
+          "p": 3
+        }
+      ]
+    },
+    {
+      "q": "¿Puedes mostrar con un número cómo le fue a tu equipo el mes pasado?",
+      "opciones": [
+        {
+          "t": "Sí, y puedo dar un ejemplo de este mes.",
+          "p": 3
+        },
+        {
+          "t": "Todavía no.",
+          "p": 0
+        },
+        {
+          "t": "Creo que sí, pero no tengo un hecho que lo pruebe.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "¿Alguien de tu equipo hace hoy algo que hace seis meses solo sabías hacer tú?",
+      "opciones": [
+        {
+          "t": "Creo que sí, pero no tengo un hecho que lo pruebe.",
+          "p": 1
+        },
+        {
+          "t": "Todavía no.",
+          "p": 0
+        },
+        {
+          "t": "Sí, y puedo dar un ejemplo de este mes.",
+          "p": 3
+        }
+      ]
+    },
+    {
+      "q": "¿Alguien a quien acompañaste lidera hoy su propio equipo?",
+      "opciones": [
+        {
+          "t": "Todavía no.",
+          "p": 0
+        },
+        {
+          "t": "Sí, y puedo dar un ejemplo de este mes.",
+          "p": 3
+        },
+        {
+          "t": "Creo que sí, pero no tengo un hecho que lo pruebe.",
+          "p": 1
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Muchas casillas por probar",
+      "definicion": "Varias de tus respuestas fueron un todavía no o un creo que sí. Eso no te descalifica: muestra que estás afirmando el piso. Lo básico bien hecho es lo que sostiene todo lo demás.",
+      "falta": "en cuál de los cinco niveles estás parado de verdad y la lista exacta de casillas que te faltan."
+    },
+    {
+      "min": 6,
+      "titulo": "Base firme, casillas abiertas",
+      "definicion": "Tienes hechos que respaldan parte de tu liderazgo, y puntos donde todavía te calificas por intención. Ahí, en ese creo que sí, está tu trabajo de este mes.",
+      "falta": "tu nivel real con la regla de las diez casillas y cuáles, una por una, te están frenando el siguiente."
+    },
+    {
+      "min": 12,
+      "titulo": "Lideras con hechos",
+      "definicion": "Casi todo lo que afirmas lo puedes probar con algo reciente. Lideras con evidencia, no con suposiciones. Falta ver si aguanta la regla completa: diez de diez en cada nivel.",
+      "falta": "si apruebas cada nivel con las diez casillas completas y cuáles de las cincuenta todavía no marcas."
+    }
+  ]
+}

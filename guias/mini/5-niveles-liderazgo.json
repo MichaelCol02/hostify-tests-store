@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Desde dónde te sigue tu gente?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Le pides a tu equipo algo fuera de lo normal. ¿Qué pasa?",
+      "opciones": [
+        {
+          "t": "Lo hacen con gusto porque hay confianza.",
+          "p": 2
+        },
+        {
+          "t": "Lo hacen porque soy quien manda.",
+          "p": 0
+        },
+        {
+          "t": "Alguien del equipo lo lidera sin que yo esté encima.",
+          "p": 3
+        },
+        {
+          "t": "Lo hacen, pero me toca hacer seguimiento.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Te vas dos semanas de vacaciones. ¿Qué pasa con el trabajo?",
+      "opciones": [
+        {
+          "t": "Sigue, pero me llaman para decidir casi todo.",
+          "p": 1
+        },
+        {
+          "t": "Sigue igual: dejé a alguien preparado para decidir.",
+          "p": 3
+        },
+        {
+          "t": "Se frena hasta que vuelvo.",
+          "p": 0
+        },
+        {
+          "t": "Sigue bien; solo me consultan lo grave.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Cómo te enteras de los problemas de tu equipo?",
+      "opciones": [
+        {
+          "t": "Me los cuentan ya con una propuesta de solución.",
+          "p": 3
+        },
+        {
+          "t": "Cuando pregunto o reviso.",
+          "p": 1
+        },
+        {
+          "t": "Me los cuentan ellos mismos a tiempo.",
+          "p": 2
+        },
+        {
+          "t": "Tarde, y casi siempre por otra persona.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "¿De qué hablas más con tu gente en una semana normal?",
+      "opciones": [
+        {
+          "t": "De tareas y pendientes.",
+          "p": 0
+        },
+        {
+          "t": "De metas y de cómo vamos frente a ellas.",
+          "p": 2
+        },
+        {
+          "t": "De tareas, y también de cómo están ellos.",
+          "p": 1
+        },
+        {
+          "t": "De su crecimiento: qué quieren aprender y asumir.",
+          "p": 3
+        }
+      ]
+    },
+    {
+      "q": "Alguien de tu equipo comete un error grande. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Lo reviso con él y acordamos cómo recuperar el resultado.",
+          "p": 2
+        },
+        {
+          "t": "Lo acompaño para que él mismo lo resuelva y aprenda.",
+          "p": 3
+        },
+        {
+          "t": "Le recuerdo las reglas y quién responde por qué.",
+          "p": 0
+        },
+        {
+          "t": "Lo resuelvo yo y después le explico qué pasó.",
+          "p": 1
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Te siguen sobre todo por el cargo",
+      "definicion": "Hoy tu autoridad se apoya más en la Posición que en ti. No es un defecto: es el primer escalón y todos empezamos ahí. Lo que sigue es ganarte el permiso de tu gente, una conversación a la vez.",
+      "falta": "tu nivel exacto entre los cinco, qué te falta para subir y cómo está tu voz pública y tu voz de equipo."
+    },
+    {
+      "min": 6,
+      "titulo": "Te siguen por confianza y resultados",
+      "definicion": "Tu gente ya no te sigue solo por obligación: hay confianza y las cosas pasan. Te mueves entre Permiso y Producción. El reto ahora es que el equipo no dependa tanto de ti.",
+      "falta": "si estás en Permiso o en Producción, qué te separa de Desarrollo y una lectura de cómo comunicas."
+    },
+    {
+      "min": 12,
+      "titulo": "Ya estás formando a otros",
+      "definicion": "Tu liderazgo apunta al Desarrollo: delegas, formas y el trabajo sigue sin ti. Eso toma años construirlo. Lo que sigue es afinar a quién formas y con qué voz lo haces.",
+      "falta": "si ya lideras desde Desarrollo o te acercas a Pináculo, y cómo está tu voz ante muchos y dentro de tu equipo."
+    }
+  ]
+}

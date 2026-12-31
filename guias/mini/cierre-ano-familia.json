@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Cómo cierra el año tu familia?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Termina la cena del 31. ¿Qué pasa en la mesa?",
+      "opciones": [
+        {
+          "t": "Nos quedamos conversando y riéndonos un buen rato.",
+          "p": 3
+        },
+        {
+          "t": "Cada uno termina mirando su celular.",
+          "p": 0
+        },
+        {
+          "t": "Los grandes hablan y los niños se van para otro cuarto.",
+          "p": 1
+        },
+        {
+          "t": "Hablamos un rato de lo de siempre y nos vamos parando.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Cuándo fue la última vez que le agradeciste algo concreto a alguien de tu casa?",
+      "opciones": [
+        {
+          "t": "Decimos «gracias» por cortesía, no por algo puntual.",
+          "p": 1
+        },
+        {
+          "t": "Esta semana, y se lo dije con todas las letras.",
+          "p": 3
+        },
+        {
+          "t": "Lo pienso mucho, pero casi nunca lo digo.",
+          "p": 0
+        },
+        {
+          "t": "Hace poco, aunque de pasada.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Sabes cuál es el sueño de cada persona de tu familia para el año que viene?",
+      "opciones": [
+        {
+          "t": "De uno o dos; de los demás, no.",
+          "p": 1
+        },
+        {
+          "t": "De casi todos, por lo que he ido oyendo.",
+          "p": 2
+        },
+        {
+          "t": "Sí, lo hemos hablado entre todos.",
+          "p": 3
+        },
+        {
+          "t": "No; de eso no hablamos.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "Alguien propone una dinámica en la mesa. ¿Cómo reacciona la familia?",
+      "opciones": [
+        {
+          "t": "Se prestan todos, hasta los más serios.",
+          "p": 3
+        },
+        {
+          "t": "Unos se animan y otros miran de lejos.",
+          "p": 2
+        },
+        {
+          "t": "Les da pena y cambian el tema.",
+          "p": 0
+        },
+        {
+          "t": "Aceptan, pero se acaba rápido.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Hubo roces o cosas duras este año. ¿Cómo llegan a diciembre?",
+      "opciones": [
+        {
+          "t": "Las hablamos en su momento y llegamos livianos.",
+          "p": 3
+        },
+        {
+          "t": "Hacemos como si nada para no dañar la fiesta.",
+          "p": 1
+        },
+        {
+          "t": "Algunas se hablaron; otras siguen ahí.",
+          "p": 2
+        },
+        {
+          "t": "Hay temas que es mejor ni tocar.",
+          "p": 0
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Juntos, pero cada uno en lo suyo",
+      "definicion": "Se reúnen y se quieren, pero lo importante casi nunca se dice. No es falta de cariño: nadie ha puesto la primera pregunta sin que suene forzada.",
+      "falta": "un juego de 35 minutos con un solo celular que empieza con risas y termina con una ronda de gracias."
+    },
+    {
+      "min": 7,
+      "titulo": "Con cariño a medio decir",
+      "definicion": "Hay conversación y buenos ratos, pero las gracias y los sueños se quedan a medias. Están cerca: les falta una excusa para decirlo en voz alta.",
+      "falta": "un momento para soltar lo que dejan en 2026 y un tablero con el sueño de cada persona de la mesa."
+    },
+    {
+      "min": 12,
+      "titulo": "Familia que sí se lo dice",
+      "definicion": "En tu casa se conversa, se agradece y se sabe qué sueña cada uno. Ese hábito vale mucho: ahora pueden convertirlo en un plan de todos.",
+      "falta": "una declaración y una promesa por persona, la palabra del año, el brindis y el texto para el chat familiar."
+    }
+  ]
+}

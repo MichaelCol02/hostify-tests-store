@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Tu vida está en automático o en flor?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Es domingo por la noche. ¿Qué sientes al pensar en la semana que viene?",
+      "opciones": [
+        {
+          "t": "Un peso que no sé bien explicar.",
+          "p": 0
+        },
+        {
+          "t": "Ganas: hay cosas que me ilusionan.",
+          "p": 3
+        },
+        {
+          "t": "Tranquilidad; es una semana más.",
+          "p": 2
+        },
+        {
+          "t": "Pereza, pero se me pasa el lunes.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "¿Cuándo fue la última vez que se te pasó el tiempo volando haciendo algo?",
+      "opciones": [
+        {
+          "t": "Esta semana, y más de una vez.",
+          "p": 3
+        },
+        {
+          "t": "Hace tanto que no me acuerdo.",
+          "p": 0
+        },
+        {
+          "t": "Este mes, en algún rato suelto.",
+          "p": 2
+        },
+        {
+          "t": "Me pasa en vacaciones, no en la rutina.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Tuviste un día pesado y quieres desahogarte. ¿Con quién cuentas?",
+      "opciones": [
+        {
+          "t": "Hay alguien, pero me da pena molestarlo.",
+          "p": 1
+        },
+        {
+          "t": "Con una o dos personas que me escuchan de verdad.",
+          "p": 3
+        },
+        {
+          "t": "Prefiero guardármelo; no tengo a quién contarle.",
+          "p": 0
+        },
+        {
+          "t": "Con alguien cercano, aunque no siempre está disponible.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Terminas el día con todo tachado en la lista. ¿Qué sientes?",
+      "opciones": [
+        {
+          "t": "Alivio, y nada más.",
+          "p": 1
+        },
+        {
+          "t": "Que avancé en algo que me importa.",
+          "p": 3
+        },
+        {
+          "t": "Que mañana toca lo mismo.",
+          "p": 0
+        },
+        {
+          "t": "Satisfacción, aunque no sé bien para qué es todo esto.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Cómo está tu energía a media tarde, casi todos los días?",
+      "opciones": [
+        {
+          "t": "Bien: duermo y me muevo lo suficiente.",
+          "p": 3
+        },
+        {
+          "t": "Voy a punta de tinto.",
+          "p": 1
+        },
+        {
+          "t": "Sin pila desde que me levanto.",
+          "p": 0
+        },
+        {
+          "t": "Aguanta, aunque llego justo a la noche.",
+          "p": 2
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Brotando",
+      "definicion": "Cumples con lo que toca, pero la vida se siente en automático y hay poco que te llene. No está todo seco: casi siempre son uno o dos pilares los que piden agua.",
+      "falta": "cuáles de los seis pilares están secos y guías concretas para regar los dos más bajos."
+    },
+    {
+      "min": 7,
+      "titulo": "Creciendo",
+      "definicion": "Hay cosas que te llenan y otras que vas dejando para después. Unos pilares están fuertes y otros flojos, y por eso algunos días rinden y otros solo pasan.",
+      "falta": "la flor de tus seis pilares, cuál te sostiene y un plan de 21 días para los dos que más lo necesitan."
+    },
+    {
+      "min": 12,
+      "titulo": "Floreciendo",
+      "definicion": "Tienes ilusión, gente con quien contar, sentido y energía. No es suerte: son pilares que has ido cuidando, aunque no les hayas puesto nombre.",
+      "falta": "tu nivel exacto de florecimiento y qué pilar conviene regar para que no se seque sin avisar."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "titulo": "¿En qué idioma siente tu hijo que lo amas?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Tu hijo llega del colegio. ¿Qué es lo primero que busca?",
+      "opciones": [
+        {
+          "t": "Que te sientes con él un rato, sin celular.",
+          "k": "tiempo"
+        },
+        {
+          "t": "Que le ayudes con algo: la merienda, la tarea, un juguete.",
+          "k": "servicio"
+        },
+        {
+          "t": "Contarte todo y que le digas qué te parece.",
+          "k": "palabras"
+        },
+        {
+          "t": "Pegarse a ti: un abrazo o sentarse en tus piernas.",
+          "k": "contacto"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué lo pone más feliz?",
+      "opciones": [
+        {
+          "t": "Un rato de cosquillas o de arruncharse contigo.",
+          "k": "contacto"
+        },
+        {
+          "t": "Que le digas «estoy orgulloso de ti».",
+          "k": "palabras"
+        },
+        {
+          "t": "Una tarde solo contigo.",
+          "k": "tiempo"
+        },
+        {
+          "t": "Una sorpresa pequeña que le traes.",
+          "k": "regalos"
+        }
+      ]
+    },
+    {
+      "q": "¿Cómo te demuestra él que te quiere?",
+      "opciones": [
+        {
+          "t": "Te regala dibujos, piedritas o flores.",
+          "k": "regalos"
+        },
+        {
+          "t": "Te ayuda en algo sin que se lo pidas.",
+          "k": "servicio"
+        },
+        {
+          "t": "Te dice cosas lindas o te escribe notas.",
+          "k": "palabras"
+        },
+        {
+          "t": "Te pide que juegues con él o que lo acompañes.",
+          "k": "tiempo"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué le duele más?",
+      "opciones": [
+        {
+          "t": "Que le canceles un plan que tenían juntos.",
+          "k": "tiempo"
+        },
+        {
+          "t": "Que lo apartes cuando busca un abrazo.",
+          "k": "contacto"
+        },
+        {
+          "t": "Que olvides traerle lo que le prometiste.",
+          "k": "regalos"
+        },
+        {
+          "t": "Que no le ayudes cuando te lo pide.",
+          "k": "servicio"
+        }
+      ]
+    },
+    {
+      "q": "Cuando está triste, ¿qué lo calma más rápido?",
+      "opciones": [
+        {
+          "t": "Un detalle: su muñeco favorito o algo que le guardaste.",
+          "k": "regalos"
+        },
+        {
+          "t": "Que hagas algo por él, como arreglarle lo que se dañó.",
+          "k": "servicio"
+        },
+        {
+          "t": "Que le digas con palabras que lo entiendes y lo quieres.",
+          "k": "palabras"
+        },
+        {
+          "t": "Que lo cargues o lo abraces un buen rato.",
+          "k": "contacto"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "palabras",
+      "titulo": "Palabras de afirmación",
+      "definicion": "Tu hijo se llena cuando le dices lo bueno que ves en él. Guarda tus frases como tesoros, y por eso un tono duro le pesa más que a otros niños.",
+      "falta": "su lenguaje con lectura amplia, cómo corregirlo sin herirlo y frases listas para usar según su edad."
+    },
+    {
+      "k": "tiempo",
+      "titulo": "Tiempo de calidad",
+      "definicion": "Tu hijo siente amor cuando tiene toda tu atención, aunque sea un rato corto. Más que cosas, te pide a ti: que mires, que juegues, que estés.",
+      "falta": "su lenguaje con lectura amplia, ideas para su edad y cómo disciplinar sin que lo viva como abandono."
+    },
+    {
+      "k": "regalos",
+      "titulo": "Regalos",
+      "definicion": "Para tu hijo, un detalle dice «pensé en ti». No es interés por las cosas: es la prueba visible de que lo tuviste presente cuando no estaba.",
+      "falta": "su lenguaje con lectura amplia, ideas de detalles para su edad y cómo corregirlo sin herirlo."
+    },
+    {
+      "k": "servicio",
+      "titulo": "Actos de servicio",
+      "definicion": "Tu hijo siente amor cuando le ayudas con lo que le importa. Cuando haces algo por él, lo lee como «cuento contigo», no como un simple favor.",
+      "falta": "su lenguaje con lectura amplia, cómo ayudarle sin hacerle todo y un plan de 21 días para practicarlo."
+    },
+    {
+      "k": "contacto",
+      "titulo": "Contacto físico",
+      "definicion": "Tu hijo recibe el cariño por la piel: abrazos, caricias, cercanía. Eso lo calma y le da seguridad más rápido que cualquier explicación.",
+      "falta": "su lenguaje con lectura amplia, cómo corregirlo sin herirlo e ideas de contacto adecuadas para su edad."
+    }
+  ]
+}

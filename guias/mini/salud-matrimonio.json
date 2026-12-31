@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Cómo está hoy la salud de tu matrimonio?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "¿Sabes qué le preocupa a tu pareja esta semana?",
+      "opciones": [
+        {
+          "t": "Supongo que lo de siempre: trabajo y cuentas.",
+          "p": 1
+        },
+        {
+          "t": "La verdad, no sabría decirlo.",
+          "p": 0
+        },
+        {
+          "t": "Sí, lo hablamos hace poco.",
+          "p": 3
+        },
+        {
+          "t": "Tengo una idea, aunque no me lo ha dicho.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Tu pareja quiere mostrarte algo mientras estás ocupado. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Le digo que más tarde, y a veces se nos olvida.",
+          "p": 1
+        },
+        {
+          "t": "Miro rápido y vuelvo a lo que estaba haciendo.",
+          "p": 2
+        },
+        {
+          "t": "Paro un momento y miro con interés.",
+          "p": 3
+        },
+        {
+          "t": "Sigo en lo mío; ya me contará después.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "Cuando discuten, ¿cómo suele terminar?",
+      "opciones": [
+        {
+          "t": "Se enfría solo y no lo volvemos a tocar.",
+          "p": 1
+        },
+        {
+          "t": "Uno de los dos busca al otro pronto y lo arreglamos.",
+          "p": 3
+        },
+        {
+          "t": "En silencio, cada uno por su lado durante días.",
+          "p": 0
+        },
+        {
+          "t": "Lo hablamos, aunque nos toma un par de días.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Cuándo fue la última vez que le dijiste algo que le admiras?",
+      "opciones": [
+        {
+          "t": "No lo recuerdo.",
+          "p": 0
+        },
+        {
+          "t": "Hace rato; lo pienso, pero no lo digo.",
+          "p": 1
+        },
+        {
+          "t": "Esta semana.",
+          "p": 3
+        },
+        {
+          "t": "Este mes.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "¿Tienen algo que sea solo de ustedes dos: un plan, un ritual, un sueño?",
+      "opciones": [
+        {
+          "t": "Sí, aunque se nos ha ido quedando.",
+          "p": 2
+        },
+        {
+          "t": "Sí, y lo cuidamos aunque haya afán.",
+          "p": 3
+        },
+        {
+          "t": "Lo tuvimos; hoy casi todo gira en torno a los pendientes.",
+          "p": 1
+        },
+        {
+          "t": "Ahora mismo no se me ocurre ninguno.",
+          "p": 0
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Grietas que piden atención",
+      "definicion": "Según tu mirada, la rutina les ha ido ganando espacio: se conocen menos al día, reparan poco y falta decirse lo bueno. Verlo ya es un primer paso.",
+      "falta": "cuál de los ocho pilares pide atención primero, tu jinete más presente con su antídoto y frases para reparar."
+    },
+    {
+      "min": 7,
+      "titulo": "Buena base, momento de crecer",
+      "definicion": "Hay cariño y varias cosas firmes entre ustedes. También hay un par de descuidos pequeños que conviene atender antes de que se vuelvan costumbre.",
+      "falta": "el mapa de los ocho pilares: cuáles los sostienen, cuáles son los dos más bajos y qué hacer con ellos."
+    },
+    {
+      "min": 12,
+      "titulo": "Una casa firme",
+      "definicion": "Se conocen, se buscan en lo cotidiano y saben volver después de discutir. Hay amistad de base y un «nosotros» que cuidan. Eso se construye.",
+      "falta": "el mapa completo de sus ocho pilares, un ritual semanal y un plan de 21 días para cuidar lo que tienen."
+    }
+  ]
+}

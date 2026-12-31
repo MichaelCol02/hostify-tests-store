@@ -1,0 +1,36 @@
+{
+  "titulo": "¿Qué tanto mandas hoy sobre tu atención?",
+  "tipo": "nivel",
+  "preguntas": [
+    { "q": "Estás en algo importante y suena una notificación. ¿Qué haces?", "opciones": [
+      { "t": "Aguanto un rato, pero termino mirando.", "p": 1 },
+      { "t": "No suena: dejo el celular en silencio y lejos.", "p": 3 },
+      { "t": "La miro de una; puede ser urgente.", "p": 0 },
+      { "t": "La veo de reojo y sigo en lo mío.", "p": 2 } ] },
+    { "q": "Al empezar el día, ¿qué tan claro tienes lo más importante?", "opciones": [
+      { "t": "Lo tengo escrito y empiezo por ahí.", "p": 3 },
+      { "t": "Voy resolviendo lo que va llegando.", "p": 0 },
+      { "t": "Lo sé, pero primero despacho lo fácil.", "p": 2 },
+      { "t": "Tengo una lista larga y escojo sobre la marcha.", "p": 1 } ] },
+    { "q": "Te interrumpen en la mitad de una tarea. ¿Cuánto te cuesta volver?", "opciones": [
+      { "t": "Muchas veces ya no vuelvo ese día.", "p": 0 },
+      { "t": "Me toma unos minutos retomar el hilo.", "p": 2 },
+      { "t": "Vuelvo casi de una al punto donde iba.", "p": 3 },
+      { "t": "Suelo pasar a otra cosa y vuelvo más tarde.", "p": 1 } ] },
+    { "q": "¿Cómo es tu descanso entre una tarea y otra?", "opciones": [
+      { "t": "Hago pausa, a veces con el celular en la mano.", "p": 2 },
+      { "t": "Reviso redes o mensajes un rato.", "p": 1 },
+      { "t": "Me paro, camino o tomo agua, sin pantalla.", "p": 3 },
+      { "t": "Casi no paro: sigo derecho hasta que no doy más.", "p": 0 } ] },
+    { "q": "A las 3 de la tarde, ¿cómo está tu cabeza?", "opciones": [
+      { "t": "Con altibajos; depende de cómo dormí.", "p": 1 },
+      { "t": "Apagada: ya solo hago cosas mecánicas.", "p": 0 },
+      { "t": "Clara: sé a qué hora rindo y me organizo así.", "p": 3 },
+      { "t": "Todavía rinde si almorcé liviano y me moví.", "p": 2 } ] }
+  ],
+  "resultados": [
+    { "min": 0, "titulo": "Mente dispersa", "definicion": "Hoy tu atención va para todos lados. No es un defecto tuyo: tu entorno tira de ti más fuerte de lo que te deja avanzar, y eso cansa.", "falta": "Por cuál de las seis áreas se te escapa más la atención y una rutina de enfoque para empezar de a poco." },
+    { "min": 7, "titulo": "Enfoque en construcción", "definicion": "Ya logras ratos de concentración de verdad, pero dependen del día, del celular y de tu energía. Tienes la base; falta volverla costumbre.", "falta": "Tu nivel exacto entre cinco, guías para tus dos áreas más bajas y un plan de 21 días." },
+    { "min": 12, "titulo": "Enfoque sólido", "definicion": "Decides dónde poner tu atención y casi siempre la sostienes. Cuidas tu entorno y tu descanso, y por eso el día te rinde.", "falta": "Qué te separa del enfoque profundo, cuál área te sostiene y tu rutina de enfoque a la medida." }
+  ]
+}

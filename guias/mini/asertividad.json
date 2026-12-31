@@ -1,0 +1,143 @@
+{
+  "titulo": "¿Cómo respondes cuando algo te incomoda?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Un amigo te pide prestada una plata que no quieres prestar. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Se la presto, pero después se lo recuerdo con indirectas.",
+          "k": "pasivo_agresivo"
+        },
+        {
+          "t": "Cambio de tema y espero que no vuelva a pedirla.",
+          "k": "pasivo"
+        },
+        {
+          "t": "Se la presto; me cuesta mucho decirle que no.",
+          "k": "complaciente"
+        },
+        {
+          "t": "Le digo que esta vez no puedo, con cariño y sin tantas excusas.",
+          "k": "asertivo"
+        }
+      ]
+    },
+    {
+      "q": "En el restaurante te traen un plato distinto al que pediste. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "No digo nada, pero pongo mala cara y no dejo propina.",
+          "k": "pasivo_agresivo"
+        },
+        {
+          "t": "Reclamo con tono fuerte: es su trabajo hacerlo bien.",
+          "k": "agresivo"
+        },
+        {
+          "t": "Llamo al mesero y le pido el cambio con amabilidad.",
+          "k": "asertivo"
+        },
+        {
+          "t": "Me lo como para no poner a nadie en problemas.",
+          "k": "complaciente"
+        }
+      ]
+    },
+    {
+      "q": "Un compañero se lleva el crédito de tu trabajo en una reunión. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Me quedo callado; ya se darán cuenta.",
+          "k": "pasivo"
+        },
+        {
+          "t": "No digo nada, pero la próxima vez no le ayudo.",
+          "k": "pasivo_agresivo"
+        },
+        {
+          "t": "Aclaro con calma, ahí o después, cuál fue mi parte.",
+          "k": "asertivo"
+        },
+        {
+          "t": "Lo corrijo delante de todos, sin suavizarlo.",
+          "k": "agresivo"
+        }
+      ]
+    },
+    {
+      "q": "Alguien cercano llega tarde, otra vez, a algo importante para ti. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Le digo cómo me sentí y qué necesito la próxima vez.",
+          "k": "asertivo"
+        },
+        {
+          "t": "Le digo que tranquilo, que no pasó nada, aunque sí me molestó.",
+          "k": "complaciente"
+        },
+        {
+          "t": "Me lo guardo y sigo como si nada.",
+          "k": "pasivo"
+        },
+        {
+          "t": "Se lo reclamo apenas llega, con el genio arriba.",
+          "k": "agresivo"
+        }
+      ]
+    },
+    {
+      "q": "Llevas días molesto con alguien y no lo han hablado. ¿Qué suele pasar?",
+      "opciones": [
+        {
+          "t": "Un día exploto y le digo todo de una vez.",
+          "k": "agresivo"
+        },
+        {
+          "t": "Me pongo frío y contesto cortante hasta que pregunte.",
+          "k": "pasivo_agresivo"
+        },
+        {
+          "t": "Sigo cediendo para no dañar el ambiente.",
+          "k": "complaciente"
+        },
+        {
+          "t": "Espero que se dé cuenta sin tener que decírselo.",
+          "k": "pasivo"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "asertivo",
+      "titulo": "Tu estilo: asertivo",
+      "definicion": "Dices lo que piensas y necesitas con claridad, sin pasar por encima del otro. La gente sabe a qué atenerse contigo, y eso da confianza.",
+      "falta": "tu índice de asertividad y en qué contextos (pareja, familia, trabajo) cambias de estilo sin darte cuenta."
+    },
+    {
+      "k": "complaciente",
+      "titulo": "Tu estilo: complaciente",
+      "definicion": "Dices que sí para cuidar el ambiente, aunque por dentro quieras decir que no. Eres generoso con los demás; el costo lo pagas tú, en silencio.",
+      "falta": "tu índice de asertividad, dónde más cedes y una frase modelo para cada respuesta que hoy no es asertiva."
+    },
+    {
+      "k": "pasivo",
+      "titulo": "Tu estilo: pasivo",
+      "definicion": "Prefieres callar y esperar que el otro se dé cuenta. Evitas el choque, pero lo que no dices se queda contigo y se va acumulando.",
+      "falta": "tu índice de asertividad, los contextos donde más callas y las técnicas para empezar a decirlo sin pelear."
+    },
+    {
+      "k": "pasivo_agresivo",
+      "titulo": "Tu estilo: pasivo agresivo",
+      "definicion": "No lo dices de frente, pero se nota: indirectas, silencios, distancia. La molestia es válida; el camino que toma hace que el otro no la entienda.",
+      "falta": "tu índice de asertividad y cómo decir de frente, con frases modelo, lo que hoy sale por los lados."
+    },
+    {
+      "k": "agresivo",
+      "titulo": "Tu estilo: agresivo",
+      "definicion": "Dices lo tuyo sin rodeos, y eso tiene valor. El tono, a veces, pesa más que el mensaje, y el otro se queda con el golpe y no con la razón.",
+      "falta": "tu índice de asertividad y las técnicas para sostener tu firmeza sin que la relación pague el precio."
+    }
+  ]
+}

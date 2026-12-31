@@ -1,0 +1,137 @@
+{
+  "titulo": "¿Desde dónde te nace servir?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Una familia de la iglesia pasa por una crisis. ¿Qué te nace primero?",
+      "opciones": [
+        {
+          "t": "Llevarles mercado o resolverles algo práctico.",
+          "k": "manos"
+        },
+        {
+          "t": "Sentarme con ellos, escuchar y darles ánimo.",
+          "k": "animo"
+        },
+        {
+          "t": "Organizar a varios para que la ayuda alcance.",
+          "k": "liderazgo"
+        },
+        {
+          "t": "Buscar qué dice la Palabra y ayudarles a ver claro.",
+          "k": "verdad"
+        }
+      ]
+    },
+    {
+      "q": "En una reunión de planeación, ¿qué notas antes que los demás?",
+      "opciones": [
+        {
+          "t": "Lo que no cuadra o no está bien fundamentado.",
+          "k": "verdad"
+        },
+        {
+          "t": "Quién va a hacer qué y para cuándo.",
+          "k": "liderazgo"
+        },
+        {
+          "t": "Lo que falta: sillas, plata, transporte.",
+          "k": "manos"
+        },
+        {
+          "t": "Quién está callado o desanimado.",
+          "k": "animo"
+        }
+      ]
+    },
+    {
+      "q": "Después de servir un día entero, ¿qué te alegra más?",
+      "opciones": [
+        {
+          "t": "Que alguien salió con fuerzas para seguir.",
+          "k": "animo"
+        },
+        {
+          "t": "Que la gente entendió bien lo que se enseñó.",
+          "k": "verdad"
+        },
+        {
+          "t": "Que todo quedó listo sin que nadie tuviera que pedirlo.",
+          "k": "manos"
+        },
+        {
+          "t": "Que el equipo funcionó y se logró la meta.",
+          "k": "liderazgo"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué te cuesta más ver sin hacer nada?",
+      "opciones": [
+        {
+          "t": "Un grupo con ganas, pero sin rumbo.",
+          "k": "liderazgo"
+        },
+        {
+          "t": "Una necesidad concreta que nadie atiende.",
+          "k": "manos"
+        },
+        {
+          "t": "Que se enseñe algo a medias o equivocado.",
+          "k": "verdad"
+        },
+        {
+          "t": "A alguien sufriendo solo.",
+          "k": "animo"
+        }
+      ]
+    },
+    {
+      "q": "Si te dejan escoger dónde servir, ¿qué tomas?",
+      "opciones": [
+        {
+          "t": "Logística, cocina, montaje o aportar recursos.",
+          "k": "manos"
+        },
+        {
+          "t": "Visitar y acompañar personas.",
+          "k": "animo"
+        },
+        {
+          "t": "Preparar y dar una clase o un estudio.",
+          "k": "verdad"
+        },
+        {
+          "t": "Coordinar un equipo o un proyecto.",
+          "k": "liderazgo"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "verdad",
+      "titulo": "Sirves desde la verdad",
+      "definicion": "Lo tuyo se parece a los dones de Percepción y Enseñanza: ves con claridad lo que está bien y lo que no, y te importa que se entienda. Ayudas a que otros no caminen a ciegas.",
+      "falta": "cuál de los siete dones de Romanos 12 es el tuyo y cuál el segundo, con sus fortalezas y su sombra."
+    },
+    {
+      "k": "manos",
+      "titulo": "Sirves con las manos",
+      "definicion": "Lo tuyo se parece a los dones de Servicio y Dar: ves la necesidad práctica y la resuelves con tu tiempo, tus manos o tus recursos, sin esperar a que te lo pidan.",
+      "falta": "tu don principal y el segundo entre los siete, cómo se malinterpretan y cómo conviven con los otros."
+    },
+    {
+      "k": "animo",
+      "titulo": "Sirves desde el corazón",
+      "definicion": "Lo tuyo se parece a los dones de Exhortación y Misericordia: sientes lo que le pasa al otro, te quedas cerca y lo ayudas a dar el siguiente paso.",
+      "falta": "si tu don es Exhortación o Misericordia, cuál es el segundo, su sombra y frases para usar."
+    },
+    {
+      "k": "liderazgo",
+      "titulo": "Sirves poniendo rumbo",
+      "definicion": "Lo tuyo se parece al don de Liderazgo: ves la meta, organizas a las personas y te haces cargo. Donde hay ganas sin orden, tú pones el camino.",
+      "falta": "tu don principal confirmado y el segundo entre los siete, con sus fortalezas, su sombra y un plan de 21 días."
+    }
+  ]
+}

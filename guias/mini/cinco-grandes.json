@@ -1,0 +1,143 @@
+{
+  "titulo": "¿Cuál rasgo marca más tu forma de ser?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Tienes un sábado libre, sin compromisos. ¿Qué se te antoja?",
+      "opciones": [
+        {
+          "t": "Conocer un lugar o probar algo que nunca he hecho.",
+          "k": "apertura"
+        },
+        {
+          "t": "Adelantar pendientes y dejar la semana organizada.",
+          "k": "responsabilidad"
+        },
+        {
+          "t": "Armar plan con gente; mientras más, mejor.",
+          "k": "extraversion"
+        },
+        {
+          "t": "Visitar a alguien que quiero y que hace rato no veo.",
+          "k": "amabilidad"
+        }
+      ]
+    },
+    {
+      "q": "En un trabajo en grupo, ¿qué papel terminas haciendo?",
+      "opciones": [
+        {
+          "t": "Mantengo la cabeza fría cuando el tiempo aprieta.",
+          "k": "estabilidad"
+        },
+        {
+          "t": "Cuido que nadie se quede por fuera ni se sienta mal.",
+          "k": "amabilidad"
+        },
+        {
+          "t": "Armo el cronograma y reviso que se cumpla.",
+          "k": "responsabilidad"
+        },
+        {
+          "t": "Hablo, propongo y presento por el grupo.",
+          "k": "extraversion"
+        }
+      ]
+    },
+    {
+      "q": "Se arma una discusión fuerte en la mesa familiar. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Digo lo que pienso; no me cuesta hablar delante de todos.",
+          "k": "extraversion"
+        },
+        {
+          "t": "Conservo la calma; no me lo tomo personal.",
+          "k": "estabilidad"
+        },
+        {
+          "t": "Me da curiosidad por qué cada uno lo ve tan distinto.",
+          "k": "apertura"
+        },
+        {
+          "t": "Busco un punto medio para que nadie salga herido.",
+          "k": "amabilidad"
+        }
+      ]
+    },
+    {
+      "q": "Se cancela un viaje a última hora. ¿Cuál es tu primera reacción?",
+      "opciones": [
+        {
+          "t": "Pienso en cómo quedaron los demás con la noticia.",
+          "k": "amabilidad"
+        },
+        {
+          "t": "Lo veo como excusa para inventar un plan distinto.",
+          "k": "apertura"
+        },
+        {
+          "t": "Lo acepto rápido; al otro día ya ni me acuerdo.",
+          "k": "estabilidad"
+        },
+        {
+          "t": "Reviso reembolsos y fechas, y dejo todo reprogramado.",
+          "k": "responsabilidad"
+        }
+      ]
+    },
+    {
+      "q": "¿Cuál de estas frases te han dicho más veces?",
+      "opciones": [
+        {
+          "t": "«Contigo se puede contar: lo que dices, lo cumples.»",
+          "k": "responsabilidad"
+        },
+        {
+          "t": "«Tú siempre sales con una idea distinta.»",
+          "k": "apertura"
+        },
+        {
+          "t": "«¿Cómo haces para no estresarte?»",
+          "k": "estabilidad"
+        },
+        {
+          "t": "«Tú le sacas conversación a cualquiera.»",
+          "k": "extraversion"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "apertura",
+      "titulo": "Se te nota la Apertura",
+      "definicion": "Tienes una mente exploradora: te atraen las ideas, los lugares y las preguntas nuevas, y la repetición te aburre rápido. Ves conexiones donde otros ven cosas sueltas.",
+      "falta": "dónde estás en los otros cuatro rasgos y sus diez facetas, y cómo ese perfil te afecta en pareja, trabajo y familia."
+    },
+    {
+      "k": "responsabilidad",
+      "titulo": "Se te nota la Responsabilidad",
+      "definicion": "Tienes un estilo estructurado: planeas, cumples y terminas lo que empiezas. La gente descansa en ti, y a veces a ti te cuesta soltar el control.",
+      "falta": "tu punto exacto en los cinco rasgos y sus facetas, y cuáles dos te conviene equilibrar, con un plan de 21 días."
+    },
+    {
+      "k": "extraversion",
+      "titulo": "Se te nota la Extraversión",
+      "definicion": "Tu energía es social: te cargas con la gente, la conversación y el movimiento. Tomas la palabra con facilidad y el silencio largo te pesa.",
+      "falta": "cómo se combina con tus otros cuatro rasgos y qué significa para tu pareja, tu trabajo y tu familia."
+    },
+    {
+      "k": "amabilidad",
+      "titulo": "Se te nota la Amabilidad",
+      "definicion": "Tienes un corazón conciliador: cuidas la armonía, confías y piensas en el otro antes que en ti. Eso une a la gente, y a veces te deja cargando lo que no es tuyo.",
+      "falta": "tu perfil completo en cinco rasgos y diez facetas, y guías y frases para los dos que te conviene equilibrar."
+    },
+    {
+      "k": "estabilidad",
+      "titulo": "Se te nota la Estabilidad emocional",
+      "definicion": "Tienes un temple sereno: la tensión no te tumba fácil y recuperas la calma rápido. Eres ancla para otros, aunque a veces no notas que a ellos sí les afecta.",
+      "falta": "dónde estás en los otros cuatro rasgos y cómo tu perfil completo pesa en pareja, trabajo y familia."
+    }
+  ]
+}

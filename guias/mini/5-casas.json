@@ -1,0 +1,143 @@
+{
+  "titulo": "¿Desde qué casa sirves mejor?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Tu comunidad va a empezar algo nuevo. ¿Dónde te ves?",
+      "opciones": [
+        {
+          "t": "Invitando a gente que nunca ha venido.",
+          "k": "puente"
+        },
+        {
+          "t": "Armando el plan y abriendo camino.",
+          "k": "pioneros"
+        },
+        {
+          "t": "Pendiente de que nadie del equipo se desgaste.",
+          "k": "mesa"
+        },
+        {
+          "t": "Preguntando si esto es lo que Dios nos está pidiendo.",
+          "k": "ven"
+        }
+      ]
+    },
+    {
+      "q": "Termina la reunión. ¿Qué te quedas pensando?",
+      "opciones": [
+        {
+          "t": "En esa persona que vi callada y apagada.",
+          "k": "mesa"
+        },
+        {
+          "t": "En si lo que se enseñó quedó claro y fiel a la Palabra.",
+          "k": "raices"
+        },
+        {
+          "t": "En que algo no estaba alineado y hay que decirlo.",
+          "k": "ven"
+        },
+        {
+          "t": "En a quién más le habría servido estar aquí.",
+          "k": "puente"
+        }
+      ]
+    },
+    {
+      "q": "Un amigo que no va a la iglesia te pregunta por tu fe. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Le explico con calma, paso a paso, lo que creo y por qué.",
+          "k": "raices"
+        },
+        {
+          "t": "Primero le pregunto por su vida y lo escucho.",
+          "k": "mesa"
+        },
+        {
+          "t": "Le cuento lo que estamos construyendo y hacia dónde vamos.",
+          "k": "pioneros"
+        },
+        {
+          "t": "Me emociono: se lo cuento sencillo y lo invito.",
+          "k": "puente"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué te da más alegría al servir?",
+      "opciones": [
+        {
+          "t": "Que alguien vuelva al centro por una palabra dicha a tiempo.",
+          "k": "ven"
+        },
+        {
+          "t": "Ver funcionando algo que antes no existía.",
+          "k": "pioneros"
+        },
+        {
+          "t": "Ver que alguien por fin entendió algo profundo.",
+          "k": "raices"
+        },
+        {
+          "t": "Acompañar a alguien en un momento difícil.",
+          "k": "mesa"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué te cuesta más tolerar en un equipo?",
+      "opciones": [
+        {
+          "t": "Que nos encerremos y no llegue nadie nuevo.",
+          "k": "puente"
+        },
+        {
+          "t": "Que se enseñe a la ligera, sin fundamento.",
+          "k": "raices"
+        },
+        {
+          "t": "Que nos quedemos quietos habiendo tanto por hacer.",
+          "k": "pioneros"
+        },
+        {
+          "t": "Que se haga mucho y se pierda el sentido.",
+          "k": "ven"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "pioneros",
+      "titulo": "Tu casa: Pioneros",
+      "definicion": "Ves el mapa completo y te mueve abrir terreno. Donde otros ven un vacío, tú ves algo por construir. Tu aporte es empezar y dejar estructuras que funcionen; tu reto, sostener lo que ya abriste.",
+      "falta": "si tienes una casa de apoyo, cuál es tu rol natural y cómo aporta tu casa al resto del equipo."
+    },
+    {
+      "k": "ven",
+      "titulo": "Tu casa: Los que Ven",
+      "definicion": "Notas lo que está desalineado antes que los demás y sientes la carga de llamar a volver al centro. Tu aporte es la claridad; tu reto, decir lo que ves con gracia y a tiempo.",
+      "falta": "tu casa confirmada, la casa que te apoya y el lugar del equipo donde tu forma de ver hace más falta."
+    },
+    {
+      "k": "puente",
+      "titulo": "Tu casa: Puente",
+      "definicion": "No soportas que alguien se quede afuera. Llevas el mensaje al idioma de la calle y haces sentir bienvenido a cualquiera. Tu aporte es acercar gente; tu reto, acompañarla después de que llega.",
+      "falta": "si Puente es tu casa principal o tu casa de apoyo, tu rol natural y con qué casas te complementas."
+    },
+    {
+      "k": "mesa",
+      "titulo": "Tu casa: Mesa",
+      "definicion": "Ves a la persona antes que la función. Notas al que se apaga aunque no diga nada y te quedas a su lado. Tu aporte es cuidar; tu reto, no cargar tú solo con el dolor de todos.",
+      "falta": "tu casa principal y la de apoyo, tu rol natural y cómo tu cuidado sostiene al equipo completo."
+    },
+    {
+      "k": "raices",
+      "titulo": "Tu casa: Raíces",
+      "definicion": "Haces entendible lo profundo y cuidas que lo que se enseña sea verdad. Contigo la gente entiende y se afirma. Tu aporte es dar fundamento; tu reto, que la enseñanza llegue también al corazón.",
+      "falta": "qué tan marcada está tu casa frente a las otras cuatro, tu rol natural y lo que aportas al equipo."
+    }
+  ]
+}

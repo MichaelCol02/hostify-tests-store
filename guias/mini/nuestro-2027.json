@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Qué tan listos están para soñar el 2027?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "¿Cuándo fue la última vez que hablaron de lo que sueñan, no de pendientes?",
+      "opciones": [
+        {
+          "t": "Este mes, y con calma.",
+          "p": 3
+        },
+        {
+          "t": "No me acuerdo; siempre terminamos hablando de pendientes.",
+          "p": 0
+        },
+        {
+          "t": "Hace unos meses, en un viaje o una fecha especial.",
+          "p": 2
+        },
+        {
+          "t": "A principio de año, por encima.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Si te pregunto la meta más importante de tu pareja para 2027, ¿la sabes?",
+      "opciones": [
+        {
+          "t": "Me la imagino, pero no la hemos hablado.",
+          "p": 1
+        },
+        {
+          "t": "Sí, me la ha dicho con detalle.",
+          "p": 3
+        },
+        {
+          "t": "No sabría decirla.",
+          "p": 0
+        },
+        {
+          "t": "Sé por dónde va, aunque sin fechas ni números.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Las metas que se propusieron el enero pasado, ¿en qué quedaron?",
+      "opciones": [
+        {
+          "t": "Cumplimos algunas; otras se fueron quedando.",
+          "p": 2
+        },
+        {
+          "t": "Las fuimos revisando durante el año.",
+          "p": 3
+        },
+        {
+          "t": "No nos propusimos metas juntos.",
+          "p": 0
+        },
+        {
+          "t": "En marzo ya casi ni las mencionábamos.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Cuando intentan planear algo grande entre los dos, ¿cómo se siente?",
+      "opciones": [
+        {
+          "t": "Como reunión de trabajo: útil, pero pesada.",
+          "p": 1
+        },
+        {
+          "t": "Lo disfrutamos y salimos con algo claro.",
+          "p": 3
+        },
+        {
+          "t": "Casi siempre termina en discusión o en «después miramos».",
+          "p": 0
+        },
+        {
+          "t": "Empieza bien y se enreda cuando llegamos a la plata o al tiempo.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Algo se atraviesa y un plan se cae. ¿Qué hacen?",
+      "opciones": [
+        {
+          "t": "Lo ajustamos con otra fecha u otra forma de hacerlo.",
+          "p": 3
+        },
+        {
+          "t": "Lo dejamos quieto y no se vuelve a tocar.",
+          "p": 0
+        },
+        {
+          "t": "Uno de los dos insiste y lo saca adelante solo.",
+          "p": 1
+        },
+        {
+          "t": "Lo retomamos, pero cuando ya pasó bastante tiempo.",
+          "p": 2
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Cada uno con su año",
+      "definicion": "Se quieren y comparten el día a día, pero los sueños van por carriles separados. No les faltan ganas: les ha faltado un rato bien guiado para sentarse a hablar de eso.",
+      "falta": "una cita guiada de 90 minutos donde juegan, se agradecen y descubren qué sueños tienen en común."
+    },
+    {
+      "min": 7,
+      "titulo": "Con ganas, sin mapa",
+      "definicion": "Hablan de lo que quieren y se conocen bien, pero los planes se quedan en ideas. Les falta ponerles número, primer paso y una forma de volver sobre ellos.",
+      "falta": "su mapa de 12 áreas lado a lado y tres metas con número, paso semanal y plan B."
+    },
+    {
+      "min": 12,
+      "titulo": "Listos para soñar en grande",
+      "definicion": "Conversan, se escuchan y saben ajustar cuando algo se cae. Tienen el hábito: ahora pueden usarlo para un año pensado entre los dos, no solo bien administrado.",
+      "falta": "su brindis, un pacto firmado por los dos y un tablero de 12 meses para revisar cómo van."
+    }
+  ]
+}

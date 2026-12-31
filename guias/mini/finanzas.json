@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Cómo está hoy tu relación con el dinero?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Se daña la nevera y toca cambiarla ya. ¿Qué pasa con tu bolsillo?",
+      "opciones": [
+        {
+          "t": "La saco a cuotas y sigo adelante.",
+          "p": 1
+        },
+        {
+          "t": "La pago con un ahorro que tengo para imprevistos.",
+          "p": 3
+        },
+        {
+          "t": "Me toca endeudarme, y ya venía apretado.",
+          "p": 0
+        },
+        {
+          "t": "La pago de contado, aunque me descuadra el mes.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "A fin de mes, ¿sabes en qué se te fue la plata?",
+      "opciones": [
+        {
+          "t": "Sí: llevo la cuenta y la reviso.",
+          "p": 3
+        },
+        {
+          "t": "Solo sé lo grande: arriendo, cuotas y mercado.",
+          "p": 1
+        },
+        {
+          "t": "Tengo una idea bastante cercana, aunque no la anoto.",
+          "p": 2
+        },
+        {
+          "t": "No mucho; prefiero no mirar.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "Cuando piensas en plata antes de dormir, ¿qué sientes?",
+      "opciones": [
+        {
+          "t": "Angustia: me quita el sueño.",
+          "p": 0
+        },
+        {
+          "t": "Calma, aunque sigo pendiente.",
+          "p": 2
+        },
+        {
+          "t": "Tranquilidad: sé dónde estoy y para dónde voy.",
+          "p": 3
+        },
+        {
+          "t": "Inquietud; siempre siento que falta algo.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Te entra una plata extra que no esperabas. ¿Qué haces con ella?",
+      "opciones": [
+        {
+          "t": "Guardo una parte y disfruto la otra.",
+          "p": 2
+        },
+        {
+          "t": "Se me va en gastos del día sin darme cuenta.",
+          "p": 0
+        },
+        {
+          "t": "Ya tengo decidido a dónde va: ahorro, inversión o una meta.",
+          "p": 3
+        },
+        {
+          "t": "Tapo un hueco: una deuda o algo atrasado.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "Si hoy dejaras de recibir ingresos, ¿cuánto tiempo aguantarías?",
+      "opciones": [
+        {
+          "t": "Dos o tres meses.",
+          "p": 2
+        },
+        {
+          "t": "Unas pocas semanas.",
+          "p": 1
+        },
+        {
+          "t": "Seis meses o más.",
+          "p": 3
+        },
+        {
+          "t": "Casi nada: vivo al día.",
+          "p": 0
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Finanzas bajo presión",
+      "definicion": "Hoy el dinero te tiene más a ti que tú a él: poco margen y bastante preocupación. Eso no habla de cuánto vales ni de cuánto ganas. Habla de que lo primero es armar la base.",
+      "falta": "la distancia entre cómo piensas el dinero y cómo estás de verdad, y el primer paso concreto para tu caso."
+    },
+    {
+      "min": 7,
+      "titulo": "Finanzas en orden parcial",
+      "definicion": "Cumples con lo tuyo y tienes cierto control, pero todavía falta orden, colchón o plan. Estás en el punto donde un cambio pequeño y constante se nota rápido.",
+      "falta": "si lo que te frena es tu manera de pensar el dinero o la forma de administrarlo, y qué trabajar primero."
+    },
+    {
+      "min": 12,
+      "titulo": "Finanzas saludables",
+      "definicion": "Tienes margen, claridad y tranquilidad: el dinero ya no decide por ti. Lo que sigue no es ordenar más, es darle dirección a lo que tienes.",
+      "falta": "tu termómetro en mentalidad, realidad y necesidad, y si tu forma de sentir el dinero va a la par de tus números."
+    }
+  ]
+}

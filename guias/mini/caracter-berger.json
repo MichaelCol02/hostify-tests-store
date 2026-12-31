@@ -1,0 +1,137 @@
+{
+  "titulo": "¿De qué familia es tu carácter?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Te dan una noticia inesperada. ¿Qué pasa en ti?",
+      "opciones": [
+        {
+          "t": "Me mueve fuerte y me quedo un buen rato sintiéndola.",
+          "k": "emotivo_pausado"
+        },
+        {
+          "t": "La recibo con calma y paso a organizar lo que sigue.",
+          "k": "sereno_activo"
+        },
+        {
+          "t": "Me mueve fuerte y enseguida hago algo al respecto.",
+          "k": "emotivo_activo"
+        },
+        {
+          "t": "La recibo con calma; pocas cosas me sacan de mi ritmo.",
+          "k": "sereno_pausado"
+        }
+      ]
+    },
+    {
+      "q": "Tienes un sábado libre, sin compromisos. ¿Cómo lo vives?",
+      "opciones": [
+        {
+          "t": "Descanso tranquilo; no necesito hacer nada especial.",
+          "k": "sereno_pausado"
+        },
+        {
+          "t": "Depende del ánimo con que amanezca ese día.",
+          "k": "emotivo_pausado"
+        },
+        {
+          "t": "Aprovecho para adelantar cosas, sin afán y con orden.",
+          "k": "sereno_activo"
+        },
+        {
+          "t": "Me emociono y lo lleno de planes en un momento.",
+          "k": "emotivo_activo"
+        }
+      ]
+    },
+    {
+      "q": "Hay una discusión en casa. ¿Cómo reaccionas?",
+      "opciones": [
+        {
+          "t": "Me duele, me lo guardo y le doy vueltas por dentro.",
+          "k": "emotivo_pausado"
+        },
+        {
+          "t": "Espero a que baje la marea; no me engancho fácil.",
+          "k": "sereno_pausado"
+        },
+        {
+          "t": "Digo lo que siento ahí mismo y busco resolverlo ya.",
+          "k": "emotivo_activo"
+        },
+        {
+          "t": "Mantengo la cabeza fría y propongo una salida práctica.",
+          "k": "sereno_activo"
+        }
+      ]
+    },
+    {
+      "q": "Empiezas un proyecto nuevo. ¿Qué te describe mejor?",
+      "opciones": [
+        {
+          "t": "Arranco con pasión y contagio a los demás.",
+          "k": "emotivo_activo"
+        },
+        {
+          "t": "Voy a mi ritmo; si no hay afán, mejor.",
+          "k": "sereno_pausado"
+        },
+        {
+          "t": "Lo imagino y lo siento mucho antes de dar el primer paso.",
+          "k": "emotivo_pausado"
+        },
+        {
+          "t": "Hago un plan y avanzo parejo, sin drama.",
+          "k": "sereno_activo"
+        }
+      ]
+    },
+    {
+      "q": "Un amigo te cuenta un problema serio. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Lo escucho con paciencia, sin alterarme ni presionarlo.",
+          "k": "sereno_pausado"
+        },
+        {
+          "t": "Lo escucho sereno y le ayudo a ver opciones.",
+          "k": "sereno_activo"
+        },
+        {
+          "t": "Me conmuevo y me pongo en acción para ayudarle.",
+          "k": "emotivo_activo"
+        },
+        {
+          "t": "Lo siento como propio y me quedo acompañándolo.",
+          "k": "emotivo_pausado"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "emotivo_activo",
+      "titulo": "Tu familia: emotivo y activo",
+      "definicion": "Sientes fuerte y lo conviertes en acción. Es la familia del colérico y del apasionado: gente que arranca, contagia y se entrega a lo que le importa.",
+      "falta": "cuál de los dos tipos eres según cuánto te dura lo que vives, y cómo se nota en pareja, familia y trabajo."
+    },
+    {
+      "k": "emotivo_pausado",
+      "titulo": "Tu familia: emotivo y contemplativo",
+      "definicion": "Las cosas te llegan hondo y las procesas por dentro antes de moverte. Es la familia del nervioso y del sentimental: sensibilidad alta y mucho mundo interior.",
+      "falta": "cuál de los dos tipos eres según cuánto te dura lo que vives, y qué cuidar para que sentir tanto no te frene."
+    },
+    {
+      "k": "sereno_activo",
+      "titulo": "Tu familia: sereno y activo",
+      "definicion": "Pocas cosas te descuadran y pasas fácil a la acción. Es la familia del sanguíneo y del flemático: gente práctica, estable y que saca las cosas adelante.",
+      "falta": "cuál de los dos tipos eres según cuánto te dura lo que vives, y tus tres factores leídos por intensidad."
+    },
+    {
+      "k": "sereno_pausado",
+      "titulo": "Tu familia: sereno y tranquilo",
+      "definicion": "Vives sin afanes y casi nada te altera. Es la familia del amorfo y del apático: gente tranquila, conciliadora y fiel a su propio ritmo.",
+      "falta": "cuál de los dos tipos eres según cuánto te dura lo que vives, y cómo usar tu calma a favor en pareja y trabajo."
+    }
+  ]
+}

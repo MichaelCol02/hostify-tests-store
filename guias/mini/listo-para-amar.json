@@ -1,0 +1,37 @@
+{
+  "titulo": "¿Cómo está hoy tu corazón para amar?",
+  "tipo": "perfil",
+  "preguntas": [
+    { "q": "Conoces a alguien que te gusta de verdad. ¿Qué es lo primero que sientes?", "opciones": [
+      { "t": "Dudas: no sé si es lo que quiero en este momento.", "k": "encuentra" },
+      { "t": "Me acuerdo de mi última historia y comparo.", "k": "sana" },
+      { "t": "Ilusión tranquila: quiero conocer a esa persona sin afán.", "k": "listo" },
+      { "t": "Cautela: prefiero ir despacio y mostrar poco.", "k": "guardian" } ] },
+    { "q": "Un domingo sin planes y sin pareja. ¿Cómo lo vives?", "opciones": [
+      { "t": "Se me viene a la cabeza alguien de mi pasado.", "k": "sana" },
+      { "t": "Con calma: así nadie me desordena la vida.", "k": "guardian" },
+      { "t": "Aprovecho para pensar qué quiero hacer con mi vida.", "k": "encuentra" },
+      { "t": "Lo disfruto; estar conmigo también me gusta.", "k": "listo" } ] },
+    { "q": "Alguien te pregunta qué buscas en una pareja. ¿Qué respondes?", "opciones": [
+      { "t": "Sobre todo, que no se parezca a lo que ya viví.", "k": "sana" },
+      { "t": "Lo tengo claro, y también sé qué no vuelvo a aceptar.", "k": "listo" },
+      { "t": "La verdad, todavía lo estoy descubriendo.", "k": "encuentra" },
+      { "t": "Que respete mi espacio y no me pida demasiado.", "k": "guardian" } ] },
+    { "q": "La relación empieza a ponerse seria. ¿Qué haces?", "opciones": [
+      { "t": "Me pregunto si estoy en el momento para algo así.", "k": "encuentra" },
+      { "t": "Me enfrío un poco; necesito tomar distancia.", "k": "guardian" },
+      { "t": "Hablo de lo que siento y pregunto qué siente la otra persona.", "k": "listo" },
+      { "t": "Me da miedo que termine como la vez pasada.", "k": "sana" } ] },
+    { "q": "Si miras tu semana, ¿hay espacio real para conocer a alguien?", "opciones": [
+      { "t": "Mi rutina está armada y me cuesta moverla por alguien.", "k": "guardian" },
+      { "t": "Sí: tengo tiempo y ganas de abrirlo.", "k": "listo" },
+      { "t": "Tiempo sí, pero todavía tengo la cabeza en otra historia.", "k": "sana" },
+      { "t": "Ahora mi energía está puesta en mí y en mis proyectos.", "k": "encuentra" } ] }
+  ],
+  "resultados": [
+    { "k": "listo", "titulo": "Corazón listo", "definicion": "Te conoces, te cuidas y tienes espacio para alguien más. No es que no tengas miedos: es que hoy no son ellos los que deciden por ti.", "falta": "En cuál de las seis áreas estás más fuerte, cuál conviene cuidar y qué patrón repites cuando eliges." },
+    { "k": "sana", "titulo": "Corazón que sana", "definicion": "Todavía hay una historia cerrándose dentro de ti, y se asoma cuando aparece alguien nuevo. Darle su tiempo no es atraso: también es cuidarte.", "falta": "Qué tanto pesa hoy esa historia, tu patrón de elección y un plan de 21 días para cerrar antes de abrir." },
+    { "k": "guardian", "titulo": "Corazón guardián", "definicion": "Aprendiste a protegerte muy bien, y eso te ha servido. El costo es que a veces la distancia llega antes de que alguien alcance a conocerte.", "falta": "De dónde viene esa distancia, tu forma de vincularte y guías para abrir la puerta a tu ritmo." },
+    { "k": "encuentra", "titulo": "Corazón que se encuentra", "definicion": "Antes de encontrar a alguien, te estás encontrando a ti. Tienes preguntas abiertas sobre lo que quieres, y hacértelas ahora es un buen comienzo.", "falta": "Qué tan claro tienes lo que buscas, cómo está tu amor propio y guías para tus dos áreas más bajas." }
+  ]
+}

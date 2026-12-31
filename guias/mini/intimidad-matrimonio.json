@@ -1,0 +1,36 @@
+{
+  "titulo": "¿Qué tan cerca están hoy tu pareja y tú?",
+  "tipo": "nivel",
+  "preguntas": [
+    { "q": "Al final del día, ¿de qué hablan tu pareja y tú casi siempre?", "opciones": [
+      { "t": "De pendientes: hijos, cuentas y lo que falta por hacer.", "p": 1 },
+      { "t": "De cómo nos sentimos de verdad, además de lo que pasó.", "p": 3 },
+      { "t": "Poco: cada uno termina en lo suyo.", "p": 0 },
+      { "t": "De cómo estuvo el día, sin entrar muy a fondo.", "p": 2 } ] },
+    { "q": "Queda una conversación difícil a medias. ¿Qué pasa después entre ustedes?", "opciones": [
+      { "t": "La retomamos con calma y alguno da el primer paso.", "p": 3 },
+      { "t": "Se nos pasa con los días, pero el tema queda ahí.", "p": 1 },
+      { "t": "La hablamos, aunque nos cuesta escuchar sin defendernos.", "p": 2 },
+      { "t": "Preferimos no volver a tocarla: termina en pelea.", "p": 0 } ] },
+    { "q": "Un sábado les queda la tarde libre a los dos. ¿Qué suele pasar?", "opciones": [
+      { "t": "Cada uno coge su celular y se va la tarde.", "p": 0 },
+      { "t": "Estamos juntos en casa, aunque sin mucho plan.", "p": 2 },
+      { "t": "Cada uno aprovecha para descansar por su lado.", "p": 1 },
+      { "t": "Armamos un plan juntos y terminamos riéndonos.", "p": 3 } ] },
+    { "q": "En un día normal, ¿cómo es el cariño entre ustedes?", "opciones": [
+      { "t": "Hay cariño, pero casi siempre lo inicia el mismo.", "p": 2 },
+      { "t": "Hace rato casi no nos tocamos.", "p": 0 },
+      { "t": "Abrazos, besos y gestos que salen sin pensarlo.", "p": 3 },
+      { "t": "Un beso de saludo y de despedida, por costumbre.", "p": 1 } ] },
+    { "q": "Algo te preocupa de verdad. ¿Qué tan fácil es contárselo a tu pareja?", "opciones": [
+      { "t": "Lo pienso mucho: no sé cómo lo va a tomar.", "p": 1 },
+      { "t": "Es la primera persona a la que busco.", "p": 3 },
+      { "t": "Prefiero resolverlo por mi cuenta.", "p": 0 },
+      { "t": "Se lo cuento, aunque a veces espero el momento.", "p": 2 } ] }
+  ],
+  "resultados": [
+    { "min": 0, "titulo": "Compañeros que se extrañan", "definicion": "Funcionan bien como equipo, pero entre el trabajo, la casa y los pendientes quedó poco espacio para ustedes dos. El cariño sigue ahí; lo que falta es encontrarse.", "falta": "En cuál de las seis áreas de la intimidad se alejaron más y un plan de 21 días para volver a acercarse." },
+    { "min": 7, "titulo": "Un amor que florece", "definicion": "Hay una base buena: se buscan, se cuidan y en varias cosas se sienten cerca. También hay rincones donde la cercanía depende del día o de quién dé el primer paso.", "falta": "El mapa de su intimidad en seis áreas, guías para las dos más bajas y un ritual semanal para ustedes." },
+    { "min": 12, "titulo": "Raíces profundas", "definicion": "Se conocen por dentro, pueden hablar de lo difícil y se disfrutan. Eso no llegó solo: lo han cuidado en lo pequeño, muchas veces.", "falta": "Cuál área sostiene todo lo demás, cuál conviene cuidar y un ritual semanal para no darlo por hecho." }
+  ]
+}

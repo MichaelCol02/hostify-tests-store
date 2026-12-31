@@ -1,0 +1,137 @@
+{
+  "titulo": "¿Cómo te vinculas cuando alguien te importa?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Alguien que te importa lleva horas sin contestarte. ¿Qué pasa en ti?",
+      "opciones": [
+        {
+          "t": "Reviso el celular a cada rato y me imagino cosas.",
+          "k": "ansioso"
+        },
+        {
+          "t": "Supongo que está ocupado y sigo con lo mío.",
+          "k": "seguro"
+        },
+        {
+          "t": "Casi ni lo noto; valoro tener mi espacio.",
+          "k": "evitativo"
+        },
+        {
+          "t": "Me inquieto, pero tampoco quiero escribirle otra vez.",
+          "k": "temeroso"
+        }
+      ]
+    },
+    {
+      "q": "La relación empieza a ponerse más seria. ¿Cómo lo vives?",
+      "opciones": [
+        {
+          "t": "Lo deseo, y a la vez me dan ganas de salir corriendo.",
+          "k": "temeroso"
+        },
+        {
+          "t": "Siento que necesito más aire y tiempo a solas.",
+          "k": "evitativo"
+        },
+        {
+          "t": "Me ilusiono y necesito saber que el otro siente lo mismo.",
+          "k": "ansioso"
+        },
+        {
+          "t": "Me alegra y lo vivo con tranquilidad.",
+          "k": "seguro"
+        }
+      ]
+    },
+    {
+      "q": "Tuviste un día muy pesado. ¿Qué haces con eso?",
+      "opciones": [
+        {
+          "t": "Quiero contarlo, pero me da miedo que no me entiendan.",
+          "k": "temeroso"
+        },
+        {
+          "t": "Lo resuelvo por mi cuenta; no me gusta cargar a nadie.",
+          "k": "evitativo"
+        },
+        {
+          "t": "Busco a alguien de inmediato; a solas no me calmo.",
+          "k": "ansioso"
+        },
+        {
+          "t": "Se lo cuento a alguien de confianza y me dejo ayudar.",
+          "k": "seguro"
+        }
+      ]
+    },
+    {
+      "q": "Después de una discusión con alguien cercano…",
+      "opciones": [
+        {
+          "t": "Me acerco, me arrepiento y me vuelvo a alejar.",
+          "k": "temeroso"
+        },
+        {
+          "t": "Tomo distancia y prefiero no tocar el tema.",
+          "k": "evitativo"
+        },
+        {
+          "t": "Dejo pasar un rato y busco hablarlo.",
+          "k": "seguro"
+        },
+        {
+          "t": "No descanso hasta arreglarlo, ojalá ya mismo.",
+          "k": "ansioso"
+        }
+      ]
+    },
+    {
+      "q": "Alguien te dice «te necesito». ¿Qué sientes?",
+      "opciones": [
+        {
+          "t": "Algo de presión; prefiero que cada uno se sostenga.",
+          "k": "evitativo"
+        },
+        {
+          "t": "Alivio: me confirma que le importo.",
+          "k": "ansioso"
+        },
+        {
+          "t": "Ternura y susto al mismo tiempo.",
+          "k": "temeroso"
+        },
+        {
+          "t": "Gusto: puedo estar ahí sin dejar de ser yo.",
+          "k": "seguro"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "seguro",
+      "titulo": "Base segura",
+      "definicion": "Te acercas con confianza y das espacio sin sentir que pierdes al otro. Puedes pedir lo que necesitas y reparar después de una pelea.",
+      "falta": "tu lugar exacto en el mapa del apego y tus dos áreas más bajas, que también las tiene un estilo seguro."
+    },
+    {
+      "k": "ansioso",
+      "titulo": "Corazón en alerta",
+      "definicion": "Cuando alguien te importa, la distancia te inquieta y buscas señales de que todo va bien. Amas con mucha entrega; lo que pides de fondo es calma.",
+      "falta": "tu lugar en el mapa del apego y frases concretas para pedir cercanía sin perseguir."
+    },
+    {
+      "k": "evitativo",
+      "titulo": "Independencia que protege",
+      "definicion": "Cuidas mucho tu espacio y resuelves a solas. La cercanía intensa te incomoda, no porque no quieras, sino porque así aprendiste a estar a salvo.",
+      "falta": "tu lugar en el mapa del apego y guías para acercarte sin sentir que pierdes tu independencia."
+    },
+    {
+      "k": "temeroso",
+      "titulo": "Cerca y lejos",
+      "definicion": "Quieres cercanía y a la vez te asusta: te acercas y luego tomas distancia. No es indecisión; son dos necesidades reales tirando al tiempo.",
+      "falta": "tu lugar en el mapa del apego, tus dos áreas más bajas y un plan de 21 días para ganar calma."
+    }
+  ]
+}

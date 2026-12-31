@@ -1,0 +1,143 @@
+{
+  "titulo": "¿Cuál es la virtud que más usas?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Un amigo te cuenta un problema serio. ¿Qué te sale primero?",
+      "opciones": [
+        {
+          "t": "Ayudarle a mirarlo desde otro ángulo.",
+          "k": "sabiduria"
+        },
+        {
+          "t": "Decirle la verdad, aunque no sea lo que quiere oír.",
+          "k": "coraje"
+        },
+        {
+          "t": "Acompañarlo y preguntarle qué necesita.",
+          "k": "humanidad"
+        },
+        {
+          "t": "Recordarle que esto pasa y que hay motivos para esperar.",
+          "k": "trascendencia"
+        }
+      ]
+    },
+    {
+      "q": "En un proyecto con más gente, ¿por qué te buscan?",
+      "opciones": [
+        {
+          "t": "Porque pienso antes de actuar y no me acelero.",
+          "k": "templanza"
+        },
+        {
+          "t": "Porque no suelto hasta terminar.",
+          "k": "coraje"
+        },
+        {
+          "t": "Porque se me ocurren ideas y me gusta entender a fondo.",
+          "k": "sabiduria"
+        },
+        {
+          "t": "Porque junto a la gente y cuido que sea justo para todos.",
+          "k": "humanidad"
+        }
+      ]
+    },
+    {
+      "q": "Alguien te quedó mal. ¿Qué es lo más propio de ti?",
+      "opciones": [
+        {
+          "t": "Ponerme en su lugar y buscar cómo arreglarlo.",
+          "k": "humanidad"
+        },
+        {
+          "t": "Soltarlo; no me quedo cargando rencor.",
+          "k": "templanza"
+        },
+        {
+          "t": "Buscarle el sentido y quedarme con lo que me enseñó.",
+          "k": "trascendencia"
+        },
+        {
+          "t": "Decírselo de frente, sin rodeos.",
+          "k": "coraje"
+        }
+      ]
+    },
+    {
+      "q": "Tienes una tarde libre solo para ti. ¿Qué eliges?",
+      "opciones": [
+        {
+          "t": "Caminar, oír música u orar: algo que me llene por dentro.",
+          "k": "trascendencia"
+        },
+        {
+          "t": "Aprender algo nuevo: un libro, un curso, un documental.",
+          "k": "sabiduria"
+        },
+        {
+          "t": "Llamar o visitar a alguien que quiero.",
+          "k": "humanidad"
+        },
+        {
+          "t": "Ordenar mis cosas y mi semana con calma.",
+          "k": "templanza"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué te deja mejor sabor al final del día?",
+      "opciones": [
+        {
+          "t": "Haber hecho lo difícil que venía aplazando.",
+          "k": "coraje"
+        },
+        {
+          "t": "Haber notado algo bonito y haberlo agradecido.",
+          "k": "trascendencia"
+        },
+        {
+          "t": "Haberme medido: ni de más ni de menos.",
+          "k": "templanza"
+        },
+        {
+          "t": "Haber entendido algo que antes no entendía.",
+          "k": "sabiduria"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "sabiduria",
+      "titulo": "Tu virtud más usada: Sabiduría",
+      "definicion": "Haces el bien pensando: preguntas, aprendes, comparas y das una mirada que a otros les aclara el panorama. Te mueve entender antes que opinar.",
+      "falta": "cuáles de las 24 fortalezas son tus cinco firma y cómo usarlas en pareja, familia y trabajo."
+    },
+    {
+      "k": "coraje",
+      "titulo": "Tu virtud más usada: Coraje",
+      "definicion": "Haces el bien actuando: dices la verdad, terminas lo que empiezas y le pones ganas a lo difícil. Cuando otros dudan, tú das el paso.",
+      "falta": "tus cinco fortalezas firma entre las 24 y guías para las dos que menos estás usando."
+    },
+    {
+      "k": "humanidad",
+      "titulo": "Tu fuerte: Humanidad y Justicia",
+      "definicion": "Haces el bien a través de la gente: quieres, cuidas, lees lo que el otro siente y buscas que el trato sea justo para todos. A tu lado, los demás se sienten tenidos en cuenta.",
+      "falta": "si tu virtud dominante es Humanidad o Justicia, tus cinco fortalezas firma y un plan de 21 días."
+    },
+    {
+      "k": "templanza",
+      "titulo": "Tu virtud más usada: Templanza",
+      "definicion": "Haces el bien con medida: perdonas, piensas antes de actuar y no necesitas figurar. Tu calma evita muchos daños que nadie alcanza a ver.",
+      "falta": "tus cinco fortalezas firma entre las 24 y cómo ponerlas a trabajar en pareja, familia y trabajo."
+    },
+    {
+      "k": "trascendencia",
+      "titulo": "Tu virtud más usada: Trascendencia",
+      "definicion": "Haces el bien conectando con algo más grande: agradeces, esperas, te ríes y ves belleza donde otros pasan de largo. Le das sentido a lo que vives.",
+      "falta": "cuáles son tus cinco fortalezas firma, tus dos menos usadas y un plan de 21 días para usarlas a propósito."
+    }
+  ]
+}

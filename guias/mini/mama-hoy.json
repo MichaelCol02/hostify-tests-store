@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Cómo estás tú hoy, mamá?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Son las nueve de la noche y por fin hay silencio en la casa. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Aprovecho para adelantar lo de mañana.",
+          "p": 1
+        },
+        {
+          "t": "Me siento un rato a hacer algo que me gusta, sin culpa.",
+          "p": 3
+        },
+        {
+          "t": "Sigo derecho con el oficio hasta que me vence el sueño.",
+          "p": 0
+        },
+        {
+          "t": "Descanso, aunque con la cabeza en lo que falta.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Mañana hay cita médica, tarea por entregar y falta mercado. ¿Quién lo tiene en la cabeza?",
+      "opciones": [
+        {
+          "t": "Solo yo; si no me acuerdo, no pasa.",
+          "p": 0
+        },
+        {
+          "t": "Lo tenemos repartido: cada quien responde por lo suyo.",
+          "p": 3
+        },
+        {
+          "t": "Yo me acuerdo de todo y voy pidiendo ayuda cosa por cosa.",
+          "p": 1
+        },
+        {
+          "t": "Yo llevo casi todo, pero alguien asume una parte completa.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Una amiga te invita a salir el sábado, sin niños. ¿Qué respondes?",
+      "opciones": [
+        {
+          "t": "Voy, pero pendiente del celular todo el rato.",
+          "p": 2
+        },
+        {
+          "t": "Le digo que otro día; ahora no tengo con quién dejarlos.",
+          "p": 1
+        },
+        {
+          "t": "Voy y lo disfruto; en la casa quedan bien cuidados.",
+          "p": 3
+        },
+        {
+          "t": "Le digo que no: me sentiría mal por irme.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "Te preguntan qué te gusta hacer a ti, aparte de ser mamá. ¿Qué te sale?",
+      "opciones": [
+        {
+          "t": "Me acuerdo de lo que me gustaba antes de los hijos.",
+          "p": 1
+        },
+        {
+          "t": "Lo digo de una, y lo hice hace poco.",
+          "p": 3
+        },
+        {
+          "t": "Me demoro en contestar; hace rato no lo pienso.",
+          "p": 0
+        },
+        {
+          "t": "Sé qué me gusta, aunque casi no le saco tiempo.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Perdiste la paciencia y gritaste. Ya pasó el momento. ¿Qué te dices?",
+      "opciones": [
+        {
+          "t": "Me duele, pero entiendo que estaba muy cansada.",
+          "p": 2
+        },
+        {
+          "t": "Me repito toda la noche que estoy fallando.",
+          "p": 0
+        },
+        {
+          "t": "Al otro día trato de compensarlo dándoles gusto en todo.",
+          "p": 1
+        },
+        {
+          "t": "Pido perdón, reparo y sigo sin castigarme.",
+          "p": 3
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Sosteniendo demasiado",
+      "definicion": "Llevas la casa en la cabeza y para ti queda muy poco. No es falta de fuerza ni de amor: es carga que casi nadie ve y que hoy estás sosteniendo sola.",
+      "falta": "cuál de las seis áreas te pesa más y guías y frases concretas para empezar a repartir la carga."
+    },
+    {
+      "min": 7,
+      "titulo": "En equilibrio frágil",
+      "definicion": "Te sostienes, pero con poco margen: una semana pesada alcanza para descuadrarlo todo. Hay cosas tuyas que ya cuidas y otras que sigues dejando para después.",
+      "falta": "tu índice de bienestar, tu rueda de seis áreas y un plan de 21 días para las dos más bajas."
+    },
+    {
+      "min": 12,
+      "titulo": "Con raíces y apoyo",
+      "definicion": "Tienes con quién contar y te das permiso de descansar y de disfrutar. No todo es fácil, pero no lo llevas sola y sigues siendo tú además de mamá.",
+      "falta": "tu índice exacto, qué área te sostiene y cuál conviene cuidar antes de que se desgaste."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "titulo": "¿Tu cuerpo es de mañana o de noche?",
+  "tipo": "perfil",
+  "preguntas": [
+    { "q": "Día libre, sin alarma ni compromisos. ¿A qué hora te despiertas?", "opciones": [
+      { "t": "Entre las 7 y las 9, según cómo haya dormido.", "k": "medio" },
+      { "t": "Después de las 9, y con gusto.", "k": "noche" },
+      { "t": "Antes de las 7, como si nada.", "k": "manana" } ] },
+    { "q": "¿A qué hora sientes la cabeza más clara para pensar?", "opciones": [
+      { "t": "Temprano, antes de que el día se llene.", "k": "manana" },
+      { "t": "A media mañana, cuando ya arranqué.", "k": "medio" },
+      { "t": "En la tarde o ya entrada la noche.", "k": "noche" } ] },
+    { "q": "Son las 10 de la noche de un martes. ¿Cómo estás?", "opciones": [
+      { "t": "Bajando el ritmo, casi listo para dormir.", "k": "medio" },
+      { "t": "Despierto: es cuando mejor me siento.", "k": "noche" },
+      { "t": "Cabeceando: mi día ya se acabó.", "k": "manana" } ] },
+    { "q": "Te proponen hacer ejercicio. ¿Qué horario escoges?", "opciones": [
+      { "t": "Me da igual: me acomodo al que haya.", "k": "medio" },
+      { "t": "En la tarde o en la noche; temprano no rindo.", "k": "noche" },
+      { "t": "A las 6 de la mañana, sin problema.", "k": "manana" } ] },
+    { "q": "Entre semana, tus primeros 30 minutos después de levantarte son…", "opciones": [
+      { "t": "Fáciles: me levanto con energía.", "k": "manana" },
+      { "t": "Lentos, pero con un café ya estoy.", "k": "medio" },
+      { "t": "Lo más duro del día: funciono en automático.", "k": "noche" } ] }
+  ],
+  "resultados": [
+    { "k": "manana", "titulo": "Tu reloj es de mañana: alondra o mirla", "definicion": "Tu cuerpo arranca temprano y con la cabeza clara. Tus mejores horas están en la mañana, y en la noche tu energía se apaga antes que la de los demás.", "falta": "Si eres alondra o mirla, tu horario ideal para pensar, entrenar y dormir, y qué tanto se ajusta tu vida a tu reloj." },
+    { "k": "medio", "titulo": "Tu reloj es intermedio: colibrí", "definicion": "No eres de madrugar al extremo ni de trasnochar. Tu reloj se mueve con el día y te adaptas con facilidad; por eso mismo es fácil desordenarlo sin notarlo.", "falta": "Tu cronotipo confirmado, tu horario ideal, qué te ayuda y qué te daña, y un plan de 21 días." },
+    { "k": "noche", "titulo": "Tu reloj es de noche: lechuza o búho", "definicion": "Tu energía despierta en la tarde y sigue cuando los demás ya se apagan. No es pereza para madrugar: tu cuerpo corre con un horario más tardío.", "falta": "Si eres lechuza o búho, tu horario ideal y qué te ayuda cuando el mundo te pide madrugar." }
+  ]
+}

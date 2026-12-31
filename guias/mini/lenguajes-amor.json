@@ -1,0 +1,38 @@
+{
+  "titulo": "¿En qué idioma te sientes amado?",
+  "tipo": "perfil",
+  "preguntas": [
+    { "q": "Tuviste una semana pesada. ¿Qué te haría sentir más querido?", "opciones": [
+      { "t": "Un abrazo largo, sin decir nada.", "k": "contacto" },
+      { "t": "Que me digan que están orgullosos de mí.", "k": "palabras" },
+      { "t": "Que alguien se encargue de la comida y los pendientes.", "k": "servicio" },
+      { "t": "Una tarde juntos, sin afán y sin celular.", "k": "tiempo" } ] },
+    { "q": "Pasó tu cumpleaños. ¿Qué recuerdas con más cariño?", "opciones": [
+      { "t": "Que se encargaron de todo para que yo descansara.", "k": "servicio" },
+      { "t": "El plan que armaron para pasar el día conmigo.", "k": "tiempo" },
+      { "t": "El detalle que escogieron pensando en mí.", "k": "regalos" },
+      { "t": "El mensaje o la carta que me escribieron.", "k": "palabras" } ] },
+    { "q": "La persona que quieres está de viaje. ¿Qué es lo que más extrañas?", "opciones": [
+      { "t": "Oírle decir lo que siente por mí.", "k": "palabras" },
+      { "t": "Los detalles que me deja sin avisar.", "k": "regalos" },
+      { "t": "Nuestros ratos de conversación sin afán.", "k": "tiempo" },
+      { "t": "Tenerla cerca: su mano, su abrazo.", "k": "contacto" } ] },
+    { "q": "¿Qué te dolería más que faltara en una relación?", "opciones": [
+      { "t": "Que olviden las fechas y no haya ni un detalle.", "k": "regalos" },
+      { "t": "Que nunca me digan lo que valoran de mí.", "k": "palabras" },
+      { "t": "Que pasen los días sin un abrazo ni una caricia.", "k": "contacto" },
+      { "t": "Que me dejen solo con todas las cargas.", "k": "servicio" } ] },
+    { "q": "Después de una discusión, ¿qué te ayuda más a sentir que todo está bien?", "opciones": [
+      { "t": "Que me abrace, aunque todavía no hablemos.", "k": "contacto" },
+      { "t": "Que llegue con un detalle que muestre que pensó en mí.", "k": "regalos" },
+      { "t": "Un gesto práctico: que me prepare algo o me ayude.", "k": "servicio" },
+      { "t": "Sentarnos a conversar con calma, sin interrupciones.", "k": "tiempo" } ] }
+  ],
+  "resultados": [
+    { "k": "palabras", "titulo": "Palabras de afirmación", "definicion": "Te llena que te digan lo que valoran de ti, que te animen y te agradezcan. Una frase a tiempo te sostiene días; una palabra dura también te dura.", "falta": "Si de verdad es tu lenguaje principal, cuál es el secundario, el contraste entre cómo das y cómo recibes y una guía «cómo amarme bien» para enviar." },
+    { "k": "tiempo", "titulo": "Tiempo de calidad", "definicion": "Te llena la atención completa: un rato juntos, sin celular y sin afán. Para ti, que alguien saque tiempo es la forma más clara de decir «me importas».", "falta": "Si de verdad es tu lenguaje principal, cuál es el secundario, el contraste entre cómo das y cómo recibes y una guía «cómo amarme bien» para enviar." },
+    { "k": "regalos", "titulo": "Regalos", "definicion": "Te llena el detalle pensado para ti. No es el precio: es saber que alguien te tuvo presente cuando no estabas ahí.", "falta": "Si de verdad es tu lenguaje principal, cuál es el secundario, el contraste entre cómo das y cómo recibes y una guía «cómo amarme bien» para enviar." },
+    { "k": "servicio", "titulo": "Actos de servicio", "definicion": "Te llena que te ayuden y te quiten una carga sin tener que pedirlo. Para ti, el amor se demuestra haciendo, más que diciendo.", "falta": "Si de verdad es tu lenguaje principal, cuál es el secundario, el contraste entre cómo das y cómo recibes y una guía «cómo amarme bien» para enviar." },
+    { "k": "contacto", "titulo": "Contacto físico", "definicion": "Te llena un abrazo, una mano en el hombro, sentir cerca a la otra persona. La cercanía del cuerpo te dice lo que las palabras no alcanzan.", "falta": "Si de verdad es tu lenguaje principal, cuál es el secundario, el contraste entre cómo das y cómo recibes y una guía «cómo amarme bien» para enviar." }
+  ]
+}

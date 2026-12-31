@@ -1,0 +1,37 @@
+{
+  "titulo": "¿Cómo es inteligente tu hijo?",
+  "tipo": "perfil",
+  "preguntas": [
+    { "q": "Tiene una tarde libre, sin pantallas. ¿Qué escoge hacer?", "opciones": [
+      { "t": "Dibujar, construir algo o salir a correr.", "k": "manos" },
+      { "t": "Buscar con quién jugar o quedarse pensando en lo suyo.", "k": "personas" },
+      { "t": "Leer, inventar historias o armar un rompecabezas.", "k": "mente" },
+      { "t": "Cantar, poner música o buscar bichos en el jardín.", "k": "sentidos" } ] },
+    { "q": "Cuando algo le interesa mucho, ¿cómo lo notas?", "opciones": [
+      { "t": "Quiere tocarlo, desarmarlo o dibujarlo.", "k": "manos" },
+      { "t": "Te cuenta qué sintió él o qué sintieron los demás.", "k": "personas" },
+      { "t": "Se queda quieto, mirando y escuchando cada detalle.", "k": "sentidos" },
+      { "t": "Pregunta «¿por qué?» hasta el cansancio.", "k": "mente" } ] },
+    { "q": "¿Cómo aprende más fácil algo nuevo?", "opciones": [
+      { "t": "Si se lo explicas con palabras o con pasos ordenados.", "k": "mente" },
+      { "t": "Si lo ve en un dibujo o lo hace con las manos.", "k": "manos" },
+      { "t": "Si tiene ritmo, canción o un ejemplo de la naturaleza.", "k": "sentidos" },
+      { "t": "Si lo conversa con alguien o lo piensa a solas.", "k": "personas" } ] },
+    { "q": "En una fiesta infantil, ¿dónde lo encuentras?", "opciones": [
+      { "t": "Explicando las reglas del juego o contando un cuento.", "k": "mente" },
+      { "t": "Organizando al grupo o acompañando a un solo amigo.", "k": "personas" },
+      { "t": "Saltando, trepando o en la mesa de manualidades.", "k": "manos" },
+      { "t": "Bailando, o afuera mirando plantas y animales.", "k": "sentidos" } ] },
+    { "q": "¿Qué frase se parece más a lo que dicen de él?", "opciones": [
+      { "t": "«Se lleva con todos» o «es muy maduro para su edad».", "k": "personas" },
+      { "t": "«Habla como un grande» o «todo lo quiere entender».", "k": "mente" },
+      { "t": "«No se queda quieto» o «tiene unas manos increíbles».", "k": "manos" },
+      { "t": "«Vive cantando» o «adora los animales».", "k": "sentidos" } ] }
+  ],
+  "resultados": [
+    { "k": "mente", "titulo": "Brilla con las palabras y la lógica", "definicion": "Tu hijo piensa en palabras y en porqués. Disfruta las historias, las preguntas y resolver paso a paso. Es la forma de inteligencia que el colegio más reconoce.", "falta": "Cuál de las dos pesa más en él, cómo se combina con las otras seis y actividades para su edad." },
+    { "k": "manos", "titulo": "Brilla creando y moviéndose", "definicion": "Tu hijo piensa en imágenes y con el cuerpo. Aprende haciendo: armando, dibujando, moviéndose. Sentado y solo escuchando, se le queda mucho menos.", "falta": "Si domina lo visual o lo corporal, su constelación completa y cómo ayudarle a estudiar a su manera." },
+    { "k": "sentidos", "titulo": "Brilla con la música y la naturaleza", "definicion": "Tu hijo siente el mundo en ritmos, sonidos y seres vivos. Nota detalles que otros pasan por alto, y eso también es una forma de pensar.", "falta": "Cuál de las dos es más fuerte, cómo se mezcla con las otras seis y cómo usarla para estudiar." },
+    { "k": "personas", "titulo": "Brilla entendiendo a las personas", "definicion": "Tu hijo lee a la gente, o se lee a sí mismo, con mucha claridad para su edad. Entiende lo que otros sienten, o sabe bien lo que él piensa.", "falta": "Si mira más hacia los demás o hacia su mundo interior, su constelación de ocho y un plan de 21 días." }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Qué tan alto es tu nivel al vender?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "El cliente te dice «está muy caro». ¿Cuál es tu primera reacción?",
+      "opciones": [
+        {
+          "t": "Le explico otra vez los beneficios del producto.",
+          "p": 1
+        },
+        {
+          "t": "Le ofrezco un descuento para no perder la venta.",
+          "p": 0
+        },
+        {
+          "t": "Le pregunto frente a qué lo compara y qué esperaba pagar.",
+          "p": 3
+        },
+        {
+          "t": "Sostengo el precio con firmeza y espero su respuesta.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "En la primera cita con un cliente, ¿quién habla más?",
+      "opciones": [
+        {
+          "t": "Yo: tengo mucho que mostrarle.",
+          "p": 0
+        },
+        {
+          "t": "El cliente: yo pregunto y tomo nota.",
+          "p": 3
+        },
+        {
+          "t": "Yo, aunque paro para resolver sus dudas.",
+          "p": 1
+        },
+        {
+          "t": "Más o menos mitad y mitad.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Te dicen «lo pienso y te aviso». ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Espero a que me llame cuando esté listo.",
+          "p": 0
+        },
+        {
+          "t": "Le escribo a los pocos días para saber si ya decidió.",
+          "p": 1
+        },
+        {
+          "t": "Pregunto qué le falta para decidir y acordamos una fecha.",
+          "p": 3
+        },
+        {
+          "t": "Le envío más información para ayudarle a decidir.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Recibes tres «no» seguidos en la mañana. ¿Cómo sigue tu día?",
+      "opciones": [
+        {
+          "t": "Hago una pausa y retomo con calma por la tarde.",
+          "p": 2
+        },
+        {
+          "t": "Reviso qué ajustar y hago la siguiente llamada con ganas.",
+          "p": 3
+        },
+        {
+          "t": "Sigo trabajando, pero con el ánimo golpeado.",
+          "p": 1
+        },
+        {
+          "t": "Bajo el ritmo; ya no llamo con las mismas ganas.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "El cliente pide una condición que no te conviene. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Cedo una parte para que los dos quedemos tranquilos.",
+          "p": 1
+        },
+        {
+          "t": "Busco qué le interesa de fondo y propongo otra salida.",
+          "p": 3
+        },
+        {
+          "t": "Acepto: prefiero cerrar hoy.",
+          "p": 0
+        },
+        {
+          "t": "Digo que no con respeto y sostengo mi oferta.",
+          "p": 2
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Vendedor en formación",
+      "definicion": "Tienes ganas y conoces lo que vendes, pero bajo presión cedes rápido o hablas más de lo que escuchas. Son hábitos que cambian pronto con práctica.",
+      "falta": "cuál de las siete competencias comerciales te está costando ventas y con qué frases empezar a entrenarla."
+    },
+    {
+      "min": 7,
+      "titulo": "Vendedor sólido",
+      "definicion": "Manejas bien la venta de todos los días. Donde todavía pierdes terreno es en las conversaciones difíciles: la objeción dura, el silencio, el «no».",
+      "falta": "tu índice comercial, tu perfil de vendedor y la lectura de cada competencia con técnicas listas para usar."
+    },
+    {
+      "min": 12,
+      "titulo": "Negociador hábil",
+      "definicion": "Preguntas antes de ofrecer, escuchas con calma y no necesitas el «sí» a cualquier costo. Vendes desde la conversación, no desde el precio.",
+      "falta": "el análisis de tus situaciones de venta, tu plan de 21 días y una guía para trabajarlo con tu líder comercial."
+    }
+  ]
+}

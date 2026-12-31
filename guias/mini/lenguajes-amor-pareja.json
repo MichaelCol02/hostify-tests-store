@@ -1,0 +1,36 @@
+{
+  "titulo": "¿El amor que se dan les está llegando?",
+  "tipo": "nivel",
+  "preguntas": [
+    { "q": "Tu pareja tuvo un día pesado. ¿Qué tan claro tienes qué la haría sentir mejor?", "opciones": [
+      { "t": "Hago lo que a mí me gustaría que me hicieran.", "p": 1 },
+      { "t": "Lo sé bien y casi siempre acierto.", "p": 3 },
+      { "t": "Tengo una idea, aunque a veces fallo.", "p": 2 },
+      { "t": "La verdad, casi nunca sé qué necesita.", "p": 0 } ] },
+    { "q": "Cuando uno de ustedes necesita más cariño o más atención, ¿cómo lo pide?", "opciones": [
+      { "t": "Lo decimos claro: «me hace falta esto».", "p": 3 },
+      { "t": "Sale como reclamo: «tú nunca…».", "p": 0 },
+      { "t": "Lo pedimos, aunque a veces en mal momento.", "p": 2 },
+      { "t": "Lo insinuamos y esperamos que el otro entienda.", "p": 1 } ] },
+    { "q": "Uno de ustedes hace algo con mucho amor por el otro. ¿Cómo suele recibirse?", "opciones": [
+      { "t": "Muchas veces pasa sin que el otro lo note.", "p": 0 },
+      { "t": "Casi siempre llega, sobre todo si lo hablamos antes.", "p": 2 },
+      { "t": "Se agradece, pero no siempre era lo que el otro esperaba.", "p": 1 },
+      { "t": "Se nota y llega: era justo lo que el otro necesitaba.", "p": 3 } ] },
+    { "q": "Si les preguntaran cuál es el lenguaje de amor del otro, ¿qué pasaría?", "opciones": [
+      { "t": "Uno de los dos acertaría.", "p": 2 },
+      { "t": "Cada uno diría el suyo creyendo que es el del otro.", "p": 1 },
+      { "t": "Los dos acertaríamos sin dudar.", "p": 3 },
+      { "t": "No sabríamos qué responder.", "p": 0 } ] },
+    { "q": "En una semana normal, ¿qué tan queridos se sienten los dos?", "opciones": [
+      { "t": "Uno se siente bien y el otro se queda esperando algo.", "p": 1 },
+      { "t": "Los dos sentimos que damos mucho y recibimos poco.", "p": 0 },
+      { "t": "Los dos nos sentimos queridos casi todos los días.", "p": 3 },
+      { "t": "Bien, con días en que nos desconectamos.", "p": 2 } ] }
+  ],
+  "resultados": [
+    { "min": 0, "titulo": "Se aman en idiomas distintos", "definicion": "Los dos dan mucho, pero buena parte se pierde en el camino. No es que se amen poco: cada uno ama como le gustaría que lo amaran.", "falta": "El lenguaje de cada uno, dónde se pierde el amor entre ustedes y acuerdos concretos para que llegue." },
+    { "min": 7, "titulo": "Se entienden a ratos", "definicion": "Hay gestos que llegan y otros que se quedan cortos. Se conocen bastante, pero todavía adivinan más de lo que saben sobre lo que llena al otro.", "falta": "Los dos resultados individuales, cómo se cruzan sus lenguajes y un ritual semanal para acertar más seguido." },
+    { "min": 12, "titulo": "Ya hablan el idioma del otro", "definicion": "Saben qué llena al otro y lo piden sin reclamo. Lo que dan casi siempre llega, y eso se nota en cómo se sienten durante la semana.", "falta": "Su relación en luz y en sombra, las señales de alerta cuando un tanque se vacía y acuerdos para cuidarlo." }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "titulo": "¿Qué armadura usas cuando te sientes en riesgo?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Una conversación con alguien que quieres se pone tensa. ¿Qué te sale primero?",
+      "opciones": [
+        {
+          "t": "Cedo para que no pase a mayores.",
+          "k": "humillacion"
+        },
+        {
+          "t": "Me quedo callado y me voy para adentro.",
+          "k": "rechazo"
+        },
+        {
+          "t": "Me pongo alerta: quiero saber qué hay detrás.",
+          "k": "traicion"
+        },
+        {
+          "t": "Pienso: mejor esto lo resuelvo yo solo.",
+          "k": "abandono"
+        }
+      ]
+    },
+    {
+      "q": "Estás hasta el cuello de trabajo y alguien te ofrece ayuda. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Acepto, pero después reviso todo lo que hizo.",
+          "k": "traicion"
+        },
+        {
+          "t": "Digo que tranquilo, que yo puedo solo.",
+          "k": "abandono"
+        },
+        {
+          "t": "Prefiero hacerlo yo: quiero que quede impecable.",
+          "k": "injusticia"
+        },
+        {
+          "t": "Acepto, y termino pendiente de que el otro no se recargue.",
+          "k": "humillacion"
+        }
+      ]
+    },
+    {
+      "q": "Llega un fin de semana sin planes. ¿Qué pasa contigo?",
+      "opciones": [
+        {
+          "t": "Me cuesta descansar: busco algo útil que hacer.",
+          "k": "injusticia"
+        },
+        {
+          "t": "Termino haciendo el plan que querían los demás.",
+          "k": "humillacion"
+        },
+        {
+          "t": "Me quedo tranquilo con mis cosas y mis ideas.",
+          "k": "rechazo"
+        },
+        {
+          "t": "Me organizo solo; no espero a que nadie me invite.",
+          "k": "abandono"
+        }
+      ]
+    },
+    {
+      "q": "Alguien cercano te queda mal con algo importante. ¿Cómo reaccionas?",
+      "opciones": [
+        {
+          "t": "Confirmo que es mejor no contar con nadie.",
+          "k": "abandono"
+        },
+        {
+          "t": "No se me olvida: desde ahí lo observo con cuidado.",
+          "k": "traicion"
+        },
+        {
+          "t": "Me alejo sin decir mucho.",
+          "k": "rechazo"
+        },
+        {
+          "t": "Me molesta la falta de seriedad; yo sí cumplo lo que digo.",
+          "k": "injusticia"
+        }
+      ]
+    },
+    {
+      "q": "Entras a un grupo nuevo donde no conoces a nadie. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Me pongo a ayudar en lo que haga falta para caer bien.",
+          "k": "humillacion"
+        },
+        {
+          "t": "Busco mostrar pronto que soy bueno en lo mío.",
+          "k": "injusticia"
+        },
+        {
+          "t": "Observo desde un lado antes de participar.",
+          "k": "rechazo"
+        },
+        {
+          "t": "Mido a cada uno antes de confiar.",
+          "k": "traicion"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "rechazo",
+      "titulo": "Tu armadura: la retirada",
+      "definicion": "Cuando algo se pone intenso, te vas para adentro: te callas, te desconectas o te refugias en la cabeza. Esa armadura te cuidó de exponerte. No es un defecto: es una forma de protegerte que aprendiste hace años.",
+      "falta": "si la herida de rechazo es de verdad la que más pesa en ti, qué te cobra hoy y un movimiento para esta semana."
+    },
+    {
+      "k": "abandono",
+      "titulo": "Tu armadura: el lobo solitario",
+      "definicion": "Aprendiste a no necesitar a nadie, y lo haces bien. Resolver solo te da seguridad, pero te deja cargando con todo. Esa armadura te protegió; hoy puede estar alejando a quien quiere acompañarte.",
+      "falta": "qué tan activa está esta armadura frente a las otras cuatro y el costo que te cobra en tus relaciones."
+    },
+    {
+      "k": "humillacion",
+      "titulo": "Tu armadura: complacer",
+      "definicion": "Dices que sí para cuidar la paz y que nadie se moleste. Eres quien facilita. El costo es que tu voz se queda guardada, y lo guardado pesa. Esa armadura te sirvió; vale la pena mirar cuánto te cobra hoy.",
+      "falta": "tu herida principal confirmada con 20 afirmaciones, lo que te cuesta y un gesto concreto para empezar a soltarla."
+    },
+    {
+      "k": "traicion",
+      "titulo": "Tu armadura: el control",
+      "definicion": "Tienes el radar encendido. Te cuesta confiar y delegar, y prefieres tener todo a la vista. Esa armadura nació para que no te fallaran otra vez. Te protege, y también te cansa.",
+      "falta": "si el control es tu armadura dominante o una secundaria, y qué te cobra en tu pareja, tu equipo y tu descanso."
+    },
+    {
+      "k": "injusticia",
+      "titulo": "Tu armadura: el rendimiento",
+      "definicion": "Te exiges mucho y descansar te da culpa. Sientes que vales cuando cumples y rindes. Esa armadura te hizo fuerte y confiable; el riesgo es vivir como si todo fuera un examen.",
+      "falta": "cuánto pesa esta armadura frente a las otras, el costo que te cobra hoy y un movimiento pequeño para esta semana."
+    }
+  ]
+}

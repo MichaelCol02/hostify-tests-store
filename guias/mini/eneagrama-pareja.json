@@ -1,0 +1,111 @@
+{
+  "titulo": "¿Cómo bailan ustedes cuando hay tensión?",
+  "tipo": "perfil",
+  "preguntas": [
+    {
+      "q": "Hay un desacuerdo por la plata del mes. ¿Qué suele pasar entre ustedes?",
+      "opciones": [
+        {
+          "t": "Los dos defendemos nuestro punto con fuerza.",
+          "k": "empujan"
+        },
+        {
+          "t": "Uno quiere hablarlo ya y el otro pide tiempo.",
+          "k": "busca"
+        },
+        {
+          "t": "Evitamos el tema y cada uno resuelve por su lado.",
+          "k": "retiran"
+        }
+      ]
+    },
+    {
+      "q": "Después de una discusión, ¿cómo es la siguiente hora en casa?",
+      "opciones": [
+        {
+          "t": "Cada uno en lo suyo, en silencio.",
+          "k": "retiran"
+        },
+        {
+          "t": "Seguimos dándole vueltas hasta que alguno cede.",
+          "k": "empujan"
+        },
+        {
+          "t": "Uno busca al otro para arreglar; el otro necesita espacio.",
+          "k": "busca"
+        }
+      ]
+    },
+    {
+      "q": "Uno de ustedes llega cargado del trabajo. ¿Qué pasa esa noche?",
+      "opciones": [
+        {
+          "t": "Uno pregunta y pregunta; el otro contesta poco.",
+          "k": "busca"
+        },
+        {
+          "t": "Nos damos espacio y casi no hablamos.",
+          "k": "retiran"
+        },
+        {
+          "t": "Cualquier comentario prende la chispa y terminamos alegando.",
+          "k": "empujan"
+        }
+      ]
+    },
+    {
+      "q": "Tienen que decidir algo importante y no están de acuerdo. ¿Cómo lo manejan?",
+      "opciones": [
+        {
+          "t": "Lo dejamos quieto, esperando que se aclare solo.",
+          "k": "retiran"
+        },
+        {
+          "t": "Uno insiste en definirlo y el otro lo va aplazando.",
+          "k": "busca"
+        },
+        {
+          "t": "Cada uno empuja su idea y nos cuesta ceder.",
+          "k": "empujan"
+        }
+      ]
+    },
+    {
+      "q": "¿Qué frases se oyen más en sus discusiones?",
+      "opciones": [
+        {
+          "t": "«Déjame terminar», de lado y lado.",
+          "k": "empujan"
+        },
+        {
+          "t": "«No pasa nada», aunque sí pase.",
+          "k": "retiran"
+        },
+        {
+          "t": "«Hablemos ya» y «ahora no, después».",
+          "k": "busca"
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "k": "busca",
+      "titulo": "Uno busca y el otro se retira",
+      "definicion": "En la tensión, uno de ustedes se acerca a resolver y el otro necesita apartarse. Ninguno lo hace por mal: a uno lo calma hablar y al otro, el silencio. Sin un acuerdo, entre más busca uno, más se aleja el otro.",
+      "falta": "la esencia de cada uno entre las nueve del Eneagrama, por qué reacciona así y qué pueden acordar esta semana."
+    },
+    {
+      "k": "empujan",
+      "titulo": "Los dos van de frente",
+      "definicion": "Cuando hay tensión, los dos empujan para resolver. Hay energía y franqueza, y eso vale. El riesgo es que la conversación se vuelva un pulso y gane el que más aguanta, no la relación.",
+      "falta": "qué motiva a cada uno en el fondo, dónde se complementan, dónde chocan y un acuerdo concreto por lado."
+    },
+    {
+      "k": "retiran",
+      "titulo": "Los dos se van hacia adentro",
+      "definicion": "Cuando hay tensión, los dos se retiran. Se cuidan de no herirse, y eso habla bien de ustedes. El riesgo es que lo importante se quede sin decir y se vaya acumulando.",
+      "falta": "el tipo de cada uno, lo que más necesita del otro y el mapa de su relación con un puente para esta semana."
+    }
+  ]
+}

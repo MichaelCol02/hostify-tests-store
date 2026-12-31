@@ -1,0 +1,131 @@
+{
+  "titulo": "¿Qué tan fuerte es tu voz frente al público?",
+  "tipo": "nivel",
+  "preguntas": [
+    {
+      "q": "Te piden unas palabras de improviso en una reunión. ¿Qué pasa?",
+      "opciones": [
+        {
+          "t": "Hablo bien, aunque después pienso en lo que me faltó decir.",
+          "p": 2
+        },
+        {
+          "t": "Digo algo corto y me siento rápido.",
+          "p": 1
+        },
+        {
+          "t": "Busco una idea, la digo con calma y cierro con intención.",
+          "p": 3
+        },
+        {
+          "t": "Prefiero que hable otro; en ese momento me bloqueo.",
+          "p": 0
+        }
+      ]
+    },
+    {
+      "q": "Vas en la mitad de tu charla y ves caras distraídas. ¿Qué haces?",
+      "opciones": [
+        {
+          "t": "Me pongo nervioso y acelero para terminar pronto.",
+          "p": 0
+        },
+        {
+          "t": "Cambio el ritmo: hago una pregunta o cuento un ejemplo.",
+          "p": 3
+        },
+        {
+          "t": "Subo un poco la voz para recuperar la atención.",
+          "p": 2
+        },
+        {
+          "t": "Sigo con lo que tenía preparado hasta el final.",
+          "p": 1
+        }
+      ]
+    },
+    {
+      "q": "¿Cómo te preparas cuando tienes que presentar algo importante?",
+      "opciones": [
+        {
+          "t": "Armo las diapositivas y confío en que salga bien.",
+          "p": 1
+        },
+        {
+          "t": "Repaso mentalmente los puntos el día anterior.",
+          "p": 2
+        },
+        {
+          "t": "Casi no preparo; resuelvo sobre la marcha.",
+          "p": 0
+        },
+        {
+          "t": "Ensayo en voz alta y ajusto lo que no suena claro.",
+          "p": 3
+        }
+      ]
+    },
+    {
+      "q": "Al día siguiente, ¿qué recuerda la gente de lo que dijiste?",
+      "opciones": [
+        {
+          "t": "La idea central y alguna historia que conté.",
+          "p": 3
+        },
+        {
+          "t": "Que hablé bien, pero no tanto el mensaje.",
+          "p": 1
+        },
+        {
+          "t": "No sabría decirlo; nunca lo he preguntado.",
+          "p": 0
+        },
+        {
+          "t": "Uno o dos datos sueltos.",
+          "p": 2
+        }
+      ]
+    },
+    {
+      "q": "Antes de hablar sientes nervios. ¿Qué haces con ellos?",
+      "opciones": [
+        {
+          "t": "Los aguanto y espero que pasen en los primeros minutos.",
+          "p": 1
+        },
+        {
+          "t": "Me ganan: se me notan en la voz y en las manos.",
+          "p": 0
+        },
+        {
+          "t": "Los manejo casi siempre, salvo con públicos nuevos.",
+          "p": 2
+        },
+        {
+          "t": "Respiro, me muevo un poco y los vuelvo energía.",
+          "p": 3
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "min": 0,
+      "titulo": "Voz en formación",
+      "definicion": "Tienes cosas que decir, pero los nervios o la falta de práctica todavía hablan antes que tú. Es el punto donde más rápido se crece: lo que te falta se entrena.",
+      "falta": "cuál de las ocho habilidades de orador te frena más y por cuál empezar a practicar."
+    },
+    {
+      "min": 7,
+      "titulo": "Comunicador sólido",
+      "definicion": "Te defiendes bien y la gente te entiende. Cumples con el mensaje; todavía no siempre logras que se quede en la memoria de quien te escucha.",
+      "falta": "tu índice y tu nivel de orador, y qué habilidad te separa de pasar de cumplir a impactar."
+    },
+    {
+      "min": 12,
+      "titulo": "Orador hábil",
+      "definicion": "Preparas, lees a tu público y usas los nervios a tu favor. Combinas técnica y conexión, y eso se nota cuando te paras a hablar.",
+      "falta": "tus ocho reflectores uno por uno, tu estilo de orador y tu plan de 21 días para los detalles finos."
+    }
+  ]
+}
