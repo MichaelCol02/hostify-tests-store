@@ -77,7 +77,7 @@ export default function CatalogoFiltrable() {
         </p>
       )}
 
-      <div key={sel + '-g'} className={`grid animate-fade-up gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-3 ${actual.frase ? 'mt-8' : 'mt-10'}`}>
+      <div key={sel + '-g'} className={`grid animate-fade-up gap-6 md:grid-cols-2 lg:grid-cols-3 ${actual.frase ? 'mt-8' : 'mt-10'}`}>
         {visibles.map((t) => (
           <TestCard key={t.id} test={t} />
         ))}

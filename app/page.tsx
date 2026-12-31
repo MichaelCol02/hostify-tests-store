@@ -12,6 +12,7 @@ import TeamContactButton from '@/components/TeamContactButton'
 import BannerLanzamiento from '@/components/BannerLanzamiento'
 import TituloRotativo from '@/components/TituloRotativo'
 import Portada from '@/components/Portada'
+import MuroPortadas from '@/components/MuroPortadas'
 import Temporada from '@/components/Temporada'
 import { temporadaActiva } from '@/lib/temporada'
 import Trayectoria from '@/components/Trayectoria'
@@ -80,22 +81,7 @@ export default async function Home() {
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink-900 pb-24 pt-16 text-white sm:pb-32 sm:pt-24">
           {/* Imagen a pantalla completa: un muro con las portadas de los tests, en movimiento lento. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[56rem] overflow-hidden">
-            <div className="absolute -inset-x-16 -top-8 flex -rotate-3 flex-col gap-4 opacity-45 blur-[3px] sm:opacity-60 sm:blur-[2px]">
-              {[0, 1, 2, 3, 4].map((f) => {
-                const fila = CATALOGO.filter((_, i) => i % 5 === f)
-                return (
-                  <div key={f} className="flex w-max gap-4 motion-safe:animate-marquee" style={{ animationDirection: f % 2 ? 'reverse' : 'normal', animationDuration: `${96 + f * 16}s` }}>
-                    {[...fila, ...fila, ...fila, ...fila].map((t, i) => (
-                      <Portada key={t.id + i} id={t.id} nombre={t.name} className="aspect-[16/10] w-56 shrink-0 rounded-2xl sm:w-72" />
-                    ))}
-                  </div>
-                )
-              })}
-            </div>
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(10,10,10,.96)_0%,rgba(10,10,10,.88)_50%,rgba(10,10,10,.6)_100%)]" />
-            <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-ink-900" />
-          </div>
+          <MuroPortadas />
 
           <div className="container-x relative text-center">
             <Link
