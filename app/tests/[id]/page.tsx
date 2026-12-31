@@ -89,54 +89,77 @@ export default function TestPage({ params }: { params: { id: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main className="flex-grow">
-        <section className="relative overflow-hidden pb-14 pt-8 text-white sm:pb-20 sm:pt-12" style={{ background: marca.profundo }}>
+        <section className="relative overflow-hidden pb-16 text-white sm:pb-24" style={{ background: marca.profundo }}>
+          {/* Imagen a pantalla completa: la portada llena el ancho y se funde con el fondo. */}
+          <div className="relative">
+            <Portada id={test.id} nombre={test.name} className="h-[60svh] min-h-[22rem] sm:hidden" escala={0.92} />
+            <Portada id={test.id} nombre={test.name} className="hidden h-[72svh] min-h-[30rem] sm:block" escala={0.4} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-48"
+              style={{ background: `linear-gradient(to bottom, transparent, ${marca.profundo})` }}
+            />
+            <div className="container-x absolute inset-x-0 top-6">
+              <Link
+                href="/tests"
+                className="inline-flex items-center gap-2 rounded-full bg-black/30 px-4 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur-md transition hover:text-white"
+              >
+                <span aria-hidden="true">←</span> Todos los tests
+              </Link>
+            </div>
+          </div>
+
+          {/* Luz ambiental: el color del test ilumina el panel desde atras. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-24 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
+            className="pointer-events-none absolute bottom-0 left-1/2 h-[32rem] w-[64rem] -translate-x-1/2 rounded-full opacity-40 blur-[128px]"
             style={{ background: marca.fondo[1] }}
           />
-          <div className="container-x relative">
-            <Link href="/tests" className="inline-flex items-center gap-1.5 text-sm font-medium text-white/60 transition hover:text-white">
-              <span aria-hidden="true">←</span> Todos los tests
-            </Link>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 bottom-32 h-64 w-64 rounded-full opacity-30 blur-[96px]"
+            style={{ background: marca.acento }}
+          />
 
-            <div className="mt-6 animate-fade-up overflow-hidden rounded-[1.75rem] shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10">
-              <Portada id={test.id} nombre={test.name} className="aspect-[4/3] sm:aspect-[21/9]" escala={0.62} />
-            </div>
-
-            <div className="delay-1 mt-10 grid animate-fade-up items-start gap-8 lg:grid-cols-[1.4fr,1fr] lg:gap-14">
+          <div className="container-x relative -mt-28 animate-fade-up sm:-mt-32">
+            {/* Vidrio en capas: un panel sobre la imagen y, dentro, otra capa con el precio. */}
+            <div className="grid items-center gap-8 rounded-[2rem] bg-white/[0.07] p-6 shadow-[0_32px_96px_-24px_rgba(0,0,0,.7)] ring-1 ring-white/15 backdrop-blur-2xl sm:p-10 lg:grid-cols-[1.5fr,1fr] lg:gap-16">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: marca.acento }}>{test.kicker}</p>
-                <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tighter text-white sm:text-5xl">{test.name}</h1>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{test.description}</p>
+                <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tighter text-white sm:text-5xl">{test.name}</h1>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">{test.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {test.modules.map((m) => (
-                    <span key={m} className="rounded-full bg-white/[0.08] px-3.5 py-1.5 text-sm text-white/80 ring-1 ring-white/10">
+                    <span key={m} className="rounded-full bg-white/[0.08] px-4 py-2 text-xs font-medium text-white/80 ring-1 ring-white/10">
                       {m}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="lg:pt-6">
-                <dl className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/[0.07] ring-1 ring-white/10 backdrop-blur">
+              <div className="rounded-3xl bg-white/[0.09] p-6 ring-1 ring-white/20 backdrop-blur-xl sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Precio</p>
+                <p className="mt-2 flex items-baseline gap-2">
+                  <span className="font-display text-6xl font-semibold leading-none tracking-tighter text-white">{formatPrecio(precio)}</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-white/55">{MONEDA}</span>
+                </p>
+                <p className="mt-2 text-xs text-white/55">
+                  {test.people > 1 ? 'Incluye a los dos' : `o ${formatPrecio(getCheapestPerTest())} por test en el paquete Equipo`}
+                </p>
+                <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
                   {[
                     { k: 'Duración', v: test.duration },
                     { k: test.taller ? 'Momentos' : test.people > 1 ? 'Preguntas c/u' : 'Preguntas', v: String(test.questions) },
-                    { k: 'Precio', v: formatPrecio(precio) },
                   ].map((s) => (
-                    <div key={s.k} className="px-4 py-4 text-center">
-                      <dt className="text-[11px] uppercase tracking-wider text-white/50">{s.k}</dt>
-                      <dd className="mt-1 font-display text-base font-semibold sm:text-lg">{s.v}</dd>
+                    <div key={s.k}>
+                      <dt className="text-xs uppercase tracking-wider text-white/50">{s.k}</dt>
+                      <dd className="mt-1 text-base font-semibold text-white">{s.v}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-center text-xs text-white/50">
-                  {MONEDA} · {test.people > 1 ? 'incluye a los dos' : `o ${formatPrecio(getCheapestPerTest())} por test en el paquete Equipo`}
-                </p>
                 <a
                   href="#empezar"
-                  className="mt-5 flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 font-semibold transition hover:bg-white/90"
+                  className="mt-6 flex w-full items-center justify-center rounded-full bg-white px-6 py-4 text-base font-semibold transition hover:bg-white/90"
                   style={{ color: marca.profundo }}
                 >
                   {aLaVenta ? (test.taller ? 'Empezar el taller' : 'Hacer el test') : `Llega el ${fechaLarga(test)}`}
