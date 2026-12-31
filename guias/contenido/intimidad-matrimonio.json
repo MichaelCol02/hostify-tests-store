@@ -1,0 +1,50 @@
+{
+  "gancho": "Se puede dormir en la misma cama y sentirse lejos. La intimidad se cuida en lo pequeño.",
+  "que_es": "La intimidad no es solo lo físico. Es qué tan cerca están de verdad: si se conocen por dentro, si pueden hablar de lo difícil, si comparten la fe, si se buscan, si se ríen juntos y si confían el uno en el otro.",
+  "por_que": "Casi ningún matrimonio se enfría de un día para otro. Se enfría de a poquitos, entre el trabajo, los hijos y las cuentas. Saber en qué área se alejaron les dice por dónde volver a acercarse.",
+  "dimensiones": [
+    {
+      "n": "Intimidad emocional",
+      "d": "Conocer el mundo interior del otro: sus sueños, sus miedos y cómo va su día."
+    },
+    {
+      "n": "Comunicación",
+      "d": "Hablar de lo difícil con respeto, escuchar sin defenderse y reparar después de pelear."
+    },
+    {
+      "n": "Intimidad espiritual",
+      "d": "Compartir la fe y los valores, en vez de que cada uno camine por su lado."
+    },
+    {
+      "n": "Intimidad física y afectiva",
+      "d": "El cariño diario y la vida sexual como un espacio de cercanía para los dos."
+    },
+    {
+      "n": "Tiempo y juego",
+      "d": "Reírse, tener tiempo a solas y hacer cosas nuevas juntos."
+    },
+    {
+      "n": "Confianza y seguridad",
+      "d": "Saber que el otro cumple, te cuida y habla bien de ti cuando no estás."
+    }
+  ],
+  "etiqueta_dimensiones": "dimensiones de la intimidad en tu matrimonio",
+  "senales": [
+    "Hablan todos los días, pero casi siempre de pendientes, hijos y plata.",
+    "Hay temas que ya no tocan porque saben que terminan en pelea.",
+    "Cuando por fin tienen un rato libre, cada uno se va a su pantalla.",
+    "Hace rato no se ríen juntos ni hacen algo nuevo los dos solos."
+  ],
+  "mito": "Si hay amor, la intimidad llega sola.",
+  "realidad": "La intimidad se construye con gestos pequeños y repetidos. Cuando se deja de cuidar, se enfría, por mucho amor que haya.",
+  "ejercicio": {
+    "titulo": "Quince minutos sin pantallas",
+    "pasos": [
+      "Hoy, busquen quince minutos a solas. Dejen los celulares en otro cuarto.",
+      "Cada uno cuenta lo mejor y lo más pesado de su día. El otro solo escucha: no corrige, no aconseja, no interrumpe.",
+      "Cierren con una frase cada uno: «Hoy te agradezco que...». Si les gustó, pónganle hora fija y repítanlo mañana."
+    ]
+  },
+  "base": "Es un modelo propio de Hostify, inspirado en los estudios de John Gottman sobre la amistad en la pareja y los pequeños llamados del otro.",
+  "con_el_test": "El mapa de su intimidad, guías para sus dos áreas más bajas, un ritual semanal, un plan de 21 días y una imagen para compartir."
+}

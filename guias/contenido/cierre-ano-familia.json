@@ -1,0 +1,58 @@
+{
+  "gancho": "El mejor regalo de fin de año es que te escuchen los tuyos.",
+  "que_es": "Cierre de año en familia no es un test ni mide nada: es un juego guiado de unos 35 minutos. Un solo celular pasa por la mesa. Ríen, se conocen mejor, se dan las gracias y cada uno dice en voz alta su sueño para 2027.",
+  "por_que": "La familia se reúne, come rico, se da el abrazo de las doce y casi nunca se dice lo que de verdad importa. No es falta de cariño: nadie sabe cómo empezar esa conversación sin que se sienta forzada o cursi.",
+  "etiqueta_dimensiones": "momentos del juego",
+  "dimensiones": [
+    {
+      "n": "¿Quién de nosotros?",
+      "d": "Para romper el hielo: risas y señalar al que más se parece a cada frase."
+    },
+    {
+      "n": "¿Cuánto nos conocemos?",
+      "d": "Preguntas para ver qué tanto saben de verdad unos de otros."
+    },
+    {
+      "n": "La ronda de gracias",
+      "d": "Cada uno agradece algo concreto, y nadie se queda sin recibir."
+    },
+    {
+      "n": "Lo que dejamos en 2026",
+      "d": "Un momento tranquilo para soltar lo que no quieren llevarse."
+    },
+    {
+      "n": "Cierra los ojos",
+      "d": "Imaginar el 31 de diciembre de 2027: cómo se ve un buen año."
+    },
+    {
+      "n": "Mi sueño en el tablero",
+      "d": "Cada persona pone su sueño, del más pequeño al más grande de la mesa."
+    },
+    {
+      "n": "Lo digo en voz alta",
+      "d": "Una declaración y una promesa por persona, delante de todos."
+    },
+    {
+      "n": "Nuestra meta y brindis",
+      "d": "Un plan de todos, la palabra del año y el brindis de cierre."
+    }
+  ],
+  "senales": [
+    "Después de la cena, cada uno termina mirando su celular.",
+    "Hablan de comida, de política y de fútbol, nunca de lo que sienten.",
+    "Los niños se aburren y se van para otro cuarto.",
+    "Quieres decirle gracias a alguien de la mesa y no encuentras el momento."
+  ],
+  "mito": "En mi familia no somos de hablar de esas cosas.",
+  "realidad": "Casi nadie lo es, hasta que alguien pone la primera pregunta. Con un juego y unas risas antes, la conversación sale sola.",
+  "ejercicio": {
+    "titulo": "La ronda de gracias",
+    "pasos": [
+      "Hoy, en la mesa, pide un minuto antes de servir. Diles que van a dar una ronda corta y que nadie está obligado.",
+      "Cada uno le agradece a la persona de su derecha algo concreto de este año: «Gracias por el día que…».",
+      "El que recibe solo contesta «gracias». Sin explicar ni devolver el halago. Cierren con un brindis."
+    ]
+  },
+  "base": "La ronda de gracias se inspira en los estudios de Robert Emmons sobre la gratitud. El contenido y las dinámicas son propios de Hostify.",
+  "con_el_test": "Una declaración y una promesa por persona, un plan de todos, la palabra del año, el brindis, el tablero de sueños y un texto para el chat de la familia."
+}

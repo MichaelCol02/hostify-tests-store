@@ -10,6 +10,7 @@ import { CATALOG, estaPublicado, fechaLarga, getCatalogTest } from '@/lib/catalo
 import { formatPrecio, getCheapestPerTest, getTestPrice, MONEDA } from '@/lib/pricing'
 import StickyBuyBar from '@/components/StickyBuyBar'
 import MuestraInforme from '@/components/MuestraInforme'
+import GuiaGratis from '@/components/GuiaGratis'
 import { marcaDe } from '@/lib/marcas'
 import { tiempoAbierto } from '@/lib/acceso'
 
@@ -174,6 +175,8 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
         <FichaHistoria test={test} />
 
         <MuestraInforme id={test.id} aLaVenta={aLaVenta} />
+
+        <GuiaGratis id={test.id} nombre={test.name} />
 
         {test.video && (
           <section className="pb-16">

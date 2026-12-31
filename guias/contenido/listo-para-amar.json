@@ -1,0 +1,50 @@
+{
+  "gancho": "Antes de buscar a la persona correcta, vale la pena saber cómo está tu corazón.",
+  "que_es": "Estar listo para amar no es tener ganas de pareja. Es qué tan seguro te sientes al acercarte a alguien, qué tanto sanaste lo que viviste, qué tan claro tienes lo que buscas y qué patrón repites cuando eliges.",
+  "por_que": "Muchas veces no fallamos por mala suerte: elegimos desde la misma herida y llegamos al mismo final. Cuando entiendes tu patrón, dejas de repetir la historia y empiezas a elegir con calma.",
+  "dimensiones": [
+    {
+      "n": "Seguridad para vincularte",
+      "d": "Poder confiar, pedir y dar cercanía sin que el miedo tome el control."
+    },
+    {
+      "n": "Heridas sanadas",
+      "d": "Qué tanto pesa todavía lo que viviste en relaciones anteriores."
+    },
+    {
+      "n": "Claridad de lo que buscas",
+      "d": "Saber qué quieres, qué valores no negocias y qué no vuelves a aceptar."
+    },
+    {
+      "n": "Amor propio",
+      "d": "Sentirte valioso con pareja o sin ella, sin dar de más para que alguien se quede."
+    },
+    {
+      "n": "Patrón de elección",
+      "d": "El tipo de persona y de historia que tiendes a escoger una y otra vez."
+    },
+    {
+      "n": "Disponibilidad real",
+      "d": "Si hoy tienes tiempo, energía y espacio de verdad para conocer a alguien."
+    }
+  ],
+  "etiqueta_dimensiones": "áreas que muestran qué tan listo estás",
+  "senales": [
+    "Cambias de persona, pero la historia termina pareciéndose a la anterior.",
+    "Cuando alguien te gusta, o te aferras muy rápido o te enfrías sin saber por qué.",
+    "Comparas a quien conoces con alguien de tu pasado.",
+    "Dices que quieres pareja, pero en tu semana no hay espacio para nadie."
+  ],
+  "mito": "Cuando llegue la persona correcta, todo va a fluir solo.",
+  "realidad": "La persona correcta también necesita que tú estés disponible. Lo que no has sanado se va contigo a la siguiente relación.",
+  "ejercicio": {
+    "titulo": "El hilo de tus historias",
+    "pasos": [
+      "Escribe el nombre de tus dos o tres relaciones más importantes. Al lado de cada una anota cómo empezó y cómo terminó.",
+      "Subraya lo que se repite: el tipo de persona, el papel que tú tomaste o el momento en que todo se dañó.",
+      "Completa esta frase: «La próxima vez quiero elegir distinto en...». Guárdala donde la veas."
+    ]
+  },
+  "base": "Se basa en la teoría del apego de John Bowlby y Mary Ainsworth, y en los estudios de Hazan y Shaver sobre el apego en adultos.",
+  "con_el_test": "Tu perfil para el amor, guías para tus dos áreas más bajas, un plan de 21 días y una imagen para compartir."
+}

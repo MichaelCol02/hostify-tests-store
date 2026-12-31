@@ -1,0 +1,30 @@
+{
+  "gancho": "Tu vida no se daña toda a la vez: casi siempre hay un área que está sosteniendo a las demás.",
+  "que_es": "Las 12 áreas de tu vida es un mapa en forma de árbol: raíz, tronco, ramas y fruto. Muestra cómo está hoy cada área, cuáles alimentan a las otras y en qué paso se te rompe lo que te propones.",
+  "por_que": "Cuando algo no cuadra, uno suele atacar lo que más duele. Pero lo que duele casi nunca es la causa. Si ves qué área sostiene a las demás, sabes por dónde empezar y dejas de gastar fuerza en el síntoma.",
+  "etiqueta_dimensiones": "partes de tu árbol, que reúnen las 12 áreas de tu vida",
+  "dimensiones": [
+    { "n": "Raíz: quién soy", "d": "Espiritualidad, propósito de vida y carácter. Lo que no se ve y sostiene todo." },
+    { "n": "Tronco: cómo me sostengo", "d": "Vida emocional, salud física y vida intelectual. Lo que aguanta el peso que cargas." },
+    { "n": "Ramas: con quién camino", "d": "Vida familiar, amorosa y social. Las personas que te dan sombra y compañía." },
+    { "n": "Fruto: qué produzco y disfruto", "d": "Carrera profesional, vida financiera y calidad de vida. Lo que se ve desde afuera." }
+  ],
+  "senales": [
+    "Te va bien en el trabajo y aun así sientes que algo no cuadra.",
+    "Arreglas un problema y al mes aparece otro parecido en otra parte.",
+    "Sabes lo que quieres, pero no logras pasar de la idea al hecho.",
+    "Tus relaciones reciben lo que sobra del día."
+  ],
+  "mito": "Hay que trabajar primero el área que tiene la nota más baja.",
+  "realidad": "No siempre. A veces otra área, un poco mejor, sostiene a varias que están bajas. Mover la causa mueve el síntoma.",
+  "ejercicio": {
+    "titulo": "Tu árbol en una hoja",
+    "pasos": [
+      "Dibuja un árbol y escribe en cada parte: raíz (fe, propósito, carácter), tronco (emociones, salud, mente), ramas (relaciones) y fruto (trabajo, dinero, disfrute).",
+      "Ponle a cada parte una nota de 1 a 10 según cómo está hoy, no como te gustaría que estuviera. Hazlo rápido, sin pensarlo mucho.",
+      "Mira la parte más baja y pregúntate qué otra la está afectando. Escribe una sola acción pequeña para esta semana en esa otra parte."
+    ]
+  },
+  "base": "Es un modelo de coaching construido desde la experiencia de acompañar personas. No es una medición clínica: sirve para conversar y decidir, no para predecir.",
+  "con_el_test": "Tu árbol interactivo con las 12 áreas, tu ruta y el efecto dominó entre ellas, más el libro de tu vida, tu manifiesto y una ruta de 90 días, en PDF."
+}

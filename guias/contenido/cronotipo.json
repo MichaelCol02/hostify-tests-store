@@ -1,0 +1,46 @@
+{
+  "gancho": "No es pereza ni falta de disciplina: tu cuerpo tiene un horario propio.",
+  "que_es": "El cronotipo es tu reloj interno: la hora en que tu cuerpo quiere dormir, despertar y rendir. Unos amanecen con la cabeza clara y otros se encienden de noche. La mayoría está en algún punto entre los dos extremos.",
+  "por_que": "Cuando tu horario pelea con tu reloj, vives cansado aunque duermas. Cuando los pones de acuerdo, sabes a qué hora pensar, entrenar y descansar, y el día te rinde más sin esforzarte más.",
+  "dimensiones": [
+    {
+      "n": "Alondra",
+      "d": "Matutino definido: amaneces con la cabeza clara y la noche te apaga temprano."
+    },
+    {
+      "n": "Mirla",
+      "d": "Matutino moderado: tu mejor versión aparece temprano y te adaptas con facilidad."
+    },
+    {
+      "n": "Colibrí",
+      "d": "Intermedio: ni madrugada extrema ni trasnocho. Tu reloj se mueve con el día."
+    },
+    {
+      "n": "Lechuza",
+      "d": "Nocturno moderado: tu energía despierta en la tarde y brilla al anochecer."
+    },
+    {
+      "n": "Búho",
+      "d": "Nocturno definido: tu cabeza se enciende cuando el mundo se apaga."
+    }
+  ],
+  "etiqueta_dimensiones": "cronotipos, de la alondra al búho",
+  "senales": [
+    "Entre semana vives con sueño y el fin de semana duermes hasta tarde para reponerte.",
+    "Aplazas la alarma varias veces antes de lograr levantarte.",
+    "Haces lo más difícil del día justo a la hora en que menos energía tienes.",
+    "Te sientes culpable por no madrugar, o por caerte de sueño a las nueve."
+  ],
+  "mito": "Al que madruga le rinde más: es cuestión de disciplina.",
+  "realidad": "Madrugar le sirve al que tiene reloj de mañana. Rendir depende de qué tanto se parece tu horario al reloj de tu cuerpo.",
+  "ejercicio": {
+    "titulo": "Tus horas de oro",
+    "pasos": [
+      "Piensa en un día libre, sin alarma. Anota a qué hora te duermes y a qué hora te despiertas cuando nadie te obliga.",
+      "Compáralo con tu horario entre semana. Si hay más de una hora de diferencia, tu cuerpo vive un desfase.",
+      "Recuerda a qué hora sientes la cabeza más clara y pon ahí, mañana, la tarea más importante del día."
+    ]
+  },
+  "base": "Se basa en la investigación de Horne y Östberg sobre matutinidad y vespertinidad, y en el trabajo de Till Roenneberg sobre el desfase social.",
+  "con_el_test": "Tu cronotipo, tu horario ideal, qué te ayuda y qué te daña, un plan de 21 días y una imagen para compartir."
+}

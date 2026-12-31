@@ -1,0 +1,42 @@
+{
+  "gancho": "La forma en que amas hoy tiene una historia, y también se puede transformar.",
+  "que_es": "El apego es tu manera de vincularte cuando alguien te importa. Se lee en dos ejes: qué tanto te inquieta la distancia y qué tanto te incomoda la cercanía. De ahí salen cuatro estilos. No es una etiqueta fija: es un punto de partida.",
+  "por_que": "Muchas peleas de pareja no son por el tema del día, sino por cómo cada uno busca sentirse seguro. Entender tu estilo te ayuda a pedir lo que necesitas sin perseguir ni alejarte, tengas pareja o no.",
+  "dimensiones": [
+    {
+      "n": "Seguro",
+      "d": "Te acercas con confianza y también llevas bien los momentos de distancia."
+    },
+    {
+      "n": "Ansioso",
+      "d": "La distancia te inquieta y necesitas señales frecuentes de que todo va bien."
+    },
+    {
+      "n": "Evitativo",
+      "d": "Cuidas mucho tu independencia y la cercanía intensa te incomoda."
+    },
+    {
+      "n": "Temeroso",
+      "d": "Quieres cercanía y a la vez la temes: te acercas y luego te alejas."
+    }
+  ],
+  "etiqueta_dimensiones": "estilos de apego adulto",
+  "senales": [
+    "Un mensaje sin responder te cambia el ánimo durante horas.",
+    "Cuando la relación se pone seria, sientes ganas de tomar distancia.",
+    "Te cuesta pedir ayuda, incluso a la gente que más quieres.",
+    "Después de una pelea no sabes cómo volver a acercarte."
+  ],
+  "mito": "Tu estilo de apego quedó definido en la infancia y no cambia.",
+  "realidad": "Es una tendencia, no una condena. Con conciencia y vínculos que dan calma, se puede avanzar hacia un apego más seguro.",
+  "ejercicio": {
+    "titulo": "Lo que hago cuando me inquieto",
+    "pasos": [
+      "Recuerda la última vez que te sentiste inseguro con alguien importante. Escribe qué pasó, en una línea.",
+      "Anota qué hiciste: ¿buscaste más cercanía, te alejaste o las dos cosas? Solo obsérvalo, sin juzgarte.",
+      "Escribe una frase que diga lo que necesitabas de verdad, empezando por «Me ayudaría que...». Guárdala."
+    ]
+  },
+  "base": "Se apoya en la teoría del apego de John Bowlby y Mary Ainsworth, llevada a la vida adulta con dos ejes: ansiedad y evitación.",
+  "con_el_test": "Tu estilo y tu lugar en el mapa del apego, guías con frases para tus dos áreas más bajas, plan de 21 días, libros e imagen para compartir."
+}

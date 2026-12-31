@@ -1,0 +1,58 @@
+{
+  "gancho": "Un matrimonio no se daña de un día para otro: se cuida o se descuida en lo pequeño.",
+  "que_es": "La salud de un matrimonio se puede revisar, como se revisa el cuerpo. Este tema mira ocho pilares de la relación: desde qué tanto se conocen y se admiran hasta cómo pelean y qué sueños comparten.",
+  "por_que": "Las parejas casi nunca se alejan por una gran crisis, sino por años de pequeñas distancias. Saber cuál pilar está firme y cuál pide atención les permite actuar a tiempo, antes de que el desgaste sea costumbre.",
+  "dimensiones": [
+    {
+      "n": "Mapas de amor",
+      "d": "Qué tanto conoces el mundo interior de tu pareja: gustos, miedos y sueños."
+    },
+    {
+      "n": "Admiración",
+      "d": "El cariño y el respeto que sienten el uno por el otro, y si se lo dicen."
+    },
+    {
+      "n": "Acercarse",
+      "d": "Cómo responden a los pequeños llamados de atención del día a día."
+    },
+    {
+      "n": "Mirada positiva",
+      "d": "Si al dudar piensas bien de tu pareja o asumes lo peor."
+    },
+    {
+      "n": "Conflicto",
+      "d": "Cómo empiezan, llevan y reparan una discusión."
+    },
+    {
+      "n": "4 jinetes",
+      "d": "Crítica, desprecio, actitud defensiva y evasión: lo que más desgasta."
+    },
+    {
+      "n": "Sueños",
+      "d": "El apoyo que cada uno da a lo que el otro anhela."
+    },
+    {
+      "n": "Sentido compartido",
+      "d": "Los rituales, valores y metas que hacen de los dos un «nosotros»."
+    }
+  ],
+  "etiqueta_dimensiones": "pilares de una relación que se fortalece",
+  "senales": [
+    "Hablan de cuentas, hijos y pendientes, pero poco de ustedes dos.",
+    "Las discusiones empiezan con un reclamo y terminan en silencio.",
+    "Sientes que ya no sabes qué le preocupa o qué le ilusiona a tu pareja.",
+    "Hace rato no se dicen qué admiran el uno del otro."
+  ],
+  "mito": "Las parejas felices son las que no pelean.",
+  "realidad": "Todas las parejas discuten. La diferencia está en cómo lo hacen y en qué tan rápido reparan después.",
+  "ejercicio": {
+    "titulo": "Tres preguntas para hoy",
+    "pasos": [
+      "Busca cinco minutos a solas con tu pareja, sin celular. Pregúntale: «¿Qué fue lo mejor y lo más pesado de tu día?».",
+      "Escucha sin dar consejos ni corregir. Solo repite con tus palabras lo que entendiste.",
+      "Antes de terminar, dile una cosa concreta que le admiras o le agradeces de esta semana."
+    ]
+  },
+  "base": "Se apoya en la investigación de John Gottman sobre lo que separa a las parejas que se fortalecen de las que se desgastan.",
+  "con_el_test": "El mapa de tus 8 pilares, tu jinete más presente con su antídoto, guías para tus dos áreas más bajas, frases de reparación, ritual semanal y plan de 21 días."
+}

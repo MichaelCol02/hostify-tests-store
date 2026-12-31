@@ -1,0 +1,50 @@
+{
+  "gancho": "Sabes de memoria qué te falta. ¿Y si primero le pones nombre a lo que ya tienes?",
+  "que_es": "Las fortalezas de carácter son las cualidades con las que haces el bien de forma natural. Son 24 y se agrupan en seis virtudes. Todos las tenemos todas, pero unas pocas son las tuyas de verdad: tus fortalezas firma.",
+  "por_que": "Casi siempre nos miramos por lo que hay que corregir. Conocer tus fortalezas te da otro punto de partida: usar a propósito lo que ya te sale bien, en tu pareja, tu familia y tu trabajo.",
+  "etiqueta_dimensiones": "virtudes que agrupan tus 24 fortalezas",
+  "dimensiones": [
+    {
+      "n": "Sabiduría",
+      "d": "Creatividad, curiosidad, criterio, amor por aprender y perspectiva."
+    },
+    {
+      "n": "Coraje",
+      "d": "Valentía, perseverancia, honestidad y entusiasmo."
+    },
+    {
+      "n": "Humanidad",
+      "d": "Amor, bondad e inteligencia social."
+    },
+    {
+      "n": "Justicia",
+      "d": "Trabajo en equipo, equidad y liderazgo."
+    },
+    {
+      "n": "Templanza",
+      "d": "Perdón, humildad, prudencia y autocontrol."
+    },
+    {
+      "n": "Trascendencia",
+      "d": "Apreciación de la belleza, gratitud, esperanza, humor y espiritualidad."
+    }
+  ],
+  "senales": [
+    "Te preguntan en qué eres bueno y te quedas en blanco.",
+    "Hay tareas que te dejan con más energía de la que tenías al empezar.",
+    "Otros te agradecen por algo que para ti «no es nada».",
+    "En tu trabajo usas poco aquello que mejor te sale."
+  ],
+  "mito": "Para crecer hay que concentrarse en las debilidades.",
+  "realidad": "Corregir ayuda, pero no alcanza. Lo que más te impulsa es usar a diario, y a propósito, lo que ya haces bien.",
+  "ejercicio": {
+    "titulo": "Tú en tu mejor momento",
+    "pasos": [
+      "Recuerda un momento de este año en el que te sentiste orgulloso de cómo actuaste. Escríbelo en tres líneas.",
+      "Mira las seis virtudes de esta guía y subraya dos o tres fortalezas que usaste en ese momento.",
+      "Elige una y decide dónde la vas a usar mañana a propósito: con quién, en qué situación y a qué hora."
+    ]
+  },
+  "base": "Se basa en la clasificación de fortalezas y virtudes del carácter de Christopher Peterson y Martin Seligman. Preguntas e interpretación propias de Hostify.",
+  "con_el_test": "Tus 5 fortalezas firma, tu virtud dominante, guías para tus dos fortalezas menos usadas, cómo usarlas en pareja, familia y trabajo y un plan de 21 días."
+}

@@ -1,0 +1,54 @@
+{
+  "gancho": "Vender a alto nivel no es hablar más: es escuchar mejor y cerrar sin presionar.",
+  "que_es": "El nivel comercial es la suma de siete competencias que usas en cada venta: cómo te manejas por dentro, cómo escuchas, cómo respondes al «no» y cómo llegas al cierre. No mide cuánto vendes hoy, sino cómo vendes.",
+  "por_que": "Dos vendedores con el mismo producto obtienen resultados distintos. La diferencia casi nunca está en el precio: está en la conversación. Saber cuál competencia te falla te dice qué entrenar primero.",
+  "dimensiones": [
+    {
+      "n": "Dominio de sí",
+      "d": "Mantener la calma y la cabeza clara cuando la venta se pone tensa."
+    },
+    {
+      "n": "Resiliencia ante el no",
+      "d": "Recibir un rechazo sin tomarlo personal y volver a intentarlo con ganas."
+    },
+    {
+      "n": "Escucha táctica",
+      "d": "Escuchar para entender al cliente, no para esperar tu turno de hablar."
+    },
+    {
+      "n": "Descubrir intereses",
+      "d": "Encontrar lo que el cliente necesita de verdad, detrás de lo que pide."
+    },
+    {
+      "n": "Objeciones",
+      "d": "Responder a las dudas y a la tensión sin discutir ni ceder de más."
+    },
+    {
+      "n": "Cierre colaborativo",
+      "d": "Llegar a un acuerdo que el cliente siente como suyo y que sí se cumple."
+    },
+    {
+      "n": "Poder sereno",
+      "d": "Negociar con alternativas claras, sin necesitar el «sí» a cualquier costo."
+    }
+  ],
+  "etiqueta_dimensiones": "competencias comerciales",
+  "senales": [
+    "Das descuento apenas el cliente dice que está caro.",
+    "Hablas del producto más tiempo del que el cliente habla de su problema.",
+    "Un «no» en la mañana te baja el ánimo para el resto del día.",
+    "Te dicen «lo pienso y te aviso» y no sabes qué hacer después."
+  ],
+  "mito": "El buen vendedor es el que más habla y nunca acepta un no.",
+  "realidad": "Los mejores preguntan más de lo que afirman, escuchan con calma y saben retirarse con respeto cuando no hay acuerdo.",
+  "ejercicio": {
+    "titulo": "La pregunta antes de la oferta",
+    "pasos": [
+      "Piensa en tu próxima conversación de venta y escribe tres preguntas que empiecen por «cómo» o «qué».",
+      "Úsalas antes de hablar de precio o producto y deja que el cliente termine cada respuesta sin interrumpir.",
+      "Resume en una frase lo que entendiste y espera a que te lo confirme. Solo entonces presenta tu propuesta."
+    ]
+  },
+  "base": "Se inspira en los grandes libros de negociación e inteligencia emocional, con ideas de autores como William Ury, Chris Voss y Daniel Goleman.",
+  "con_el_test": "Un informe en PDF con tu índice comercial, tu perfil de vendedor, técnicas y frases por competencia, plan de 21 días y guía para tu líder comercial."
+}

@@ -1,0 +1,58 @@
+{
+  "gancho": "Tu carácter explica por qué reaccionas, decides y te vinculas como lo haces.",
+  "que_es": "El carácter es tu manera estable de reaccionar ante la vida. Este modelo clásico lo lee con tres factores: qué tanto te afectan las cosas, qué tan fácil pasas a la acción y cuánto tiempo te dura lo que vives. De esa mezcla salen ocho tipos.",
+  "por_que": "Muchas peleas contigo mismo vienen de exigirte ser de otra manera. Cuando conoces tu carácter, dejas de compararte y empiezas a usar lo que tienes a favor, en pareja, en familia y en el trabajo.",
+  "dimensiones": [
+    {
+      "n": "Apasionado",
+      "d": "Emotivo, activo y de huella larga: se entrega a una meta y no la suelta."
+    },
+    {
+      "n": "Colérico",
+      "d": "Emotivo, activo y del momento: arranca rápido, contagia y cambia de frente."
+    },
+    {
+      "n": "Sentimental",
+      "d": "Emotivo, poco activo y de huella larga: siente hondo y guarda mucho."
+    },
+    {
+      "n": "Nervioso",
+      "d": "Emotivo, poco activo y del momento: vive intenso y cambia de ánimo fácil."
+    },
+    {
+      "n": "Flemático",
+      "d": "Sereno, activo y de huella larga: constante, ordenado y de palabra."
+    },
+    {
+      "n": "Sanguíneo",
+      "d": "Sereno, activo y del momento: práctico, sociable y rápido para adaptarse."
+    },
+    {
+      "n": "Apático",
+      "d": "Sereno, poco activo y de huella larga: reservado y fiel a sus costumbres."
+    },
+    {
+      "n": "Amorfo",
+      "d": "Sereno, poco activo y del momento: tranquilo, conciliador y sin afanes."
+    }
+  ],
+  "etiqueta_dimensiones": "tipos de carácter, a partir de tres factores",
+  "senales": [
+    "Una discusión de ayer te sigue dando vueltas hoy, o ya ni la recuerdas.",
+    "Te cuesta arrancar una tarea, o no puedes quedarte quieto ni un rato.",
+    "Lo que a otros les resbala, a ti te mueve por dentro todo el día.",
+    "Te dicen «es que tú eres así» y no sabes si es un halago o un reclamo."
+  ],
+  "mito": "El carácter es tener mal genio, y hay caracteres buenos y malos.",
+  "realidad": "Carácter es tu forma de reaccionar. Ningún tipo es mejor que otro: cada uno tiene fortalezas claras y puntos para cuidar.",
+  "ejercicio": {
+    "titulo": "Tus tres factores en una hoja",
+    "pasos": [
+      "Recuerda algo que te pasó esta semana y te movió. Escribe qué tan fuerte lo sentiste, del 1 al 5.",
+      "Anota qué hiciste después: ¿actuaste de una vez o te costó arrancar? Ponle también un número del 1 al 5.",
+      "Escribe cuánto te duró por dentro: minutos, horas o días. Mira los tres datos juntos: ahí asoma tu carácter."
+    ]
+  },
+  "base": "Usa el cuestionario clásico de Gaston Berger, dentro de la caracterología de Heymans y Le Senne: emotividad, actividad y resonancia.",
+  "con_el_test": "Un informe en PDF con tus tres factores, tu tipo en pareja, familia, trabajo y estudio, tus respuestas comentadas, recomendaciones y plan de 21 días."
+}

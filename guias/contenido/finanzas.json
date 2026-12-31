@@ -1,0 +1,30 @@
+{
+  "gancho": "Tu salud financiera no depende solo de cuánto ganas, sino de cómo piensas y qué necesitas hoy.",
+  "que_es": "Mi relación con el dinero es una lectura corta y honesta en tres dimensiones: cómo piensas el dinero, cómo están tus finanzas hoy y qué necesitas trabajar para avanzar. Lo valioso está en cómo se relacionan las tres.",
+  "por_que": "Mucha gente gana más y sigue igual de intranquila. Otra piensa en grande y vive al día. Mientras no veas la distancia entre lo que crees y lo que vives, vas a seguir resolviendo lo que no es.",
+  "etiqueta_dimensiones": "lecturas: tres dimensiones y la brecha entre ellas",
+  "dimensiones": [
+    { "n": "Mentalidad", "d": "Cómo piensas y sientes el dinero: desde el miedo y la escasez hasta la libertad." },
+    { "n": "Realidad", "d": "Cómo estás hoy de verdad: deudas, control, ahorro, patrimonio." },
+    { "n": "Necesidad", "d": "Lo que más te urge trabajar ahora: base, orden o proyección." },
+    { "n": "La brecha", "d": "La distancia entre cómo piensas el dinero y cómo estás. Ahí suele estar la respuesta." }
+  ],
+  "senales": [
+    "Te entra plata y a fin de mes no sabes a dónde se fue.",
+    "Puedes pagar tus cuentas, pero el dinero no te deja dormir tranquilo.",
+    "Quieres invertir y todavía cargas deudas que te pesan.",
+    "Tienes con qué, pero gastar en ti te hace sentir culpa."
+  ],
+  "mito": "Mis problemas de plata se arreglan el día que gane más.",
+  "realidad": "Ganar más ayuda, pero no ordena. Si no cambia cómo piensas ni cómo administras, el ingreso sube y la angustia se queda.",
+  "ejercicio": {
+    "titulo": "Tres frases sobre tu dinero",
+    "pasos": [
+      "Escribe una frase que complete esto: para mí el dinero es... Pon lo primero que te salga, sin adornarlo.",
+      "Escribe otra: hoy mis finanzas están... Sé concreto: si debes, si ahorras, si sabes en qué gastas.",
+      "Lee las dos juntas. Si no se parecen, ahí está tu brecha. Termina con una tercera: lo que más necesito ahora es..."
+    ]
+  },
+  "base": "Es un instrumento propio de Hostify: tres preguntas directas, sin puntajes ocultos. La lectura sale de cómo se relacionan tus tres respuestas.",
+  "con_el_test": "Tu termómetro financiero en las tres dimensiones y el paso siguiente, concreto, según el punto donde estés hoy."
+}

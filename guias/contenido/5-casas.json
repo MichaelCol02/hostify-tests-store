@@ -1,0 +1,31 @@
+{
+  "gancho": "En un equipo sano no todos hacen lo mismo: cada uno tiene una casa desde la que aporta mejor.",
+  "que_es": "El Test 5 Casas te ayuda a encontrar tu casa de propósito: Pioneros, Los que Ven, Puente, Mesa o Raíces. Cada casa es una forma natural de servir y de aportar. Nació en una comunidad de fe y habla ese idioma.",
+  "por_que": "Mucha gente sirve donde hace falta y no donde rinde, y termina cansada. Cuando conoces tu casa entiendes por qué unas tareas te dan vida y otras te apagan, y dejas de compararte con quien fue hecho para otra cosa.",
+  "etiqueta_dimensiones": "casas de propósito",
+  "dimensiones": [
+    { "n": "Pioneros", "d": "Ven el mapa completo, abren terreno y construyen sistemas que funcionan sin ellos." },
+    { "n": "Los que Ven", "d": "Notan lo que está desalineado antes que nadie y llaman a volver al centro." },
+    { "n": "Puente", "d": "Llevan el mensaje al idioma de la calle. No soportan que alguien se quede afuera." },
+    { "n": "Mesa", "d": "Ven a la persona, no la función. Notan al que se apaga aunque no diga nada." },
+    { "n": "Raíces", "d": "Hacen entendible lo profundo y cuidan que lo que se enseña sea verdad." }
+  ],
+  "senales": [
+    "Siempre estás montando un proyecto nuevo y te cuesta sostener el anterior.",
+    "Eres el primero en notar cuando alguien del grupo está mal.",
+    "Haces amigos en cualquier parte y a todos los quieres invitar.",
+    "Te piden que expliques lo difícil porque contigo se entiende."
+  ],
+  "mito": "Un buen servidor tiene que poder con todo por igual.",
+  "realidad": "Nadie es fuerte en las cinco casas. El equipo se completa cuando cada uno aporta desde la suya y valora la del otro.",
+  "ejercicio": {
+    "titulo": "Lo que te da energía y lo que no",
+    "pasos": [
+      "Haz dos columnas. En una escribe tres tareas del último mes que te dejaron con energía. En la otra, tres que te dejaron agotado.",
+      "Mira la primera columna y busca lo que tienen en común: abrir algo nuevo, decir una verdad, traer gente, cuidar a alguien o enseñar.",
+      "Compara eso con las cinco casas y marca la que más se parece. Cuéntasela a alguien de tu equipo y pregúntale si te ve ahí."
+    ]
+  },
+  "base": "Se apoya en los cinco ministerios de Efesios 4:11: apóstol, profeta, evangelista, pastor y maestro, llevados a lenguaje cotidiano.",
+  "con_el_test": "Tu casa principal, tu casa de apoyo si la tienes, tu rol natural y cómo aporta al equipo."
+}

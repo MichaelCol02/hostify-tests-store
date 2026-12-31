@@ -1,0 +1,46 @@
+{
+  "gancho": "Puedes amar muchísimo a tu hijo y que ese amor no le llegue en su idioma.",
+  "que_es": "Cada niño tiene una forma preferida de recibir cariño. Unos lo sienten con palabras, otros con tiempo, con abrazos, con detalles o con ayuda. Ese es su lenguaje del amor, y no siempre coincide con el tuyo.",
+  "por_que": "Cuando le hablas en su idioma, tu hijo se siente seguro y colabora más. Cuando no, puede sentirse poco querido aunque lo des todo. Además, su lenguaje te muestra qué le duele más cuando lo corriges.",
+  "dimensiones": [
+    {
+      "n": "Palabras de afirmación",
+      "d": "Se llena cuando le dices lo que ves de bueno en él y lo que sientes."
+    },
+    {
+      "n": "Tiempo de calidad",
+      "d": "Necesita ratos contigo, con toda tu atención y sin pantallas."
+    },
+    {
+      "n": "Regalos",
+      "d": "Un detalle pensado le dice que te acordaste de él."
+    },
+    {
+      "n": "Actos de servicio",
+      "d": "Siente amor cuando le ayudas con algo que le importa."
+    },
+    {
+      "n": "Contacto físico",
+      "d": "Abrazos, caricias y cercanía le dan calma y seguridad."
+    }
+  ],
+  "etiqueta_dimensiones": "lenguajes del amor que vas a conocer",
+  "senales": [
+    "Le das de todo y aun así te dice que no le pones atención.",
+    "Lo corriges con un tono fuerte y queda afectado mucho más de lo esperado.",
+    "Te busca justo cuando estás ocupado y te pide que mires lo que hace.",
+    "Con un hijo te funciona algo que con el otro no sirve para nada."
+  ],
+  "mito": "Si lo quieres de verdad, tu hijo ya lo sabe.",
+  "realidad": "Quererlo no basta: tiene que sentirlo. Y lo siente cuando se lo expresas en la forma que él mejor recibe.",
+  "ejercicio": {
+    "titulo": "Observa cómo te pide cariño",
+    "pasos": [
+      "Hoy fíjate en cómo tu hijo te busca: ¿te habla, te abraza, te muestra algo, te pide ayuda o te regala un dibujo?",
+      "Anota también cómo demuestra él cariño a otros. Los niños suelen dar amor como les gusta recibirlo.",
+      "Antes de dormir, dale cinco minutos de cariño en esa misma forma y mira cómo reacciona."
+    ]
+  },
+  "base": "Se apoya en los cinco lenguajes del amor de los niños, de Gary Chapman y Ross Campbell.",
+  "con_el_test": "Su lenguaje principal y secundario, cómo corregirlo sin herirlo, ideas para su edad, frases para usar, plan de 21 días y libros recomendados."
+}

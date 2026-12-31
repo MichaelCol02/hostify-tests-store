@@ -1,0 +1,30 @@
+{
+  "gancho": "La hospitalidad no se improvisa en la recepción: se entrena de adentro hacia afuera.",
+  "que_es": "El Hospitality Intelligence Index (HII) mide qué tan preparada está una persona para crear experiencias que el huésped recuerde. No evalúa si conoce el protocolo: evalúa cómo se conoce, cómo se relaciona y cómo cuida al otro cuando nadie la está mirando.",
+  "por_que": "Un hotel puede tener la mejor habitación y perder al huésped en un saludo frío. El servicio se copia; la hospitalidad, no. Y casi nunca falla por falta de ganas, sino porque nadie le mostró al equipo en qué nivel está.",
+  "dimensiones": [
+    { "n": "Conciencia personal", "d": "Cómo llegas al turno: tu ánimo, tus reacciones y lo que transmites sin hablar." },
+    { "n": "Inteligencia relacional", "d": "Leer a la persona que tienes enfrente y ajustar el trato a lo que necesita." },
+    { "n": "Experiencias", "d": "Pasar de resolver una solicitud a crear un momento que se cuenta después." },
+    { "n": "Cultura", "d": "Lo que el equipo hace igual de bien cuando el jefe no está." },
+    { "n": "Liderazgo", "d": "Cuidar al que cuida: cómo se corrige, se reconoce y se forma al equipo." }
+  ],
+  "senales": [
+    "Las reseñas hablan bien del lugar, pero casi nunca nombran a una persona del equipo.",
+    "El servicio cambia según quién esté de turno.",
+    "Los problemas se resuelven, pero el huésped se va sin sentirse cuidado.",
+    "Capacitas en procesos y el trato sigue igual."
+  ],
+  "mito": "La hospitalidad es un don: se nace con ella o no.",
+  "realidad": "Es una habilidad con niveles. Se puede medir, entrenar y subir, persona por persona y área por área.",
+  "ejercicio": {
+    "titulo": "El nombre y el detalle",
+    "pasos": [
+      "En tu próximo turno, elige a un huésped y aprende su nombre y un detalle: de dónde viene, a qué vino o qué le gusta.",
+      "Antes de que se vaya, usa ese detalle una vez: una recomendación, una nota o un gesto pensado para esa persona.",
+      "Al cerrar el turno, cuéntale a un compañero qué pasó. Lo que se comparte se vuelve cultura."
+    ]
+  },
+  "base": "Se apoya en la idea de la hospitalidad irracional de Will Guidara y en la experiencia de Hostify formando equipos de hotelería.",
+  "con_el_test": "Tu índice en cada una de las cinco dimensiones, el nivel de hospitalidad que alcanzas hoy y por dónde empezar a subir."
+}

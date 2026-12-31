@@ -9,6 +9,7 @@ import { useAuth } from './AuthProvider'
 const NAV = [
   { href: '/tests', label: 'Tests' },
   { href: '/#equipos', label: 'Para equipos' },
+  { href: '/guias', label: 'Guías gratis' },
   { href: '/precios', label: 'Precios' },
 ]
 

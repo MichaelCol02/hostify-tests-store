@@ -1,0 +1,50 @@
+{
+  "gancho": "Cuidas a todos en la casa. Esta guía pregunta por la única persona que casi nadie mira: tú.",
+  "que_es": "Mamá hoy no evalúa a tus hijos ni qué tan buena mamá eres. Mira cómo estás tú en seis áreas: lo que cargas en la cabeza, la culpa, la mujer que sigues siendo, quién te sostiene, tu descanso y lo que disfrutas.",
+  "por_que": "El cansancio de una mamá casi nunca es flojera: es carga que nadie ve. Cuando le pones nombre, deja de sentirse como un defecto tuyo y se vuelve algo que se puede repartir, pedir y cambiar.",
+  "etiqueta_dimensiones": "áreas de tu vida como mamá",
+  "dimensiones": [
+    {
+      "n": "Carga mental",
+      "d": "Todo lo que planeas, recuerdas y anticipas para que la casa funcione."
+    },
+    {
+      "n": "Culpa",
+      "d": "La voz que te dice que nunca es suficiente, hagas lo que hagas."
+    },
+    {
+      "n": "Identidad propia",
+      "d": "La mujer que eres además de ser mamá: tus gustos, tus sueños, tu nombre."
+    },
+    {
+      "n": "Red de apoyo",
+      "d": "Con quién cuentas de verdad y qué tanto te permites pedir ayuda."
+    },
+    {
+      "n": "Descanso y cuerpo",
+      "d": "Cómo duermes, cómo comes y cuánto margen le queda a tu cuerpo."
+    },
+    {
+      "n": "Disfrute",
+      "d": "Los ratos en que la maternidad se goza y no solo se resuelve."
+    }
+  ],
+  "senales": [
+    "Eres la única que sabe cuándo toca la vacuna, la tarea y el mercado.",
+    "Te sientas a descansar y sientes que deberías estar haciendo algo.",
+    "Te preguntan qué te gusta hacer y te demoras en contestar.",
+    "Dices «yo puedo sola» aunque por dentro estés pidiendo ayuda."
+  ],
+  "mito": "Una buena mamá puede con todo y no se queja.",
+  "realidad": "Ninguna mamá puede con todo. Cuidarte no les quita nada a tus hijos: les da una mamá con más margen y más calma.",
+  "ejercicio": {
+    "titulo": "Saca la carga de la cabeza",
+    "pasos": [
+      "Pon un reloj de tres minutos y escribe todo lo que tienes pendiente en la cabeza, sin ordenar ni juzgar.",
+      "Marca con una X lo que solo puedes hacer tú. Encierra en un círculo lo que otra persona podría asumir completo.",
+      "Elige una sola cosa del círculo y entrégala hoy, con nombre y fecha. Entregarla es soltarla, no supervisarla."
+    ]
+  },
+  "base": "Se apoya en la carga mental invisible, la «mamá suficientemente buena» de Donald Winnicott, la autocompasión de Kristin Neff y la matrescencia.",
+  "con_el_test": "Tu índice de bienestar como mamá, tu rueda de 6 áreas, guías y frases para las dos más bajas, un plan de 21 días y libros recomendados."
+}

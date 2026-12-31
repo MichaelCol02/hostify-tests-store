@@ -1,0 +1,46 @@
+{
+  "gancho": "No se trata de sentir menos, sino de saber qué hacer con lo que sientes.",
+  "que_es": "La inteligencia emocional es la capacidad de reconocer lo que sientes, decidir qué haces con eso y conectarte bien con los demás. No es ser tranquilo ni simpático: son cinco habilidades distintas, y cada una se puede entrenar.",
+  "por_que": "Casi nadie se arrepiente de lo que sintió, sino de lo que hizo con eso. Una respuesta en caliente o una conversación que evitaste cuestan en la casa y en el trabajo. Saber cuál habilidad te falla te dice por dónde empezar.",
+  "etiqueta_dimensiones": "componentes de tu inteligencia emocional",
+  "dimensiones": [
+    {
+      "n": "Autoconciencia",
+      "d": "Darte cuenta de lo que sientes y ponerle nombre mientras está pasando."
+    },
+    {
+      "n": "Autorregulación",
+      "d": "Hacer una pausa entre lo que sientes y lo que haces."
+    },
+    {
+      "n": "Motivación",
+      "d": "Moverte por lo que te importa, no solo por el aplauso o el miedo."
+    },
+    {
+      "n": "Empatía",
+      "d": "Entender lo que le pasa al otro, aunque no estés de acuerdo."
+    },
+    {
+      "n": "Habilidades sociales",
+      "d": "Conversar, pedir, poner límites y resolver roces sin romper la relación."
+    }
+  ],
+  "senales": [
+    "Contestas en caliente y a los diez minutos te arrepientes.",
+    "Vas aplazando una conversación difícil hasta que estalla.",
+    "Sientes un nudo por dentro y no sabes si es rabia, miedo o cansancio.",
+    "Una crítica te daña el día completo."
+  ],
+  "mito": "Ser inteligente emocionalmente es no enojarse nunca.",
+  "realidad": "Enojarte es normal y hasta útil. La diferencia está en notarlo a tiempo y elegir cómo responder.",
+  "ejercicio": {
+    "titulo": "Nombra antes de responder",
+    "pasos": [
+      "La próxima vez que algo te altere, para un momento y respira tres veces, despacio.",
+      "Dite por dentro: «Estoy sintiendo…» y busca la palabra exacta: rabia, miedo, vergüenza, tristeza, cansancio.",
+      "Pregúntate qué necesitas en ese momento. Solo entonces contesta. Si no puedes, di: «Dame cinco minutos»."
+    ]
+  },
+  "base": "Se basa en el modelo de inteligencia emocional de Daniel Goleman, a partir del trabajo de Peter Salovey y John Mayer. Preguntas propias de Hostify.",
+  "con_el_test": "Tu nivel de inteligencia emocional, la lectura de tus cinco componentes, guías para los dos más bajos, frases para momentos difíciles y un plan de 21 días."
+}

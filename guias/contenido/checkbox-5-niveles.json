@@ -1,0 +1,31 @@
+{
+  "gancho": "Cincuenta casillas, sí o no. Sin el más o menos que te deja calificarte mejor de lo que estás.",
+  "que_es": "El Checkbox 5 Niveles es una auditoría rápida de tu liderazgo: cincuenta conductas concretas, diez por cada nivel. Se marcan por sí o por no. La regla es una sola: un nivel se aprueba con las diez casillas.",
+  "por_que": "Quien lleva años en un rol tiende a calificarse por lo que sabe, no por lo que hace. Una lista de sí o no quita esa comodidad. Te muestra el escalón real donde estás parado y las casillas que te faltan.",
+  "etiqueta_dimensiones": "niveles, con diez casillas cada uno",
+  "dimensiones": [
+    { "n": "1. Posición", "d": "Hago bien el cargo que me dieron: claridad, cumplimiento y ejemplo." },
+    { "n": "2. Permiso", "d": "La gente me sigue porque quiere, no porque debe. Hay confianza ganada." },
+    { "n": "3. Producción", "d": "Lo que lidero entrega: metas cumplidas y problemas resueltos." },
+    { "n": "4. Desarrollo", "d": "Formo personas, no solo resultados. Delego autoridad y acompaño." },
+    { "n": "5. Pináculo", "d": "Formo formadores y dejo algo que sigue funcionando sin mí." }
+  ],
+  "senales": [
+    "Te calificas con un cuatro cómodo en casi todo.",
+    "Das buenas capacitaciones, pero no estás formando a nadie con nombre propio.",
+    "Sientes que ya estás en un nivel alto, pero lo básico se te cae a veces.",
+    "Quieres saber rápido dónde estás, sin un informe largo."
+  ],
+  "mito": "Si domino lo avanzado, lo básico ya se da por hecho.",
+  "realidad": "No se salta la escalera. Un nivel de arriba completo no cuenta mientras haya uno de abajo con una casilla abierta.",
+  "ejercicio": {
+    "titulo": "Tres casillas con prueba",
+    "pasos": [
+      "Escribe tres cosas que crees que haces bien como líder. Por ejemplo: escucho a mi equipo, cumplo lo que prometo, formo a mi gente.",
+      "Al lado de cada una anota un hecho del último mes que lo pruebe, con fecha y nombre. Si no hay hecho, es un no. Aquí no vale el casi.",
+      "Toma el primer no que apareció. Ese es tu punto de trabajo. Escribe qué vas a hacer esta semana para poder marcarlo con un sí."
+    ]
+  },
+  "base": "Se apoya en el modelo de Los 5 Niveles de Liderazgo de John C. Maxwell, llevado a una auditoría de autoevaluación de sí o no.",
+  "con_el_test": "Tu nivel actual según la regla de las diez casillas y la lista exacta de las casillas que todavía no marcas."
+}

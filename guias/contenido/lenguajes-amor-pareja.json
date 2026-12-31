@@ -1,0 +1,46 @@
+{
+  "gancho": "Amar bien no es amar más: es aprender el idioma del otro.",
+  "que_es": "Cada uno recibe amor sobre todo en uno de cinco lenguajes: palabras, tiempo, regalos, servicio o contacto. En pareja, la pregunta no es cuánto se aman, sino si lo que cada uno da le llega de verdad al otro. Eso es lo que van a mirar juntos.",
+  "por_que": "Él da lo que sabe dar y ella espera otra cosa, o al revés. Con los años, la conversación se vuelve reclamo. No es que se amen poco. Ver los dos idiomas lado a lado cambia la pelea por un acuerdo.",
+  "dimensiones": [
+    {
+      "n": "Los dos lenguajes",
+      "d": "El idioma en que cada uno recibe amor y el idioma en que lo da."
+    },
+    {
+      "n": "Cómo se cruzan",
+      "d": "Si lo que cada uno da le llega al otro, y dónde se pierde el amor en el camino."
+    },
+    {
+      "n": "En luz",
+      "d": "Cómo se ve su relación cuando los dos tanques están llenos."
+    },
+    {
+      "n": "En sombra",
+      "d": "Cómo se ve cuando se vacían, con las señales de alerta para no llegar ahí."
+    },
+    {
+      "n": "Sus acuerdos",
+      "d": "Un ritual semanal y compromisos concretos para vivirlo juntos."
+    }
+  ],
+  "etiqueta_dimensiones": "miradas a su relación, de los dos lenguajes a sus acuerdos",
+  "senales": [
+    "Los dos sienten que dan mucho y reciben poco.",
+    "Las conversaciones empiezan con «tú nunca» o «yo siempre».",
+    "Uno pide más tiempo o más cariño y el otro responde: «pero si hago todo por ti».",
+    "Se aman, pero hace rato se sienten lejos."
+  ],
+  "mito": "Si los dos nos amamos, tendríamos que sentirnos amados.",
+  "realidad": "Se puede amar mucho y que no llegue. El amor llega cuando se da en el idioma del otro, no en el propio.",
+  "ejercicio": {
+    "titulo": "Adivina mi idioma",
+    "pasos": [
+      "Cada uno, por aparte, escribe cuál de los cinco lenguajes cree que es el suyo y cuál cree que es el de su pareja.",
+      "Comparen los papeles sin discutir quién acertó. Fíjense solo en lo que los sorprendió.",
+      "Cada uno le pide al otro un gesto pequeño en su idioma para esta semana, y los dos se comprometen a hacerlo."
+    ]
+  },
+  "base": "Se basa en los cinco lenguajes del amor de Gary Chapman: en pareja, el reto no es amar más, sino amar en el idioma del otro.",
+  "con_el_test": "Dos resultados individuales completos y uno de pareja: cómo se cruzan, su luz, su sombra, un ritual semanal y acuerdos concretos."
+}

@@ -1,0 +1,50 @@
+{
+  "gancho": "No estar mal no es lo mismo que estar bien. Florecer es otra cosa.",
+  "que_es": "El florecimiento es qué tan plena se siente tu vida hoy. No depende de una sola cosa, sino de seis pilares: tus emociones, tu compromiso con lo que haces, tus relaciones, el sentido, tus logros y tu vitalidad.",
+  "por_que": "Puedes cumplir con todo y aun así sentir que la vida se te pasa en automático. Casi nunca falla todo a la vez: hay uno o dos pilares secos. Saber cuáles son te evita cambiarlo todo cuando basta con regar un punto.",
+  "etiqueta_dimensiones": "pilares del florecimiento",
+  "dimensiones": [
+    {
+      "n": "Emociones positivas",
+      "d": "Cuánta alegría, calma, gratitud y esperanza hay en tu semana."
+    },
+    {
+      "n": "Compromiso",
+      "d": "Qué tanto te metes en lo que haces, hasta perder la noción del tiempo."
+    },
+    {
+      "n": "Relaciones",
+      "d": "Las personas con las que cuentas y que cuentan contigo."
+    },
+    {
+      "n": "Sentido",
+      "d": "Sentir que lo que haces sirve para algo más grande que tú."
+    },
+    {
+      "n": "Logro",
+      "d": "Avanzar en metas que te importan y reconocer lo que ya lograste."
+    },
+    {
+      "n": "Vitalidad",
+      "d": "La energía de tu cuerpo: sueño, movimiento y descanso."
+    }
+  ],
+  "senales": [
+    "Los domingos por la noche sientes un peso que no sabes explicar.",
+    "Tachas pendientes todo el día y no sientes que avances.",
+    "Hace rato no haces algo solo porque te gusta.",
+    "Te preguntan cómo estás y contestas «ahí, normal»."
+  ],
+  "mito": "Cuando logre lo que me falta, entonces voy a estar bien.",
+  "realidad": "El logro es solo uno de los seis pilares. Puedes alcanzar mucho y seguir seco en relaciones, sentido o energía.",
+  "ejercicio": {
+    "titulo": "Tres cosas buenas de hoy",
+    "pasos": [
+      "Esta noche, antes de dormir, escribe tres cosas buenas que te pasaron hoy. Pueden ser muy pequeñas.",
+      "Al lado de cada una anota por qué pasó: qué hiciste tú o quién ayudó a que pasara.",
+      "Mira a cuál de los seis pilares pertenece cada una. El pilar que no aparece te dice por dónde regar mañana."
+    ]
+  },
+  "base": "Se basa en el modelo PERMA de Martin Seligman, más el pilar de vitalidad. Preguntas e interpretación propias de Hostify.",
+  "con_el_test": "Tu nivel de florecimiento, la flor de tus seis pilares, guías para los dos más bajos, un plan de 21 días y una imagen para compartir."
+}

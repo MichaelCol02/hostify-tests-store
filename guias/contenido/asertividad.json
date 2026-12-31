@@ -1,0 +1,46 @@
+{
+  "gancho": "Ser asertivo es decir lo que piensas y necesitas sin pasar por encima de nadie, ni de ti.",
+  "que_es": "La asertividad es la habilidad de expresar lo que quieres, sientes u opinas con claridad y respeto. Se nota en momentos concretos: decir que no, pedir, reclamar o poner un límite. Y cambia según con quién estés.",
+  "por_que": "Callar lo que te molesta no lo borra: se acumula y sale después, peor. Y decirlo a los gritos daña la relación. Aprender el punto medio te ahorra desgaste en casa, en el trabajo y con tus amigos.",
+  "dimensiones": [
+    {
+      "n": "Asertivo",
+      "d": "Dices lo que piensas con claridad y respetas lo que piensa el otro."
+    },
+    {
+      "n": "Complaciente",
+      "d": "Dices que sí para no incomodar, aunque por dentro quieras decir que no."
+    },
+    {
+      "n": "Pasivo",
+      "d": "Te callas y esperas que el otro adivine lo que te pasa."
+    },
+    {
+      "n": "Pasivo agresivo",
+      "d": "No lo dices de frente, pero lo cobras con indirectas, silencios o demoras."
+    },
+    {
+      "n": "Agresivo",
+      "d": "Dices lo tuyo, pero con un tono que hiere o que impone."
+    }
+  ],
+  "etiqueta_dimensiones": "estilos de respuesta que vas a reconocer",
+  "senales": [
+    "Aceptas un favor que no quieres hacer y luego te arrepientes.",
+    "Ensayas en la cabeza lo que vas a decir y al final no dices nada.",
+    "Aguantas y aguantas, hasta que un día explotas por algo pequeño.",
+    "Te cuesta cobrar una plata que te deben o pedir que te devuelvan algo."
+  ],
+  "mito": "Ser asertivo es ser frentero y decir todo sin filtro.",
+  "realidad": "Es decir lo necesario, con respeto y en el momento. Se puede ser firme y amable a la vez, y eso se aprende.",
+  "ejercicio": {
+    "titulo": "Un «no» corto y amable",
+    "pasos": [
+      "Piensa en algo pequeño que te vayan a pedir pronto y que no quieras hacer. Escríbelo en una línea.",
+      "Redacta tu respuesta en una sola frase: «Gracias por pensar en mí, esta vez no puedo». Sin excusas largas.",
+      "Dila en voz alta tres veces, con tono tranquilo. La próxima vez que te lo pidan, usa esa misma frase."
+    ]
+  },
+  "base": "Se apoya en el entrenamiento asertivo clásico y sus técnicas, como el mensaje yo, el disco rayado, el banco de niebla y el guion DESC.",
+  "con_el_test": "Un informe en PDF con tu índice de asertividad, tu estilo, tus contextos y habilidades, frases modelo para tus respuestas, técnicas y plan de 21 días."
+}

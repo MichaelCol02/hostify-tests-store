@@ -1,0 +1,58 @@
+{
+  "gancho": "No preguntes qué tan inteligente es tu hijo. Pregunta cómo es inteligente.",
+  "que_es": "No existe una sola inteligencia, sino varias. Cada niño tiene su propia combinación: unos piensan en palabras, otros con el cuerpo, otros en imágenes o en música. Aquí conoces las ocho y aprendes a reconocerlas en tu hijo.",
+  "por_que": "Las notas del colegio no cuentan toda la historia. Cuando sabes en qué es fuerte tu hijo, dejas de compararlo, le ayudas a estudiar a su manera y él crece sintiéndose capaz.",
+  "dimensiones": [
+    {
+      "n": "Palabras (lingüística)",
+      "d": "Piensa en palabras y ama las historias."
+    },
+    {
+      "n": "Lógica (lógico-matemática)",
+      "d": "Busca el porqué de todo y disfruta resolver."
+    },
+    {
+      "n": "Imágenes (visual-espacial)",
+      "d": "Piensa en imágenes y crea con lo que ve."
+    },
+    {
+      "n": "Cuerpo (corporal-kinestésica)",
+      "d": "Piensa con el cuerpo y aprende haciendo."
+    },
+    {
+      "n": "Música (musical)",
+      "d": "Siente el mundo en ritmos y melodías."
+    },
+    {
+      "n": "Personas (interpersonal)",
+      "d": "Entiende a las personas y une a los demás."
+    },
+    {
+      "n": "Interior (intrapersonal)",
+      "d": "Se conoce, piensa a fondo y tiene voz propia."
+    },
+    {
+      "n": "Naturaleza (naturalista)",
+      "d": "Observa, cuida y entiende el mundo vivo."
+    }
+  ],
+  "etiqueta_dimensiones": "inteligencias que vas a reconocer en tu hijo",
+  "senales": [
+    "Le cuesta la tarea, pero arma, dibuja o inventa cosas increíbles.",
+    "No para de moverse, pero entiende a todo el mundo.",
+    "Lo comparas con el hermano o con un compañero y sientes que no es justo.",
+    "Estudian juntos por horas y sientes que no le queda nada."
+  ],
+  "mito": "El niño inteligente es el que saca buenas notas.",
+  "realidad": "Todos los niños son inteligentes, pero no de la misma forma. El colegio suele premiar dos o tres de esas formas, no las ocho.",
+  "ejercicio": {
+    "titulo": "Lo que elige cuando es libre",
+    "pasos": [
+      "Hoy, mira a tu hijo en un rato libre, sin pantallas. Anota qué escoge hacer cuando nadie le dice qué hacer.",
+      "Compara con la lista de las ocho inteligencias y marca las dos que más viste en ese rato.",
+      "Dile una frase concreta sobre eso que viste: «Me gusta cómo armaste eso», «Qué bien cuentas las historias»."
+    ]
+  },
+  "base": "Se basa en la teoría de las inteligencias múltiples de Howard Gardner, psicólogo de Harvard. Es un mapa de fortalezas, no un examen.",
+  "con_el_test": "Su constelación de inteligencias, actividades para su edad, cómo ayudarle a estudiar, un plan de 21 días y una imagen para compartir."
+}

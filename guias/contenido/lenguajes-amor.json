@@ -1,0 +1,46 @@
+{
+  "gancho": "Todos amamos en un idioma. Casi nunca es el mismo que el de quien amamos.",
+  "que_es": "Cada persona se siente amada de una forma distinta: a unos les llegan las palabras, a otros el tiempo, un detalle, una ayuda o un abrazo. Son cinco lenguajes. Tú tienes uno que te llena más, y no siempre es el mismo en el que das amor.",
+  "por_que": "Puedes hacer mucho por alguien y que esa persona sienta que le falta algo. Casi nunca es falta de amor: es que se hablan en idiomas distintos. Cuando conoces el tuyo, puedes pedir sin reclamar.",
+  "dimensiones": [
+    {
+      "n": "Palabras de afirmación",
+      "d": "Te llena que te digan lo que valoran de ti, que te animen y te agradezcan."
+    },
+    {
+      "n": "Tiempo de calidad",
+      "d": "Te llena la atención completa: un rato juntos, sin celular y sin afán."
+    },
+    {
+      "n": "Regalos",
+      "d": "Te llena el detalle pensado para ti. No importa el precio: importa que te tuvo presente."
+    },
+    {
+      "n": "Actos de servicio",
+      "d": "Te llena que te ayuden y te quiten una carga sin que tengas que pedirlo."
+    },
+    {
+      "n": "Contacto físico",
+      "d": "Te llena un abrazo, la mano en el hombro, sentir cerca a la otra persona."
+    }
+  ],
+  "etiqueta_dimensiones": "lenguajes que vas a conocer",
+  "senales": [
+    "Haces mucho por la otra persona y aun así siente que le falta algo.",
+    "Te dicen «te amo», pero tú necesitas otra cosa para sentirlo.",
+    "Lo que más te duele no es una pelea: es que falte un gesto en particular.",
+    "Pides lo que necesitas y termina sonando a reclamo."
+  ],
+  "mito": "Si me amara de verdad, sabría lo que necesito sin que se lo diga.",
+  "realidad": "Nadie adivina. Cada uno ama como le gustaría que lo amaran. Decir tu idioma con claridad no le quita valor al gesto.",
+  "ejercicio": {
+    "titulo": "Lo que más extrañarías",
+    "pasos": [
+      "Recuerda un momento reciente en que te sentiste muy querido. Anota qué hizo exactamente la otra persona.",
+      "Ahora piensa qué ausencia te dolería más: que no te hablen bonito, no tener tiempo juntos, ni un detalle, ni ayuda o ni un abrazo.",
+      "Dile hoy a esa persona, sin reclamo: «Me llena mucho cuando tú...», y termina la frase con algo concreto."
+    ]
+  },
+  "base": "Se basa en los cinco lenguajes del amor que describió Gary Chapman, consejero matrimonial y autor del libro del mismo nombre.",
+  "con_el_test": "Tu lenguaje principal y el secundario, el contraste entre cómo das y cómo recibes, una guía «cómo amarme bien» para enviar y retos de 21 días."
+}

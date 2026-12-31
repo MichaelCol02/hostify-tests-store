@@ -1,0 +1,57 @@
+{
+  "gancho": "Hablar en público no es un don de pocos: es un conjunto de habilidades que se entrenan.",
+  "que_es": "La oratoria es el arte de pararte frente a otros y lograr que te escuchen, te entiendan y se muevan. No depende solo de la voz o del carisma: se arma con ocho habilidades distintas, y cada persona tiene unas más fuertes que otras.",
+  "por_que": "Una buena idea mal contada se pierde. Vender, liderar, enseñar o predicar pasan por lo mismo: que tu mensaje llegue. Cuando sabes qué habilidad te frena, dejas de practicar a ciegas.",
+  "dimensiones": [
+    {
+      "n": "Seguridad escénica",
+      "d": "Cómo manejas los nervios antes y durante, para que no hablen por ti."
+    },
+    {
+      "n": "Presencia y voz",
+      "d": "Lo que dicen tu cuerpo, tu mirada, tus pausas y el tono con que hablas."
+    },
+    {
+      "n": "Claridad y estructura",
+      "d": "Ordenar las ideas para que cualquiera pueda seguirte de principio a fin."
+    },
+    {
+      "n": "Storytelling",
+      "d": "Contar historias que hacen que tu mensaje se recuerde."
+    },
+    {
+      "n": "Persuasión",
+      "d": "Dar razones y argumentos que mueven a la gente a decidir o a actuar."
+    },
+    {
+      "n": "Conexión con la audiencia",
+      "d": "Leer a quienes te escuchan y hablarles a ellos, no a un papel."
+    },
+    {
+      "n": "Credibilidad",
+      "d": "Que te crean porque eres coherente y auténtico cuando hablas."
+    },
+    {
+      "n": "Preparación y palabra",
+      "d": "Cómo preparas lo que vas a decir y qué tan bien eliges tus palabras."
+    }
+  ],
+  "senales": [
+    "Sabes muy bien tu tema, pero al hablar se te enredan las ideas.",
+    "Los nervios te aceleran y terminas antes de lo que habías planeado.",
+    "Te escuchan con respeto, pero al final nadie recuerda qué dijiste.",
+    "Preparas diapositivas durante horas y casi nunca ensayas en voz alta."
+  ],
+  "mito": "El buen orador nace con el talento y no siente nervios.",
+  "realidad": "Los nervios no se van: se aprenden a usar. Cada habilidad del escenario se practica por separado y mejora con ensayo.",
+  "ejercicio": {
+    "titulo": "Un minuto, una idea",
+    "pasos": [
+      "Elige un tema que conozcas bien y escribe en una sola frase lo que quieres que la gente recuerde.",
+      "Grábate un minuto con el celular diciendo esa idea con un ejemplo real. De pie, sin leer y sin repetir la toma.",
+      "Mírate una vez y anota solo dos cosas: algo que hiciste bien y algo para cambiar la próxima vez."
+    ]
+  },
+  "base": "Se apoya en la retórica clásica de Aristóteles (ethos, pathos y logos), en los cinco cánones y en más de 10 años de Michael Colmenares hablando en público.",
+  "con_el_test": "Tu índice y nivel de orador, tus ocho habilidades en un escenario interactivo, tu estilo, un plan de 21 días, informe en PDF e imagen para compartir."
+}

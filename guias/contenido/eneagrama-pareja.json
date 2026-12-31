@@ -1,0 +1,31 @@
+{
+  "gancho": "No pelean por lo que creen: pelean porque cada uno reacciona distinto cuando hay tensión.",
+  "que_es": "El Eneagrama en pareja lo responden los dos. Primero encuentra la esencia de cada uno entre las nueve del Eneagrama. Después cruza las dos y muestra cómo se complementan, dónde chocan y qué pueden acordar esta semana.",
+  "por_que": "Lo que a ti te calma, a tu pareja la puede angustiar. Uno busca hablar ya y el otro necesita apartarse. Ninguno lo hace por mal. Cuando ven el patrón desde afuera, dejan de culparse y empiezan a ponerse de acuerdo.",
+  "etiqueta_dimensiones": "lecturas que arman el mapa de su relación",
+  "dimensiones": [
+    { "n": "Las dos esencias", "d": "El tipo de cada uno, su motivación de fondo y lo que más necesita del otro." },
+    { "n": "Tríadas", "d": "Desde dónde percibe cada uno: el cuerpo, el corazón o la cabeza." },
+    { "n": "El baile del conflicto", "d": "Qué hace cada uno cuando hay tensión: acercarse, empujar o retirarse." },
+    { "n": "Dinero y palabra", "d": "Cómo maneja cada uno la plata y cómo se comunica, que es donde más se roza." },
+    { "n": "El puente", "d": "Un solo acuerdo por lado: lo que cada uno puede hacer por el otro esta semana." }
+  ],
+  "senales": [
+    "Las discusiones cambian de tema, pero siempre terminan igual.",
+    "Uno quiere resolver ya y el otro necesita silencio primero.",
+    "Sientes que das mucho y que el otro no lo nota.",
+    "Se quieren, pero a veces parece que hablan idiomas distintos."
+  ],
+  "mito": "Si fuéramos compatibles, no chocaríamos tanto.",
+  "realidad": "No hay combinaciones prohibidas. Lo que hace la diferencia es conocer el baile de los dos y pactar la pausa antes de necesitarla.",
+  "ejercicio": {
+    "titulo": "Nuestro baile cuando hay tensión",
+    "pasos": [
+      "Cada uno escribe por separado qué hace cuando hay tensión: me acerco a arreglar, empujo para resolver o me retiro a pensar.",
+      "Léanse las respuestas sin corregir al otro. Digan en voz alta cómo se ve el baile: por ejemplo, uno busca y el otro se retira.",
+      "Acuerden una señal para pedir pausa y cuánto dura. Quien la pide se compromete a volver a la conversación."
+    ]
+  },
+  "base": "Se apoya en el modelo del Eneagrama: nueve esencias, tres centros y tres formas de moverse ante la tensión: hacia el otro, contra el problema o hacia adentro.",
+  "con_el_test": "Tres lecturas: la esencia de cada uno y el mapa de la relación, con dónde se complementan, dónde chocan y qué acordar."
+}

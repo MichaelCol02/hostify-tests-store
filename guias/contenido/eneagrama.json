@@ -1,0 +1,32 @@
+{
+  "gancho": "El Eneagrama no te dice qué haces: te muestra por qué lo haces, y qué tan libre eres de eso.",
+  "que_es": "El Eneagrama describe nueve esencias, nueve maneras de mirar la vida, cada una con una motivación de fondo. Este test busca la tuya con tres fuentes que se contrastan entre sí, y le suma tu ala, tu subtipo y tu grado de libertad.",
+  "por_que": "Dos personas hacen lo mismo por razones opuestas. Mientras no veas tu motivo de fondo, repites el mismo patrón en el trabajo, en casa y en el amor. Verlo no te encasilla: te da margen para elegir.",
+  "etiqueta_dimensiones": "claves para leer tu esencia: tres centros y tres matices",
+  "dimensiones": [
+    { "n": "Centro visceral: 8, 9 y 1", "d": "El Luchador, el Pacificador y el Organizador. Perciben primero desde el cuerpo." },
+    { "n": "Centro emocional: 2, 3 y 4", "d": "El Servidor, el Realizador y el Creador. Perciben desde el corazón y el vínculo." },
+    { "n": "Centro mental: 5, 6 y 7", "d": "El Observador, el Colaborador y el Animador. Perciben primero desde la cabeza." },
+    { "n": "Tu ala", "d": "La esencia vecina que le da color a la tuya. Por eso dos del mismo número no son iguales." },
+    { "n": "Tu subtipo", "d": "A dónde va primero tu atención: a la base, al grupo o al vínculo uno a uno." },
+    { "n": "Tu grado de libertad", "d": "Qué tanto te gobierna el patrón hoy y qué tanto puedes elegir distinto." }
+  ],
+  "senales": [
+    "Hiciste otro test y te reconociste en dos o tres tipos a la vez.",
+    "Repites la misma reacción aunque ya sabes que no te sirve.",
+    "Te cuesta entender por qué otros no ven lo que para ti es obvio.",
+    "Quieres conocerte a fondo, no que te pongan una etiqueta."
+  ],
+  "mito": "Tu número es una caja: así eres y así te quedas.",
+  "realidad": "El número describe un patrón, no una condena. Lo que cambia con el trabajo personal es qué tanto te gobierna.",
+  "ejercicio": {
+    "titulo": "El motivo detrás de la reacción",
+    "pasos": [
+      "Recuerda una reacción fuerte de esta semana: una discusión, un silencio, un afán. Escribe qué hiciste.",
+      "Pregúntate qué buscabas en el fondo: hacerlo bien, que te quieran, quedar bien, ser tú, entender, sentirte seguro, disfrutar, tener el control o evitar el conflicto.",
+      "Mira si ese mismo motivo aparece en otras dos situaciones de tu vida. Si se repite, ya tienes una pista de tu esencia."
+    ]
+  },
+  "base": "Se apoya en el modelo del Eneagrama: nueve esencias, tres centros, alas y subtipos. Se mide con afirmaciones, duelos y escenarios que se contrastan.",
+  "con_el_test": "Tu tipo con su ala, tu subtipo y tu grado de libertad frente al patrón, con el contraste de las tres fuentes que lo midieron."
+}

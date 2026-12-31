@@ -1,0 +1,50 @@
+{
+  "gancho": "Estar en la casa no es lo mismo que estar con tus hijos. La diferencia se puede ver.",
+  "que_es": "Papá presente mira qué tan presente estás de verdad con tus hijos en seis áreas: tu tiempo, tu conexión, tus límites, tu ejemplo, el equipo con la mamá y cómo te cuidas. En el día a día y cuando la situación aprieta.",
+  "por_que": "Casi todos los papás quieren estar más. Lo que falta no son ganas: es saber por dónde empezar cuando el trabajo y el cansancio aprietan. Ver tu mapa te muestra dónde un cambio pequeño se nota más.",
+  "etiqueta_dimensiones": "áreas de tu presencia como papá",
+  "dimensiones": [
+    {
+      "n": "Tiempo de calidad",
+      "d": "Ratos con tus hijos sin pantalla, sin afán y con toda tu atención."
+    },
+    {
+      "n": "Conexión emocional",
+      "d": "Qué tanto te cuentan lo que sienten y cómo los recibes cuando lo hacen."
+    },
+    {
+      "n": "Guía y disciplina",
+      "d": "Poner límites claros y firmes sin gritar ni desaparecer."
+    },
+    {
+      "n": "Ejemplo",
+      "d": "Lo que tus hijos aprenden de ti cuando no les estás enseñando nada."
+    },
+    {
+      "n": "Equipo con la mamá",
+      "d": "Cómo se coordinan y se respaldan en la crianza, vivan juntos o no."
+    },
+    {
+      "n": "Cuidado propio",
+      "d": "Tu descanso, tu salud y con qué ánimo llegas a la casa."
+    }
+  ],
+  "senales": [
+    "Llegas a la casa, pero la cabeza se te queda en el trabajo.",
+    "Sabes en qué curso van tus hijos, pero no qué les preocupa esta semana.",
+    "Corriges mucho y juegas poco.",
+    "La mamá decide casi todo y tú te enteras después."
+  ],
+  "mito": "Un buen papá es el que trabaja duro para que no falte nada.",
+  "realidad": "Proveer importa, y mucho. Pero lo que tus hijos recuerdan es si estuviste, si los escuchaste y cómo los trataste.",
+  "ejercicio": {
+    "titulo": "Diez minutos sin celular",
+    "pasos": [
+      "Hoy, al llegar, deja el celular en otro cuarto y busca a uno de tus hijos. Si tienes varios, hoy es uno; mañana, otro.",
+      "Dile: «Tengo diez minutos solo para ti. ¿Qué hacemos?». Deja que escoja, así sea algo que no te gusta.",
+      "Al terminar, cuéntale una cosa que te gustó de ese rato. Repítelo mañana a la misma hora."
+    ]
+  },
+  "base": "Se inspira en la investigación sobre paternidad, coparentalidad y estrés parental. Las preguntas y la interpretación son propias de Hostify.",
+  "con_el_test": "Tu nivel de presencia, tu mapa en 6 áreas, guías para las dos más bajas, frases para tus hijos, consejos según su edad y un plan de 21 días."
+}

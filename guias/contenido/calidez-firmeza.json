@@ -1,0 +1,50 @@
+{
+  "gancho": "La gente decide rápido dos cosas de ti: si le importas y si puede contar contigo.",
+  "que_es": "Cuando alguien te conoce, se hace dos preguntas sin darse cuenta: ¿tiene buenas intenciones conmigo? y ¿es capaz de cumplirlas? La primera es tu calidez. La segunda es tu firmeza. Juntas forman la impresión que dejas.",
+  "por_que": "Lo que tú sientes por dentro no siempre es lo que el otro ve. Puedes querer mucho a la gente y parecer distante, o ser muy capaz y que no te tengan en cuenta. Saberlo te deja ajustar lo que muestras.",
+  "dimensiones": [
+    {
+      "n": "Cercanía",
+      "d": "Calidez: que se note con gestos y palabras que te alegra ver a las personas."
+    },
+    {
+      "n": "Escucha",
+      "d": "Calidez: poner atención completa, sin celular y sin interrumpir."
+    },
+    {
+      "n": "Interés genuino",
+      "d": "Calidez: preguntar, notar cómo está el otro y celebrar sus logros."
+    },
+    {
+      "n": "Seguridad",
+      "d": "Firmeza: hablar, decidir y decir «no» con respeto, sin pedir perdón de más."
+    },
+    {
+      "n": "Claridad y criterio",
+      "d": "Firmeza: ir al punto y sostener tu opinión aunque cambie el público."
+    },
+    {
+      "n": "Cumplimiento",
+      "d": "Firmeza: hacer lo que dijiste que ibas a hacer, y a tiempo."
+    }
+  ],
+  "etiqueta_dimensiones": "áreas: tres de calidez y tres de firmeza",
+  "senales": [
+    "Te quieren mucho, pero no siempre te tienen en cuenta para las decisiones.",
+    "Te respetan por tu trabajo, pero a la gente le cuesta acercarse a ti.",
+    "Dices que sí para no quedar mal y después te pesa.",
+    "Te han dicho que pareces serio o distante, y por dentro no te sientes así."
+  ],
+  "mito": "Para que te respeten hay que ser duro; para que te quieran, ceder.",
+  "realidad": "No hay que escoger. Cercanía y firmeza a la vez es la combinación que más confianza genera, y las dos se pueden entrenar.",
+  "ejercicio": {
+    "titulo": "Un gesto cálido y uno firme",
+    "pasos": [
+      "En tu próxima conversación, deja el celular boca abajo y haz dos preguntas antes de dar tu opinión.",
+      "Hoy, di un «no» o un «ahora no puedo» con respeto, en una sola frase y sin dar mil explicaciones.",
+      "En la noche, anota cuál de los dos te costó más. Ese es el lado de tu presencia que más te conviene practicar."
+    ]
+  },
+  "base": "Se basa en la investigación sobre calidez y competencia en la percepción social, de Susan Fiske, Amy Cuddy y Peter Glick.",
+  "con_el_test": "Tu perfil en el mapa de calidez y firmeza, guías para equilibrarlo, un plan de 21 días y una imagen para compartir."
+}

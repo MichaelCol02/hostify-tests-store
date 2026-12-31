@@ -1,0 +1,58 @@
+{
+  "gancho": "Tu hijo no se porta así por llevarte la contraria: llegó al mundo con su propio temperamento.",
+  "que_es": "El temperamento es la forma natural en que un niño reacciona desde pequeño: cuánto se mueve, cómo recibe lo nuevo, qué tan fuerte siente. Se describe con nueve rasgos y no es bueno ni malo. Es el punto de partida de su manera de ser.",
+  "por_que": "Criar a un niño intenso como si fuera tranquilo desgasta a todos. Cuando entiendes su temperamento, dejas de pelear contra su naturaleza y eliges mejor cómo anticiparle, calmarle y ponerle límites.",
+  "dimensiones": [
+    {
+      "n": "Nivel de actividad",
+      "d": "Cuánto movimiento necesita su cuerpo a lo largo del día."
+    },
+    {
+      "n": "Ritmo",
+      "d": "Qué tan regulares son su sueño, su hambre y sus rutinas."
+    },
+    {
+      "n": "Acercamiento a lo nuevo",
+      "d": "Si se lanza a lo desconocido o primero necesita observar."
+    },
+    {
+      "n": "Adaptabilidad",
+      "d": "Cuánto le cuestan los cambios y las transiciones."
+    },
+    {
+      "n": "Intensidad",
+      "d": "Con qué fuerza expresa lo que siente, sea alegría o molestia."
+    },
+    {
+      "n": "Humor",
+      "d": "El ánimo con el que suele pasar el día."
+    },
+    {
+      "n": "Persistencia y distracción",
+      "d": "Cuánto insiste en algo y qué tan fácil cambia de foco."
+    },
+    {
+      "n": "Sensibilidad sensorial",
+      "d": "Qué tanto le afectan ruidos, texturas, luces y sabores."
+    }
+  ],
+  "etiqueta_dimensiones": "grupos que reúnen los nueve rasgos del temperamento",
+  "senales": [
+    "Lo que te funciona con un hijo no sirve con el otro.",
+    "Cada cambio de plan o de actividad termina en llanto o en pelea.",
+    "En un lugar nuevo se queda pegado a ti un buen rato antes de soltarse.",
+    "Le molestan las etiquetas de la ropa, los ruidos fuertes o ciertas comidas."
+  ],
+  "mito": "Un niño difícil es un niño malcriado.",
+  "realidad": "Muchas conductas retadoras vienen del temperamento, no de la crianza. Lo que sí depende de ti es cómo lo acompañas.",
+  "ejercicio": {
+    "titulo": "El momento más difícil del día",
+    "pasos": [
+      "Escribe cuál es la hora o la situación que más les cuesta: levantarse, salir de casa, apagar la pantalla.",
+      "Piensa qué rasgo puede estar detrás: ¿le cuesta el cambio, está cansado, hay mucho ruido, necesita moverse?",
+      "Mañana prueba un solo ajuste: avísale cinco minutos antes, baja el ruido o déjalo moverse primero."
+    ]
+  },
+  "base": "Se apoya en los nueve rasgos del temperamento infantil descritos por Thomas y Chess, y en sus perfiles: flexible, observador, intenso o mixto.",
+  "con_el_test": "Su perfil de temperamento con lectura amplia, guías para sus dos áreas más retadoras, frases para usar con tu hijo, plan de 21 días y libros."
+}

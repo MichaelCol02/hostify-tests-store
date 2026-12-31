@@ -1,0 +1,30 @@
+{
+  "gancho": "No hay perfiles buenos ni malos: hay estilos, y saber cuál es el tuyo cambia cómo trabajas.",
+  "que_es": "El DISC describe tu estilo de conducta en cuatro ejes: cómo decides, cómo influyes, cómo colaboras y cómo cuidas los detalles. Todos usamos los cuatro. Lo que cambia es la proporción y cuál aparece cuando hay presión.",
+  "por_que": "Lo que en ti es fortaleza, en otro puesto puede ser tu punto ciego. Y casi todos los roces de un equipo son estilos distintos, no mala voluntad. Entender el tuyo te ahorra peleas que no eran personales.",
+  "etiqueta_dimensiones": "estilos de conducta que todos usamos",
+  "dimensiones": [
+    { "n": "Determinación (D)", "d": "Cómo decides: directo, enfocado en la meta, quiere que se resuelva ya." },
+    { "n": "Influencia (I)", "d": "Cómo influyes: expresivo, enfocado en las personas, necesita conversar." },
+    { "n": "Serenidad (S)", "d": "Cómo colaboras: paciente, enfocado en el equipo, cuida que nadie salga lastimado." },
+    { "n": "Corrección (C)", "d": "Cómo cuidas los detalles: exacto, enfocado en el método, quiere que se haga bien." }
+  ],
+  "senales": [
+    "Hay un compañero que te saca de quicio y no sabes bien por qué.",
+    "Bajo presión te vuelves otra persona: más duro, más callado o más hablador.",
+    "Te dicen que eres muy directo, o que te demoras mucho en decidir.",
+    "Armas equipos por afinidad y luego faltan los que cuidan el detalle."
+  ],
+  "mito": "El mejor perfil para liderar es el más dominante.",
+  "realidad": "Ningún estilo es mejor. Cada uno aporta algo y tiene su punto ciego. Lo útil no es la letra, es saber qué hacer con ella.",
+  "ejercicio": {
+    "titulo": "Tu estilo bajo presión",
+    "pasos": [
+      "Piensa en la última vez que algo salió mal en el trabajo. ¿Qué hiciste primero: decidir rápido, hablar, calmar a todos o revisar el detalle?",
+      "Ahora piensa en esa persona con la que más chocas. ¿Qué hace ella primero? Casi siempre es el estilo opuesto al tuyo.",
+      "Escribe una cosa que esa persona hace bien justo porque es distinta a ti. Mañana díselo o pídele ayuda en eso."
+    ]
+  },
+  "base": "Instrumento propio de Hostify sobre el modelo DISC de cuatro ejes de William Moulton Marston, de dominio público desde 1928.",
+  "con_el_test": "Tu perfil DISC dominante, la proporción en que usas los cuatro estilos y cómo cambia tu conducta bajo presión."
+}

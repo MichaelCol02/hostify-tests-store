@@ -1,0 +1,31 @@
+{
+  "gancho": "La armadura que te protegió de niño puede ser lo que hoy te aleja de quienes más quieres.",
+  "que_es": "Las 5 heridas es un inventario de armaduras: las formas de protegerte que aprendiste hace años y que hoy funcionan solas. Muestra cuál de las cinco heridas pesa más en ti y qué armadura levantaste para cubrirla.",
+  "por_que": "Una armadura no es un defecto: en su momento te sirvió. El problema es cuando toma el volante bajo presión y te cobra en tu pareja, tu equipo y tu descanso. Lo que no ves, no lo puedes soltar.",
+  "etiqueta_dimensiones": "heridas, cada una con su armadura",
+  "dimensiones": [
+    { "n": "Rechazo", "d": "Armadura de retirada: te desconectas o te refugias en la mente para no exponerte." },
+    { "n": "Abandono", "d": "Armadura de lobo solitario: no necesitas a nadie, así nadie te puede dejar." },
+    { "n": "Humillación", "d": "Armadura de complacer: dices que sí, guardas la molestia y un día explota." },
+    { "n": "Traición", "d": "Armadura de control: radar encendido, desconfianza y dificultad para delegar." },
+    { "n": "Injusticia", "d": "Armadura de rendimiento: te exiges sin tregua y descansar te da culpa." }
+  ],
+  "senales": [
+    "Cuando una conversación se pone intensa, te callas o te vas al celular.",
+    "Prefieres cargar con todo solo antes que pedir ayuda.",
+    "Aceptas favores y encargos que no quieres, con tal de evitar un problema.",
+    "Si no estás rindiendo, sientes que no vales."
+  ],
+  "mito": "Tener una herida significa que algo está dañado en mí.",
+  "realidad": "Significa que aprendiste a protegerte. La armadura te sirvió; hoy toca revisar cuánto te cuesta y cuándo ya no hace falta.",
+  "ejercicio": {
+    "titulo": "Atrapa tu armadura en vivo",
+    "pasos": [
+      "Recuerda la última vez que reaccionaste en automático: te callaste, te alejaste, cediste, controlaste o te exigiste de más.",
+      "Escribe qué hiciste y qué estabas cuidando en ese momento. Pregúntate: ¿de qué me estaba protegiendo?",
+      "Elige un gesto pequeño y opuesto para hoy: quedarte cinco minutos más, pedir un favor, decir un no corto o soltar una tarea."
+    ]
+  },
+  "base": "Un inventario propio de armaduras que se apoya en los esquemas y estilos de afrontamiento de Young: evitación, sobrecompensación y rendición.",
+  "con_el_test": "Tu herida principal, la armadura que levantaste, el costo que te cobra hoy y un movimiento concreto para esta semana."
+}

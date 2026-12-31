@@ -1,0 +1,58 @@
+{
+  "gancho": "No hay papás perfectos. Hay papás que se conocen.",
+  "que_es": "Tu estilo de crianza es la forma en que combinas dos fuerzas: la calidez, que es el cariño que tus hijos sienten, y la estructura, que son los límites que los sostienen. Lo que más revela no es lo que haces en calma, sino cuando la situación aprieta.",
+  "por_que": "En calma casi todos sabemos qué papá o mamá queremos ser. Llegan el cansancio y el berrinche, y reaccionamos distinto. Ver esa diferencia sin juzgarte es el primer paso para criar con intención.",
+  "dimensiones": [
+    {
+      "n": "Calidez",
+      "d": "Que tus hijos sientan el cariño con palabras y gestos, no solo que lo supongan."
+    },
+    {
+      "n": "Estructura",
+      "d": "Normas claras que conocen y entienden, y consecuencias que cumples con calma."
+    },
+    {
+      "n": "Autonomía",
+      "d": "Dejarlos decidir, intentar y equivocarse según su edad."
+    },
+    {
+      "n": "Escucha",
+      "d": "Preguntar qué piensan y sienten antes de dar tu opinión."
+    },
+    {
+      "n": "Autorregulación",
+      "d": "Manejar tu propio cansancio y tu rabia para corregir sin estallar."
+    },
+    {
+      "n": "Coherencia",
+      "d": "Que las reglas no cambien según tu estado de ánimo del día."
+    },
+    {
+      "n": "Presencia",
+      "d": "Tiempo con atención completa: mirarlos, comer juntos, soltar la pantalla."
+    },
+    {
+      "n": "Reparación",
+      "d": "Pedir perdón cuando te equivocas y reconectar después de un conflicto."
+    }
+  ],
+  "etiqueta_dimensiones": "áreas que dan forma a tu crianza",
+  "senales": [
+    "En calma tienes claro cómo quieres criar; cansado, reaccionas como no te gusta.",
+    "Tus reglas cambian según el día que hayas tenido.",
+    "Cedes para evitar el escándalo, o gritas para que te hagan caso.",
+    "Después de una pelea con tu hijo no sabes cómo volver a acercarte."
+  ],
+  "mito": "Hay que escoger: o eres el papá cariñoso o eres el que pone límites.",
+  "realidad": "Las dos cosas van juntas. Los hijos necesitan saber que los amas y saber dónde está el límite, al mismo tiempo.",
+  "ejercicio": {
+    "titulo": "Reparar hoy",
+    "pasos": [
+      "Piensa en la última vez que reaccionaste con tu hijo de una forma que no te gustó. Anota qué pasó, sin justificarte.",
+      "Hoy, búscalo y díselo claro: «Ayer te hablé mal. Lo siento. La regla sigue, pero mi forma no estuvo bien».",
+      "Escribe una frase que quieras decir la próxima vez que la situación apriete, y pégala donde la veas."
+    ]
+  },
+  "base": "Se apoya en los estilos de crianza de Diana Baumrind, y de Maccoby y Martin, que cruzan calidez y estructura. Hostify les suma seis áreas prácticas.",
+  "con_el_test": "Tu estilo, tu perfil en 8 áreas, guías para las dos más bajas, consejos según la edad de tus hijos y un plan de 21 días."
+}

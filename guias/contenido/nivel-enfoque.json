@@ -1,0 +1,49 @@
+{
+  "gancho": "No te falta tiempo. Te falta atención sin interrupciones.",
+  "que_es": "El enfoque es la capacidad de poner tu atención donde tú decides y dejarla ahí. No depende solo de la fuerza de voluntad: también cuentan el celular, tus prioridades, tu energía, el lugar donde trabajas y cómo descansas.",
+  "por_que": "Un día disperso cansa más que un día de trabajo profundo, y deja todo a medias. Cuando sabes por dónde se te escapa la atención, dejas de culparte y empiezas a cambiar lo que sí puedes cambiar.",
+  "dimensiones": [
+    {
+      "n": "Atención sostenida",
+      "d": "Quedarte en una sola tarea y volver rápido a ella cuando te interrumpen."
+    },
+    {
+      "n": "Distracción digital",
+      "d": "Qué tanto mandas tú sobre el celular y las notificaciones, y no al revés."
+    },
+    {
+      "n": "Claridad de prioridades",
+      "d": "Empezar el día sabiendo qué es lo importante y saber decir «ahora no»."
+    },
+    {
+      "n": "Gestión de la energía",
+      "d": "Sueño, movimiento y comida: el combustible con el que tu cabeza trabaja."
+    },
+    {
+      "n": "Ambiente",
+      "d": "El lugar, el ruido y el orden que te ayudan a concentrarte o te lo impiden."
+    },
+    {
+      "n": "Recuperación",
+      "d": "Descansar de verdad, sin pantalla, para volver con la mente despejada."
+    }
+  ],
+  "senales": [
+    "Desbloqueas el celular sin motivo, casi en automático.",
+    "Terminas el día agotado y con la sensación de no haber avanzado en lo importante.",
+    "Empiezas varias cosas y dejas la más difícil para después.",
+    "Tu descanso es mirar otra pantalla, y vuelves igual de saturado."
+  ],
+  "mito": "Hacer varias cosas a la vez es ser más productivo.",
+  "realidad": "Saltar entre tareas da sensación de movimiento, pero cansa más y deja todo a medias. El enfoque se entrena y el entorno ayuda.",
+  "ejercicio": {
+    "titulo": "Veinticinco minutos de una sola cosa",
+    "pasos": [
+      "Elige la tarea más importante que tienes hoy y escríbela en un papel, en una sola línea.",
+      "Deja el celular en silencio y en otro cuarto. Pon una alarma de 25 minutos y trabaja solo en esa tarea.",
+      "Cuando suene, levántate cinco minutos sin pantalla: camina, toma agua o mira por la ventana. Nota cómo te sientes."
+    ]
+  },
+  "base": "Se inspira en la investigación sobre control atencional (Derryberry y Reed) y en las ideas de trabajo profundo de Cal Newport.",
+  "con_el_test": "Tu nivel de enfoque, guías para tus dos áreas más bajas, tu rutina de enfoque, un plan de 21 días y una imagen para compartir."
+}

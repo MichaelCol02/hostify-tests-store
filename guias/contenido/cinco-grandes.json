@@ -1,0 +1,46 @@
+{
+  "gancho": "No eres «complicado» ni «demasiado intenso»: tienes un perfil, y se puede leer.",
+  "que_es": "Los cinco grandes rasgos son el modelo de personalidad más estudiado de la psicología. Describe tu forma de ser en cinco líneas, cada una con dos facetas. No hay rasgos buenos ni malos: en cada uno estás más hacia un lado o hacia el otro.",
+  "por_que": "Muchos roces en la pareja, el trabajo y la familia no son falta de cariño ni de ganas: son rasgos distintos chocando. Cuando conoces el tuyo, dejas de pelear con tu forma de ser y aprendes a equilibrarla.",
+  "etiqueta_dimensiones": "grandes rasgos de tu personalidad",
+  "dimensiones": [
+    {
+      "n": "Apertura",
+      "d": "Curiosidad, imaginación y gusto por lo nuevo, o preferencia por lo conocido."
+    },
+    {
+      "n": "Responsabilidad",
+      "d": "Orden, planeación y constancia para terminar lo que empiezas."
+    },
+    {
+      "n": "Extraversión",
+      "d": "De dónde sacas energía: de la gente y la acción, o de la calma y el silencio."
+    },
+    {
+      "n": "Amabilidad",
+      "d": "Compasión y cooperación: qué tanto cedes, confías y cuidas la armonía."
+    },
+    {
+      "n": "Estabilidad emocional",
+      "d": "Cómo llevas la tensión y qué tan rápido recuperas la serenidad."
+    }
+  ],
+  "senales": [
+    "Necesitas tenerlo todo planeado y tu pareja prefiere improvisar.",
+    "Después de una reunión larga quedas sin batería, aunque te haya ido bien.",
+    "Te cuesta decir que no y terminas cargando con lo de otros.",
+    "Una preocupación pequeña te da vueltas toda la noche."
+  ],
+  "mito": "La personalidad es una etiqueta: eres de un tipo y ya.",
+  "realidad": "No son cajones, son líneas. En cada rasgo estás en algún punto, y saber dónde te deja ver qué te ayuda y qué equilibrar.",
+  "ejercicio": {
+    "titulo": "Ubícate en las cinco líneas",
+    "pasos": [
+      "Dibuja cinco líneas, una por rasgo. En cada una marca con una X dónde crees que estás, de poco a mucho.",
+      "Pídele a alguien que te conoce bien que marque dónde te ve. No se expliquen todavía: solo comparen.",
+      "Elige la línea donde más difieren y pregúntale: «¿En qué momento me ves así?». Escucha sin defenderte."
+    ]
+  },
+  "base": "Se basa en el modelo de los cinco grandes factores de la personalidad (Big Five) y se inspira en el IPIP. Preguntas e interpretación propias de Hostify.",
+  "con_el_test": "Tu perfil en los 5 rasgos y sus 10 facetas, cómo te afecta en pareja, trabajo y familia, guías para los dos rasgos a equilibrar y un plan de 21 días."
+}

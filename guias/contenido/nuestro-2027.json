@@ -1,0 +1,58 @@
+{
+  "gancho": "Un buen año no se improvisa. Se sueña entre dos, con una cita y un solo celular.",
+  "que_es": "Nuestro 2027 no es un test: es un taller para parejas. Una cita guiada de 90 minutos en la que juegan, agradecen, sueñan y salen con tres metas medibles. Se adapta a ustedes: novios o casados, con o sin hijos, con o sin mascotas.",
+  "por_que": "La conversación sobre qué quieren este año casi nunca llega, o llega de noche, con sueño, y termina en una lista de pendientes. No les faltan ganas: les falta un rato bien guiado y una forma sencilla de volver sobre lo que dijeron.",
+  "etiqueta_dimensiones": "momentos de la cita",
+  "dimensiones": [
+    {
+      "n": "Adivina qué elijo",
+      "d": "Un juego para ver qué tanto se conocen hoy y en qué se sorprenden."
+    },
+    {
+      "n": "Gracias por este año",
+      "d": "Cada uno le dice al otro lo que le agradece del año que termina."
+    },
+    {
+      "n": "El mapa de hoy",
+      "d": "Doce áreas de la vida con la nota de cada uno, lado a lado."
+    },
+    {
+      "n": "Sí o no",
+      "d": "Una lista de sueños para descubrir cuáles quieren los dos."
+    },
+    {
+      "n": "El brindis",
+      "d": "El año contado como si ya hubiera pasado y hubiera salido bien."
+    },
+    {
+      "n": "Tres metas",
+      "d": "Escogen solo tres, con número, paso semanal y plan B."
+    },
+    {
+      "n": "El pacto",
+      "d": "Una palabra para el año y un acuerdo firmado por los dos."
+    },
+    {
+      "n": "Tablero del año",
+      "d": "Una cita corta cada mes para revisar cómo van y ajustar una sola cosa."
+    }
+  ],
+  "senales": [
+    "Cada enero prometen organizarse y en marzo ya nadie se acuerda.",
+    "Hablan de plata, de la casa y del trabajo, pero no de lo que sueñan.",
+    "Cada uno tiene sus metas y no sabe bien las del otro.",
+    "Cuando intentan planear, se siente como una reunión de trabajo."
+  ],
+  "mito": "Si se quieren, los planes se dan solos.",
+  "realidad": "El cariño no organiza el calendario. Los sueños de pareja avanzan cuando tienen número, un paso semanal y un plan B.",
+  "ejercicio": {
+    "titulo": "Un sueño con plan B",
+    "pasos": [
+      "Cada uno escribe, por aparte, una cosa que le gustaría vivir con el otro en 2027. Léanlas en voz alta.",
+      "Escojan una y nombren qué se les puede atravesar. Sean honestos: plata, tiempo, cansancio o pena.",
+      "Completen juntos la frase «Si pasa eso, entonces nosotros…» y pónganle fecha al primer paso de esta semana."
+    ]
+  },
+  "base": "La parte de metas sigue la idea de Gabriele Oettingen: imaginar el deseo, nombrar el obstáculo y decidir antes qué hacer. No es terapia de pareja.",
+  "con_el_test": "Su mapa de 12 áreas lado a lado, sus sueños en común, su brindis, tres metas con número, paso semanal y plan B, un pacto firmado y un tablero de 12 meses."
+}
