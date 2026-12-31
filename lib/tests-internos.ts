@@ -38,6 +38,7 @@ import finanzas from '@/tests-internos/finanzas.html'
 import hii from '@/tests-internos/hii.html'
 import { SITIO_CORTO, SITIO_EN_LOS_TESTS } from '@/lib/sitio'
 import { VISTA_INFORME } from '@/lib/vista-informe'
+import { CAPA_DISENO, CON_CAPA } from '@/lib/capa-diseno'
 
 interface TestInterno {
   html: string
@@ -81,9 +82,14 @@ export const PREFIJO_INTERNO = 'interno:'
 
 export function testInterno(url: string): TestInterno | null {
   if (!url.startsWith(PREFIJO_INTERNO)) return null
-  const t = TESTS[url.slice(PREFIJO_INTERNO.length)]
+  const id = url.slice(PREFIJO_INTERNO.length)
+  const t = TESTS[id]
+  if (!t) return null
   // La dirección escrita dentro del test (imagen para compartir, enlaces) es la actual.
-  return t ? { ...t, html: t.html.split(SITIO_EN_LOS_TESTS).join(SITIO_CORTO) } : null
+  let html = t.html.split(SITIO_EN_LOS_TESTS).join(SITIO_CORTO)
+  // La capa va al final del <head>, después de los estilos del test, para mandar sobre ellos.
+  if (CON_CAPA.has(id) && html.includes('</head>')) html = html.replace('</head>', `${CAPA_DISENO}</head>`)
+  return { ...t, html }
 }
 
 /** Los tests que vivían en sitios aparte de Netlify. En store_tests conservan su
