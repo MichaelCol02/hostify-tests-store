@@ -2,9 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: {
-    domains: ['localhost', 'vercel.app'],
-  },
+  // Solo imágenes propias: el optimizador no descarga nada de otros sitios ni acepta SVG.
+  images: { remotePatterns: [], dangerouslyAllowSVG: false },
   // Antes las ponía netlify.toml; aquí valen en cualquier hosting.
   async headers() {
     return [
