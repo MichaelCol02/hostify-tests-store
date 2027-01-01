@@ -4,6 +4,7 @@ import { cookieInvitacion, firmaValida, firmarInvitacion, invitacionValida, nomb
 import { esRecurso } from '@/lib/productos'
 import { SITIO } from '@/lib/sitio'
 import { aperturasDe, tiempoAbierto } from '@/lib/acceso'
+import { conCreditos } from '@/lib/creditos'
 import { conContexto, conImpresion, PREFIJO_INTERNO, testInterno, testTraido } from '@/lib/tests-internos'
 
 /** Veces que un mismo crédito puede abrir su test. Alcanza de sobra para una
@@ -100,6 +101,7 @@ export async function GET(req: NextRequest, props: { params: Promise<{ intento: 
     })
   }
 
+  html = conCreditos(html, fila.test_id)
   if (interno && !interno.taller) html = conImpresion(html)
 
   const res = new NextResponse(html, {

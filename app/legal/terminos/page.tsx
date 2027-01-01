@@ -16,7 +16,7 @@ export default function TerminosPage() {
     <>
       <p className="eyebrow">Legal</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tightest sm:text-5xl">Términos y condiciones</h1>
-      <p className="mt-4 text-sm text-ink-400">Última actualización: octubre de 2026</p>
+      <p className="mt-4 text-sm text-ink-400">Última actualización: enero de 2027</p>
 
       <h2>1. Quién presta el servicio</h2>
       <p>
@@ -79,9 +79,15 @@ export default function TerminosPage() {
 
       <h2>8. Propiedad intelectual</h2>
       <p>
-        Los tests, sus preguntas, sus informes y la marca Hostify pertenecen a {EMPRESA.razonSocial}. Puedes usar tu
-        resultado personal libremente; no puedes reproducir los instrumentos con fines comerciales sin autorización
-        escrita.
+        El diseño de los tests, sus informes, los textos propios y el nombre comercial Hostify pertenecen a{' '}
+        {EMPRESA.razonSocial}. Puedes usar tu resultado personal libremente; no puedes reproducir los instrumentos con
+        fines comerciales sin autorización escrita.
+      </p>
+      <p>
+        Los modelos, cuestionarios, libros y marcas de otros autores pertenecen a sus titulares y se reconocen en{' '}
+        <a href="/legal/fuentes">Fuentes y reconocimientos</a>. Mencionarlos no significa que avalen a Hostify ni que
+        exista afiliación. Si eres titular de un derecho y crees que algún contenido lo afecta, escribe a{' '}
+        {EMPRESA.correo} con la obra y el lugar donde aparece, y lo revisaremos.
       </p>
 
       <h2>9. Disponibilidad</h2>

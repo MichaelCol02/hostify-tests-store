@@ -11,6 +11,7 @@ import { formatPrecio, getCheapestPerTest, getTestPrice, MONEDA } from '@/lib/pr
 import StickyBuyBar from '@/components/StickyBuyBar'
 import MuestraInforme from '@/components/MuestraInforme'
 import GuiaGratis from '@/components/GuiaGratis'
+import { AVISO_USO, fuenteDe } from '@/lib/creditos'
 import { marcaDe } from '@/lib/marcas'
 import { tiempoAbierto } from '@/lib/acceso'
 
@@ -232,6 +233,10 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
             <TestAccess test={test} />
             </>
             )}
+            <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-ink-500">
+              {fuenteDe(test.id)} {AVISO_USO}{' '}
+              <Link href="/legal/fuentes" className="underline underline-offset-2">Fuentes y reconocimientos</Link>
+            </p>
           </div>
         </section>
       </main>

@@ -403,7 +403,9 @@ function elegir(dim,v){
   var bs=document.querySelectorAll('#pregunta .op');
   d.opciones.forEach(function(o,i){ bs[i].classList.toggle('sel', o.v===v); });
   // avanza solo, pero deja ver la selección un instante
-  if(paso<DIMENSIONES.length-1) setTimeout(function(){ mover(1); }, 260);
+  // solo si sigue en la misma pregunta: un doble toque, o tocar «Siguiente» antes, saltaba una
+  var aqui=paso;
+  if(paso<DIMENSIONES.length-1) setTimeout(function(){ if(paso===aqui) mover(1); }, 260);
 }
 
 function mover(x){

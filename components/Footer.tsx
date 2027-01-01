@@ -68,6 +68,7 @@ export default function Footer() {
           <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">Legal</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link href="/legal/terminos" className="text-ink-500 transition hover:text-ink">Términos y condiciones</Link></li>
+            <li><Link href="/legal/fuentes" className="text-ink-500 transition hover:text-ink">Fuentes y reconocimientos</Link></li>
             <li><Link href="/legal/privacidad" className="text-ink-500 transition hover:text-ink">Tratamiento de datos</Link></li>
             <li><Link href="/legal/reembolsos" className="text-ink-500 transition hover:text-ink">Reembolsos</Link></li>
           </ul>
