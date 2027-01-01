@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Hostify · Los 5 Niveles de Liderazgo</title>
+<title>Hostify · Tu escalera de liderazgo</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================================
@@ -277,7 +277,7 @@ footer.pie .pie-web{font-family:var(--titular);font-weight:500;font-size:.88rem;
       </svg>
       <div>
         <div class="marca-nombre">Hosti<span class="fy">fy</span></div>
-        <div class="marca-producto">Los 5 Niveles de Liderazgo</div>
+        <div class="marca-producto">Tu escalera de liderazgo</div>
       </div>
     </div>
   </div>
@@ -1102,7 +1102,7 @@ function progreso(){
 }
 function header(sub){
   return `<div class="progress"><div class="pbar"><div class="pfill" style="width:${progreso()}%"></div></div>
-  <div class="plabel"><span>5 NIVELES${ES_CORTO?" · CORTA":""}</span><span>${sub||""}</span></div></div>`;
+  <div class="plabel"><span>ESCALERA DE LIDERAZGO${ES_CORTO?" · CORTA":""}</span><span>${sub||""}</span></div></div>`;
 }
 function listaAbiertas(){
   if(S.modo==="360") return ABIERTAS_360;
@@ -1122,7 +1122,7 @@ function renderIntro(){
   const es360 = S.modo==="360";
   app.innerHTML = `${header("INICIO")}
   <div class="badge" style="margin-top:1rem;">Hostify · Evaluación de Liderazgo${ES_CORTO?" · versión corta":""}</div>
-  <h1>Los 5 <span class="a">Niveles</span> de Liderazgo</h1>
+  <h1>Tu <span class="a">escalera</span> de liderazgo</h1>
   <p class="serif" style="font-size:1.05rem;color:var(--gris);margin-bottom:1rem;">
     Cinco niveles sostienen a un líder: Posición, Permiso, Producción, Desarrollo y Pináculo. No se saltan — se suben, uno encima del otro. Este test te dice en cuál estás parado hoy.</p>
   <div class="valla">Esta evaluación no te califica: te ubica. El nivel no dice cuánto vales — dice en qué punto del camino vas, y qué te falta para el siguiente.</div>
@@ -1589,7 +1589,7 @@ window.verDetalle = function(){
 };
 
 window.compartir360 = function(){
-  const txt = `Hola, estoy haciendo la evaluación de los 5 Niveles de Liderazgo de Maxwell y me sirve mucho tu lectura honesta sobre mi liderazgo.\n\nEntra a este link, elige "Evaluar a otro líder (360°)" y pon mi nombre: ${S.nombre}\n\nToma unos 10 minutos y es confidencial: yo veo el promedio, no quién dijo qué.\n\n${location.href}`;
+  const txt = `Hola, estoy haciendo una evaluación de liderazgo en Hostify y me sirve mucho tu lectura honesta sobre mi liderazgo.\n\nEntra a este link, elige "Evaluar a otro líder (360°)" y pon mi nombre: ${S.nombre}\n\nToma unos 10 minutos y es confidencial: yo veo el promedio, no quién dijo qué.\n\n${location.href}`;
   if(navigator.share){ navigator.share({title:"Evaluación 360°", text:txt}).catch(()=>{}); }
   else { navigator.clipboard.writeText(txt).then(()=>alert("Mensaje copiado. Pégalo en WhatsApp o correo.")).catch(()=>prompt("Copia este texto:",txt)); }
 };
@@ -1612,7 +1612,7 @@ render();
     <div class="pie-texto">
       <div class="pie-lema">Impulsamos la hospitalidad.</div>
       <p>Conectamos personas. Impulsamos hoteles. Transformamos experiencias.</p>
-      <p class="pie-legal">Los 5 Niveles de Liderazgo · modelo de John C. Maxwell · instrumento de diagnóstico de liderazgo</p>
+      <p class="pie-legal">Tu escalera de liderazgo · con referencia al modelo de John C. Maxwell · instrumento de diagnóstico de liderazgo</p>
     </div>
     <a class="pie-web" href="https://www.hostify.co" target="_blank" rel="noopener">www.hostify.co</a>
   </div>

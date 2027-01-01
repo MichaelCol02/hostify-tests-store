@@ -46,7 +46,7 @@ export function getPublico(id: Publico['id']): Publico {
   if (id === 'pareja') {
     return {
       id,
-      metaTitulo: 'Tests para parejas: lenguajes del amor, apego y más — Hostify Tests',
+      metaTitulo: 'Tests para parejas: cómo se aman, apego y más — Hostify Tests',
       metaDescripcion: `Entiendan por qué chocan y cómo se aman. Resultado de cada uno, lectura de pareja y plan de 21 días. Desde ${precioPareja()} los dos, pago único.`,
       color: TONOS.amor.c,
       colorClaro: '#FF8FAB',
@@ -68,13 +68,13 @@ export function getPublico(id: Publico['id']): Publico {
       ],
       testsEtiqueta: 'Los tests para parejas',
       testsTitulo: 'Empiecen por el que más les hable hoy.',
-      testsTexto: 'Si no saben cuál elegir, empiecen por «Los 5 lenguajes del amor en pareja»: es el más hecho y el que más conversaciones abre.',
+      testsTexto: 'Si no saben cuál elegir, empiecen por «Cómo nos amamos»: es el más hecho y el que más conversaciones abre.',
       tests: ['lenguajes-amor-pareja', 'nuestro-2027', 'salud-matrimonio', 'eneagrama-pareja', 'apego', 'intimidad-matrimonio', 'listo-para-amar', 'lenguajes-amor'],
       paquetes: 'pareja',
       logos: false,
       preciosTitulo: 'Para los dos, en un solo pago.',
       preguntas: [
-        { q: '¿Tenemos que hacerlo juntos?', a: 'No. En «Los 5 lenguajes del amor en pareja» cada uno puede responder en su propio celular, con un enlace que le compartes, o los dos en el mismo. Al final reciben tres lecturas: la de cada uno y una de pareja.' },
+        { q: '¿Tenemos que hacerlo juntos?', a: 'No. En «Cómo nos amamos» cada uno puede responder en su propio celular, con un enlace que le compartes, o los dos en el mismo. Al final reciben tres lecturas: la de cada uno y una de pareja.' },
         { q: '¿Sirve si somos novios?', a: 'Sí. Los lenguajes del amor y el estilo de apego sirven en cualquier etapa. La salud y la intimidad del matrimonio están pensadas para quienes ya viven juntos.' },
         { q: '¿Y si estamos pasando por una crisis?', a: 'Los tests ayudan a entenderse, pero no reemplazan una terapia. Si están en un momento difícil, les recomendamos buscar acompañamiento profesional.' },
         NO_SUSCRIPCION,
@@ -85,7 +85,7 @@ export function getPublico(id: Publico['id']): Publico {
   if (id === 'familia') {
     return {
       id,
-      metaTitulo: 'Tests para mamás y papás: crianza, temperamento y lenguaje del amor de tu hijo — Hostify Tests',
+      metaTitulo: 'Tests para mamás y papás: crianza, temperamento y cómo se siente amado tu hijo — Hostify Tests',
       metaDescripcion: `Conoce cómo recibe amor tu hijo, su temperamento y tu estilo de crianza. Resultado al instante y plan de 21 días. Desde ${precio.desde}, pago único.`,
       color: TONOS.familia.c,
       colorClaro: '#5FD4C4',
@@ -107,7 +107,7 @@ export function getPublico(id: Publico['id']): Publico {
       ],
       testsEtiqueta: 'Los tests para familia',
       testsTitulo: 'Uno para conocerlo a él. Otros para conocerte a ti.',
-      testsTexto: 'Si es tu primera vez, empieza por «El lenguaje del amor de tu hijo»: lo respondes tú pensando en él y te dice cómo hacer que tu amor le llegue.',
+      testsTexto: 'Si es tu primera vez, empieza por «Cómo se siente amado tu hijo»: lo respondes tú pensando en él y te dice cómo hacer que tu amor le llegue.',
       tests: ['cierre-ano-familia', 'amor-de-tu-hijo', 'temperamento-hijo', 'estilo-crianza', 'inteligencias-hijo', 'mama-hoy', 'papa-presente'],
       paquetes: 'familia',
       logos: false,
@@ -145,7 +145,7 @@ export function getPublico(id: Publico['id']): Publico {
     ],
     testsEtiqueta: 'Las herramientas',
     testsTitulo: 'Para equipos, líderes y procesos de coaching.',
-    testsTexto: 'Cada test entrega un reporte amplio y un plan de 21 días. Para empresas, el más pedido es el DISC; para coaches, las 12 áreas de la vida.',
+    testsTexto: 'Cada test entrega un reporte amplio y un plan de 21 días. Para empresas, el más pedido es el DISC; para coaches, El árbol de tu vida.',
     tests: ['oratoria', 'disc', '5-niveles-liderazgo', 'vendedor-alto-nivel', 'hii', 'areas-vida', 'eneagrama', 'cinco-grandes', 'inteligencia-emocional'],
     paquetes: 'profesionales',
     volumen: [

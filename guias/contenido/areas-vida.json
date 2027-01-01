@@ -1,8 +1,8 @@
 {
   "gancho": "Tu vida no se daña toda a la vez: casi siempre hay un área que está sosteniendo a las demás.",
-  "que_es": "Las 12 áreas de tu vida es un mapa en forma de árbol: raíz, tronco, ramas y fruto. Muestra cómo está hoy cada área, cuáles alimentan a las otras y en qué paso se te rompe lo que te propones.",
+  "que_es": "El árbol de tu vida es un mapa en forma de árbol: raíz, tronco, ramas y fruto. Muestra cómo está hoy cada área, cuáles alimentan a las otras y en qué paso se te rompe lo que te propones.",
   "por_que": "Cuando algo no cuadra, uno suele atacar lo que más duele. Pero lo que duele casi nunca es la causa. Si ves qué área sostiene a las demás, sabes por dónde empezar y dejas de gastar fuerza en el síntoma.",
-  "etiqueta_dimensiones": "partes de tu árbol, que reúnen las 12 áreas de tu vida",
+  "etiqueta_dimensiones": "partes de tu árbol, que reúnen 12 áreas",
   "dimensiones": [
     { "n": "Raíz: quién soy", "d": "Espiritualidad, propósito de vida y carácter. Lo que no se ve y sostiene todo." },
     { "n": "Tronco: cómo me sostengo", "d": "Vida emocional, salud física y vida intelectual. Lo que aguanta el peso que cargas." },

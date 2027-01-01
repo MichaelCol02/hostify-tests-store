@@ -86,7 +86,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: 'caracter-berger',
-    name: 'Tu carácter según Gaston Berger',
+    name: 'Tu carácter: ocho formas de ser',
     kicker: 'Test especializado',
     description:
       'El cuestionario clásico de Gaston Berger, con sus preguntas originales: tus tres factores de base y tu tipo de carácter entre ocho. Con un informe extenso, a nivel de especialista, para guardar en PDF.',
@@ -176,7 +176,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: 'amor-de-tu-hijo',
-    name: 'El lenguaje del amor de tu hijo',
+    name: 'Cómo se siente amado tu hijo',
     kicker: 'Familia',
     description:
       'Puedes amar muchísimo a tu hijo y que no le llegue con la fuerza que imaginas. Descubre en qué idioma recibe amor, cómo corregirle sin herirle y qué hacer cada día según su edad.',
@@ -446,7 +446,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: 'lenguajes-amor',
-    name: 'Los 5 lenguajes del amor',
+    name: 'Cómo te sientes amado',
     kicker: 'Amor y pareja',
     description:
       'Cómo te sientes amado de verdad, cómo das amor tú y qué te duele cuando falta. Con una guía para enviarle a tu pareja y retos de 21 días.',
@@ -464,7 +464,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: 'lenguajes-amor-pareja',
-    name: 'Los 5 lenguajes del amor en pareja',
+    name: 'Cómo nos amamos',
     kicker: 'Amor y pareja',
     description:
       'Cada uno responde por aparte, en su celular o en el mismo, y reciben tres lecturas: la de cada uno y la de los dos, con su relación en luz y en sombra y cómo vivirla.',
@@ -541,7 +541,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: 'areas-vida',
-    name: 'Las 12 áreas de tu vida',
+    name: 'El árbol de tu vida',
     kicker: 'Equilibrio',
     description:
       'El mapa de tu vida en doce áreas y, con él, el libro que vas a escribir: tu porqué, lo que imaginas, lo que crees, tu estrategia y tu paso de cada día.',
@@ -631,7 +631,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: '5-niveles-liderazgo',
-    name: '5 Niveles de Liderazgo',
+    name: 'Tu escalera de liderazgo',
     kicker: 'Liderazgo',
     description: 'Evaluación completa de liderazgo con medición de voz y comunicación.',
     duration: '10–30 min',
@@ -647,7 +647,7 @@ export const CATALOG: CatalogTest[] = [
   },
   {
     id: 'checkbox-5-niveles',
-    name: 'Checkbox 5 Niveles',
+    name: 'Auditoría de liderazgo: 50 señales',
     kicker: 'Auditoría rápida',
     description: 'Cincuenta casillas para ubicar con precisión dónde está tu liderazgo hoy.',
     duration: '10–15 min',

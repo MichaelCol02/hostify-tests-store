@@ -32,7 +32,7 @@ const PALABRAS = ['cero','una','dos','tres','cuatro','cinco','seis','siete','och
 
 const FAQ = [
   { q: '¿Es un diagnóstico psicológico?', a: 'No. Son herramientas de autoconocimiento basadas en modelos reconocidos, como los de Gary Chapman o Howard Gardner, explicadas en palabras sencillas. Si estás pasando por un momento difícil, te recomendamos buscar acompañamiento profesional.' },
-  { q: '¿Cómo funciona el test en pareja?', a: 'Responden los dos y reciben tres lecturas: la de cada uno y una de pareja. En «Los 5 lenguajes del amor en pareja» cada uno puede responder en su propio celular, con un enlace que le compartes, o los dos en el mismo.' },
+  { q: '¿Cómo funciona el test en pareja?', a: 'Responden los dos y reciben tres lecturas: la de cada uno y una de pareja. En «Cómo nos amamos» cada uno puede responder en su propio celular, con un enlace que le compartes, o los dos en el mismo.' },
   { q: '¿Cuánto tiempo tengo para responder?', a: 'Al empezar, el test queda abierto 24 horas. Puedes cerrar la ventana y volver a terminarlo sin pagar otra vez.' },
   { q: '¿Qué es un crédito?', a: 'Un crédito es un test completo. Si compras un paquete de tres, tienes tres tests para usar en el que quieras: para ti, tu pareja, tus hijos o alguien de tu equipo. No vencen.' },
   { q: '¿Es una suscripción?', a: 'No. Pagas una sola vez y no se renueva ni se cobra nada más.' },

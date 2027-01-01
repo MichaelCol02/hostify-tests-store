@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Los 5 lenguajes del amor · Hostify Tests</title>
+<title>Cómo te sientes amado · Hostify Tests</title>
 <style>
 
 :root{--tinta:#111;--suave:#6e6e73;--tenue:#86868b;--marca:#ff6b2c;--marca2:#d94d1a;--marcasuave:#fff1ea;
@@ -118,7 +118,7 @@ svg text{font-family:inherit}
 <header class="hero">
   <div class="in">
     <div class="marca"><i></i>Hostify Tests · Amor y pareja</div>
-    <h1>Los 5 lenguajes del <em>amor</em></h1>
+    <h1>Cómo te sientes <em>amado</em></h1>
     <p>Descubre cómo te sientes amado de verdad, cómo das amor tú y qué es lo que más te duele cuando falta. Y llévate una guía para que quienes te aman sepan cómo llegarte al corazón.</p>
     <div class="stats">
       <div><b>45</b><span>preguntas</span></div>
@@ -487,7 +487,7 @@ function terminar(){
 
 function textoGuia(){
   var c=window._c,p=L[c.primario],s=L[c.secundario];
-  var t='Hice el test de los 5 lenguajes del amor (Hostify Tests) y quiero que sepas cómo llegarme al corazón ❤️\n\n';
+  var t='Hice el test «Cómo te sientes amado» (Hostify Tests) y quiero que sepas cómo llegarme al corazón ❤️\n\n';
   t+='Mi lenguaje del amor es '+p.n.toUpperCase()+', y después '+s.n.toLowerCase()+'.\n\nLo que más me llena:\n';
   p.guia.forEach(function(x){t+='• '+x+'\n'});
   t+='\nLo que más me duele:\n';p.vacia.slice(0,3).forEach(function(x){t+='• '+x+'\n'});
@@ -734,10 +734,10 @@ function compartirTexto(t){
 }
 function invitar(){
   var url=CTX.invitacion+'#c='+encodeURIComponent(window._codigo||'');
-  compartirTexto('Hagamos juntos el test de los 5 lenguajes del amor ❤️ Cada uno responde por aparte y al final vemos cómo nos amamos los dos. Este es tu enlace (sirve por 24 horas):\n'+url);
+  compartirTexto('Hagamos juntos el test «Cómo nos amamos» ❤️ Cada uno responde por aparte y al final vemos cómo nos amamos los dos. Este es tu enlace (sirve por 24 horas):\n'+url);
 }
 function enviarCodigo(){
-  compartirTexto('Este es mi código del test de los 5 lenguajes del amor (Hostify Tests): '+(window._codigo||'')+'\nPégalo al final de tu resultado, en «¿Ya tienes el código de tu pareja?», y vemos el resultado de los dos.');
+  compartirTexto('Este es mi código del test «Cómo nos amamos» (Hostify Tests): '+(window._codigo||'')+'\nPégalo al final de tu resultado, en «¿Ya tienes el código de tu pareja?», y vemos el resultado de los dos.');
 }
 function usarCodigo(){
   var p=leerCodigo($('codPareja').value);

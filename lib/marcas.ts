@@ -89,7 +89,7 @@ export const MARCAS: Record<string, Marca> = {
     lineas: [
       { t: 'test especializado', f: 'serif', s: 6, i: true, ls: 0.08 },
       { t: 'TU CARÁCTER', f: 'anton', s: 11.5 },
-      { t: 'según Gaston Berger', f: 'script', s: 8 },
+      { t: 'ocho formas de ser', f: 'script', s: 8 },
     ],
   },
   asertividad: {
@@ -231,9 +231,9 @@ export const MARCAS: Record<string, Marca> = {
     motivo: 'corazones',
     profundo: '#3A140C',
     lineas: [
-      { t: 'El lenguaje del amor de', f: 'serif', s: 6.5, i: true },
+      { t: 'Cómo se siente amado', f: 'serif', s: 7.5, i: true },
       { t: 'TU HIJO', f: 'anton', s: 16 },
-      { t: 'cómo se siente amado', f: 'script', s: 8 },
+      { t: 'para que tu amor le llegue', f: 'script', s: 7 },
     ],
   },
   florecimiento: {
@@ -312,9 +312,8 @@ export const MARCAS: Record<string, Marca> = {
     motivo: 'corazones',
     profundo: '#3A0717',
     lineas: [
-      { t: 'Los 5', f: 'script', s: 9 },
-      { t: 'LENGUAJES', f: 'anton', s: 17 },
-      { t: 'del amor', f: 'serif', s: 10.5, i: true },
+      { t: 'Cómo te sientes', f: 'script', s: 9 },
+      { t: 'AMADO', f: 'anton', s: 20 },
     ],
   },
   'lenguajes-amor-pareja': {
@@ -324,8 +323,8 @@ export const MARCAS: Record<string, Marca> = {
     motivo: 'anillos',
     profundo: '#22070F',
     lineas: [
-      { t: 'LOS 5 LENGUAJES DEL AMOR', f: 'anton', s: 6, ls: 0.06 },
-      { t: 'en pareja', f: 'serif', s: 16, i: true, c: '#F4B9A7' },
+      { t: 'CÓMO NOS', f: 'anton', s: 8, ls: 0.06 },
+      { t: 'amamos', f: 'serif', s: 18, i: true, c: '#F4B9A7' },
     ],
   },
   'estilo-crianza': {
@@ -382,8 +381,8 @@ export const MARCAS: Record<string, Marca> = {
     motivo: 'rueda',
     profundo: '#071A0F',
     lineas: [
-      { t: 'LAS 12', f: 'anton', s: 9, ls: 0.08 },
-      { t: 'ÁREAS', f: 'anton', s: 21 },
+      { t: 'EL', f: 'anton', s: 9, ls: 0.08 },
+      { t: 'ÁRBOL', f: 'anton', s: 21 },
       { t: 'de tu vida', f: 'serif', s: 10, i: true },
     ],
   },
@@ -440,7 +439,7 @@ export const MARCAS: Record<string, Marca> = {
     motivo: 'escalones',
     profundo: '#050E22',
     lineas: [
-      { t: 'LOS 5 NIVELES', f: 'anton', s: 12 },
+      { t: 'TU ESCALERA', f: 'anton', s: 13 },
       { t: 'de liderazgo', f: 'serif', s: 11, i: true },
     ],
   },
@@ -451,8 +450,8 @@ export const MARCAS: Record<string, Marca> = {
     motivo: 'checks',
     profundo: '#081634',
     lineas: [
-      { t: 'CHECKBOX', f: 'archivo', s: 13 },
-      { t: '5 niveles', f: 'script', s: 12, c: '#2F6FEB' },
+      { t: 'AUDITORÍA', f: 'archivo', s: 12 },
+      { t: 'de liderazgo', f: 'script', s: 11, c: '#2F6FEB' },
     ],
   },
   '5-casas': {
