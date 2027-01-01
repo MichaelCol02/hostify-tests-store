@@ -26,7 +26,7 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
     title,
     description: d.guia.gancho,
     alternates: { canonical: `/guias/${id}` },
-    openGraph: { type: 'article', locale: 'es_CO', siteName: 'Hostify Tests', title, description: d.guia.gancho, url: `/guias/${id}` },
+    openGraph: { type: 'article', locale: 'es_CO', siteName: 'Hostify Tests', images: ['/opengraph-image'], title, description: d.guia.gancho, url: `/guias/${id}` },
   }
 }
 

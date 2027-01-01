@@ -34,7 +34,7 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
     openGraph: {
       type: 'website',
       locale: 'es_CO',
-      siteName: 'Hostify Tests',
+      siteName: 'Hostify Tests', images: ['/opengraph-image'],
       title,
       description: test.description,
       url: `/tests/${test.id}`,
