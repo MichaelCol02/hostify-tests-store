@@ -1,6 +1,8 @@
 // Tests que viven dentro de la tienda en lugar de en un sitio aparte.
 // En store_tests.url van como «interno:<id>» y /t/<intento> los entrega desde
 // aquí. Para sumar uno: guarda su HTML en tests-internos/ y agrégalo abajo.
+import asertividadV1 from '@/tests-internos/anteriores/asertividad-v1.html'
+import caracterBergerV1 from '@/tests-internos/anteriores/caracter-berger-v1.html'
 import estiloCrianza from '@/tests-internos/estilo-crianza.html'
 import lenguajesAmor from '@/tests-internos/lenguajes-amor.html'
 import inteligenciasHijo from '@/tests-internos/inteligencias-hijo.html'
@@ -119,6 +121,15 @@ export function testTraido(testId: string): string | null {
   if (!html) return null
   if (!GUARDAN_FUERA.has(testId)) return html
   return html.includes('</body>') ? html.replace('</body>', `${AVISO_GUARDADO}</body>`) : html + AVISO_GUARDADO
+}
+
+/** Informes enviados antes de enero de 2027: sus respuestas son de las preguntas
+ *  anteriores, así que se dibujan con la versión que la persona respondió.
+ *  Solo se usa para abrir esos informes; nunca para responder ni para vender. */
+export function versionAnterior(testId: string, estado: Record<string, unknown>): string | null {
+  if (testId === 'asertividad' && 'hostify_asertividad_v1' in estado) return asertividadV1
+  if (testId === 'caracter-berger' && 'hostify_caracter_berger_v1' in estado) return caracterBergerV1
+  return null
 }
 
 /** Le cuenta al test, antes de que cargue, si es para dos y quién lo abre. */

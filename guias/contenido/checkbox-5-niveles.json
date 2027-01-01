@@ -4,11 +4,11 @@
   "por_que": "Quien lleva años en un rol tiende a calificarse por lo que sabe, no por lo que hace. Una lista de sí o no quita esa comodidad. Te muestra el escalón real donde estás parado y las casillas que te faltan.",
   "etiqueta_dimensiones": "niveles, con diez casillas cada uno",
   "dimensiones": [
-    { "n": "1. Posición", "d": "Hago bien el cargo que me dieron: claridad, cumplimiento y ejemplo." },
-    { "n": "2. Permiso", "d": "La gente me sigue porque quiere, no porque debe. Hay confianza ganada." },
-    { "n": "3. Producción", "d": "Lo que lidero entrega: metas cumplidas y problemas resueltos." },
-    { "n": "4. Desarrollo", "d": "Formo personas, no solo resultados. Delego autoridad y acompaño." },
-    { "n": "5. Pináculo", "d": "Formo formadores y dejo algo que sigue funcionando sin mí." }
+    { "n": "1. Cargo", "d": "Hago bien el cargo que me dieron: claridad, cumplimiento y ejemplo." },
+    { "n": "2. Confianza", "d": "La gente me sigue porque quiere, no porque debe. Hay confianza ganada." },
+    { "n": "3. Resultados", "d": "Lo que lidero entrega: metas cumplidas y problemas resueltos." },
+    { "n": "4. Formación", "d": "Formo personas, no solo resultados. Delego autoridad y acompaño." },
+    { "n": "5. Legado", "d": "Formo formadores y dejo algo que sigue funcionando sin mí." }
   ],
   "senales": [
     "Te calificas con un cuatro cómodo en casi todo.",

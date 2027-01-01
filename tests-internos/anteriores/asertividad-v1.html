@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>¿Qué tan asertivo eres? Test de asertividad · Hostify Tests</title>
+<style>
+:root{--tinta:#1c1f26;--suave:#565b66;--tenue:#8a8d95;--marca:#1F3A5F;--marca2:#142a47;--marcasuave:#E8EDF4;
+ --oro:#A8834A;--oro2:#7d5f30;--orosuave:#F4EEE3;--fondo:#F5F3EE;--linea:#E3DED4;--blanco:#fff;
+ --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+ --cT:#2F6B55;--cM:#B3873F;--cN:#7A4E8C;--cD:#A8432F;--cS:#6A7787;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.62;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:600}
+.hero{background:linear-gradient(150deg,#0f1a2b 0%,#1F3A5F 60%,#2a3547 100%);color:#fff}
+.hero .in{max-width:820px;margin:0 auto;padding:2.3rem 1.2rem 2.1rem}
+.marca{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#cfd6e0;font-weight:600;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.marca i{width:9px;height:9px;background:var(--oro);border-radius:50%;display:inline-block}
+.sello{display:inline-block;border:1px solid rgba(214,186,138,.6);color:#e3cc9f;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:.25rem .7rem;border-radius:99px;margin-bottom:.9rem}
+.hero h1{font-size:clamp(1.9rem,6vw,2.75rem);line-height:1.12;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{font-style:italic;color:#e3cc9f}
+.hero p{color:#cfd6e0;max-width:600px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem}
+.stats b{display:block;font-size:1.25rem;line-height:1.1;font-family:var(--serif)}
+.stats span{font-size:.8rem;color:#a9b3c2}
+.wrap{max-width:820px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:1.6rem 1.45rem;margin-bottom:1rem}
+.ceja{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro2);font-weight:700;margin-bottom:.45rem}
+h2{font-size:1.45rem;line-height:1.25;margin-bottom:.65rem}
+h3{font-size:1.12rem;margin:1.15rem 0 .4rem}
+h4{font-size:.95rem;margin:1rem 0 .35rem}
+p+p{margin-top:.7rem}
+.suave{color:var(--suave)}
+.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+input[type=text]{width:100%;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:12px;font:inherit;background:#fcfbf8}
+input[type=text]:focus{outline:2px solid var(--marca);border-color:transparent}
+.campo{margin-bottom:1.1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{background:var(--marca);color:#fff;border:0;border-radius:999px;padding:.85rem 1.5rem;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.oro{background:var(--oro)}
+.barra{height:5px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:.6rem}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--marca),var(--oro));width:0;transition:width .3s}
+.paso{font-size:.82rem;color:var(--tenue);margin-bottom:.7rem;display:flex;justify-content:space-between;gap:1rem}
+.preg{font-family:var(--serif);font-size:1.22rem;font-weight:600;line-height:1.42;margin:.2rem 0 1.2rem}
+.opciones button{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fcfbf8;border-radius:14px;padding:.9rem 1rem;margin-bottom:.55rem;font-size:.97rem;line-height:1.45}
+.opciones button.on{background:var(--marcasuave);border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.guardado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:.8rem;padding:.4rem .9rem;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardado.ver{opacity:.85}
+.lista{padding-left:1.15rem}
+.lista li{margin-bottom:.4rem}
+/* informe */
+.portada{background:linear-gradient(155deg,#0f1a2b 0%,#1F3A5F 62%,#33405a 100%);color:#fff;border-radius:22px;padding:2.4rem 1.7rem 2rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.portada:after{content:"";position:absolute;right:-110px;top:-110px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(214,186,138,.35)}
+.portada:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(214,186,138,.22)}
+.portada .ceja{color:#e3cc9f}
+.portada h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.08;margin:.2rem 0 .8rem;position:relative;z-index:1}
+.portada .para{font-size:1.05rem;color:#dfe5ee;position:relative;z-index:1}
+.portada .para b{font-family:var(--serif);font-size:1.35rem;color:#fff;font-weight:600}
+.portada .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.3rem;font-size:.85rem;color:#a9b3c2;position:relative;z-index:1}
+.portada .indice{margin-top:1.6rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;columns:2;column-gap:1.6rem;font-size:.86rem;color:#cfd6e0;position:relative;z-index:1}
+.portada .indice div{break-inside:avoid;margin-bottom:.25rem}
+.portada .indice span{color:#e3cc9f;font-family:var(--serif);margin-right:.4rem}
+.kpi{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:1.4rem;align-items:center}
+.anillo{position:relative;width:170px;height:170px;margin:0 auto}
+.anillo b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;line-height:1}
+.anillo b small{font-family:system-ui,sans-serif;font-size:.72rem;color:var(--tenue);letter-spacing:.1em;text-transform:uppercase;margin-top:.35rem}
+.niveles{display:flex;gap:3px;margin:.9rem 0 .3rem}
+.niveles div{flex:1;height:8px;border-radius:2px;background:var(--linea)}
+.niveles div.on{background:var(--oro)}
+.niveles-t{display:flex;justify-content:space-between;font-size:.7rem;color:var(--tenue)}
+.dim{margin-bottom:.95rem}
+.dim .cab{display:flex;justify-content:space-between;gap:.6rem;font-size:.95rem;margin-bottom:.3rem}
+.dim .cab b{font-weight:600}
+.dim .cab small{color:var(--tenue);font-size:.8rem;font-weight:400;margin-left:.35rem}
+.riel{height:10px;background:#efebe3;border-radius:99px;overflow:hidden}
+.riel span{display:block;height:100%;border-radius:99px}
+.apilada{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:.6rem 0 .5rem;background:#efebe3}
+.apilada span{display:block;height:100%}
+.leyenda{display:flex;gap:.5rem 1.1rem;flex-wrap:wrap;font-size:.82rem;color:var(--suave);margin-top:.3rem}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:.35rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;margin-left:.35rem;vertical-align:middle;letter-spacing:.02em}
+.estilo-cab{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.estilo-cab .pct{font-family:var(--serif);font-size:1.6rem}
+.def{background:var(--orosuave);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0 .9rem;font-size:.93rem}
+.def b{color:var(--oro2)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}
+.areas div{background:var(--fondo);border-radius:12px;padding:.8rem .95rem;font-size:.93rem}
+.areas div b{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--marca);margin-bottom:.2rem}
+.cita{border-left:3px solid var(--oro);padding:.3rem 0 .3rem 1rem;margin:1rem 0;font-family:var(--serif);font-style:italic;color:var(--suave);font-size:1.02rem}
+.patron{background:var(--marcasuave);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem}
+.patron b{display:block;margin-bottom:.2rem;font-family:var(--serif);font-size:1.05rem}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.par div{background:var(--fondo);border-radius:14px;padding:.95rem 1rem}
+.par small{display:block;color:var(--tenue);font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+.par strong{display:block;font-family:var(--serif);font-size:1.15rem;line-height:1.3;margin:.15rem 0}
+.par em{font-style:normal;font-size:.88rem;color:var(--suave)}
+.sit{border:1px solid var(--linea);border-radius:14px;padding:1rem 1.05rem;margin-top:.8rem;break-inside:avoid}
+.sit .n{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);font-weight:700;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.sit .s{font-family:var(--serif);font-size:1.02rem;margin:.3rem 0 .6rem;line-height:1.4}
+.sit .fila{display:grid;grid-template-columns:7.2rem 1fr;gap:.6rem;font-size:.92rem;padding:.3rem 0;border-top:1px dashed var(--linea)}
+.sit .fila>span:first-child{color:var(--tenue);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding-top:.15rem}
+.frase{background:var(--fondo);border-radius:10px;padding:.6rem .9rem;margin:.35rem 0;font-size:.95rem}
+.sit .frase{background:var(--orosuave);margin:.5rem 0 0}
+.guia{border:1px solid var(--linea);border-radius:16px;padding:1.2rem 1.1rem;margin-top:1rem;break-inside:avoid}
+.guia h3{margin-top:0}
+.derechos{counter-reset:d;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.derechos li{counter-increment:d;background:var(--fondo);border-radius:10px;padding:.6rem .8rem .6rem 2.4rem;position:relative;font-size:.92rem;break-inside:avoid}
+.derechos li:before{content:counter(d);position:absolute;left:.8rem;top:.55rem;font-family:var(--serif);color:var(--oro2);font-weight:700}
+.libro{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--linea);padding:.9rem 0;break-inside:avoid}
+.libro:first-of-type{border-top:0}
+.libro i{font-style:normal;flex:0 0 2.2rem;height:2.9rem;border-radius:3px;background:linear-gradient(160deg,var(--marca),#3b5578);position:relative}
+.libro i:after{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(214,186,138,.7)}
+.libro b{font-family:var(--serif);font-size:1.02rem}
+.semana{border-top:1px solid var(--linea);padding-top:1rem;margin-top:1rem}
+.semana:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.dia{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed var(--linea);font-size:.95rem;break-inside:avoid}
+.dia:last-child{border-bottom:0}
+.dia b{flex:0 0 3.6rem;color:var(--oro2);font-size:.85rem;padding-top:.1rem}
+.dia .caja{flex:0 0 14px;height:14px;border:1.5px solid var(--linea);border-radius:3px;margin-top:.3rem}
+.compartir{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:1.4rem;align-items:center}
+.compartir img{width:100%;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+.aviso-final{border:1px solid var(--linea);background:var(--orosuave);border-radius:14px;padding:1rem 1.1rem;font-size:.92rem}
+.pie{text-align:center;color:var(--tenue);font-size:.8rem;margin-top:2rem}
+.aviso{color:#a8432f;font-size:.88rem;margin-top:.5rem;min-height:1.2em}
+@media(max-width:600px){.areas,.par,.derechos,.kpi,.compartir{grid-template-columns:1fr}.compartir img{max-width:270px;margin:0 auto}.card{padding:1.3rem 1.05rem}.sit .fila{grid-template-columns:1fr;gap:.1rem}.portada .indice{columns:1}}
+@page{margin:14mm 13mm}
+@media print{
+ .hero,.no-imprimir,.guardado,#intro,#test{display:none!important}
+ body,html{background:#fff;font-size:11.5pt}
+ .wrap{max-width:none;padding:0}
+ .card{border:0;border-radius:0;padding:0 0 .8rem;margin-bottom:1.2rem;border-bottom:1px solid var(--linea)}
+ .portada{break-after:page;page-break-after:always;min-height:92vh;display:flex;flex-direction:column;justify-content:center}
+ .portada,.riel span,.apilada span,.niveles div,.libro i,.tag,.def,.sit .frase,.frase,.areas div,.patron,.par div,.derechos li,.aviso-final{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .salto{break-before:page;page-break-before:always}
+ h2,h3{break-after:avoid}
+ .pie{margin-top:1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="marca"><i></i>Hostify Tests · Relaciones y comunicación</div>
+    <div class="sello">Test especializado</div>
+    <h1>¿Qué tan asertivo eres? <em>Test de asertividad</em></h1>
+    <p>Descubre cómo respondes cuando tienes que decir que no, pedir lo que necesitas, expresar una molestia o defender tu punto de vista. Recibes un informe completo y personal, con tu perfil, tus contextos más fáciles y más difíciles, y un plan para practicar.</p>
+    <div class="stats">
+      <div><b>30</b><span>situaciones</span></div>
+      <div><b>20–25 min</b><span>de respuesta</span></div>
+      <div><b>5 estilos</b><span>de comunicación</span></div>
+      <div><b>Informe</b><span>especializado + PDF</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="intro">
+  <div class="card">
+    <div class="ceja">Test especializado · Antes de empezar</div>
+    <h2>Ser asertivo es defender tus derechos respetando los de los demás.</h2>
+    <p>Este test determina el grado en que expresas tus sentimientos, opiniones y pensamientos de forma adecuada: <b>defendiendo lo tuyo sin pasar por encima de nadie</b>. Vas a leer <b>30 situaciones</b> de la vida diaria, con la pareja, las amistades, el trabajo, el dinero y personas desconocidas, y en cada una eliges una de cinco respuestas.</p>
+    <p>A diferencia de nuestros tests habituales, este es un <b>test especializado</b>: al terminar recibes un informe amplio, al estilo de un informe profesional, con tu índice de asertividad, tus cinco estilos, el análisis por contextos y por habilidades, la lectura de cada respuesta que no fue asertiva con la alternativa y una frase para decirla, técnicas, derechos asertivos y un plan de 21 días.</p>
+    <div class="def" style="margin-top:1rem"><b>Instrucciones del test.</b> Este cuestionario consiste en una serie de situaciones sociales específicas. Imagínate presente en cada situación lo más vívidamente posible, selecciona la respuesta más cercana a lo que harías o dirías en cada situación, y no lo que pienses que deberías hacer o decir. Selecciona una de las opciones para cada respuesta que escojas.</div>
+    <p class="suave" style="font-size:.9rem">Algunas situaciones mencionan a una esposa, un amigo o una amiga. Si no se parecen a tu vida, imagina a la persona equivalente (tu pareja, una amistad cercana) y responde cómo reaccionarías. No hay respuestas buenas ni malas mientras respondes: lo valioso es la honestidad.</p>
+  </div>
+  <div class="card">
+    <div class="campo">
+      <label class="lab" for="nombre">Tu nombre <span class="suave" style="font-weight:400">(opcional, aparece en la portada de tu informe)</span></label>
+      <input type="text" id="nombre" placeholder="Cómo quieres que aparezca en el informe" autocomplete="name" maxlength="60">
+    </div>
+    <p class="suave" style="font-size:.86rem">Tus respuestas se quedan en este dispositivo. Nadie más las ve. Puedes cerrar y seguir después: el avance se guarda.</p>
+    <div class="btns" style="justify-content:flex-end"><button class="btn" onclick="empezar()">Empezar el test →</button></div>
+  </div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="barra"><span id="barra"></span></div>
+  <div class="paso"><span id="parte">Situación</span><span id="paso"></span></div>
+  <div class="card" id="pregunta"></div>
+  <div class="nav">
+    <button class="btn sec" id="atras" onclick="mover(-1)">← Atrás</button>
+    <button class="btn" id="sig" onclick="mover(1)" disabled>Siguiente →</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none"></div>
+
+<p class="pie">Hostify Tests · Test de asertividad (cuestionario de 30 situaciones con cinco estilos de respuesta). Informe e interpretación ampliada de Hostify. Es una herramienta de autoconocimiento, no un diagnóstico.</p>
+</main>
+<div class="guardado" id="guardado">Progreso guardado</div>
+
+<script>
+/* =====================================================================
+   ¿QUÉ TAN ASERTIVO ERES? TEST DE ASERTIVIDAD · Hostify Tests (especializado)
+   Fuente: cuestionario original del dueño (30 situaciones, 5 opciones).
+   Cada opción pertenece a una categoría:
+     T Asertivo · M Complaciente · N Pasivo agresivo · D Agresivo · S Pasivo
+   Calificación original: cada respuesta suma 1 a su categoría;
+   porcentaje de cada categoría = conteo / 30 × 100.
+   La clave (k) va en el mismo orden de las opciones (1 a 5).
+   La persona nunca ve la categoría mientras responde.
+   Corrección a la clave original: en las situaciones 17 y 18 estaban
+   invertidas la respuesta asertiva y la agresiva/pasivo agresiva
+   (17: opción 1 = T, opción 5 = D; 18: opción 4 = T, opción 5 = N).
+   ===================================================================== */
+
+var SITIO='hostifycol.netlify.app';
+var CLAVE='hostify_asertividad_v1';
+var CATS=['T','M','N','D','S'];
+
+/* ---------- las 30 situaciones (texto del original, mismo orden) ---------- */
+var PREG=[
+ {k:'SNMTD',t:'Si un amigo te pide aceptes un regalo que no deseas, tú…',o:['Aceptas el regalo pero te sientes algo incómodo.','Aceptas el regalo pero demuestras que no lo quieres.','Aceptas el regalo para evitarle a tu amigo una situación embarazosa.','Le agradeces a tu amigo el regalo, pero le explicas que no lo puedes aceptar.','No aceptas el regalo.']},
+ {k:'MDTNS',t:'Una compañera de trabajo que se sienta cerca de ti tiene el mal hábito de mascar chicle todo el día, esto te pone nervioso, tú…',o:['La ignoras ya que mascar chicle puede ser un buen alivio para la tensión.','Le dices que ya no masque chicle.','Le pides cortésmente que por favor masque más quedo.','La molestas por su mascado constante, y le haces comentarios sarcásticos.','Te cambias a la oficina contigua.']},
+ {k:'SDNMT',t:'Has hecho una reservación en un restaurante para ti y dos amigos, cuando te estás arreglando llega otro amigo inesperadamente y te pregunta si él también puede ir, pero no lo quieres llevar, tú…',o:['Lo invitas a cenar con tus amigos.','Le dices que primero debería haberte llamado.','Le permites que vaya pero no le prestas mucha atención el resto de la noche.','Lo invitas porque no quieres herir sus sentimientos.','Le dices que habías planeado estar con tus amigos y le pides que hagan planes para otra ocasión.']},
+ {k:'TMSND',t:'Te piden que des un discurso a la asociación de profesionales en tu ramo sobre algo en lo que no tienes interés, tú…',o:['Rechazas la petición, pero ofreces hablar sobre otro tema.','Te familiarizas con el tema, a fin de dar el discurso, ya que es un privilegio habértelo pedido.','De mala gana aceptas la petición.','Aceptas dar el discurso, a sabiendas de que te excusarás más tarde para no darlo.','Contestas que no puedes molestarte en dar discursos a la Asociación.']},
+ {k:'DNSMT',t:'Estás esperando lugar en un restaurante y te informan que hay más personas antes que tú, tú…',o:['Solicitas ser atendido inmediatamente.','Haces gestos amenazadores a la mesera, esperando que entienda que ya estás harto de esperar.','No haces nada.','Tratas de ser paciente para no incomodar a la mesera.','Señalas que has estado esperando más tiempo que los demás, y que apreciarías te dieran una mesa lo más pronto posible.']},
+ {k:'NSTDM',t:'Estás leyendo en una biblioteca, una pareja está hablando cerca de ti y están interfiriendo en tu concentración, tú…',o:['Aclaras tu garganta y les diriges una mirada amenazadora.','Te levantas y te cambias de lugar.','Les pides por favor que bajen la voz.','En voz alta les dices que se callen.','Reconoces que la están pasando bien y tratas de concentrarte a pesar del ruido.']},
+ {k:'TSMND',t:'Tienes prisa y has estado esperando en la fila de la caja de una tienda por 5 minutos. Una persona a la que tú conoces poco te pide que la dejes pagar antes que tú. Tú…',o:['Rechazas la petición de la persona y le señalas que tienes prisa.','De mala gana le permites pasar antes que tú.','Permites que pague antes para evitarle una situación embarazosa.','Haces un comentario acerca de la gente que se adelanta en las filas.','Insistes en que se forme atrás como todo el mundo.']},
+ {k:'TMSND',t:'Un amigo te pide ayuda en una situación crítica, y sientes que ya has puesto demasiado de tu parte, tú…',o:['Le dices a tu amigo lo que has hecho por él y le indicas que consideras que ya ha sido bastante.','Le ayudas más, ya que todo mundo debe contribuir lo más posible en una situación crítica.','De mala gana te ofreces a ayudarlo más.','Acuerdas ayudarlo, con una mínima participación.','Le dices a tu amigo que ya le ayudaste lo suficiente.']},
+ {k:'SNDMT',t:'Vas a una fiesta con tu esposa, quien te ignora por el resto de la noche. Van camino a casa y te sientes molesto por esto, tú…',o:['Aparentas que nada ha pasado y continúas una conversación normal.','No le dices nada por el resto de la noche.','Le dices que es una insensible.','Disimulas tus sentimientos, demostrando que no existe problema alguno.','Le dices que te sientes molesto y le preguntas por qué te ignoró.']},
+ {k:'NMSTD',t:'Tu jefe te da una evaluación «aceptable» en tu trabajo, sin embargo tú piensas que lo has hecho bastante mejor que los demás.',o:['Te quejas con tus compañeros por la injusticia que se está cometiendo.','Aceptas la evaluación y tratas de que la impresión que tiene de ti se mejore.','No haces nada pero sientes que se ha hecho una injusticia.','Le pides a tu jefe te explique por qué te dio una evaluación tan baja y si aún piensas que no tiene la razón, tratas de convencerlo de que mereces una calificación más alta.','Le dices que la calificación que te ha dado es injusta.']},
+ {k:'DSMTN',t:'Hablando con un amigo te acuerdas que te pidió dinero prestado hace 2 semanas y todavía no te lo devuelve como te dijo que lo haría, tú…',o:['Le dices a tu amigo que no está siendo responsable en sus compromisos.','No dices nada al respecto.','No mencionas el préstamo, ya que tú sabes que él te hubiera pagado si pudiera.','Le recuerdas que le prestaste dinero y le pides que te lo regrese.','Le mencionas que andas escaso de dinero estos días.']},
+ {k:'SDTNM',t:'Desde la semana pasada tu esposa ha venido tirando la ropa por todo el cuarto, tú…',o:['Vives con el desorden dentro de lo que cabe.','Te enfrentas a su desaliño.','Le dices que apreciarías si tratara de mantener su ropa en orden.','Haces comentarios sobre lo mucho que te desagradan los cuartos desarreglados.','Recoges la ropa porque quieres ayudarla.']},
+ {k:'SNMTD',t:'Eres presidente de un comité, que tiene que terminar un proyecto de una semana. Todos los miembros han trabajado duro excepto uno que, según tú, no ha hecho nada de lo que le has pedido, tú…',o:['Divides el trabajo de esa persona entre los otros miembros.','Te quejas acerca de su conducta, con los otros miembros del comité.','Haces el trabajo de esa persona tú mismo.','Le dices que no está colaborando y le pides que lo haga.','Encaras a la persona y lo despides del comité.']},
+ {k:'NSDMT',t:'Tienes una invitada que pone un cerillo a medio apagar en tu mejor juego de té, aun teniendo un cenicero cerca, tú…',o:['Bromeando le dices que un juego de té no es un cenicero.','Ignoras la situación.','Mencionas que es un descuido no utilizar el cenicero.','No mencionas nada ya que después puedes lavar la taza.','Colocas el cenicero cerca y le dices: «¿Podrías utilizarlo?».']},
+ {k:'MNTSD',t:'Un amigo te invita a una fiesta y tú no deseas asistir, tú…',o:['Aceptas la invitación para no ofenderlo.','Aparentas tener otro compromiso.','Le dices que preferirías no asistir.','De mala gana aceptas la invitación.','Le dices que tú ya no aceptas ese tipo de invitaciones.']},
+ {k:'TSMND',t:'Un nuevo compañero de trabajo te molesta constantemente con bromas pesadas, esto comienza a molestarte, tú…',o:['Expresas tu enojo por su comportamiento.','Te sientes herido y/o molesto pero no deseas expresar tus sentimientos.','Aparentas disfrutar su buen humor para no ofenderlo.','Le contestas decentemente con comentarios similares.','Le dices a tu compañero que es insensible.']},
+ {k:'TSNMD',t:'En un día de campo tu esposa pone más atención a otro hombre que a ti. Esto nunca había pasado antes y por lo tanto te molesta, tú…',o:['Le dices que estás enojado porque te está ignorando.','Eludes el asunto.','No le dices nada por el resto del día.','Disimulas tu enojo para demostrarle que no te importa.','La criticas por ser tan desconsiderada.']},
+ {k:'DMSTN',t:'Estás enojado porque un amigo por descuido derramó una bebida y arruinó tu costoso traje, tú…',o:['Criticas a tu amigo por su descuido.','Disimulas tu enojo para que no se sienta mal tu amigo.','No le dices nada aunque estés molesto.','Le dices lo mal que te sientes por haber arruinado tu traje favorito.','Te muestras irritado porque arruinó tu costoso traje.']},
+ {k:'DNSMT',t:'Tu pareja no ayuda en las tareas del hogar. Los dos trabajan y llegan igualmente cansados en la noche, tú…',o:['Le dices que es perezosa e injusta.','Te quejas con tu pareja de lo cansado que estás.','Haces más de lo que te corresponde para mantener la armonía.','Haces las tareas de la casa aunque estés igual de cansado que ella.','Le pides comparta la responsabilidad de las tareas del hogar.']},
+ {k:'NDMST',t:'Una persona con la que tú no te quieres juntar, te pide vayan al cine, tú…',o:['Le dices que estás ocupado con otras cosas.','Le dices que no quieres salir con ella.','Aceptas la invitación para no hacerla sentir mal.','Vas al cine con la persona.','Le dices que preferirías no ir al cine con ella.']},
+ {k:'TSMDN',t:'Tu esposa o un amigo cercano del sexo opuesto continuamente te interrumpe y aparenta no escuchar lo que estás diciendo. Te sientes molesto, tú…',o:['Le señalas lo que ha estado haciendo recientemente y que estás molesto por esto.','Te quejas de sus interrupciones, pero no demuestras tu enojo.','No le dices nada para no herir sus sentimientos.','Le dices que aprendería más si te escuchara.','Bromeando comentas que debe ser muy difícil para ella llevar una conversación.']},
+ {k:'TMSND',t:'Una amiga te muestra un vestido que se acaba de hacer y te pide tu opinión. Piensas que el vestido está mal hecho, tú…',o:['Le mencionas sus méritos y con mucho tacto le indicas algunas deficiencias.','Le dices que te gustó para no ofenderla.','Le dices que «es un bonito vestido» y cambias el tema.','Le dices que te imaginas lo difícil que es hacer vestidos de ese estilo.','Le dices que necesita más capacitación como costurera.']},
+ {k:'MDTNS',t:'Estás molesto porque un agente de tránsito está comportándose rudamente contigo en el cumplimiento de sus deberes, tú…',o:['No dices nada aunque estés molesto, porque te das cuenta que el trabajo del oficial es difícil.','Le dices que su rudeza es indebida.','Le haces notar que estás molesto por su rudeza.','Le dices al oficial que te hace sentir mal y que no mereces ese trato.','No dices nada.']},
+ {k:'NTMDS',t:'Hace un mes un compañero de trabajo te pidió prestada una cantidad de dinero y todavía no te lo regresa, tú…',o:['Le dices que andas «quebrado».','Le recuerdas lo que te debe y le pides que te pague.','No le dices nada para no incomodarlo.','Le dices que es un irresponsable porque no paga sus deudas.','No le dices nada y esperas que quizá se acuerde de que te debe.']},
+ {k:'TMDNS',t:'Tú y tu familia están tratando de pasar una noche tranquila en casa, sin embargo, la gente que vive en el departamento contiguo tiene su estéreo a todo volumen, tú…',o:['Les llamas por teléfono y les pides bajen el volumen.','Tratas de ignorar el ruido, ya que tienen derecho a disfrutarlo.','Les tocas la puerta y les dices que son unos desconsiderados.','Prendes tu televisión o estéreo.','Te pones algodón en los oídos.']},
+ {k:'TNSDM',t:'Una amiga acostumbra verte frecuentemente, aunque a últimas fechas ha dejado de hacerlo sin que tú sepas la razón. Te sientes emocionalmente atraído por esa persona y te gustaría saber qué es lo que está pasando, tú…',o:['Le dices que te sientes intranquilo y que te gustaría conocer sus sentimientos hacia ti.','Le dices que deberían verse con más frecuencia.','Esperas a que ella lo mencione.','Le dices que esa no es forma de tratar a un amigo tan cercano.','Le dices que te gustaría saber en qué la has ofendido.']},
+ {k:'NTDSM',t:'Estás en una conferencia con un amigo y el orador hace una declaración que consideras totalmente equivocada, tienes los hechos en la mano para comprobar su error, tú…',o:['No le dices nada al orador pero le dices al oído a tu amigo que la declaración está incorrecta.','Expones tus puntos de vista durante el periodo de preguntas y respuestas.','Inmediatamente le haces notar al orador que la declaración está incorrecta.','No mencionas nada ni a tu amigo ni al orador.','Te das cuenta que el orador está equivocado, pero pasas por alto la declaración, ya que puede tener una buena razón para hacerla.']},
+ {k:'DMNTS',t:'Tu esposa te dice que deberías ponerte a dieta. Esto te ofende, tú…',o:['Le dices que no tiene tacto para decir las cosas.','Te sientes molesto pero no dices nada, ya que tú sabes que ella lo dice con buenas intenciones.','Comentas algo en lo que ella podría mejorar.','Le dices que te sientes herido con su comentario.','Escuchas y no dices nada.']},
+ {k:'NMSTD',t:'Tu vecino, quien es presidente de un asilo, te pide hagas algunas visitas domiciliarias para recaudar fondos. Estás muy ocupado, tú…',o:['Le dices que vas a pensarlo.','Haces las visitas ya que es para una buena causa.','Reorganizas tus actividades para tener tiempo de hacer las visitas.','Explicas que estás demasiado ocupado y con mucho tacto rechazas la petición.','Le dices que debería darse cuenta a quién le pide esas cosas.']},
+ {k:'TNMSD',t:'Estás comprometido en un proyecto con un amigo y deben preparar un reporte. Cuando discuten el reporte, tu amigo sugiere que hagas todo el trabajo, ya que él no es bueno para ese tipo de cosas, tú…',o:['Insistes en que él haga su parte.','Bromeando le dices que está eludiendo su responsabilidad.','Accedes a hacer la mayor parte del trabajo porque te gusta ayudar a tu amigo.','Acuerdas hacer tú solo el trabajo.','Le dices que es un irresponsable por no querer hacer su parte del trabajo.']}
+];
+
+/* Frase modelo para decir la respuesta asertiva (opción T) de cada situación. Texto propio, neutro en género. */
+var FRASE=[
+ '«Gracias, de verdad me alegra que pensaras en mí. Aun así, no lo puedo aceptar.»',
+ '«¿Te puedo pedir un favor? Cuando mascas chicle tan cerca me desconcentro. ¿Podrías hacerlo un poco más pasito?»',
+ '«¡Qué bueno verte! Hoy ya tenía este plan cuadrado con ellos. Armemos algo nosotros otro día, ¿te parece el jueves?»',
+ '«Gracias por pensar en mí. Ese tema no me apasiona y no lo haría bien; si les sirve, puedo hablar sobre este otro.»',
+ '«Disculpe, llevo esperando más tiempo que otras personas. Le agradecería mucho una mesa apenas se pueda.»',
+ '«Disculpen, estoy tratando de concentrarme. ¿Podrían bajar un poco la voz, por favor?»',
+ '«Te entiendo, pero hoy también voy con mucho afán, así que prefiero conservar mi turno.»',
+ '«Te he acompañado en esto con mucho gusto: estuve aquí, ayudé con esto y con aquello. Siento que ya llegué a mi límite.»',
+ '«Me sentí mal en la fiesta: sentí que me ignoraste toda la noche. ¿Qué pasó?»',
+ '«Quisiera entender en qué te basaste para la evaluación. Creo que mis resultados muestran algo más; ¿lo podemos revisar juntos?»',
+ '«Oye, ¿te acuerdas de la plata que te presté? La necesito. ¿Me la puedes devolver esta semana?»',
+ '«Me ayudaría mucho que mantuviéramos la ropa en orden. ¿Lo podemos intentar?»',
+ '«Noto que no has avanzado con lo que te pedí y el equipo lo necesita. ¿Qué está pasando y para cuándo lo puedes tener?»',
+ '«¿Podrías usar el cenicero? Ese juego de té es muy especial para mí.»',
+ '«Gracias por invitarme. Esta vez prefiero no ir, pero que la pasen muy bien.»',
+ '«Te lo digo con calma: esas bromas me están molestando y te pido que paren.»',
+ '«Hoy me pareció desconsiderado que me dejaras de lado. Me dolió y quiero que lo hablemos.»',
+ '«Sé que fue sin querer, pero sí me molesta: este traje me costó bastante.»',
+ '«Los dos llegamos igual de cansados. Necesito que repartamos las tareas de la casa. ¿Organizamos quién hace qué?»',
+ '«Gracias por la invitación, pero prefiero no ir al cine contigo.»',
+ '«Últimamente me interrumpes y siento que no me escuchas. Me molesta, y quiero que podamos hablar sin cortarnos.»',
+ '«Me encanta el color y se nota todo el trabajo que le pusiste. Si quieres mi opinión sincera, ajustaría el largo y las costuras de los lados.»',
+ '«Entiendo que está haciendo su trabajo, pero me molesta el tono con el que me está hablando.»',
+ '«Oye, ¿te acuerdas de la plata que te presté el mes pasado? Necesito que me la pagues. ¿Para cuándo la tienes?»',
+ '«Hola, les hablo del apartamento de al lado. ¿Podrían bajarle un poco al volumen, por favor? Estamos tratando de descansar.»',
+ '«Noté que ya no nos vemos como antes y eso me inquieta. Me importas, y me gustaría saber qué sientes tú.»',
+ 'En el espacio de preguntas: «Tengo datos que muestran algo distinto sobre lo que usted planteó. ¿Puedo compartirlos?»',
+ '«Me dolió tu comentario sobre la dieta. Sé que lo dices con buena intención, pero me hirió la forma.»',
+ '«Me encantaría apoyar una causa así, pero estoy con demasiadas cosas y no puedo comprometerme con las visitas.»',
+ '«Este reporte es de los dos. Propongo que yo haga esta parte y tú esta otra; si quieres, te ayudo a arrancar la tuya.»'
+];
+
+/* ---------- los cinco estilos (definiciones del PROTOCOLO + lectura ampliada) ---------- */
+var ESTILOS={
+ T:{n:'Asertivo',c:'#2F6B55',ct:'#7fc4a8',
+  def:'Expresar y defender los pensamientos propios de manera correcta sin ser agresivo ni pasivo.',
+  que:'Es la capacidad de expresar y defender lo que piensas, sientes y necesitas de forma clara y respetuosa, sin pasar por encima de nadie y sin borrarte. Es decir «esto es lo que quiero» y, al mismo tiempo, estar en disposición de escuchar lo que quiere la otra persona.',
+  origen:'Suele crecer en ambientes donde se podía opinar sin castigo, donde los desacuerdos se hablaban y donde alguien mostró con el ejemplo que se puede poner un límite sin perder el cariño. También se aprende en la adultez: con práctica, con acompañamiento o con experiencias que enseñaron que callar o explotar salía más caro.',
+  consigue:'Relaciones más honestas y estables, menos resentimiento acumulado, más respeto de los demás y una autoestima que no depende de agradar a todo el mundo. Los problemas se resuelven cuando todavía son pequeños.',
+  cuesta:'Exige valentía y autocontrol: decir lo que piensas a veces incomoda, y no todo el mundo recibe bien un «no». También puede aparecer la impaciencia con quienes no se comunican igual de claro.',
+  perciben:'Como una persona confiable y transparente: la gente sabe a qué atenerse contigo. Quienes están acostumbrados a que todos les digan que sí pueden sentirte «difícil» al principio.',
+  ctx:{pareja:'Puedes decir lo que te molesta sin atacar y pedir lo que necesitas sin culpa. Las discusiones tienden a resolverse en lugar de acumularse.',
+   familia:'Pones límites con cariño, incluso con padres, hijos o hermanos, que suelen ser los más difíciles. Cuida no quedarte con el papel de mediación en todos los conflictos.',
+   amistades:'Tus amistades saben que cuando dices que sí es porque quieres, y eso vuelve tu compañía más valiosa.',
+   trabajo:'Defiendes tus ideas con argumentos, negocias plazos y das retroalimentación útil. Es una base sólida para el liderazgo.',
+   autoridad:'Frente a jefes, autoridades o desconocidos mantienes la calma y el respeto, pero no dejas que te pasen por encima. Pides con cortesía lo que te corresponde.'},
+  ruta:['Sostén lo que ya haces bien en los contextos donde más te cuesta (mira el análisis por contextos).','Afina el tono: la asertividad crece cuando sumas empatía al mensaje («entiendo que…, y a la vez…»).','Ayuda a otros a expresarse: pregunta su opinión y respeta sus «no».','Revisa tus respuestas no asertivas de este informe: son tus puntos ciegos.'],
+  tarjeta:'Digo lo que pienso y necesito, con claridad y con respeto.'},
+ M:{n:'Complaciente',c:'#B3873F',ct:'#e3c48c',
+  def:'Ceder siempre ante la voluntad de otro, no considerando los propios intereses en lo absoluto.',
+  que:'Es la tendencia a ceder ante lo que quieren los demás y a poner sus necesidades por delante de las tuyas. Se parece a la generosidad, pero no es lo mismo: la generosidad elige dar; la complacencia siente que no tiene otra opción.',
+  origen:'Suele venir de hogares donde el cariño se ganaba portándose bien, donde había un adulto difícil al que había que mantener tranquilo, o de enseñanzas que confundieron el servicio con anularse. También de experiencias en las que decir que no trajo rechazo, castigo o culpa.',
+  consigue:'Evita conflictos en el corto plazo, da fama de buena persona y hace que la gente te busque. Hay armonía en la superficie.',
+  cuesta:'Cansancio, una agenda llena de compromisos que no elegiste, resentimiento silencioso y la sensación de que nadie te cuida. Con el tiempo, la gente deja de preguntarte qué quieres porque sabe que vas a decir que sí.',
+  perciben:'Como una persona generosa y disponible. Pero también, a veces, como alguien de quien no se sabe qué piensa de verdad, y algunas personas pueden aprovecharse de tu buena voluntad.',
+  ctx:{pareja:'Tiendes a adaptarte a sus planes, gustos y ritmos, y a callar lo que te molesta para no dañar el momento. La relación puede volverse desigual sin que nadie lo haya decidido.',
+   familia:'Probablemente eres quien resuelve, acompaña y cede. Es fácil que te asignen más responsabilidades que a los demás y que te cueste decir «esta vez no puedo».',
+   amistades:'Vas a planes que no quieres, prestas lo que no quieres prestar y asumes favores que te pesan. Tus amistades te quieren, pero quizá no conocen tus preferencias.',
+   trabajo:'Asumes tareas extra, cubres a otros y aceptas plazos imposibles. Eres una persona muy valorada en el día a día, pero tu esfuerzo puede volverse invisible y tus ideas quedarse sin decir.',
+   autoridad:'Frente a jefes o autoridades tiendes a aceptar sin preguntar; con desconocidos, a ceder tu turno o tu espacio para no incomodar.'},
+  ruta:['Antes de responder a cualquier petición, di: «déjame revisar y te confirmo». Esa pausa te devuelve la elección.','Practica el «no» con agradecimiento y sin justificarte de más (técnica del disco rayado).','Cada día nombra una preferencia tuya en voz alta, por pequeña que sea: dónde comer, qué ver, a qué hora.','Observa la culpa después de poner un límite: es incómoda, pero no significa que hiciste algo malo.'],
+  tarjeta:'Tengo un corazón generoso y estoy aprendiendo a cuidarme también.'},
+ N:{n:'Pasivo agresivo',c:'#7A4E8C',ct:'#c2a0d1',
+  def:'Utilizar el sarcasmo, ser reactivo y en ocasiones aceptar lo propuesto pero de mala gana.',
+  que:'Es expresar la molestia de forma indirecta: con sarcasmo, indirectas, quejas a terceros, silencios, excusas o aceptando algo «de mala gana». El enojo está ahí, pero no se dice de frente a quien corresponde.',
+  origen:'Suele aparecer cuando se aprendió que enojarse abiertamente no estaba permitido o era peligroso, pero la molestia no desaparecía. También en ambientes donde la ironía era la forma habitual de decir las cosas.',
+  consigue:'Descargar algo de tensión sin asumir el riesgo de una confrontación directa. Da una sensación momentánea de control o de «haber dicho algo».',
+  cuesta:'Confunde a los demás, que perciben el malestar pero no saben qué lo causa ni cómo arreglarlo. Deteriora la confianza, alarga los conflictos y suele terminar en culpas cruzadas.',
+  perciben:'Como alguien difícil de leer: dice que todo está bien, pero el tono, las bromas o los gestos dicen otra cosa. Con el tiempo, la gente puede sentirse juzgada o temer tus comentarios.',
+  ctx:{pareja:'Los silencios, las indirectas y los «no me pasa nada» pueden reemplazar a las conversaciones. La otra persona siente la distancia, pero no tiene pistas para resolverla.',
+   familia:'Los temas pendientes vuelven en forma de bromas o comentarios en las reuniones. Es fácil que se acumulen viejas cuentas sin cerrar.',
+   amistades:'Puedes aceptar planes de mala gana o hacer chistes con doble sentido cuando algo te incomoda. Algunas amistades se enfrían sin que nadie sepa bien por qué.',
+   trabajo:'Las quejas van a los compañeros y no a quien puede resolver; los acuerdos se cumplen a medias. Puede afectar tu reputación aunque en el fondo tengas razón.',
+   autoridad:'Frente a una autoridad aceptas en voz alta y protestas por dentro o después; con desconocidos recurres a gestos, miradas o comentarios al aire.'},
+  ruta:['Cambia la indirecta por el mensaje yo: «cuando pasa X, me siento Y, y necesito Z».','Regla de las 24 horas: si algo te molestó, dilo a la persona indicada antes de que pase un día, o suéltalo de verdad.','Antes de un chiste con filo, pregúntate: «¿qué es lo que de verdad quiero decir?». Y dilo así.','Si vas a aceptar algo, acéptalo con gusto; si no, di que no. Lo «de mala gana» les cuesta a los dos.'],
+  tarjeta:'Estoy aprendiendo a decir las cosas de frente, con calma y con respeto.'},
+ D:{n:'Agresivo',c:'#A8432F',ct:'#e39a8a',
+  def:'Ser muy directo no considerando el impacto de los comentarios en la otra persona.',
+  que:'Es decir las cosas de forma muy directa sin cuidar el impacto en la otra persona: juicios, etiquetas («eres un irresponsable»), órdenes o reclamos en tono alto. Defiende tus derechos, pero a costa de los del otro.',
+  origen:'Suele venir de ambientes donde había que imponerse para ser escuchado, de modelos que resolvían a gritos, o de haber sido pasado por alto tantas veces que se decidió no permitirlo nunca más. A veces es estrés o cansancio acumulado que encuentra una salida.',
+  consigue:'Resultados rápidos y la sensación de que nadie te pasa por encima. La gente sabe con claridad qué te molesta.',
+  cuesta:'Relaciones tensas, personas que obedecen por miedo pero no cuentan la verdad, culpa después de los estallidos y conflictos que escalan. A veces se gana la discusión y se pierde la relación.',
+  perciben:'Como alguien fuerte y frontal, pero también intimidante o poco empático. Las personas pueden evitar darte malas noticias o llevarte la contraria.',
+  ctx:{pareja:'Las discusiones pueden subir de tono rápido y terminar en reproches o etiquetas. La otra persona puede empezar a callar para no pelear.',
+   familia:'Pones orden, pero a veces a costa del clima del hogar. Hijos, hermanos o padres pueden sentirse juzgados.',
+   amistades:'Tu sinceridad es valiosa, pero sin cuidado puede herir. Algunas amistades se alejan después de una frase de más.',
+   trabajo:'Te ven como una persona con carácter que exige resultados, pero el equipo puede esconderte los problemas y la colaboración se resiente.',
+   autoridad:'Frente a jefes o autoridades puedes chocar y perder credibilidad aunque tengas razón; con desconocidos, los reclamos tienden a volverse enfrentamientos.'},
+  ruta:['Habla de la conducta, no de la persona: «llegaste tarde tres veces» en lugar de «eres un irresponsable».','Antes de responder con enojo, respira y cuenta hasta diez; si no baja, aplaza la conversación.','Empieza por lo que entiendes del otro (acuerdo parcial) y después di lo tuyo.','Termina con una petición concreta, no con un juicio: «te pido que…».'],
+  tarjeta:'Tengo carácter y voz propia, y estoy aprendiendo a usarla con cuidado.'},
+ S:{n:'Pasivo',c:'#6A7787',ct:'#b3bfcc',
+  def:'No expresa ni defiende sus pensamientos y derechos; inseguridad e insatisfacción por no conseguir expresar su mensaje.',
+  que:'Es no expresar ni defender lo que piensas, sientes o necesitas: dejar pasar, esperar, evitar. A diferencia de la complacencia, no siempre implica hacer lo que el otro quiere; muchas veces es quedarse en silencio y aguantar.',
+  origen:'Suele crecer donde opinar traía problemas, donde «los niños no se metían en conversaciones de adultos», o con una timidez natural que nadie ayudó a manejar. También tras experiencias en las que expresarse no sirvió de nada.',
+  consigue:'Evitar la incomodidad del momento y la posibilidad de rechazo. Da tranquilidad aparente y ahorra discusiones.',
+  cuesta:'Insatisfacción, sensación de injusticia, problemas que crecen porque nadie los nombra y una autoestima que se debilita cada vez que callas. Es, como lo describe el protocolo del test, la inseguridad de no conseguir expresar tu mensaje.',
+  perciben:'Como una persona tranquila y fácil de llevar, pero también como alguien de quien no se sabe qué piensa. Algunas personas interpretan tu silencio como acuerdo.',
+  ctx:{pareja:'Te guardas lo que te molesta esperando que la otra persona lo note sola. Cuando no pasa, la distancia crece.',
+   familia:'Prefieres no meterte en los conflictos y dejar que otros decidan. Tu familia te quiere, pero quizá no sabe qué necesitas.',
+   amistades:'Esperas a que te busquen y te cuesta decir que algo te dolió. Algunas amistades se apagan sin una conversación.',
+   trabajo:'Haces bien tu trabajo, pero tus ideas y logros se quedan sin decir; aceptas evaluaciones o cargas injustas sin reclamar.',
+   autoridad:'Frente a autoridades o desconocidos prefieres no decir nada, aunque estés en tu derecho de pedir o reclamar.'},
+  ruta:['Empieza por peticiones pequeñas y de bajo riesgo: pedir algo en un restaurante, preguntar una duda en una reunión.','Escribe antes lo que quieres decir en una sola frase y léela en voz alta.','Usa el «yo» en primera persona: «yo prefiero», «yo necesito», «a mí me molesta».','Celebra cada vez que te expresas, sin importar el resultado: el objetivo es hablar, no ganar.'],
+  tarjeta:'Estoy encontrando mi voz, un paso a la vez.'}
+};
+var QUE_REFLEJA={
+ M:'Refleja el estilo complaciente: cedes para que la otra persona esté bien, aunque tus intereses queden por fuera.',
+ N:'Refleja el estilo pasivo agresivo: la molestia aparece, pero de forma indirecta (sarcasmo, excusas, quejas a terceros o un sí de mala gana).',
+ D:'Refleja el estilo agresivo: defiendes lo tuyo, pero sin cuidar el impacto en la otra persona.',
+ S:'Refleja el estilo pasivo: no expresas lo que piensas o necesitas y te quedas con la incomodidad.'
+};
+
+/* ---------- contextos (clasificación de Hostify; números de situación 1–30) ---------- */
+var CONTEXTOS=[
+ {id:'pareja',n:'Pareja',q:[9,12,17,19,21,26],d:'Situaciones con tu pareja o con alguien por quien sientes atracción.',
+  frases:['«Cuando pasa esto, me siento así. Necesito que lo hablemos.»','«Te quiero, y justamente por eso te digo que esto me molestó.»','«No te estoy pidiendo que adivines: te estoy diciendo lo que necesito.»','«¿Podemos repartir esto de forma más equilibrada?»']},
+ {id:'amistades',n:'Amistades',q:[1,3,14,15,18],d:'Regalos, invitaciones, planes y descuidos con personas cercanas.',
+  frases:['«Gracias por pensar en mí. Esta vez paso, pero cuenta conmigo para otro plan.»','«Te quiero mucho y por eso te lo digo: esto me incomodó.»','«Hoy tengo otro plan; ¿cuadramos para la otra semana?»','«Sé que no fue con mala intención, pero sí me afectó.»']},
+ {id:'trabajo',n:'Trabajo, jefes y compañeros',q:[2,4,13,16],d:'Compañeros, equipos y peticiones en tu vida profesional.',
+  frases:['«Te pido un favor: cuando pasa esto me cuesta concentrarme.»','«No es un tema en el que pueda aportar bien; te propongo esta alternativa.»','«Noto que esto no se ha hecho. ¿Qué está pasando y cuándo lo tienes?»','«Esas bromas no me gustan. Te pido que paren.»']},
+ {id:'desconocidos',n:'Desconocidos, vecinos y servicio',q:[5,6,7,20,23,25],d:'Filas, restaurantes, vecinos, autoridades y personas poco cercanas.',
+  frases:['«Disculpe, creo que yo estaba antes. ¿Me ayuda, por favor?»','«¿Podrían bajar un poco el volumen, por favor? Gracias.»','«Entiendo su trabajo, pero le pido que me hable con respeto.»','«Gracias, pero prefiero no hacerlo.»']},
+ {id:'dinero',n:'Dinero y favores',q:[8,11,24,29,30],d:'Préstamos, favores, ayudas y reparto de trabajo.',
+  frases:['«¿Te acuerdas de la plata que te presté? La necesito. ¿Para cuándo la tienes?»','«Te ayudé con gusto, y ya llegué a mi límite.»','«Me encantaría, pero esta vez no puedo comprometerme.»','«Repartamos: yo hago esta parte y tú esta otra.»']},
+ {id:'criticas',n:'Críticas y opiniones',q:[10,22,27,28],d:'Recibir una evaluación o un comentario, y dar tu opinión sincera.',
+  frases:['«Quisiera entender en qué te basaste. ¿Lo revisamos juntos?»','«Te doy mi opinión sincera: esto me gusta y esto lo mejoraría.»','«Tengo una mirada distinta; ¿puedo compartirla?»','«Sé que lo dices con buena intención, pero me dolió la forma.»']}
+];
+
+/* ---------- habilidades (clasificación de Hostify) ---------- */
+var HABIL=[
+ {id:'no',n:'Decir «no»',q:[1,3,4,7,15,20,29],
+  que:'Rechazar peticiones, invitaciones o regalos sin culpa y sin justificarte de más.',
+  retos:['Escribe tres cosas a las que dijiste que sí en el último mes y no querías.','Ante cualquier petición de hoy, responde primero «déjame revisar y te confirmo».','Di un «no» pequeño a algo de bajo riesgo (una promoción, una invitación sin importancia).','Practica frente al espejo: «Gracias por pensar en mí. Esta vez no puedo.» Tres veces, sin agregar excusas.','Di un «no» real a alguien cercano, con agradecimiento y una sola razón.','Si te insisten, usa el disco rayado: repite tu frase con calma, sin subir el tono.','Anota cómo te sentiste después de cada «no» de la semana. ¿Pasó lo terrible que temías?']},
+ {id:'pedir',n:'Pedir lo que necesitas',q:[5,6,14,25,26],
+  que:'Solicitar con claridad y cortesía lo que te corresponde o lo que necesitas.',
+  retos:['Haz una lista de tres cosas que necesitas y no has pedido.','Pide algo pequeño a un desconocido: una indicación, un cambio en un pedido, un poco más de servilleta.','Pide en una tienda o restaurante algo que normalmente dejarías pasar.','Usa la fórmula: «¿Podrías…, por favor? Me ayudaría mucho».','Pídele a alguien cercano algo que necesitas emocionalmente: tiempo, ayuda, una conversación.','Si te dicen que no, agradece sin enojarte: pedir es tu derecho y negarse es el suyo.','Haz una pregunta que llevas tiempo evitando, a la persona que la puede responder.']},
+ {id:'molestia',n:'Expresar molestia',q:[9,16,17,18,21],
+  que:'Decir lo que te incomoda a quien corresponde, a tiempo y sin atacar.',
+  retos:['Lleva un registro de hoy: cada vez que algo te moleste, anota qué fue y qué hiciste.','Escribe un mensaje yo sobre una molestia reciente: «cuando…, me sentí…, necesito…».','Dilo en voz alta a solas para escuchar cómo suena con calma.','Expresa una molestia pequeña hoy mismo, a la persona indicada, en menos de 24 horas.','Si sientes que te vas a alterar, aplaza: «quiero hablar de esto, pero más tarde, con calma».','Expresa una molestia que llevas tiempo guardando, en privado y empezando por lo que valoras de la relación.','Revisa la semana: ¿qué cambió en tus relaciones cuando hablaste a tiempo?']},
+ {id:'criticas',n:'Dar y recibir críticas',q:[2,12,13,22,28],
+  que:'Pedir un cambio de conducta, dar una opinión sincera con tacto y recibir comentarios sin derrumbarte ni contraatacar.',
+  retos:['Recuerda la última crítica que recibiste: ¿qué tenía de cierto? Escríbelo.','Practica el banco de niebla: ante un comentario, responde «puede que tengas razón en eso».','Da una retroalimentación positiva y concreta a alguien: «me gustó cómo hiciste…».','Pide un cambio de conducta usando la fórmula: describe, expresa, pide, explica la consecuencia.','Pídele a alguien de confianza que te diga una cosa que podrías mejorar. Solo escucha y agradece.','Da una opinión sincera sobre algo que te mostraron: primero lo bueno, después lo que ajustarías.','Escribe qué crítica te dolió más este año y qué parte de ella decidiste soltar.']},
+ {id:'dinero',n:'Cobrar y poner límites con dinero y esfuerzo',q:[8,11,19,24,30],
+  que:'Recordar una deuda, repartir el trabajo con justicia y decir «hasta aquí» cuando ya diste suficiente.',
+  retos:['Haz una lista de lo que te deben (dinero, favores, tiempo) y de lo que estás cargando de más.','Define un monto o un límite de ayuda que estás dispuesto a dar, antes de que te pidan.','Escribe el mensaje para cobrar una deuda: breve, sin reproche, con fecha.','Envía ese mensaje o dilo en persona.','Revisa la repartición de tareas en tu casa o en tu equipo y propón un ajuste concreto.','Ante un favor que te pesa, ofrece una participación más pequeña y clara: «puedo hacer esto, no más».','Agradécete por cada límite que pusiste esta semana. Anota qué ganaste.']},
+ {id:'defender',n:'Defender tu punto de vista y tus derechos',q:[10,23,27],
+  que:'Sostener una opinión con argumentos y pedir un trato justo, también frente a una autoridad.',
+  retos:['Escribe una opinión que tienes y que casi nunca dices. ¿Qué argumentos la sostienen?','En una conversación de hoy, da tu opinión primero, antes de preguntar la de los demás.','Practica la frase: «Veo esto de otra forma, y te explico por qué».','Prepara con datos una conversación pendiente con alguien con autoridad (jefe, docente, funcionario).','Si alguien te habla con malos modos, nómbralo con calma: «le pido que me hable con respeto».','Ten la conversación que preparaste. Escucha la respuesta completa antes de replicar.','Escribe qué aprendiste: ¿se cayó el mundo cuando defendiste tu punto de vista?']}
+];
+
+/* ---------- derechos asertivos y técnicas ---------- */
+var DERECHOS=['A juzgar tu propio comportamiento, tus pensamientos y tus emociones, y a responsabilizarte de sus consecuencias.','A no dar razones o excusas para justificar tu comportamiento.','A decidir si te corresponde o no resolver los problemas de otras personas.','A cambiar de opinión.','A cometer errores y a responsabilizarte de ellos.','A decir «no lo sé».','A no depender de la buena voluntad de los demás para relacionarte con ellos.','A tomar decisiones que a otros les parezcan poco lógicas.','A decir «no lo entiendo».','A decir «no me interesa» sin sentirte mala persona.','A pedir lo que quieres, sabiendo que la otra persona también tiene derecho a decir que no.','A expresar lo que sientes, de forma respetuosa.'];
+var TECNICAS=[
+ {n:'Disco rayado',para:'Para sostener un «no» o una petición cuando te insisten.',como:'Repite tu mensaje con calma, con las mismas palabras o casi, sin subir el tono, sin justificarte más y sin entrar en discusiones laterales.',ej:'«Entiendo que lo necesitas. Aun así, esta vez no puedo.» … «Sí, sé que es importante. Esta vez no puedo.»'},
+ {n:'Banco de niebla',para:'Para recibir críticas o provocaciones sin contraatacar ni derrumbarte.',como:'Reconoce la parte de verdad que pueda tener el comentario, o la posibilidad de que el otro lo vea así, sin aceptar todo y sin pelear. La crítica pierde fuerza porque no encuentra resistencia.',ej:'«Puede que tengas razón en que llegué tarde. Lo tendré en cuenta.»'},
+ {n:'Mensaje yo',para:'Para expresar molestia sin acusar.',como:'Habla desde ti: describe el hecho concreto, di cómo te sentiste y qué necesitas. Evita el «tú siempre» y el «tú nunca».',ej:'«Cuando me interrumpes, me siento sin espacio. Necesito terminar mi idea.»'},
+ {n:'Acuerdo parcial',para:'Para desactivar una discusión y mantener tu posición.',como:'Empieza por lo que sí compartes o entiendes del otro y luego expresa tu desacuerdo, uniendo las dos partes con «y», no con «pero».',ej:'«Tienes razón en que el plazo es corto, y aun así necesito que hagas tu parte del reporte.»'},
+ {n:'Pedir un cambio de conducta (DESC)',para:'Para pedir que algo deje de pasar o cambie.',como:'Describe la conducta concreta, Expresa cómo te afecta, eSpecifica qué cambio pides y Comenta la consecuencia positiva de hacerlo. Una conducta a la vez.',ej:'«Esta semana la ropa ha quedado en el piso (D). Me hace sentir que el orden me toca solo a mí (E). ¿Podemos dejarla en el cesto (S)? Así el cuarto se siente de los dos (C).»'},
+ {n:'Aplazamiento asertivo',para:'Para no responder en caliente ni ceder por presión.',como:'Pide tiempo para pensar o para hablar cuando haya calma. No es evitar: es elegir el momento.',ej:'«Quiero responderte bien. Déjame pensarlo y mañana lo hablamos.»'}
+];
+var LIBROS={
+ smith:{t:'Cuando digo no, me siento culpable',a:'Manuel J. Smith',d:'El clásico de la asertividad. Presenta los derechos asertivos y técnicas como el disco rayado y el banco de niebla, con diálogos de ejemplo para practicar.'},
+ castanyer:{t:'La asertividad: expresión de una sana autoestima',a:'Olga Castanyer',d:'Explica por qué cuesta ser asertivo, cómo se relaciona con la autoestima y cómo salir de la sumisión o la agresividad, con ejercicios prácticos.'},
+ rosenberg:{t:'Comunicación no violenta',a:'Marshall B. Rosenberg',d:'Un método en cuatro pasos (observación, sentimiento, necesidad y petición) para expresar lo que te molesta sin atacar y escuchar sin defenderte.'},
+ cruciales:{t:'Conversaciones cruciales',a:'Kerry Patterson, Joseph Grenny, Ron McMillan y Al Switzler',d:'Herramientas para hablar cuando hay mucho en juego, las opiniones son distintas y las emociones están altas, sin callar y sin atacar.'},
+ limites:{t:'Límites: cuándo decir sí, cuándo decir no',a:'Henry Cloud y John Townsend',d:'Cómo poner límites sanos en la familia, la pareja, las amistades y el trabajo, sin culpa y desde el cuidado propio.'},
+ dificiles:{t:'Conversaciones difíciles',a:'Douglas Stone, Bruce Patton y Sheila Heen',d:'Del Proyecto de Negociación de Harvard: cómo abordar las conversaciones que evitamos, separando los hechos, las emociones y lo que cada quien siente que está en juego.'}
+};
+var RECOMIENDA={T:['cruciales','dificiles','rosenberg','smith'],M:['smith','limites','castanyer','rosenberg'],S:['castanyer','smith','limites','cruciales'],N:['rosenberg','smith','cruciales','castanyer'],D:['rosenberg','cruciales','dificiles','castanyer']};
+
+/* ---------- niveles del índice de asertividad (% de respuestas T) ---------- */
+var NIVELES=[
+ {min:0,n:'Asertividad por despertar',d:'En la mayoría de las situaciones tu primera reacción no es la asertiva. No significa que no puedas serlo: significa que hoy otro estilo toma el control cuando la situación aprieta. Es el punto con más margen de crecimiento, y los avances se notan rápido.'},
+ {min:25,n:'Asertividad en desarrollo',d:'Hay situaciones en las que te expresas con claridad, pero en la mayoría todavía gana otro estilo. Tienes la base; el trabajo está en llevarla a los contextos donde más te cuesta.'},
+ {min:45,n:'Asertividad funcional',d:'Cerca de la mitad de tus respuestas son asertivas. Te expresas bien en varios contextos, pero hay terrenos específicos donde cambias de estilo. Identificarlos es el paso más rentable.'},
+ {min:65,n:'Asertividad sólida',d:'La mayoría de tus respuestas son asertivas: dices lo que piensas y lo que necesitas, cuidando a la otra persona. Lo que queda por pulir son situaciones puntuales.'},
+ {min:85,n:'Asertividad muy alta',d:'Respondes de forma asertiva en casi todas las situaciones. Tu reto es sostenerlo bajo presión y en los vínculos más cercanos, y ayudar a otros a expresarse.'}
+];
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+var persona={nombre:''};
+var R={};   // 'q0'..'q29' → índice de la opción elegida (0–4)
+var paso=0,fecha=null;
+var TOTAL=PREG.length;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso}))}catch(e){}
+  var g=$('guardado');if(!g)return;g.classList.add('ver');clearTimeout(guardar.t);guardar.t=setTimeout(function(){g.classList.remove('ver')},900);
+}
+function cargar(){
+  try{var g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.persona){persona=g.persona;R=g.R||{};paso=Math.max(0,Math.min(TOTAL-1,g.paso||0));fecha=g.fecha||null;return g}}catch(e){}
+  return null;
+}
+function empezar(){
+  persona.nombre=$('nombre').value.trim().slice(0,60);
+  $('intro').style.display='none';$('test').style.display='block';
+  pintar();guardar();window.scrollTo(0,0);
+}
+function pintar(){
+  var k='q'+paso,q=PREG[paso];
+  $('barra').style.width=Math.round(paso/TOTAL*100)+'%';
+  $('paso').textContent=(paso+1)+' de '+TOTAL;
+  $('parte').textContent='Situación '+(paso+1);
+  $('atras').style.visibility=paso===0?'hidden':'visible';
+  $('sig').disabled=R[k]==null;
+  $('sig').textContent=paso===TOTAL-1?'Ver mi informe →':'Siguiente →';
+  var h=(paso===0?'<p class="suave" style="margin-bottom:.8rem">Elige lo que <b>de verdad</b> harías o dirías, no lo que crees que deberías hacer.</p>':'')+'<div class="preg">'+esc(q.t)+'</div><div class="opciones">';
+  q.o.forEach(function(o,i){h+='<button type="button" class="'+(R[k]===i?'on':'')+'" onclick="elegir(\''+k+'\','+i+')">'+esc(o)+'</button>'});
+  $('pregunta').innerHTML=h+'</div>';
+}
+function elegir(k,v){
+  R[k]=v;guardar();pintar();
+  setTimeout(function(){if('q'+paso===k&&paso<TOTAL-1){mover(1)}},260);
+}
+function mover(d){
+  if(d>0&&R['q'+paso]==null)return;
+  if(d>0&&paso===TOTAL-1){terminar();return}
+  paso=Math.max(0,Math.min(TOTAL-1,paso+d));guardar();pintar();window.scrollTo(0,0);
+}
+
+/* =====================================================================
+   CÁLCULO (puro: no toca el DOM)
+   ===================================================================== */
+function catDe(qi,opc){return PREG[qi].k.charAt(opc)}
+function calcular(resp){
+  var cnt={T:0,M:0,N:0,D:0,S:0},resp2=[],resp_n=0;
+  PREG.forEach(function(q,i){
+    var o=resp['q'+i];
+    if(typeof o==='number'&&o>=0&&o<5){var c=catDe(i,o);cnt[c]++;resp_n++;resp2.push({i:i,o:o,c:c})}
+  });
+  var pct={};CATS.forEach(function(c){pct[c]=Math.round(cnt[c]/30*1000)/10});
+  var ordenTie={T:0,M:1,S:2,N:3,D:4};
+  var orden=CATS.slice().sort(function(a,b){return cnt[b]-cnt[a]||ordenTie[a]-ordenTie[b]});
+  var noT=orden.filter(function(c){return c!=='T'});
+  var grupo=function(lista){return lista.map(function(g){
+    var t=0,dist={T:0,M:0,N:0,D:0,S:0};
+    g.q.forEach(function(n){var o=resp['q'+(n-1)];if(typeof o==='number'){var c=catDe(n-1,o);dist[c]++;if(c==='T')t++}});
+    var otro=CATS.filter(function(c){return c!=='T'}).sort(function(a,b){return dist[b]-dist[a]||ordenTie[a]-ordenTie[b]})[0];
+    return {id:g.id,n:g.n,total:g.q.length,t:t,pct:Math.round(t/g.q.length*100),dist:dist,otro:dist[otro]>0?otro:null};
+  })};
+  var ctx=grupo(CONTEXTOS),hab=grupo(HABIL);
+  var indice=Math.round(cnt.T/30*100);
+  var nivel=NIVELES[0];NIVELES.forEach(function(n){if(indice>=n.min)nivel=n});
+  return {cnt:cnt,pct:pct,orden:orden,dom:orden[0],sec:cnt[orden[1]]>0?orden[1]:null,reserva:cnt[noT[0]]>0?noT[0]:null,
+    indice:indice,nivel:nivel,inhib:Math.round((cnt.M+cnt.S)/30*100),host:Math.round((cnt.D+cnt.N)/30*100),
+    ctx:ctx,hab:hab,resp:resp2,respondidas:resp_n};
+}
+
+function combinaciones(c){
+  var p=function(k){return c.cnt[k]/30*100},out=[];
+  var inhib=p('M')+p('S'),host=p('D')+p('N');
+  if(inhib>=40)out.push(['Tendencia a la inhibición','Entre complacencia ('+fmt(c.pct.M)+' %) y pasividad ('+fmt(c.pct.S)+' %) suman el '+Math.round(inhib)+' % de tus respuestas. Cuando una situación te incomoda, tu tendencia es replegarte: ceder o callar. Cuidas la relación del momento, pero tus necesidades quedan pendientes y el malestar se acumula. Tu trabajo principal es pasar de «aguantar» a «decir», empezando por situaciones de bajo riesgo.']);
+  if(host>=40)out.push(['Tendencia a la hostilidad','Entre el estilo agresivo ('+fmt(c.pct.D)+' %) y el pasivo agresivo ('+fmt(c.pct.N)+' %) suman el '+Math.round(host)+' % de tus respuestas. Cuando algo te molesta, la molestia sale, pero con filo: de frente y sin cuidado, o de lado con sarcasmo e indirectas. Tienes voz; el reto es usarla sin herir para que la otra persona pueda escucharte.']);
+  if(p('M')+p('S')>=20&&p('D')+p('N')>=20&&inhib<40&&host<40)out.push(['Patrón de péndulo','Tienes respuestas de inhibición ('+Math.round(inhib)+' %) y de hostilidad ('+Math.round(host)+' %) a la vez. Es un patrón frecuente: se aguanta y se aguanta, hasta que la molestia sale de golpe o de lado. Expresar las cosas pequeñas a tiempo evita las explosiones grandes.']);
+  else if(inhib>=20&&host>=20&&(inhib>=40)!==(host>=40))out.push(['Del silencio al estallido','Además de tu tendencia principal, aparecen respuestas del extremo opuesto ('+Math.round(inhib>=40?host:inhib)+' %). Es el clásico ciclo de callar hasta que ya no se puede más. Lo que más te ayuda es hablar antes, cuando la molestia todavía es pequeña.']);
+  if(p('N')+p('S')>=40&&p('N')>=15&&p('S')>=10)out.push(['Evitación con escape indirecto','Las respuestas pasivas y pasivas agresivas juntas ('+Math.round(p('N')+p('S'))+' %) muestran que evitas la confrontación directa, pero la molestia encuentra salidas laterales: un silencio, una excusa, un comentario al aire. Cambia la indirecta por una petición clara.']);
+  if(p('M')>=30&&p('M')>=p('S'))out.push(['El sí que pesa','La complacencia es tu forma más frecuente de no ser asertivo. Dices que sí para no herir o no incomodar. Recuerda que un «no» respetuoso también es una forma de cuidar la relación, porque la mantiene honesta.']);
+  if(p('D')>=25)out.push(['Franqueza sin amortiguador','En una de cada cuatro situaciones o más respondes con el estilo agresivo. Tu franqueza es un recurso valioso; súmale la pregunta «¿cómo va a recibir esto la otra persona?» y se vuelve una fortaleza.']);
+  if(p('T')>=65)out.push(['Base asertiva sólida','Tu estilo predominante es el asertivo ('+fmt(c.pct.T)+' %). Las respuestas no asertivas que tuviste se concentran en situaciones concretas: revísalas una por una más abajo, ahí están tus puntos ciegos.']);
+  if(!out.length)out.push(['Estilos repartidos','Ningún estilo concentra la mayoría de tus respuestas: cambias de forma de responder según la situación y la persona. Eso indica flexibilidad, pero también que tu asertividad depende del contexto. El análisis por contextos y habilidades te muestra dónde se sostiene y dónde se cae.']);
+  return out.slice(0,3);
+}
+function fmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
+
+/* =====================================================================
+   INFORME (devuelve HTML; sin DOM)
+   ===================================================================== */
+function barraH(n,pct,color,extra){
+  return '<div class="dim"><div class="cab"><b>'+n+(extra||'')+'</b><span>'+pct+'</span></div><div class="riel"><span style="width:'+Math.max(2,Math.min(100,parseFloat(String(pct).replace(',','.'))||0))+'%;background:'+color+'"></span></div></div>';
+}
+function anillo(v){
+  var r=70,C=2*Math.PI*r,l=Math.max(0,Math.min(100,v))/100*C;
+  return '<div class="anillo"><svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true"><circle cx="85" cy="85" r="'+r+'" fill="none" stroke="#efebe3" stroke-width="12"/>'+
+   '<circle cx="85" cy="85" r="'+r+'" fill="none" stroke="#A8834A" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+l.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 85 85)"/></svg><b>'+v+'<small>de 100</small></b></div>';
+}
+function tagEstilo(c){var e=ESTILOS[c];return '<span class="tag" style="background:'+e.ct+'33;color:'+e.c+'">'+e.n+'</span>'}
+function lecturaEstilo(c,cat,rol){
+  var e=ESTILOS[cat];
+  var h='<div class="estilo-cab"><h3 style="margin:.2rem 0">'+(rol==='dom'?'Tu estilo dominante: ':'Tu estilo secundario: ')+esc(e.n.toLowerCase())+'</h3><span class="pct" style="color:'+e.c+'">'+fmt(c.pct[cat])+' %</span></div>'+
+   '<div class="def"><b>Definición del test.</b> '+esc(e.def)+'</div>'+
+   '<p><b>Qué es.</b> '+esc(e.que)+'</p>';
+  if(rol==='dom'){
+    h+='<p><b>De dónde suele venir.</b> '+esc(e.origen)+'</p>'+
+     '<div class="par"><div><small>Lo que consigue</small><em>'+esc(e.consigue)+'</em></div><div><small>Lo que le cuesta</small><em>'+esc(e.cuesta)+'</em></div></div>'+
+     '<div class="cita">Cómo te pueden percibir: '+esc(e.perciben)+'</div>'+
+     '<h4>En tu vida real</h4><div class="areas">'+
+     [['pareja','En pareja'],['familia','En familia'],['amistades','Con amistades'],['trabajo','En el trabajo'],['autoridad','Frente a autoridad y desconocidos']].map(function(a){return '<div><b>'+a[1]+'</b>'+esc(e.ctx[a[0]])+'</div>'}).join('')+'</div>';
+  }else{
+    h+='<div class="par"><div><small>Lo que consigue</small><em>'+esc(e.consigue)+'</em></div><div><small>Lo que le cuesta</small><em>'+esc(e.cuesta)+'</em></div></div>'+
+     '<p><b>Cómo te pueden percibir.</b> '+esc(e.perciben)+'</p>'+
+     '<p><b>Dónde se suele notar.</b> '+esc(e.ctx.pareja)+' '+esc(e.ctx.trabajo)+'</p>';
+  }
+  return h;
+}
+
+function informe(c,nombre,fechaTxt){
+  var h='',dom=ESTILOS[c.dom];
+  var ctxOrd=c.ctx.slice().sort(function(a,b){return b.pct-a.pct}),habOrd=c.hab.slice().sort(function(a,b){return a.pct-b.pct});
+  var ctxDebil=c.ctx.slice().sort(function(a,b){return a.pct-b.pct}).slice(0,2);
+  var noT=c.resp.filter(function(r){return r.c!=='T'});
+
+  // 0. portada
+  h+='<section class="portada"><div class="ceja">Hostify Tests · Test especializado</div><h1>Informe de asertividad</h1>'+
+     '<p class="para">'+(nombre?'Preparado para<br><b>'+esc(nombre)+'</b>':'<b>Tu informe personal</b>')+'</p>'+
+     '<div class="meta"><span>'+esc(fechaTxt)+'</span><span>30 situaciones · 5 estilos</span><span>6 contextos · 6 habilidades</span></div>'+
+     '<div class="indice">'+['Índice de asertividad','Tu perfil en cinco estilos','Lectura de tus combinaciones','Análisis por contextos','Análisis por habilidades','Situación por situación','Derechos y técnicas asertivas','Frases para tus contextos','Plan de 21 días','Lecturas recomendadas'].map(function(t,i){return '<div><span>'+(i+1<10?'0':'')+(i+1)+'</span>'+t+'</div>'}).join('')+'</div></section>';
+
+  // 1. índice global
+  var nivIdx=NIVELES.indexOf(c.nivel);
+  h+='<div class="card"><div class="ceja">01 · Índice de asertividad</div><div class="kpi">'+anillo(c.indice)+'<div><h2>'+esc(c.nivel.n)+'</h2>'+
+     '<p>Respondiste de forma asertiva en <b>'+c.cnt.T+' de 30</b> situaciones. '+esc(c.nivel.d)+'</p>'+
+     '<div class="niveles">'+NIVELES.map(function(n,i){return '<div class="'+(i<=nivIdx?'on':'')+'" title="'+esc(n.n)+'"></div>'}).join('')+'</div>'+
+     '<div class="niveles-t"><span>Por despertar</span><span>En desarrollo</span><span>Funcional</span><span>Sólida</span><span>Muy alta</span></div></div></div>'+
+     '<h3>Tu balance</h3><p class="suave" style="font-size:.92rem">Las respuestas no asertivas se agrupan en dos direcciones: hacia la <b>inhibición</b> (complaciente y pasivo: ceder o callar) y hacia la <b>hostilidad</b> (agresivo y pasivo agresivo: atacar de frente o de lado).</p>'+
+     '<div class="apilada"><span style="width:'+c.inhib+'%;background:#8a97a8"></span><span style="width:'+c.indice+'%;background:#2F6B55"></span><span style="width:'+Math.max(0,100-c.inhib-c.indice)+'%;background:#a85a47"></span></div>'+
+     '<div class="leyenda"><span><i style="background:#8a97a8"></i>Inhibición '+c.inhib+' %</span><span><i style="background:#2F6B55"></i>Asertividad '+c.indice+' %</span><span><i style="background:#a85a47"></i>Hostilidad '+c.host+' %</span></div></div>';
+
+  // 2. perfil
+  h+='<div class="card salto"><div class="ceja">02 · Tu perfil</div><h2>Tus cinco estilos de respuesta</h2>'+
+     '<p class="suave">Porcentaje de tus 30 respuestas que corresponde a cada estilo (conteo ÷ 30 × 100). Muestran en qué medida tiendes a comportarte de manera más usual en cada categoría.</p><div style="margin-top:1rem">';
+  CATS.forEach(function(k){var e=ESTILOS[k];h+=barraH(e.n+'<small>'+c.cnt[k]+' de 30</small>',fmt(c.pct[k])+' %',e.c)});
+  h+='</div><div class="def" style="margin-top:1rem">'+CATS.map(function(k){return '<div style="margin:.15rem 0"><b>'+ESTILOS[k].n+'.</b> '+esc(ESTILOS[k].def)+'</div>'}).join('')+'</div></div>';
+
+  h+='<div class="card"><div class="ceja">02 · Lectura de tu estilo dominante</div>'+lecturaEstilo(c,c.dom,'dom')+'</div>';
+  if(c.sec){
+    h+='<div class="card"><div class="ceja">02 · Lectura de tu estilo secundario</div>'+lecturaEstilo(c,c.sec,'sec');
+    if(c.dom==='T'&&c.sec!=='T')h+='<p class="suave" style="font-size:.92rem">Como tu estilo dominante es el asertivo, este segundo estilo es tu «estilo de reserva»: el que aparece cuando la situación te toma por sorpresa, te cansa o toca un punto sensible.</p>';
+    if(c.sec==='T')h+='<p class="suave" style="font-size:.92rem">Buena noticia: tu segundo estilo es el asertivo. Ya sabes cómo hacerlo; el trabajo es que aparezca primero.</p>';
+    h+='</div>';
+  }
+
+  // 3. combinaciones
+  h+='<div class="card"><div class="ceja">03 · Tus combinaciones</div><h2>Lo que dice la mezcla de tus estilos</h2>'+
+     combinaciones(c).map(function(x){return '<div class="patron"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+
+     '<h3>Tu ruta según tu estilo</h3><ol class="lista">'+(c.dom==='T'&&c.reserva?ESTILOS[c.reserva]:dom).ruta.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
+
+  // 4. contextos
+  h+='<div class="card salto"><div class="ceja">04 · Análisis por contextos</div><h2>Dónde te afirmas y dónde te cuesta</h2>'+
+     '<p class="suave">Agrupamos las 30 situaciones en seis contextos de la vida. El número es el porcentaje de respuestas asertivas en cada uno; a la derecha, el estilo que más aparece cuando no respondes de forma asertiva.</p><div style="margin-top:1rem">';
+  ctxOrd.forEach(function(g){h+=barraH(esc(g.n)+'<small>'+g.t+' de '+g.total+'</small>'+(g.otro?tagEstilo(g.otro):''),g.pct+' %',g.pct>=60?'#2F6B55':(g.pct>=35?'#A8834A':'#a85a47'))});
+  var mejor=ctxOrd[0],peor=ctxOrd[ctxOrd.length-1];
+  h+='</div><div class="par"><div><small>Tu contexto más asertivo</small><strong>'+esc(mejor.n)+'</strong><em>'+mejor.pct+' % de respuestas asertivas. '+esc(CONTEXTOS.filter(function(x){return x.id===mejor.id})[0].d)+'</em></div>'+
+     '<div><small>Tu contexto más difícil</small><strong>'+esc(peor.n)+'</strong><em>'+peor.pct+' % de respuestas asertivas'+(peor.otro?'; aquí tiendes al estilo '+esc(ESTILOS[peor.otro].n.toLowerCase()):'')+'. '+esc(CONTEXTOS.filter(function(x){return x.id===peor.id})[0].d)+'</em></div></div>';
+  if(mejor.pct-peor.pct>=40)h+='<p>La diferencia entre tu mejor y tu peor contexto es grande ('+(mejor.pct-peor.pct)+' puntos). Eso dice que la asertividad ya la tienes: lo que cambia es con quién estás. Pregúntate qué tiene de distinto ese contexto difícil: ¿miedo a perder el vínculo, respeto a la autoridad, culpa, cansancio?</p>';
+  else h+='<p>Tus resultados son relativamente parejos entre contextos: tu forma de responder depende más de tu estilo general que de la persona que tienes enfrente.</p>';
+  h+='</div>';
+
+  // 5. habilidades
+  h+='<div class="card"><div class="ceja">05 · Análisis por habilidades</div><h2>Tus seis habilidades asertivas</h2>'+
+     '<p class="suave">Las mismas situaciones, agrupadas por lo que exigen de ti. De la más baja a la más alta.</p><div style="margin-top:1rem">';
+  habOrd.forEach(function(g){var H=HABIL.filter(function(x){return x.id===g.id})[0];
+    h+=barraH(esc(g.n)+'<small>'+g.t+' de '+g.total+'</small>'+(g.otro?tagEstilo(g.otro):''),g.pct+' %',g.pct>=60?'#2F6B55':(g.pct>=35?'#A8834A':'#a85a47'));
+    h+='<p class="suave" style="font-size:.86rem;margin:-.55rem 0 .9rem">'+esc(H.que)+'</p>'});
+  h+='</div><p>Tus dos habilidades para trabajar primero son <b>'+esc(habOrd[0].n.toLowerCase())+'</b> y <b>'+esc(habOrd[1].n.toLowerCase())+'</b>. Con ellas armamos las dos primeras semanas de tu plan.</p></div>';
+
+  // 6. situación por situación
+  h+='<div class="card salto"><div class="ceja">06 · Situación por situación</div><h2>'+(noT.length?'Tus '+noT.length+' respuestas no asertivas':'Respondiste todo de forma asertiva')+'</h2>';
+  if(noT.length){
+    h+='<p class="suave">Para cada una: la situación, lo que elegiste, el estilo que refleja, la respuesta asertiva del propio test y una frase para decirla con tus palabras.</p>';
+    noT.forEach(function(r){var q=PREG[r.i],tIdx=q.k.indexOf('T'),ctxN=CONTEXTOS.filter(function(x){return x.q.indexOf(r.i+1)>=0})[0];
+      h+='<div class="sit"><div class="n"><span>Situación '+(r.i+1)+' · '+esc(ctxN?ctxN.n:'')+'</span>'+tagEstilo(r.c)+'</div><div class="s">'+esc(q.t)+'</div>'+
+       '<div class="fila"><span>Respondiste</span><span>'+esc(q.o[r.o])+'</span></div>'+
+       '<div class="fila"><span>Qué refleja</span><span>'+esc(QUE_REFLEJA[r.c])+'</span></div>'+
+       '<div class="fila"><span>Respuesta asertiva</span><span><b>'+esc(q.o[tIdx])+'</b></span></div>'+
+       '<div class="frase">Cómo decirlo: '+esc(FRASE[r.i])+'</div></div>'});
+  }else{
+    h+='<p>En las 30 situaciones elegiste la respuesta asertiva. Es un resultado poco común. Recuerda que el test mide lo que crees que harías: la prueba real está en los momentos de cansancio, presión o vínculos muy cercanos.</p>';
+  }
+  h+='</div>';
+
+  // 7. guías
+  h+='<div class="card salto"><div class="ceja">07 · Guía práctica</div><h2>Tus derechos asertivos</h2>'+
+     '<p class="suave">Inspirados en los derechos que propone Manuel J. Smith. Léelos en voz alta cuando sientas culpa por poner un límite.</p><ol class="derechos" style="margin-top:.8rem">'+DERECHOS.map(function(d){return '<li>Tienes derecho '+esc(d.charAt(0).toLowerCase()+d.slice(1))+'</li>'}).join('')+'</ol></div>';
+  h+='<div class="card"><div class="ceja">07 · Técnicas</div><h2>Seis técnicas para practicar</h2>'+
+     TECNICAS.map(function(t){return '<div class="guia"><h3>'+esc(t.n)+'</h3><p class="suave" style="margin-top:0">'+esc(t.para)+'</p><p>'+esc(t.como)+'</p><div class="frase">'+esc(t.ej)+'</div></div>'}).join('')+'</div>';
+  h+='<div class="card"><div class="ceja">07 · Frases para ti</div><h2>Frases para tus contextos más difíciles</h2><p class="suave">Escogimos tus dos contextos con menos respuestas asertivas. Adáptalas a tu forma de hablar.</p>'+
+     ctxDebil.map(function(g){var C=CONTEXTOS.filter(function(x){return x.id===g.id})[0];return '<div class="guia"><h3>'+esc(C.n)+' <span class="suave" style="font-family:system-ui,sans-serif;font-size:.85rem;font-weight:400">· '+g.pct+' % asertivo</span></h3>'+C.frases.map(function(f){return '<div class="frase">'+esc(f)+'</div>'}).join('')+'</div>'}).join('')+'</div>';
+
+  // 8. plan 21 días
+  var h1=HABIL.filter(function(x){return x.id===habOrd[0].id})[0],h2=HABIL.filter(function(x){return x.id===habOrd[1].id})[0];
+  var tipo=c.dom==='T'?(c.reserva||'T'):c.dom;
+  var integra=(tipo==='D'||tipo==='N')?
+    ['Escribe tus tres frases con más filo de la semana pasada y reescríbelas como mensaje yo.','Hoy, antes de cada respuesta difícil, haz una pausa de tres respiraciones.','Usa el acuerdo parcial en una discusión: empieza por lo que entiendes del otro.','Pide un cambio de conducta con la fórmula DESC, sin etiquetas ni juicios.','Repara una conversación pasada en la que fuiste duro o irónico: «quiero decirlo mejor».','Pregúntale a alguien de confianza: «¿cómo te sientes cuando te digo las cosas?».','Vuelve a hacer el test o relee tu informe: ¿qué cambió?']:
+    (tipo==='M'||tipo==='S')?
+    ['Escribe en una frase el límite más importante que quieres sostener este mes.','Hoy di una preferencia tuya en cada conversación, aunque sea pequeña.','Usa el disco rayado con una petición o un «no» que te cueste.','Ten una conversación pendiente con alguien cercano usando el mensaje yo.','Lee en voz alta tus derechos asertivos y subraya el que más te cuesta creer.','Pídele a alguien de confianza que te diga qué notó distinto en ti.','Vuelve a hacer el test o relee tu informe: ¿qué cambió?']:
+    ['Elige la situación de este informe que más te incomodó y escribe cómo la responderías hoy.','Practica el banco de niebla ante un comentario incómodo.','Usa el acuerdo parcial en una conversación con desacuerdo.','Ten una conversación pendiente usando el mensaje yo.','Ayuda a otra persona a expresar lo que necesita: pregúntale y escúchala.','Pide retroalimentación sobre cómo comunicas.','Vuelve a hacer el test o relee tu informe: ¿qué cambió?'];
+  function semana(t,sub,retos,ini){return '<div class="semana"><h3>'+esc(t)+'</h3><p class="suave">'+esc(sub)+'</p>'+retos.map(function(r,i){return '<div class="dia"><span class="caja"></span><b>Día '+(ini+i)+'</b><span>'+esc(r)+'</span></div>'}).join('')+'</div>'}
+  h+='<div class="card salto"><div class="ceja">08 · Tu plan de 21 días</div><h2>Un ejercicio pequeño por día</h2><p>La asertividad se entrena como un músculo: con repeticiones pequeñas, en situaciones de bajo riesgo primero. Imprime esta página y marca cada día.</p>'+
+     semana('Semana 1 · '+h1.n,h1.que,h1.retos,1)+semana('Semana 2 · '+h2.n,h2.que,h2.retos,8)+
+     semana('Semana 3 · Integración','Unir lo aprendido y llevarlo a tus conversaciones reales, según tu estilo.',integra,15)+'</div>';
+
+  // 9. libros
+  h+='<div class="card"><div class="ceja">09 · Lecturas recomendadas</div><h2>Para seguir aprendiendo</h2><p class="suave">Ordenadas según tu perfil: primero las que más te sirven.</p>';
+  var lista=RECOMIENDA[tipo]||RECOMIENDA.T;
+  Object.keys(LIBROS).forEach(function(k){if(lista.indexOf(k)<0)lista=lista.concat([k])});
+  h+=lista.slice(0,5).map(function(k){var l=LIBROS[k];return '<div class="libro"><i></i><div><b>'+esc(l.t)+'</b> · '+esc(l.a)+'<br><span class="suave">'+esc(l.d)+'</span></div></div>'}).join('')+'</div>';
+
+  // 10. cierre y aviso
+  h+='<div class="card"><div class="ceja">Un último mensaje</div><h2>La asertividad se aprende</h2>'+
+     '<p>Ningún resultado de este test te define. Es una foto de cómo tiendes a responder hoy, no de quién eres. Todos los estilos tienen una razón de ser: en algún momento te protegieron. La asertividad no consiste en eliminarlos, sino en tener una opción más cuando la necesitas.</p>'+
+     '<div class="aviso-final" style="margin-top:1rem"><b>Aviso importante.</b> Este test es una herramienta de autoconocimiento, no un diagnóstico psicológico ni reemplaza una evaluación profesional. Si la ansiedad, el miedo al conflicto, la ira o una relación en la que no te sientes a salvo te están afectando, buscar acompañamiento profesional es una gran decisión.</div></div>';
+  return h;
+}
+
+function resumen(c){
+  var t='Mi informe de asertividad (Hostify Tests): índice '+c.indice+' de 100, '+c.nivel.n.toLowerCase()+'.\n';
+  t+=CATS.map(function(k){return ESTILOS[k].n+' '+fmt(c.pct[k])+' %'}).join(' · ');
+  return t;
+}
+
+function terminar(){
+  var c=calcular(R);
+  if(!fecha)fecha=new Date().toISOString();
+  var f=new Date(fecha),fechaTxt;
+  try{fechaTxt=f.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}catch(e){fechaTxt=f.toDateString()}
+  var h=informe(c,persona.nombre,fechaTxt);
+  h+='<div class="card no-imprimir"><div class="ceja">Comparte tu resultado</div><div class="compartir"><img id="tarjeta" alt="Tu resultado para compartir en Instagram">'+
+     '<div><h2>Tu historia para Instagram</h2><p>Lista para subir: tu índice de asertividad y tus contextos más fuertes. Solo muestra lo bueno; el resto del informe se queda contigo.</p>'+
+     '<div class="btns"><button class="btn" onclick="compartir()">Compartir</button><button class="btn sec" onclick="descargar()">Descargar imagen</button></div>'+
+     '<p class="suave" style="font-size:.85rem;margin-top:.8rem">En el celular, «Compartir» te deja elegir Instagram directamente. En computador, descárgala y súbela desde tu teléfono.</p></div></div></div>';
+  h+='<div class="btns no-imprimir" style="justify-content:center"><button class="btn oro" onclick="window.print()">Guardar informe en PDF</button><button class="btn sec" onclick="copiar(this)">Copiar resumen</button><button class="btn sec" onclick="reiniciar()">Responder de nuevo</button></div>'+
+     '<p class="suave no-imprimir" style="text-align:center;font-size:.82rem;margin-top:.6rem">Para el PDF, en la ventana de impresión elige «Guardar como PDF» y activa «Gráficos de fondo».</p>';
+  $('test').style.display='none';$('intro').style.display='none';
+  var r=$('resultado');r.innerHTML=h;r.style.display='block';
+  var hero=document.querySelector('.hero');if(hero)hero.style.display='none';
+  window._resumen=resumen(c);
+  try{window._tarjeta=dibujarTarjeta(c);$('tarjeta').src=window._tarjeta.toDataURL('image/png')}catch(err){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({persona:persona,R:R,paso:paso,fin:true,fecha:fecha}))}catch(err){}
+  window.scrollTo(0,0);
+}
+
+/* ---------- imagen para Instagram (historia 1080×1920) ----------
+   Todo el contenido va entre y=218 y y=H-400 (zonas seguras de IG). */
+function dibujarTarjeta(c){
+  var W=1080,H=1920,TOPE=H-400,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),F='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',SF='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+  function fuente(px,peso,serif){x.font=(peso||400)+' '+px+'px '+(serif?SF:F)}
+  function espacio(v){if('letterSpacing' in x)x.letterSpacing=v+'px'}
+  function lineas(t,max){var pal=t.split(' '),out=[],l='';pal.forEach(function(w){var p=l?l+' '+w:w;if(x.measureText(p).width>max&&l){out.push(l);l=w}else l=p});if(l)out.push(l);return out}
+  function redondo(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath()}
+  var M=90,ancho=W-2*M;
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f1a2b');g.addColorStop(.6,'#1F3A5F');g.addColorStop(1,'#2b3549');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(214,186,138,.28)';x.lineWidth=2;x.beginPath();x.arc(W-40,300,300,0,Math.PI*2);x.stroke();x.beginPath();x.arc(W-40,300,200,0,Math.PI*2);x.stroke();
+
+  x.fillStyle='#A8834A';x.beginPath();x.arc(M+11,229,11,0,Math.PI*2);x.fill();
+  fuente(32,600);espacio(7);x.fillStyle='#cfd6e0';x.fillText('HOSTIFY TESTS',M+42,240);
+
+  var y=360;fuente(34,700);espacio(6);x.fillStyle='#e3cc9f';
+  x.fillText(((persona.nombre?persona.nombre.toUpperCase()+' · ':'')+'MI ASERTIVIDAD').slice(0,44),M,y);
+  espacio(0);
+  fuente(250,600,true);x.fillStyle='#fff';y+=250;x.fillText(String(c.indice),M,y);
+  var wn=x.measureText(String(c.indice)).width;fuente(56,400,true);x.fillStyle='#cfd6e0';x.fillText('/ 100',M+wn+24,y);
+  y+=40;x.fillStyle='rgba(255,255,255,.14)';redondo(M,y,ancho,18,9);x.fill();
+  x.fillStyle='#d6ba8a';redondo(M,y,Math.max(24,ancho*c.indice/100),18,9);x.fill();
+  y+=18;fuente(64,600,true);x.fillStyle='#fff';
+  lineas(c.nivel.n,ancho).slice(0,2).forEach(function(l){y+=84;x.fillText(l,M,y)});
+
+  y+=56;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(M,y,ancho,2);
+  var fuertes=c.ctx.slice().sort(function(a,b){return b.pct-a.pct}).filter(function(g){return g.pct>=50}).slice(0,3);
+  y+=80;fuente(32,700);espacio(6);x.fillStyle='#e3cc9f';
+  if(fuertes.length){
+    x.fillText('DONDE MÁS ME AFIRMO',M,y);espacio(0);
+    fuertes.forEach(function(g){y+=80;fuente(44,600);x.fillStyle='#fff';x.fillText(g.n,M,y);
+      y+=24;x.fillStyle='rgba(255,255,255,.12)';redondo(M,y,ancho,14,7);x.fill();x.fillStyle='#7fc4a8';redondo(M,y,Math.max(20,ancho*g.pct/100),14,7);x.fill();y+=14});
+  }else{
+    x.fillText('LO QUE ESTOY CONSTRUYENDO',M,y);espacio(0);fuente(46,500);x.fillStyle='#fff';
+    lineas('Cada día practico decir lo que pienso y necesito, con respeto.',ancho).slice(0,3).forEach(function(l){y+=64;x.fillText(l,M,y)});
+  }
+  var alto=160,by=Math.min(TOPE-alto,y+70);by=Math.max(by,y+30);
+  x.fillStyle='rgba(255,255,255,.08)';redondo(M,by,ancho,alto,30);x.fill();
+  fuente(40,700);x.fillStyle='#fff';x.fillText('¿Y tú, qué tan asertivo eres?',M+48,by+70);
+  fuente(34,600);x.fillStyle='#e3cc9f';x.fillText('Descúbrelo en '+SITIO,M+48,by+122);
+  dibujarTarjeta.ultimoY=by+alto;
+  return cv;
+}
+function nombreArchivo(){return 'mi-asertividad.png'}
+function descargar(){
+  if(!window._tarjeta)return;
+  var a=document.createElement('a');a.download=nombreArchivo();a.href=window._tarjeta.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+}
+function compartir(){
+  if(!window._tarjeta)return;
+  window._tarjeta.toBlob(function(b){
+    var f=null;try{f=new File([b],nombreArchivo(),{type:'image/png'})}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],text:'Este es mi índice de asertividad. ¿Y el tuyo? '+SITIO}).catch(function(){});
+    }else{descargar()}
+  },'image/png');
+}
+function copiar(b){
+  var t=window._resumen||'';
+  function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar resumen'},1500)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia el resumen:',t)})}else{prompt('Copia el resumen:',t)}
+}
+function reiniciar(){
+  if(!confirm('¿Borrar tus respuestas y empezar de nuevo?'))return;
+  try{localStorage.removeItem(CLAVE)}catch(e){}
+  R={};paso=0;fecha=null;$('resultado').style.display='none';$('intro').style.display='block';
+  var hero=document.querySelector('.hero');if(hero)hero.style.display='';window.scrollTo(0,0);
+}
+
+/* ---------- arranque ---------- */
+(function(){
+  var g=cargar();
+  if(persona.nombre)$('nombre').value=persona.nombre;
+  if(g){
+    if(g.fin&&Object.keys(R).length===TOTAL){terminar()}
+    else if(Object.keys(R).length){$('intro').style.display='none';$('test').style.display='block';pintar()}
+  }
+})();
+</script>
+</body>
+</html>

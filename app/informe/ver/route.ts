@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { BUCKET, vistaValida } from '@/lib/informes'
 import { conCreditos } from '@/lib/creditos'
-import { conContexto, conVista, testInterno } from '@/lib/tests-internos'
+import { conContexto, conVista, testInterno, versionAnterior } from '@/lib/tests-internos'
 
 /** Muestra un informe recibido, dibujado por el mismo test. Las respuestas se
  *  cargan en una memoria aparte, así no tocan los tests de quien lo abre. */
@@ -26,7 +26,7 @@ var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]
 removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};
 try{Object.defineProperty(window,'localStorage',{value:s,configurable:true})}catch(e){}})();</script>`
 
-  let html = interno.html
+  let html = versionAnterior(registro.testId, registro.estado ?? {}) ?? interno.html
   if (interno.pareja) html = conContexto(html, { pareja: true, invitado: false, invitacion: null })
   html = conVista(conCreditos(html, registro.testId))
   html = html.includes('<head>') ? html.replace('<head>', `<head>${memoria}`) : memoria + html

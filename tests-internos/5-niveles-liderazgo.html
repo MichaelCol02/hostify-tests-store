@@ -294,74 +294,70 @@ footer.pie .pie-web{font-family:var(--titular);font-weight:500;font-size:.88rem;
    ============================================================ */
 
 const NIVELES = {
-  1:{n:"Posición",  clave:"DERECHOS",     col:"#A8A8A8",
+  1:{n:"Cargo",  clave:"CLARIDAD",     col:"#A8A8A8",
      d:"La gente te sigue porque tiene que hacerlo. Tu autoridad viene del cargo, no de ti."},
-  2:{n:"Permiso",   clave:"RELACIONES",   col:"#7A7A7A",
+  2:{n:"Confianza",   clave:"RELACIONES",   col:"#7A7A7A",
      d:"La gente te sigue porque quiere. Construiste confianza antes de pedir resultados."},
-  3:{n:"Producción",clave:"RESULTADOS",   col:"#2A2A2A",
+  3:{n:"Resultados",clave:"ENTREGA",   col:"#2A2A2A",
      d:"La gente te sigue por lo que has hecho por la organización. Contigo las cosas pasan."},
-  4:{n:"Desarrollo",clave:"REPRODUCCIÓN", col:"#FF6B2C",
+  4:{n:"Formación",clave:"PERSONAS", col:"#FF6B2C",
      d:"La gente te sigue por lo que has hecho por ellos. Tu producto ya no son tareas: son líderes."},
-  5:{n:"Pináculo",  clave:"RESPETO",      col:"#D94D1A",
+  5:{n:"Legado",  clave:"PERMANENCIA",      col:"#D94D1A",
      d:"La gente te sigue por quién eres y lo que representas. Tu influencia excede tu organización."}
 };
 
 /* ---- 50 afirmaciones · [nivel, versión "yo", versión "él/ella" para 360] ---- */
 const ITEMS = [
- [1,"Mi equipo me hace caso sin que yo mencione mi cargo.","Su equipo le hace caso sin que mencione su cargo.",1],
- [1,"Considero a cada persona como alguien especial, no solo por su función.","Trata a cada persona como alguien especial, no solo por su función."],
- [1,"Me entusiasma la parte de mi trabajo que consiste en liderar.","Se le nota que disfruta la parte de su trabajo que consiste en liderar."],
- [1,"Uso mi posición para respaldar a mi gente, no para vigilarla.","Usa su posición para respaldar a su gente, no para vigilarla."],
- [1,"Mi equipo está dispuesto a trabajar muy por encima de sus obligaciones.","Su equipo trabaja muy por encima de lo que se le exige.",1],
- [1,"Sé que parte del liderazgo es tratar con los problemas de las personas, y lo asumo.","Asume los problemas de las personas como parte de su trabajo.",1],
- [1,"Busco aprender sobre liderazgo: leo, pregunto, me formo.","Busca aprender sobre liderazgo: lee, pregunta, se forma."],
- [1,"Pienso más en la visión general que en las posiciones que voy a lograr.","Piensa más en la visión general que en su propio ascenso."],
- [1,"Uno de mis grandes enfoques es ayudar y estar junto a la gente de mi equipo.","Uno de sus grandes enfoques es estar junto a su gente."],
- [1,"A la mayoría de personas les resulta fácil trabajar conmigo.","A la mayoría le resulta fácil trabajar con esta persona.",1],
-
- [2,"Personas de otros equipos respetan mis opiniones y me piden consejo.","Gente de otros equipos respeta sus opiniones y le pide consejo."],
- [2,"Reconozco a tiempo cuándo algo no es mi fuerte y lo digo.","Reconoce a tiempo cuándo algo no es su fuerte y lo dice."],
- [2,"Me nace ayudar a la gente de mi equipo.","Le nace ayudar a la gente de su equipo."],
- [2,"Soy muy consecuente y ecuánime con la gente de mi equipo.","Es consecuente y ecuánime con la gente de su equipo."],
- [2,"Mis coequiperos saben que soy coherente entre lo que digo y lo que hago.","El equipo sabe que es coherente entre lo que dice y lo que hace.",1],
- [2,"Tengo una relación cercana con cada persona de mi equipo.","Tiene una relación cercana con cada persona de su equipo.",1],
- [2,"Mi equipo me trata con confianza y cercanía.","Su equipo lo/la trata con confianza y cercanía."],
- [2,"Puedo corregir errores de manera directa y franca con los miembros del equipo.","Corrige errores de forma directa y franca, sin romper la relación.",1],
- [2,"Creo que la gente necesita ánimo en su trabajo, y eso hago.","Da ánimo a la gente en su trabajo de forma constante."],
- [2,"Me tomo el tiempo de relacionarme con cada uno de los miembros del equipo.","Se toma el tiempo de relacionarse con cada miembro del equipo.",1],
-
- [3,"Alcanzo los objetivos y metas de mi cargo.","Alcanza los objetivos y metas de su cargo.",1],
- [3,"Gente valiosa busca trabajar conmigo y con mi equipo.","Gente valiosa busca trabajar con él/ella y con su equipo."],
- [3,"Las personas me ven como experto en mi rama y buscan aprender de mí.","Lo/la ven como experto en su rama y buscan aprender de él/ella."],
- [3,"Me fijo metas propias, más allá de las que me ponen.","Se fija metas propias, más allá de las que le ponen."],
- [3,"Mi rendimiento sube el nivel del equipo donde estoy.","Su rendimiento sube el nivel del equipo donde está.",1],
- [3,"Entrego lo mejor de mí en todo lo que hago.","Entrega lo mejor de sí en todo lo que hace."],
- [3,"Me siento cómodo con que otros vean cómo me desempeño y sigan mi ejemplo.","Su desempeño es un ejemplo que otros pueden seguir."],
- [3,"Cuando aparece un problema difícil, me lo pasan a mí.","Cuando aparece un problema difícil, se lo pasan a él/ella.",1],
- [3,"Ejecuto lo que me toca sin que tengan que recordármelo.","Ejecuta lo que le toca sin que tengan que recordárselo."],
- [3,"Trabajo con métodos propios que me hacen rendir más.","Trabaja con métodos propios que lo hacen rendir más.",1],
-
- [4,"Programo sesiones de capacitación para mi equipo.","Programa sesiones de capacitación para su equipo.",1],
- [4,"Sostengo las sesiones de capacitación aunque haya trabajo pendiente.","Sostiene las sesiones de capacitación aunque haya trabajo pendiente."],
- [4,"Tomo riesgos cediendo responsabilidades importantes a otros.","Cede responsabilidades importantes a otros, aunque implique riesgo.",1],
- [4,"Paso buena parte de mi tiempo asesorando líderes prometedores.","Pasa buena parte de su tiempo asesorando líderes prometedores."],
- [4,"Conozco muy bien las fortalezas y debilidades de las personas que lidero.","Conoce muy bien las fortalezas y debilidades de su gente.",1],
- [4,"Individualizo la forma en que capacito, desarrollo y guío a mi equipo.","Individualiza la forma en que capacita y guía a cada persona."],
- [4,"Dedico tiempo dirigido a los miembros de mayor capacidad del equipo.","Dedica tiempo dirigido a los miembros de mayor capacidad."],
- [4,"Pruebo y pruebo hasta hallar el lugar adecuado para potenciar a cada persona.","Insiste hasta hallar el lugar donde cada persona rinde al máximo."],
- [4,"Dedico tiempo a aconsejar o mentorear a alguien.","Dedica tiempo a aconsejar o mentorear a alguien.",1],
- [4,"Se considera a mi equipo uno de los mejores entrenados de la organización.","Su equipo es de los mejor entrenados de la organización."],
-
- [5,"Le pido cuentas a personas que me dieron permiso de hacerlo.","Les pide cuentas a personas que le dieron permiso de hacerlo."],
- [5,"Uso mi influencia para inculcar valores a mi organización.","Usa su influencia para sembrar valores en la organización.",1],
- [5,"Participo en las decisiones que definen el rumbo de la organización.","Participa en las decisiones que definen el rumbo de la organización."],
- [5,"Formo líderes que a su vez están formando a otros.","Forma líderes que a su vez están formando a otros.",1],
- [5,"Me reúno con un grupo pequeño de líderes con quienes comparto el camino.","Se reúne con un grupo pequeño de líderes con quienes comparte el camino."],
- [5,"Lo que hago deja un impacto que otros notan y mencionan.","Lo que hace deja un impacto que otros notan y mencionan."],
- [5,"Preparo a personas concretas para que puedan tomar mi lugar.","Prepara a personas concretas para que puedan tomar su lugar.",1],
- [5,"Mi opinión pesa en espacios de fuera de mi organización.","Su opinión pesa en espacios de fuera de la organización.",1],
- [5,"Me buscan de fuera de mi organización para pedirme consejo.","Lo/la buscan de fuera de la organización para pedirle consejo."],
- [5,"Uso mi influencia y recursos para causas más grandes que yo y que la organización.","Usa su influencia y recursos para causas más grandes que él/ella y la organización."]
+ [1,"Cada persona del equipo sabe qué decisiones puede tomar sin preguntarme.","Cada persona del equipo sabe qué decisiones puede tomar sin preguntarle.",1],
+ [1,"Cuando doy una instrucción, explico para qué sirve.","Cuando da una instrucción, explica para qué sirve.",1],
+ [1,"Empiezo y termino las reuniones a la hora acordada.","Empieza y termina las reuniones a la hora acordada."],
+ [1,"Cumplo las mismas reglas que le pongo al equipo.","Cumple las mismas reglas que le pone al equipo.",1],
+ [1,"Si cambio una prioridad, aviso el mismo día a quienes afecta.","Si cambia una prioridad, avisa el mismo día a quienes afecta."],
+ [1,"Reconozco en público cuando la decisión equivocada fue mía.","Reconoce en público cuando la decisión equivocada fue suya.",1],
+ [1,"Reparto el trabajo según la carga de cada quien y no según quién proteste menos.","Reparte el trabajo según la carga de cada quien y no según quién proteste menos.",1],
+ [1,"Consigo los recursos que el equipo necesita antes de exigir el resultado.","Consigue los recursos que el equipo necesita antes de exigir el resultado."],
+ [1,"Cuando alguien me trae una duda, le respondo el mismo día.","Cuando alguien le trae una duda, responde el mismo día."],
+ [1,"Me preparo para dirigir: pido que me observen y me digan qué mejorar.","Se prepara para dirigir: pide que le observen y le digan qué mejorar."],
+ [2,"Mi gente me cuenta las malas noticias apenas ocurren.","Su gente le cuenta las malas noticias apenas ocurren.",1],
+ [2,"Sé qué le preocupa hoy a cada persona con la que trabajo.","Sabe qué le preocupa hoy a cada persona con la que trabaja.",1],
+ [2,"Cuando alguien me contradice con razones, cambio de opinión delante de todos.","Cuando alguien le contradice con razones, cambia de opinión delante de todos."],
+ [2,"Guardo lo que me confían, aunque contarlo me convenga.","Guarda lo que le confían, aunque contarlo le convenga."],
+ [2,"Digo lo difícil en privado, a tiempo y con ejemplos concretos.","Dice lo difícil en privado, a tiempo y con ejemplos concretos.",1],
+ [2,"Agradezco el trabajo bien hecho con nombre y detalle, no con un «buen trabajo» general.","Agradece el trabajo bien hecho con nombre y detalle, no con un «buen trabajo» general."],
+ [2,"Después de un desacuerdo soy quien busca retomar la conversación.","Después de un desacuerdo es quien busca retomar la conversación."],
+ [2,"Trato igual a quien me cae bien y a quien me cuesta.","Trata igual a quien le cae bien y a quien le cuesta.",1],
+ [2,"Cuando alguien la pasa mal, ajusto el trabajo sin hacerle sentir en deuda.","Cuando alguien la pasa mal, ajusta el trabajo sin hacerle sentir en deuda."],
+ [2,"En mis reuniones se ríe, se pregunta y se discrepa sin miedo.","En sus reuniones se ríe, se pregunta y se discrepa sin miedo.",1],
+ [3,"Mi equipo puede decir de memoria cuál es la meta del trimestre.","Su equipo puede decir de memoria cuál es la meta del trimestre.",1],
+ [3,"Reviso los avances con datos y no con impresiones.","Revisa los avances con datos y no con impresiones."],
+ [3,"Lo que prometemos hacia afuera se entrega en la fecha.","Lo que su equipo promete hacia afuera se entrega en la fecha.",1],
+ [3,"Detengo a tiempo los proyectos que ya no dan fruto.","Detiene a tiempo los proyectos que ya no dan fruto."],
+ [3,"Cuando una meta no se cumple, encontramos la causa y cambiamos algo concreto.","Cuando una meta no se cumple, encuentra la causa con el equipo y cambia algo concreto.",1],
+ [3,"Dedico mis mejores horas a lo que más mueve el resultado.","Dedica sus mejores horas a lo que más mueve el resultado."],
+ [3,"El trabajo de mi equipo ha mejorado de un año a otro y puedo demostrarlo.","El trabajo de su equipo ha mejorado de un año a otro y puede demostrarlo.",1],
+ [3,"Dejo por escrito los procesos que se repiten.","Deja por escrito los procesos que se repiten."],
+ [3,"En un momento de crisis ayudo a decidir qué va primero.","En un momento de crisis ayuda a decidir qué va primero.",1],
+ [3,"Celebramos los logros antes de pasar a la siguiente meta.","Celebra los logros con el equipo antes de pasar a la siguiente meta."],
+ [4,"Cada persona del equipo tiene una habilidad concreta que está trabajando conmigo.","Cada persona del equipo tiene una habilidad concreta que está trabajando con su apoyo.",1],
+ [4,"Entrego proyectos completos, con presupuesto y decisiones incluidas.","Entrega proyectos completos, con presupuesto y decisiones incluidas.",1],
+ [4,"Dejo que alguien haga a su manera algo que yo haría distinto.","Deja que alguien haga a su manera algo que haría distinto."],
+ [4,"Después de un error ajeno, pregunto qué aprendió antes de decir qué haría yo.","Después de un error ajeno, pregunta qué aprendió antes de decir qué haría."],
+ [4,"Llevo a otros a reuniones donde puedan aprender, aunque no sean indispensables.","Lleva a otros a reuniones donde puedan aprender, aunque no sean indispensables."],
+ [4,"Alguien del equipo hace hoy, mejor que yo, algo que yo le enseñé.","Alguien del equipo hace hoy, mejor que esta persona, algo que aprendió de ella.",1],
+ [4,"Recomiendo a mi gente para ascensos, aunque eso signifique perderla.","Recomienda a su gente para ascensos, aunque eso signifique perderla.",1],
+ [4,"Separo en mi semana un espacio fijo para hacer crecer a otros.","Separa en su semana un espacio fijo para hacer crecer a otros."],
+ [4,"Sé qué sueña profesionalmente cada persona y conecto su trabajo con eso.","Sabe qué sueña profesionalmente cada persona y conecta su trabajo con eso."],
+ [4,"Cuando me piden una respuesta, primero pregunto qué propone la otra persona.","Cuando le piden una respuesta, primero pregunta qué propone la otra persona.",1],
+ [5,"Personas que formé hoy dirigen sus propios equipos y preparan a otras.","Personas que formó hoy dirigen sus propios equipos y preparan a otras.",1],
+ [5,"Hay costumbres sanas que empezaron conmigo y que hoy se mantienen sin mí.","Hay costumbres sanas que empezaron con esta persona y que hoy se mantienen sin ella.",1],
+ [5,"He renunciado a una ganancia por sostener un principio, y el equipo lo vio.","Ha renunciado a una ganancia por sostener un principio, y el equipo lo vio.",1],
+ [5,"Comparto lo que sé con líderes que no me reportan ni me deben nada.","Comparte lo que sabe con líderes que no le reportan ni le deben nada."],
+ [5,"Tengo un plan con nombres para el día en que yo no esté.","Tiene un plan con nombres para el día en que no esté.",1],
+ [5,"Personas que ya no trabajan conmigo me siguen buscando antes de decidir algo grande.","Personas que ya no trabajan con esta persona la siguen buscando antes de decidir algo grande.",1],
+ [5,"Dejo que otros reciban el crédito de cosas que yo inicié.","Deja que otros reciban el crédito de cosas que inició."],
+ [5,"Hay alguien con autoridad para decirme que estoy fallando, y lo hace.","Hay alguien con autoridad para decirle que está fallando, y lo hace."],
+ [5,"Lo que construimos ha servido de ejemplo para gente de otros lugares.","Lo que ha construido ha servido de ejemplo para gente de otros lugares."],
+ [5,"Pienso las decisiones grandes según lo que van a dejar en diez años.","Piensa las decisiones grandes según lo que van a dejar en diez años."]
 ];
 
 /* ---- 10 afirmaciones INVERTIDAS · 2 por nivel ----
@@ -517,7 +513,7 @@ const ABIERTAS_360 = [
 const BIBLIOTECA = {
 
  1:{
-  esencia:"El nivel 1 no es malo: es el piso. Todo líder empieza aquí porque alguien le dio un cargo. El problema no es estar en Posición, es quedarse. Aquí la gente te da lo mínimo: hace lo que dice su descripción de cargo y ni un gramo más.",
+  esencia:"El nivel 1 no es malo: es el piso. Todo líder empieza aquí porque alguien le dio un cargo. El problema no es estar en Cargo, es quedarse. Aquí la gente te da lo mínimo: hace lo que dice su descripción de cargo y ni un gramo más.",
   senales:[
    "Necesitas mencionar tu cargo para que te hagan caso",
    "La gente cumple horario, no compromiso",
@@ -547,11 +543,11 @@ const BIBLIOTECA = {
    "Confundir control con liderazgo: revisar todo, aprobar todo, no soltar nada",
    "Tratar a la gente por su función y no por su nombre"
   ],
-  puente:"Para pasar a Permiso: deja de administrar personas y empieza a conocerlas. La gente no te da permiso por lo que sabes, sino por cuánto le importas."
+  puente:"Para pasar a Confianza: deja de administrar personas y empieza a conocerlas. La gente no te da permiso por lo que sabes, sino por cuánto le importas."
  },
 
  2:{
-  esencia:"En Permiso la gente te sigue porque quiere. Construiste confianza y el trabajo se volvió agradable. Aquí aparece la energía del equipo — pero también la trampa: se puede querer mucho a un líder que no lleva a ninguna parte.",
+  esencia:"En Confianza la gente te sigue porque quiere. Construiste confianza y el trabajo se volvió agradable. Aquí aparece la energía del equipo — pero también la trampa: se puede querer mucho a un líder que no lleva a ninguna parte.",
   senales:[
    "La gente te busca para contarte lo que realmente pasa",
    "Puedes corregir sin romper la relación",
@@ -570,7 +566,7 @@ const BIBLIOTECA = {
    "Preguntar dos veces antes de opinar una"
   ],
   lect:[
-   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 4 (Permiso)",
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 4",
    "Conversaciones Cruciales · Patterson & Grenny",
    "Las 21 Leyes Irrefutables — Ley de la Conexión"
   ],
@@ -583,11 +579,11 @@ const BIBLIOTECA = {
    "Evitar el conflicto para no perder el cariño",
    "Proteger a alguien que el equipo entero sabe que no está rindiendo"
   ],
-  puente:"Para pasar a Producción: usa la confianza que ganaste para poner una meta incómoda y alcanzarla con ellos. La relación se prueba cuando se le pide algo."
+  puente:"Para pasar a Resultados: usa la confianza que ganaste para poner una meta incómoda y alcanzarla con ellos. La relación se prueba cuando se le pide algo."
  },
 
  3:{
-  esencia:"En Producción la gente te sigue por lo que has hecho por la organización. Aquí se acaba la discusión: los resultados hablan. Este es el nivel donde nace la credibilidad real y donde la mayoría de líderes buenos se quedan estancados.",
+  esencia:"En Resultados la gente te sigue por lo que has hecho por la organización. Aquí se acaba la discusión: los resultados hablan. Este es el nivel donde nace la credibilidad real y donde la mayoría de líderes buenos se quedan estancados.",
   senales:[
    "Tu equipo cumple metas de forma consistente, no por rachas",
    "Gente valiosa quiere trabajar contigo",
@@ -606,7 +602,7 @@ const BIBLIOTECA = {
    "Bloquear 3 horas semanales que NO sean ejecución"
   ],
   lect:[
-   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 5 (Producción)",
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 5",
    "Ejecución · Bossidy & Charan",
    "Las 21 Leyes Irrefutables — Ley del Gran Impulso"
   ],
@@ -619,11 +615,11 @@ const BIBLIOTECA = {
    "Cancelar la formación porque 'hay mucho trabajo'",
    "Medir el éxito por lo que produces tú y no por lo que produce el equipo"
   ],
-  puente:"Para pasar a Desarrollo: cambia de producto. Tu producto deja de ser el resultado y pasa a ser la persona que produce el resultado."
+  puente:"Para pasar a Formación: cambia de producto. Tu producto deja de ser el resultado y pasa a ser la persona que produce el resultado."
  },
 
  4:{
-  esencia:"En Desarrollo la gente te sigue por lo que has hecho por ellos. Aquí el liderazgo se multiplica: ya no sumas, reproduces. Es el nivel más costoso en tiempo y el único que sobrevive a tu salida.",
+  esencia:"En Formación la gente te sigue por lo que has hecho por ellos. Aquí el liderazgo se multiplica: ya no sumas, reproduces. Es el nivel más costoso en tiempo y el único que sobrevive a tu salida.",
   senales:[
    "Tienes gente formada ocupando roles que antes hacías tú",
    "La capacitación está en el calendario y no se cancela",
@@ -642,7 +638,7 @@ const BIBLIOTECA = {
    "Una sesión de formación fija al mes, blindada en la agenda"
   ],
   lect:[
-   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 6 (Desarrollo de personas)",
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 6",
    "Desarrolle los Líderes que Están Alrededor de Usted · Maxwell",
    "El Coach Ejecutivo · o cualquier material sólido de mentoría uno a uno"
   ],
@@ -655,11 +651,11 @@ const BIBLIOTECA = {
    "Retener talento por miedo a perderlo",
    "Confundir dar instrucciones con desarrollar personas"
   ],
-  puente:"Para pasar a Pináculo: forma líderes que formen líderes, y suelta el control del rumbo. El pináculo no se busca, se recibe — y toma años."
+  puente:"Para pasar a Legado: forma líderes que formen líderes, y suelta el control del rumbo. El pináculo no se busca, se recibe — y toma años."
  },
 
  5:{
-  esencia:"En Pináculo la gente te sigue por quién eres y lo que representas. Tu influencia ya no cabe en tu organización. Es el nivel más raro y no se alcanza por técnica: se alcanza por décadas de niveles 4 sostenidos.",
+  esencia:"En Legado la gente te sigue por quién eres y lo que representas. Tu influencia ya no cabe en tu organización. Es el nivel más raro y no se alcanza por técnica: se alcanza por décadas de niveles 4 sostenidos.",
   senales:[
    "Los líderes que formaste están formando líderes",
    "Te buscan de afuera para pedirte consejo",
@@ -678,7 +674,7 @@ const BIBLIOTECA = {
    "Mentoría regular a líderes que no te reportan"
   ],
   lect:[
-   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 7 (Pináculo)",
+   "Los 5 Niveles de Liderazgo · Maxwell — capítulo 7",
    "Liderazgo de Nivel 5 · Jim Collins (Good to Great, cap. 2)",
    "Las 21 Leyes Irrefutables — Ley del Legado"
   ],
@@ -882,7 +878,7 @@ function nivelTop(p){
 /* --- DETALLE POR NIVEL (solo tiene sentido en la versión completa) ---------
    Con 12 ítems por nivel se puede bajar del puntaje a la conducta concreta:
    qué afirmaciones puntuaron más bajo dentro de ese nivel. Eso convierte un
-   "Permiso: 58" en tres cosas que se pueden empezar a hacer el lunes.
+   "Confianza: 58" en tres cosas que se pueden empezar a hacer el lunes.
    Devuelve los ítems ordenados de peor a mejor, ya con la puntuación volteada
    en los invertidos para que "bajo" signifique siempre "aquí estás flojo".   */
 function detalleNivel(likert, L, cuantos){
@@ -1081,10 +1077,10 @@ S.corto = ES_CORTO;
 aplicarVersion(ES_CORTO);
 
 /* --- borrador local --- */
-function claveB(){ return "n5_"+(S.corto?"c_":"")+(S.modo==="360"?"360_":"")+(S.nombre||"anon").replace(/[^a-zA-Z0-9]/g,"").slice(0,30); }
+function claveB(){ return "esc2_"+(S.corto?"c_":"")+(S.modo==="360"?"360_":"")+(S.nombre||"anon").replace(/[^a-zA-Z0-9]/g,"").slice(0,30); }
 function guardar(){ try{ localStorage.setItem(claveB(), JSON.stringify(S)); }catch(e){} }
 function cargar(nombre, modo){
-  try{ const k="n5_"+(S.corto?"c_":"")+(modo==="360"?"360_":"")+nombre.replace(/[^a-zA-Z0-9]/g,"").slice(0,30);
+  try{ const k="esc2_"+(S.corto?"c_":"")+(modo==="360"?"360_":"")+nombre.replace(/[^a-zA-Z0-9]/g,"").slice(0,30);
        const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; }
 }
 
@@ -1124,7 +1120,7 @@ function renderIntro(){
   <div class="badge" style="margin-top:1rem;">Hostify · Evaluación de Liderazgo${ES_CORTO?" · versión corta":""}</div>
   <h1>Tu <span class="a">escalera</span> de liderazgo</h1>
   <p class="serif" style="font-size:1.05rem;color:var(--gris);margin-bottom:1rem;">
-    Cinco niveles sostienen a un líder: Posición, Permiso, Producción, Desarrollo y Pináculo. No se saltan — se suben, uno encima del otro. Este test te dice en cuál estás parado hoy.</p>
+    Cinco niveles sostienen a un líder: Cargo, Confianza, Resultados, Formación y Legado. No se saltan — se suben, uno encima del otro. Este test te dice en cuál estás parado hoy.</p>
   <div class="valla">Esta evaluación no te califica: te ubica. El nivel no dice cuánto vales — dice en qué punto del camino vas, y qué te falta para el siguiente.</div>
   <p style="font-size:.92rem;line-height:1.6;color:var(--gris);margin-bottom:.4rem;">
     Además de los cinco niveles vamos a mirar <b>tu voz</b>: cómo comunicas delante de muchos y cómo conduces una conversación de equipo. Son dos cosas distintas, y el liderazgo necesita las dos.</p>
@@ -1321,13 +1317,13 @@ function renderAnalizando(){
 async function analizarIA(){
   const L=listaAbiertas();
   const textos = L.map((q,i)=>`P${i+1}: ${q}\nR: ${S.abiertas[i]||"(sin respuesta)"}`).join("\n\n");
-  const prompt = `Eres un evaluador experto en el modelo de los 5 Niveles de Liderazgo de John C. Maxwell.
+  const prompt = `Eres un evaluador experto en liderazgo. Usa esta escalera de cinco niveles.
 NIVELES:
-1 POSICIÓN (derechos): lidera por el cargo, control, autorización, cumplimiento de manual.
-2 PERMISO (relaciones): confianza, conocer a la gente, escuchar, conversaciones difíciles sin romper el vínculo.
-3 PRODUCCIÓN (resultados): metas cumplidas, sistemas propios, resolver problemas difíciles, credibilidad por desempeño.
-4 DESARROLLO (reproducción): forma personas con nombre propio, delega autoridad real, mentoría, plan de crecimiento para otros.
-5 PINÁCULO (respeto): formó líderes que forman líderes, sucesión preparada, influencia fuera de su organización, valores institucionalizados.
+1 CARGO (claridad): lidera por el cargo, control, autorización, cumplimiento de manual.
+2 CONFIANZA (relaciones): confianza, conocer a la gente, escuchar, conversaciones difíciles sin romper el vínculo.
+3 RESULTADOS (entrega): metas cumplidas, sistemas propios, resolver problemas difíciles, credibilidad por desempeño.
+4 FORMACIÓN (personas): forma personas con nombre propio, delega autoridad real, mentoría, plan de crecimiento para otros.
+5 LEGADO (permanencia): formó líderes que forman líderes, sucesión preparada, influencia fuera de su organización, valores institucionalizados.
 
 REGLA CRÍTICA: puntúa EVIDENCIA, no intención. Una frase como "creo mucho en formar gente" sin un nombre, un hecho o un resultado concreto NO es evidencia de nivel 4. Sé estricto con los niveles 4 y 5: exigen hechos verificables.
 
@@ -1437,7 +1433,7 @@ function renderResultado(){
   <div class="res-nivel" style="background:${n?N.col:'#7A7268'};">
     <div class="k">TU NIVEL OPERATIVO</div>
     <h3>${n? "Nivel "+n+" · "+N.n : "Nivel 1 en construcción"}</h3>
-    <p>${n? N.d : "El nivel de Posición todavía no está consolidado. No es un mal lugar: es el punto de partida de todo líder."}</p>
+    <p>${n? N.d : "El nivel de Cargo todavía no está consolidado. No es un mal lugar: es el punto de partida de todo líder."}</p>
     <div class="tag-conf">CONFIANZA ${r.conf} · ${r.fuentes} FUENTES</div>
   </div>
   <p class="nota" style="margin-bottom:1rem;">${CONF_TXT[r.conf]}</p>
@@ -1572,7 +1568,7 @@ function renderResultado(){
   html += `<div class="noprint">
     <button class="btn amber" onclick="window.print()">Descargar mi hoja de ruta (PDF)</button>
     <button class="btn ghost" onclick="compartir360()">Pedir una evaluación 360° de mí</button>
-    <p class="nota" style="margin-top:1rem;text-align:center;">Maxwell lo dice claro: el nivel lo define la gente que te sigue, no tú. Una autoevaluación es el comienzo, no el veredicto.</p>
+    <p class="nota" style="margin-top:1rem;text-align:center;">Tenlo presente: el nivel lo define la gente que te sigue, no tú. Una autoevaluación es el comienzo, no el veredicto.</p>
   </div>`;
 
   app.innerHTML = html;

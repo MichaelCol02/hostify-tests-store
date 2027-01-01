@@ -6,7 +6,7 @@ import { EMPRESA } from './legal'
 const CHAPMAN =
   'Se inspira en la idea de los cinco lenguajes del amor de Gary Chapman («Los 5 lenguajes del amor»). No es el cuestionario oficial. The 5 Love Languages® es marca de su titular'
 const MAXWELL =
-  'Hace referencia al modelo de John C. Maxwell («Los 5 niveles de liderazgo»). No es la evaluación oficial. El nombre del modelo y del libro pertenecen a sus titulares'
+  'La idea de un liderazgo que crece por etapas se ha divulgado en varias obras, entre ellas «Los 5 niveles de liderazgo» de John C. Maxwell. Este test no es su evaluación oficial ni la reemplaza'
 const ENEAGRAMA =
   'El eneagrama de la personalidad es un modelo desarrollado por varios autores, entre ellos Óscar Ichazo y Claudio Naranjo; los grupos de estilo social se deben a Karen Horney y a los autores que la aplicaron al eneagrama'
 
@@ -14,7 +14,7 @@ export const FUENTES: Record<string, string> = {
   oratoria: 'Se inspira en la retórica clásica: Aristóteles y los cinco cánones latinos',
   'vendedor-alto-nivel': 'Se inspira en conceptos generales de negociación y de inteligencia emocional, entre ellos los divulgados por Daniel Goleman',
   'caracter-berger':
-    'El cuestionario es obra de Gaston Berger («Traité pratique d’analyse du caractère», Presses Universitaires de France, 1950), sobre la caracterología de Heymans, Wiersma y René Le Senne. Los derechos sobre el cuestionario pertenecen a sus titulares',
+    'Se basa en la caracterología de Gerard Heymans, Enno Wiersma, René Le Senne y Gaston Berger. No es el cuestionario de Berger',
   asertividad: 'La lista de derechos asertivos se inspira en Manuel J. Smith («Cuando digo no, me siento culpable»)',
   apego: 'Se basa en la teoría del apego de John Bowlby y Mary Ainsworth y en los modelos de apego adulto de ansiedad y evitación',
   'salud-matrimonio': 'Se inspira en la investigación publicada de John Gottman sobre parejas. No es un instrumento de The Gottman Institute',

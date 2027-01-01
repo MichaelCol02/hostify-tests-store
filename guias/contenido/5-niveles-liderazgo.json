@@ -4,11 +4,11 @@
   "por_que": "Si te siguen solo por el cargo, te dan lo mínimo. Y si no sabes en qué nivel estás, trabajas lo que no toca. Este mapa no te califica: te ubica y te muestra el escalón que sigue.",
   "etiqueta_dimensiones": "medidas: los cinco niveles y tus dos voces",
   "dimensiones": [
-    { "n": "1. Posición", "d": "Te siguen porque tienen que hacerlo. Tu autoridad viene del cargo, no de ti." },
-    { "n": "2. Permiso", "d": "Te siguen porque quieren. Construiste confianza antes de pedir resultados." },
-    { "n": "3. Producción", "d": "Te siguen por lo que has logrado para la organización. Contigo las cosas pasan." },
-    { "n": "4. Desarrollo", "d": "Te siguen por lo que has hecho por ellos. Tu producto ya no son tareas: son líderes." },
-    { "n": "5. Pináculo", "d": "Te siguen por quién eres y lo que representas. Tu influencia va más allá de tu equipo." },
+    { "n": "1. Cargo", "d": "Te siguen porque tienen que hacerlo. Tu autoridad viene del cargo, no de ti." },
+    { "n": "2. Confianza", "d": "Te siguen porque quieren. Construiste confianza antes de pedir resultados." },
+    { "n": "3. Resultados", "d": "Te siguen por lo que has logrado para la organización. Contigo las cosas pasan." },
+    { "n": "4. Formación", "d": "Te siguen por lo que has hecho por ellos. Tu producto ya no son tareas: son líderes." },
+    { "n": "5. Legado", "d": "Te siguen por quién eres y lo que representas. Tu influencia va más allá de tu equipo." },
     { "n": "Voz pública", "d": "Hablarle a muchos: sostener la atención y que el mensaje se entienda y se recuerde." },
     { "n": "Voz de equipo", "d": "Conducir la conversación del grupo: preguntar, escuchar y que la gente se atreva a hablar." }
   ],
@@ -19,7 +19,7 @@
     "Das buenos resultados, pero nadie de tu equipo está listo para reemplazarte."
   ],
   "mito": "Cuando me nombran jefe, ya soy líder.",
-  "realidad": "El nombramiento es solo el piso. El problema no es empezar en Posición: es quedarse ahí. De ahí en adelante, el liderazgo se gana.",
+  "realidad": "El nombramiento es solo el piso. El problema no es empezar en el Cargo: es quedarse ahí. De ahí en adelante, el liderazgo se gana.",
   "ejercicio": {
     "titulo": "La pregunta que no se hace",
     "pasos": [
