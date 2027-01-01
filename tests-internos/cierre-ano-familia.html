@@ -65,6 +65,27 @@ input[type=text]{width:100%;min-height:56px;border:1px solid var(--edge);border-
 .tab i{font-style:normal;font-size:32px;line-height:40px}
 .const{display:block;width:100%;height:auto;margin-bottom:16px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+/* Luz ambiental: dos luces que derivan y cambian de color en cada momento */
+.sky{--amb:#1f8a6f;--amb2:#f6c453;overflow:hidden}
+.sky::before,.sky::after{content:'';position:absolute;width:64vmax;height:64vmax;border-radius:50%;filter:blur(96px);opacity:.32;background:var(--amb);transition:background 1.6s;animation:deriva 26s ease-in-out infinite alternate}
+.sky::before{left:-24vmax;top:-16vmax}.sky::after{right:-24vmax;bottom:-8vmax;background:var(--amb2);opacity:.26;animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes deriva{to{transform:translate(16vmax,8vmax) scale(1.16)}}
+/* Vidrio en capas: brillo arriba y borde de luz */
+.card{background:linear-gradient(#ffffff1c,#ffffff05 48%,#00000014),var(--glass)}
+.card.prom{background:linear-gradient(#f6c45338,#f6c4530f),var(--glass);box-shadow:inset 0 1px 0 #ffffff55,0 0 48px #f6c45333,0 24px 48px #0005}
+/* Jerarquía: el número del momento es lo más grande */
+.num{font:700 160px/160px var(--ser);letter-spacing:-.05em;margin:0 0 8px;background:linear-gradient(180deg,#fff6e0,#f6c453 64%,#e8955a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 16px 32px #f6c45340)}
+.num span{font-size:40px;line-height:40px;letter-spacing:0;color:var(--dim);-webkit-text-fill-color:var(--dim);margin-left:8px}
+/* Movimiento: cada pantalla entra por capas */
+.entra>*{animation:sube .56s cubic-bezier(.2,.8,.2,1) both}.entra>:nth-child(2){animation-delay:.06s}.entra>:nth-child(3){animation-delay:.12s}.entra>:nth-child(4){animation-delay:.18s}.entra>:nth-child(n+5){animation-delay:.24s}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}}
+.go,.ch button,.grid button{transition:transform .16s,box-shadow .16s,background .2s,border-color .2s}
+.go:hover{transform:translateY(-2px)}.go:active,.ch button:active,.grid button:active{transform:translateY(2px) scale(.98)}
+.go:not(.alt){background:linear-gradient(180deg,#ffd978,#f6c453);box-shadow:0 16px 32px #0006,0 0 32px #f6c45340,inset 0 -3px 0 #0002}
+.ch button:hover,.grid button:hover{border-color:#f6c45399}
+.grid button[aria-pressed=true],.ch button[aria-pressed=true]{box-shadow:0 0 24px #f6c45355}
+.mesa button{background:linear-gradient(#ffffff24,#ffffff0a);box-shadow:inset 0 1px 0 #ffffff40}
+.mesa button[aria-pressed=false] i{filter:drop-shadow(0 0 8px #f6c45388)}
 .gui p{font:500 24px/36px var(--ser);margin:0 0 24px;max-width:none}.gui p:last-child{margin:0}
 .cita{display:block;font:600 14px/24px 'DM Sans',sans-serif;color:var(--oro);margin-top:8px}
 .mesa button{font-size:16px;line-height:24px;min-height:104px}
@@ -195,7 +216,7 @@ quienes(){return`<p class="eb">Antes de empezar · 1 de 3</p><h2>¿Quiénes est�
 gente(){const ag=calcularAgenda(s.gente,s.op);return`<p class="eb">Antes de empezar · 2 de 3</p><h2>La mesa</h2><p class="lead">Solo el nombre o apodo y la edad. Del más pequeño al más grande, todos juegan.</p><section class="card">${s.gente.map((p,i)=>`<div class="pers"><input type="text" data-k="gente.${i}.n" value="${esc(p.n)}" placeholder="Nombre o apodo" maxlength="20" autocomplete="off" aria-label="Nombre ${i+1}"><button class="x" data-do="quita:${i}" aria-label="Quitar">×</button>${chips('edad:'+i,EDADES,p.e)}</div>`).join('')}${btn('mas','+ Agregar a alguien','alt')}</section><p class="sm">Los menores de 4 no tienen turno: un adulto habla por ellos y también salen en el tablero.</p>${err?`<p class="err" role="alert">${err}</p>`:''}${btn('aTono','Seguir')}${btn('fase:quienes','Volver','lk')}`},
 tono(){const ag=calcularAgenda(s.gente,s.op);return`<p class="eb">Antes de empezar · 3 de 3</p><h2>La noche</h2><section class="card"><label>¿Quién es el anfitrión?</label><p class="sm">Lleva la pantalla: lee en voz alta, escribe lo que digan y toca «Siguiente». En mesas grandes es clave.</p>${chips('host',s.gente.filter(p=>'AM'.includes(p.e)).map(p=>[p.id,p.n]),s.host)}<label>¿Extrañan a alguien este año?</label><p class="sm">Si dicen que sí, hay un momento tranquilo para nombrarlo.</p>${chips('silla',[['1','Sí'],['0','No']],s.op.silla?'1':'0')}<label>¿Cómo cerramos?</label>${chips('ora',[['1','Brindis y oración'],['0','Solo brindis']],s.op.oracion?'1':'0')}<p class="sm">Con oración, la declaración y la promesa de cada uno salen con base bíblica.</p><label>¿Algún tema que prefieran no tocar?</label>${chips('evita',TEMAS.map(t=>[t,t[0].toUpperCase()+t.slice(1)]),s.op.evita)}</section><section class="card"><p class="eb">Duración estimada</p><p class="big" style="font-size:56px;line-height:56px">${Math.round(ag.total/60)} min</p><p class="sm">Guarden los demás celulares y pongan algo rico en la mesa. ${host()} lleva la pantalla.</p></section><label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="ok" ${s.ok?'checked':''} style="width:24px;height:24px;flex:none"> Soy mayor de edad y los menores juegan con permiso de sus papás o acudientes.</label>${err?`<p class="err" role="alert">${err}</p>`:''}${btn('empezar','Empezar la noche')}${btn('fase:gente','Volver','lk')}`},
 reglas(){return`<p class="eb">Bienvenida</p><h2>Tres reglas</h2><section class="card"><p class="big">Aquí nadie corrige.</p><p class="big">Aquí se puede pasar.</p><p class="big">Lo que se cuenta en esta mesa, se queda en esta mesa.</p></section><section class="card"><p class="lead" style="color:var(--ink)">${host()} es el anfitrión de la noche: lee en voz alta, escribe lo que digan y pasa las pantallas.</p></section>${btn('sig','Listos')}`},
-intro(x){return`<p class="eb">Momento ${x.n} de 8</p><h2>${MOM[x.n]}</h2><section class="card"><p class="lead" style="color:var(--ink)">${x.texto}</p></section>${btn('sig','Vamos')}`},
+intro(x){return`<p class="eb">Momento</p><p class="num">${x.n}<span>de 8</span></p><h2>${MOM[x.n]}</h2><section class="card"><p class="lead" style="color:var(--ink)">${x.texto}</p></section>${btn('sig','Vamos')}`},
 quien(x){const solos=s.gente.length===2;return`<p class="eb">${solos?'¿Tú o yo?':'¿Quién de nosotros…'}</p><p class="big" style="font-size:40px;line-height:48px">${esc(solos?x.f.replace('…','¿Quién '):x.f)}</p>${s.sub===1?'<p class="cuenta" data-cuenta>3</p>':s.sub===2?`<section class="card"><p class="lead" style="color:var(--ink)">¡Señalen! El más señalado cuenta la anécdota: una vez que le pasó, con detalles. Si no se acuerda, los demás le recuerdan una.</p></section>${btn('chispa:1','Siguiente ✦')}`:btn('cuenta','Contar 3, 2, 1')}${btn('sig','Paso','lk')}`},
 conoce(x){return`${reloj(x.seg)}<p class="eb">La pregunta es sobre ${esc(per(x.p).n)}</p><p class="big">${esc(x.q).replace('{n}',N(x.p))}</p><section class="card"><p>Los demás responden primero. Al final, ${N(x.p)} cuenta la verdad.</p></section>${btn('chispa:1','Alguien acertó ✦')}${btn('chispa:2','Nadie acertó: descubrimos algo nuevo ✦✦','alt')}${btn('sig','Paso','lk')}`},
 gracias(x){return`${reloj(x.seg)}<p class="eb">Gracias · ${x.k} de ${x.tot}</p><p class="big">${N(x.de)} le agradece a ${N(x.a)}</p><section class="card"><p class="lead" style="color:var(--ink)">«Gracias, ${esc(per(x.a).n)}, por ___. Me hizo sentir ___.»</p><p class="sm">Una idea para empezar: ${esc(x.e)}</p><p class="sm">${esc(per(x.a).n)} solo responde: «gracias, lo recibo». Nadie se queda por fuera: cada uno da una y recibe una.</p>${campo('gra.'+s.i,'¿Guardamos una frase? (opcional)',s.gra[s.i]||'','Gracias por…',90)}</section>${btn('chispa:1','Siguiente ✦')}${btn('sig','Paso','lk')}`},
@@ -219,11 +240,12 @@ function constelacion(){const n=s.gente.length,pts=s.gente.map((p,i)=>{const a=i
 
 // ---------- Dibujo ----------
 const LUZ=['#f6c453','#ff8a6b','#7fe0b8','#fff6e0'];
+const AMB=[['#1f8a6f','#f6c453'],['#e85d4a','#f6c453'],['#1f8a6f','#7fe0b8'],['#f6c453','#ff8a6b'],['#c98a4a','#7a4a22'],['#3b5bdb','#1f8a6f'],['#8b5cf6','#f6c453'],['#f6c453','#e85d4a'],['#ff8a6b','#f6c453']];
 function cielo(){const st=$('#stars');if(!st.children.length){let h='',n=0;[[24,56],[104,40],[176,64]].forEach(([y0,sag],k)=>{const y=x=>y0+sag*(1-((x-200)/230)**2)*(k%2?.8:1)+(k%2?(x-200)*.06:(200-x)*.05);h+=`<path d="M-30 ${y(-30)} Q200 ${2*y(200)-(y(-30)+y(430))/2} 430 ${y(430)}"/>`;for(let i=0;i<12;i++){const x=6+i*35+(k%2?17:0);h+=`<circle cx="${x}" cy="${y(x)+5}" r="4" style="color:${LUZ[n++%4]}"/>`}});st.innerHTML=h}[...st.querySelectorAll('circle')].forEach((c,i)=>c.classList.toggle('on',i<4+s.chispas*2))}
 function draw(quieto){clearTimeout(tick);const juego=s.fase==='juego',x=juego?s.pant[s.i]||{t:'fin'}:null,t=juego?x.t:s.fase;
  document.body.className=(t==='imagina'||t==='silla'?'calma ':'')+(juego&&t!=='fin'?'juego':'');
  $('#hd').hidden=!juego||t==='fin';if(juego){const n=x.n||(s.pant.slice(0,s.i+1).reverse().find(p=>p.n)||{}).n;$('#hm').textContent=n?`${n} de 8 · ${MOM[n]}`:'Bienvenida';$('#ba').hidden=!s.i;$('#hc').textContent='✦ '+s.chispas;$('#bm').textContent=arma==='menu'?'¿Saltar? Toca otra vez':'Saltar';$('#hb').style.width=Math.round(s.i/s.pant.length*100)+'%'}
- $('#m').innerHTML=V[t](x);cielo();guardar();if(!quieto)scrollTo(0,0);
+ {const m=$('#m'),n=juego?(x.n||(s.pant.slice(0,s.i+1).reverse().find(p=>p.n)||{}).n||0):0,c=AMB[n]||AMB[0],k=$('.sky');k.style.setProperty('--amb',c[0]);k.style.setProperty('--amb2',c[1]);m.innerHTML=V[t](x);if(!quieto){m.classList.remove('entra');m.offsetWidth;m.classList.add('entra')}}cielo();guardar();if(!quieto)scrollTo(0,0);
  const c=$('[data-cuenta]');if(c){let k=3;const paso=()=>{k--;if(k>0){c.textContent=k;c.style.animation='none';c.offsetWidth;c.style.animation='';tick=setTimeout(paso,900)}else{s.sub=2;draw(1)}};tick=setTimeout(paso,900)}
  const l=$('[data-linea]');if(l){const seg=+l.dataset.linea,lee=1500+l.textContent.length*70;tick=setTimeout(()=>{let r=seg;const sil=$('#sil'),f=()=>{if(!sil)return;sil.textContent=r>0?`Silencio… ${r}`:'Sigue cuando quieras.';if(r-->0)tick=setTimeout(f,1000)};f()},lee)}
 }
