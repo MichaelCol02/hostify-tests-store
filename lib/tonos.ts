@@ -44,6 +44,7 @@ const POR_TEST: Record<string, keyof typeof TONOS> = {
   'cierre-ano-familia': 'familia',
   'stop-en-vivo': 'liderazgo',
   'sancocho-en-vivo': 'liderazgo',
+  'bingo-en-vivo': 'liderazgo',
   'eneagrama-pareja': 'amor',
   'estilo-crianza': 'familia',
   'inteligencias-hijo': 'familia',

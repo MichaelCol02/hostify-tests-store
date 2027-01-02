@@ -3,6 +3,7 @@
 export const JUEGOS_SITIO: Record<string, { url: string; clave: string }> = {
   'stop-en-vivo': { url: 'https://stop-en-vivo.netlify.app/', clave: 'stop' },
   'sancocho-en-vivo': { url: 'https://stop-en-vivo.netlify.app/sancocho/', clave: 'sancocho' },
+  'bingo-en-vivo': { url: 'https://stop-en-vivo.netlify.app/bingo/', clave: 'bingo' },
 }
 
 export const sitioDe = (testId: string) => JUEGOS_SITIO[testId]

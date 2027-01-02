@@ -11,6 +11,7 @@ const LARGOS: Record<string, { dias: number; aperturas: number }> = {
   // dan para ensayar antes y para repetir si algo se cerró por error.
   'stop-en-vivo': { dias: 3, aperturas: 300 },
   'sancocho-en-vivo': { dias: 3, aperturas: 300 },
+  'bingo-en-vivo': { dias: 3, aperturas: 300 },
 }
 
 export const diasDeAcceso = (testId: string | null | undefined) => (testId ? LARGOS[testId]?.dias : undefined)

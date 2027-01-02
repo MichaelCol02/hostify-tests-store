@@ -91,7 +91,7 @@ export default function RecursosPage() {
                 <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-5xl">Elige tu juego y pruébalo ya.</h2>
               </div>
             </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {lista.map((t) => {
                 const color = colorVivo(marcaDe(t.id, t.name))
                 return (

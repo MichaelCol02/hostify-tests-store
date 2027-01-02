@@ -7,7 +7,7 @@ import Portada from './Portada'
 /** El lanzamiento de la zona de recursos, en la portada: los juegos en vivo
  *  y, al lado, la zona gratuita de Declaro con confianza. */
 export default function RecursosPortada() {
-  const lista = juegos().slice(0, 2)
+  const lista = juegos().slice(0, 3)
   if (lista.length === 0) return null
   return (
     <section className="relative overflow-hidden bg-ink-900 py-16 text-white sm:py-24">
@@ -28,7 +28,7 @@ export default function RecursosPortada() {
           </div>
           <Link href="/recursos" className="btn-ghost-dark px-6 py-3 text-sm backdrop-blur-md">Ver todos los recursos →</Link>
         </div>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {lista.map((t) => {
             const color = colorVivo(marcaDe(t.id, t.name))
             return (

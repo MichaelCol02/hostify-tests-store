@@ -72,6 +72,7 @@ const TESTS: Record<string, TestInterno> = {
   'cierre-ano-familia': { html: cierreAnoFamilia, taller: true },
   'stop-en-vivo': { html: juegoLanzador, taller: true, juego: true },
   'sancocho-en-vivo': { html: juegoLanzador, taller: true, juego: true },
+  'bingo-en-vivo': { html: juegoLanzador, taller: true, juego: true },
   'caracter-berger': { html: caracterBerger },
   asertividad: { html: asertividad },
   'tiempo-procrastinacion': { html: tiempoProcrastinacion },

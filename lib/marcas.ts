@@ -398,6 +398,18 @@ export const MARCAS: Record<string, Marca> = {
     ],
     rota: ['dos equipos, una olla de letras', 'sirve para 10 o para 300', 'la pantalla lleva el marcador'],
   },
+  'bingo-en-vivo': {
+    fondo: ['#1B0F3B', '#6C3BD9'],
+    tinta: '#F6F1FF',
+    acento: '#FFD166',
+    motivo: 'luces',
+    profundo: '#130A2B',
+    lineas: [
+      { t: 'BINGO', f: 'anton', s: 26 },
+      { t: 'EN VIVO', f: 'archivo', s: 6, ls: 0.32 },
+    ],
+    rota: ['el cartón va en el celular', 'la pantalla canta las balotas', 'el sistema comprueba quién ganó'],
+  },
   'areas-vida': {
     fondo: ['#0C2818', '#2F9E5B'],
     tinta: '#F1FBF4',
