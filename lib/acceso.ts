@@ -7,6 +7,10 @@ const LARGOS: Record<string, { dias: number; aperturas: number }> = {
   'nuestro-2027': { dias: 400, aperturas: 1000 },
   // Se compra antes y se juega la noche elegida; el tablero se vuelve a mirar.
   'cierre-ano-familia': { dias: 90, aperturas: 300 },
+  // Juegos en vivo: se abren, se prueban y se juegan en la reunión. Tres días
+  // dan para ensayar antes y para repetir si algo se cerró por error.
+  'stop-en-vivo': { dias: 3, aperturas: 300 },
+  'sancocho-en-vivo': { dias: 3, aperturas: 300 },
 }
 
 export const diasDeAcceso = (testId: string | null | undefined) => (testId ? LARGOS[testId]?.dias : undefined)

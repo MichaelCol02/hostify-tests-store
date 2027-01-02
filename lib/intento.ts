@@ -36,3 +36,17 @@ export function invitacionValida(intento: string, firma: string | null | undefin
 }
 
 export const cookieInvitacion = (intento: string) => `${nombreCookie(intento)}_p`
+
+/** Pase de un juego en vivo: viaja en la dirección hacia el sitio del juego, y
+ *  ese sitio le pregunta a la tienda si sigue vigente. Es otra firma, así que
+ *  no sirve para abrir nada dentro de la tienda. */
+export function firmarJuego(intento: string) {
+  return createHmac('sha256', LLAVE).update(`juego:${intento}`).digest('base64url')
+}
+
+export function juegoValido(intento: string, firma: string | null | undefined) {
+  if (!firma || !LLAVE) return false
+  const esperada = Buffer.from(firmarJuego(intento))
+  const recibida = Buffer.from(firma)
+  return esperada.length === recibida.length && timingSafeEqual(esperada, recibida)
+}

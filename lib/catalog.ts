@@ -36,7 +36,26 @@ export interface CatalogTest {
   /** Es un taller guiado y no un test: «questions» cuenta sus momentos. */
   taller?: boolean
   /** Un solo pago cubre a todo el grupo que se sienta a la mesa. */
-  grupo?: boolean
+  grupo?: boolean  /** Es un juego en vivo para grupos (zona de recursos): no es un test y no
+   *  cuenta entre los tests. Se dirige desde una pantalla y se juega con celulares. */
+  juego?: Juego
+}
+
+export interface Juego {
+  /** Nombre corto, para botones y títulos. */
+  corto: string
+  /** Desde cuántas personas vale la pena. */
+  desde: number
+  /** Cuánto dura una partida normal. */
+  partida: string
+  /** La promesa en una frase. */
+  promesa: string
+  /** Para qué momentos sirve. */
+  sirve: string[]
+  /** Cómo se juega, paso a paso. */
+  pasos: { t: string; d: string }[]
+  /** Lo que trae la demostración gratis. */
+  demo: string
 }
 
 export type Audience = 'colaborador' | 'lider' | 'gerente'
@@ -48,6 +67,76 @@ export const AUDIENCES: { id: Audience; label: string; blurb: string }[] = [
 ]
 
 export const CATALOG: CatalogTest[] = [
+  {
+    id: 'stop-en-vivo',
+    name: 'Stop en vivo: el rompehielo que despierta cualquier reunión',
+    kicker: 'Juego para equipos',
+    description:
+      'El Stop de toda la vida, ahora en pantalla grande. Tú proyectas, cada persona escribe desde su celular y el sistema saca la letra, corre el reloj y califica solo. En cinco minutos el salón está riéndose y atento.',
+    duration: '10–20 min · en vivo',
+    questions: 5,
+    modules: ['Letra al azar', 'Reloj en pantalla', 'Califica solo', 'Cantar STOP', 'Pistas', 'Desempate', 'Podio final'],
+    icon: 'spark',
+    measures: 'No mide nada: es un juego. Rompe el hielo, sube la energía y pone a todos a participar desde el primer minuto.',
+    idealFor: 'Equipos de trabajo, capacitaciones, clases, reuniones de inicio de semana y convenciones. Desde 3 personas y sin tope fijo de jugadores: cada uno entra con su celular.',
+    deliver: 'El juego completo durante 3 días: abre las salas que necesites, con las rondas, casillas y dificultad que elijas. Incluye el manual de 5 pasos para dirigirlo.',
+    audience: [],
+    credits: 1,
+    people: 1,
+    lanzamiento: '2027-01-02',
+    taller: true,
+    grupo: true,
+    juego: {
+      corto: 'Stop en vivo',
+      desde: 3,
+      partida: '10 a 20 minutos',
+      promesa: 'Cinco minutos y todo el salón está jugando.',
+      sirve: ['Abrir una reunión con buena energía', 'Despertar al grupo después del almuerzo', 'Arrancar una capacitación o un taller', 'Integrar a personas que no se conocen', 'Cerrar una convención con risas'],
+      pasos: [
+        { t: 'Proyecta el juego', d: 'Ábrelo en el computador y compártelo en el televisor, el videobeam o la videollamada.' },
+        { t: 'Arma la partida', d: 'Elige las casillas, la dificultad, los segundos y cuántas rondas. Toma un minuto.' },
+        { t: 'Todos escanean', d: 'En pantalla sale un código QR. Cada persona entra con su celular y escribe su nombre. Nadie instala nada.' },
+        { t: 'Sale la letra y corre el reloj', d: 'Cada quien llena sus casillas. El primero que termina canta STOP y se acaba el tiempo para todos.' },
+        { t: 'El sistema califica', d: 'Muestra qué vale, qué se repitió y el puntaje de cada uno. Tú puedes corregir con un toque. Al final, podio.' },
+      ],
+      demo: 'Una ronda con hasta 3 personas',
+    },
+  },
+  {
+    id: 'sancocho-en-vivo',
+    name: 'Sancocho: el reto de letras revueltas por equipos',
+    kicker: 'Juego para equipos',
+    description:
+      'Dos equipos, una olla de letras revueltas y pocos segundos para ordenarlas. Se juega desde el celular y la pantalla lleva el marcador. Sirve igual para 10 personas que para un auditorio, porque responden por equipo.',
+    duration: '15–25 min · en vivo',
+    questions: 5,
+    modules: ['Dos equipos', 'Temas con sabor de acá', 'Tres niveles', 'Pistas', 'Calentamiento', 'Desempate', 'Marcador en pantalla'],
+    icon: 'spark',
+    measures: 'No mide nada: es un juego. Pone a cada equipo a ponerse de acuerdo rápido, a escucharse y a celebrar juntos.',
+    idealFor: 'Grupos de 10 personas en adelante: áreas completas, encuentros de empresa, capacitaciones y convenciones. Como se juega por equipos, no importa cuántos sean.',
+    deliver: 'El juego completo durante 3 días: todos los temas, las tres duraciones y las salas que necesites. Incluye el manual de 5 pasos para dirigirlo.',
+    audience: [],
+    credits: 1,
+    people: 1,
+    lanzamiento: '2027-01-02',
+    taller: true,
+    grupo: true,
+    juego: {
+      corto: 'Sancocho',
+      desde: 10,
+      partida: '15 a 25 minutos',
+      promesa: 'Dos equipos, una olla de letras y todo el salón gritando la respuesta.',
+      sirve: ['Trabajo en equipo sin discurso', 'Integrar dos áreas que casi no se hablan', 'Pausa activa en una jornada larga', 'Actividad central de un encuentro', 'Competencia sana entre sedes o turnos'],
+      pasos: [
+        { t: 'Proyecta el juego', d: 'Ábrelo en el computador y compártelo en la pantalla grande del salón.' },
+        { t: 'Arma los dos equipos', d: 'Ponles nombre, elige los temas (frutas, animales, ciudades, comida…) y los segundos por palabra.' },
+        { t: 'Todos escanean y escogen equipo', d: 'Entran con el QR desde su celular. Nadie instala nada ni se registra.' },
+        { t: 'Salen las letras revueltas', d: 'El equipo se pone de acuerdo y envía una sola respuesta. Acertar suma; fallar resta.' },
+        { t: 'La pantalla lleva el marcador', d: 'Palabras cortas valen 1, medianas 3 y largas 5. Si empatan, hay una palabra de desempate.' },
+      ],
+      demo: 'Un tema con hasta 4 personas',
+    },
+  },
   {
     id: 'oratoria',
     name: 'Tu nivel de oratoria: el arte de hablar en público',
@@ -732,13 +821,13 @@ export function esNuevo(t: CatalogTest, ahora = new Date()) {
 
 /** Lo que ya se puede comprar, con los recién lanzados primero. */
 export function publicados(ahora = new Date()) {
-  const lista = CATALOG.filter((t) => estaPublicado(t, ahora))
+  const lista = CATALOG.filter((t) => !t.juego && estaPublicado(t, ahora))
   return [...lista.filter((t) => esNuevo(t, ahora)), ...lista.filter((t) => !esNuevo(t, ahora))]
 }
 
 /** Lo que ya tiene ficha pero todavía no sale, del más cercano al más lejano. */
 export function proximos(ahora = new Date()) {
-  return CATALOG.filter((t) => !estaPublicado(t, ahora)).sort(
+  return CATALOG.filter((t) => !t.juego && !estaPublicado(t, ahora)).sort(
     (a, b) => fechaLanzamiento(a)!.getTime() - fechaLanzamiento(b)!.getTime()
   )
 }
@@ -750,4 +839,9 @@ export function fechaLarga(t: CatalogTest) {
 
 export function getCatalogTest(id: string) {
   return CATALOG.find((t) => t.id === id)
+}
+
+/** Los juegos en vivo de la zona de recursos, ya a la venta. */
+export function juegos(ahora = new Date()) {
+  return CATALOG.filter((t) => t.juego && estaPublicado(t, ahora))
 }

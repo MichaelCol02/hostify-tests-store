@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { cookieInvitacion, firmaValida, firmarInvitacion, invitacionValida, nombreCookie } from '@/lib/intento'
+import { cookieInvitacion, firmaValida, firmarInvitacion, firmarJuego, invitacionValida, nombreCookie } from '@/lib/intento'
+import { getCatalogTest } from '@/lib/catalog'
+import { sitioDe } from '@/lib/juegos'
 import { esRecurso } from '@/lib/productos'
 import { SITIO } from '@/lib/sitio'
 import { aperturasDe, tiempoAbierto } from '@/lib/acceso'
@@ -98,6 +100,21 @@ export async function GET(req: NextRequest, props: { params: Promise<{ intento: 
       invitado: pareja,
       // Solo quien compró recibe el enlace para invitar.
       invitacion: dueno ? `${SITIO}/t/${intento}?p=${firmarInvitacion(intento)}` : null,
+    })
+  }
+
+  // Un juego en vivo: la página recibe la dirección del juego con su pase.
+  const sitio = interno?.juego ? sitioDe(fila.test_id) : undefined
+  if (sitio) {
+    const ficha = getCatalogTest(fila.test_id)
+    html = conContexto(html, {
+      juego: {
+        nombre: ficha?.juego?.corto ?? ficha?.name ?? 'Juego',
+        promesa: ficha?.juego?.promesa ?? '',
+        pasos: ficha?.juego?.pasos ?? [],
+        hasta: fila.expires_at,
+        abrir: `${sitio.url}?pase=${intento}.${firmarJuego(intento)}`,
+      },
     })
   }
 

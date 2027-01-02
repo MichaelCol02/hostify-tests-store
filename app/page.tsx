@@ -10,6 +10,7 @@ import Elegidor from '@/components/Elegidor'
 import { datosReales } from '@/lib/datos-reales'
 import TeamContactButton from '@/components/TeamContactButton'
 import BannerLanzamiento from '@/components/BannerLanzamiento'
+import RecursosPortada from '@/components/RecursosPortada'
 import TituloRotativo from '@/components/TituloRotativo'
 import Portada from '@/components/Portada'
 import MuroPortadas from '@/components/MuroPortadas'
@@ -133,6 +134,8 @@ export default async function Home() {
         <Trayectoria />
 
         <BannerLanzamiento />
+
+        <RecursosPortada />
 
         {/* Tests */}
         <section className="relative overflow-hidden py-24 sm:py-32">

@@ -17,6 +17,7 @@ interface Attempt {
 
 export default function TestAccess({ test }: { test: CatalogTest }) {
   const { id: testId, name: testName, credits: cost, people } = test
+  const esJuego = !!test.juego
   const { user, loading: authLoading, credits, refreshCredits, openAuth } = useAuth()
   const [attempt, setAttempt] = useState<Attempt | null>(null)
   const [checking, setChecking] = useState(true)
@@ -107,11 +108,11 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
-            <p className="text-sm font-semibold">Test en curso</p>
+            <p className="text-sm font-semibold">{esJuego ? 'Juego activo' : 'Test en curso'}</p>
             <p className="text-sm text-ink-400">Disponible hasta {until}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <EnviarInforme intento={attempt.attempt_id} testId={testId} />
+            {!esJuego && <EnviarInforme intento={attempt.attempt_id} testId={testId} />}
             <a href={`/t/${attempt.attempt_id}`} target="_blank" rel="noopener noreferrer" className="btn-ghost px-4 py-2 text-sm">
               Abrir en pantalla completa ↗
             </a>
@@ -131,7 +132,7 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
           <p className="eyebrow">Comenzar</p>
           <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Paga y empieza de una.</h2>
           <p className="mt-3 text-[15px] text-ink-500">
-            No necesitas registrarte: pagas, y con el correo de tu pago te creamos la cuenta y se abre el test.
+            No necesitas registrarte: pagas, y con el correo de tu pago te creamos la cuenta y se abre {esJuego ? 'el juego' : 'el test'}.
           </p>
         </div>
         <div className="mt-10">
@@ -156,12 +157,12 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
           Tienes {credits} {credits === 1 ? 'crédito' : 'créditos'}.
         </h2>
         <p className="mx-auto mt-3 max-w-md text-[15px] text-ink-500">
-          Comenzar usa {cost === 1 ? 'un crédito' : `${cost} créditos`} y deja el test abierto durante {tiempoAbierto(testId)}, aunque
+          Comenzar usa {cost === 1 ? 'un crédito' : `${cost} créditos`} y deja {esJuego ? 'el juego' : 'el test'} abierto durante {tiempoAbierto(testId)}, aunque
           cierres la ventana.
           {people > 1 && ' Alcanza para que respondan las dos personas.'}
         </p>
         <button type="button" onClick={start} disabled={redeeming} className="btn-primary mt-8 px-8 py-4 text-base">
-          {redeeming ? 'Abriendo test…' : `Comenzar test · ${cost} ${cost === 1 ? 'crédito' : 'créditos'}`}
+          {redeeming ? 'Abriendo…' : `${esJuego ? 'Activar el juego' : 'Comenzar test'} · ${cost} ${cost === 1 ? 'crédito' : 'créditos'}`}
         </button>
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
         <CouponForm onCanjeado={loadAttempt} testId={testId} />
@@ -175,7 +176,9 @@ export default function TestAccess({ test }: { test: CatalogTest }) {
         <p className="eyebrow">Elige tus créditos</p>
         <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Un paso para comenzar.</h2>
         <p className="mt-3 text-[15px] text-ink-500">
-          {cost === 1
+          {esJuego
+            ? 'Un crédito activa el juego completo por 3 días para todo tu grupo. Vuelves aquí justo después de pagar.'
+            : cost === 1
             ? 'Cada crédito es un test completo. Vuelves aquí justo después de pagar.'
             : solo
               ? `Cómpralo solo, o con un paquete de créditos que también te sirve para otros tests (este usa ${cost}). Vuelves aquí justo después de pagar.`

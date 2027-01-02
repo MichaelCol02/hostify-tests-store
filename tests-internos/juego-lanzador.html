@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu juego está listo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--tinta:#14161f;--suave:#5d6472;--marca:#FF6B2C}
+body{min-height:100vh;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);
+ background:radial-gradient(60% 40% at 10% 0%,rgba(255,107,44,.28),transparent 70%),
+ radial-gradient(50% 40% at 100% 20%,rgba(47,111,235,.22),transparent 70%),
+ radial-gradient(60% 40% at 50% 100%,rgba(255,209,102,.3),transparent 70%),#f6f3ee;padding:32px 16px 48px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.et{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.caja{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:32px;
+ box-shadow:0 24px 64px -24px rgba(20,22,31,.25);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hero{text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.num{font-size:96px;font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--marca)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--marca);color:#fff;
+ font-weight:700;font-size:18px;text-decoration:none;padding:16px 32px;border-radius:999px;
+ box-shadow:0 16px 32px -12px rgba(255,107,44,.7);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.nota{font-size:14px;color:var(--suave)}
+ol{list-style:none;display:flex;flex-direction:column;gap:16px;counter-reset:p}
+li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start}
+li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+ background:var(--tinta);color:#fff;font-weight:700}
+li b{display:block;font-size:18px}
+li span{color:var(--suave)}
+h2{font-size:24px;letter-spacing:-.01em;margin-bottom:16px}
+ul{padding-left:20px;color:var(--suave);display:flex;flex-direction:column;gap:8px}
+@media(max-width:520px){h1{font-size:32px}.num{font-size:72px}.caja{padding:24px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="caja hero">
+    <p class="et">Tu juego está listo</p>
+    <h1 id="nombre">Juego</h1>
+    <p class="nota" id="promesa"></p>
+    <div><div class="num" id="dias">3</div><p class="et" id="dias-t">días para jugar</p></div>
+    <a class="cta" id="abrir" href="#" target="_blank" rel="noopener">Abrir el juego →</a>
+    <p class="nota" id="hasta"></p>
+  </section>
+  <section class="caja">
+    <h2>Cómo se juega</h2>
+    <ol id="pasos"></ol>
+  </section>
+  <section class="caja">
+    <h2>Para que salga bien</h2>
+    <ul>
+      <li style="display:list-item">Ábrelo desde el computador que vas a proyectar. El juego recuerda tu pase en ese navegador.</li>
+      <li style="display:list-item">Haz una sala de prueba antes de la reunión. Puedes abrir todas las salas que necesites mientras dure tu pase.</li>
+      <li style="display:list-item">Si se cierra la ventana, vuelve a esta página desde tu panel de Hostify y toca otra vez «Abrir el juego».</li>
+      <li style="display:list-item">Los jugadores no pagan ni se registran: solo escanean el código de la pantalla.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var j=(window.HOSTIFY&&window.HOSTIFY.juego)||null;
+  function $(id){return document.getElementById(id)}
+  if(!j){$('nombre').textContent='Abre este juego desde tu panel';$('abrir').style.display='none';return}
+  $('nombre').textContent=j.nombre;document.title=j.nombre+' · listo para jugar';
+  $('promesa').textContent=j.promesa||'';
+  $('abrir').href=j.abrir;
+  var fin=new Date(j.hasta),ms=fin.getTime()-Date.now(),horas=Math.max(0,Math.floor(ms/36e5));
+  if(horas>=48){$('dias').textContent=Math.ceil(horas/24);$('dias-t').textContent='días para jugar'}
+  else{$('dias').textContent=horas;$('dias-t').textContent=horas===1?'hora para jugar':'horas para jugar'}
+  $('hasta').textContent='Tu pase vale hasta el '+fin.toLocaleString('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.';
+  var ol=$('pasos');
+  (j.pasos||[]).forEach(function(p){var li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');
+    b.textContent=p.t;s.textContent=p.d;d.appendChild(b);d.appendChild(s);li.appendChild(d);ol.appendChild(li)});
+})();
+</script>
+</body>
+</html>

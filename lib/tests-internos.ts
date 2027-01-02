@@ -39,6 +39,7 @@ import eneagrama from '@/tests-internos/eneagrama.html'
 import eneagramaPareja from '@/tests-internos/eneagrama-pareja.html'
 import finanzas from '@/tests-internos/finanzas.html'
 import hii from '@/tests-internos/hii.html'
+import juegoLanzador from '@/tests-internos/juego-lanzador.html'
 import { SITIO_CORTO, SITIO_EN_LOS_TESTS } from '@/lib/sitio'
 import { VISTA_INFORME } from '@/lib/vista-informe'
 import { CAPA_DISENO, CON_CAPA } from '@/lib/capa-diseno'
@@ -49,6 +50,8 @@ interface TestInterno {
   pareja?: boolean
   /** No es un test con informe: es un taller. No lleva el selector práctico / profundo ni PDF. */
   taller?: boolean
+  /** Es la puerta de un juego en vivo: la página entrega el pase y el manual. */
+  juego?: boolean
 }
 
 const TESTS: Record<string, TestInterno> = {
@@ -67,6 +70,8 @@ const TESTS: Record<string, TestInterno> = {
   oratoria: { html: oratoria },
   'nuestro-2027': { html: nuestro2027, taller: true },
   'cierre-ano-familia': { html: cierreAnoFamilia, taller: true },
+  'stop-en-vivo': { html: juegoLanzador, taller: true, juego: true },
+  'sancocho-en-vivo': { html: juegoLanzador, taller: true, juego: true },
   'caracter-berger': { html: caracterBerger },
   asertividad: { html: asertividad },
   'tiempo-procrastinacion': { html: tiempoProcrastinacion },

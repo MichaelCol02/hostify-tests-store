@@ -14,6 +14,7 @@ import GuiaGratis from '@/components/GuiaGratis'
 import { AVISO_USO, fuenteDe } from '@/lib/creditos'
 import { marcaDe } from '@/lib/marcas'
 import { tiempoAbierto } from '@/lib/acceso'
+import JuegoVitrina from '@/components/JuegoVitrina'
 
 
 /** La oferta entra y sale por fecha, asi que la pagina se rehace sola cada 10
@@ -54,12 +55,14 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
   const marca = marcaDe(test.id, test.name)
   const faq = [
     {
-      q: '¿Cuánto cuesta este test?',
-      a: `${formatPrecio(precio)} ${MONEDA}${test.people > 1 ? ', e incluye a las dos personas' : test.grupo ? ', un solo pago para todo el grupo' : ''}. Si compras varios de una vez, el precio por test baja hasta ${formatPrecio(getCheapestPerTest())}.`,
+      q: test.juego ? '¿Cuánto cuesta este juego?' : '¿Cuánto cuesta este test?',
+      a: `${formatPrecio(precio)} ${MONEDA}${test.people > 1 ? ', e incluye a las dos personas' : test.grupo ? ', un solo pago para todo el grupo' : ''}. ${test.juego ? 'Los jugadores no pagan: entran con el código de la pantalla.' : `Si compras varios de una vez, el precio por test baja hasta ${formatPrecio(getCheapestPerTest())}.`}`,
     },
-    { q: '¿Cuánto tiempo tengo para responderlo?', a: `Al comenzar, el test queda abierto ${tiempoAbierto(test.id)}. Puedes cerrar la ventana y volver sin gastar otro crédito.` },
+    test.juego
+      ? { q: '¿Cuánto tiempo tengo para usarlo?', a: `Desde que lo abres tienes ${tiempoAbierto(test.id)}. En ese tiempo puedes ensayar, abrir las salas que necesites y volver si se te cierra la ventana, sin pagar otra vez.` }
+      : { q: '¿Cuánto tiempo tengo para responderlo?', a: `Al comenzar, el test queda abierto ${tiempoAbierto(test.id)}. Puedes cerrar la ventana y volver sin gastar otro crédito.` },
     { q: '¿Qué recibo al terminar?', a: test.deliver },
-    { q: '¿Para quién es este test?', a: test.idealFor },
+    { q: test.juego ? '¿Para qué grupos sirve?' : '¿Para quién es este test?', a: test.idealFor },
   ]
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -68,7 +71,7 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
         '@type': 'Product',
         name: test.name,
         description: test.description,
-        category: 'Evaluación de talento',
+        category: test.juego ? 'Juego para equipos' : 'Evaluación de talento',
         brand: { '@type': 'Brand', name: 'Hostify' },
         offers: {
           '@type': 'Offer',
@@ -105,10 +108,10 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
             />
             <div className="container-x absolute inset-x-0 top-6">
               <Link
-                href="/tests"
+                href={test.juego ? '/recursos' : '/tests'}
                 className="inline-flex items-center gap-2 rounded-full bg-black/30 px-4 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur-md transition hover:text-white"
               >
-                <span aria-hidden="true">←</span> Todos los tests
+                <span aria-hidden="true">←</span> {test.juego ? 'Todos los recursos' : 'Todos los tests'}
               </Link>
             </div>
           </div>
@@ -148,12 +151,14 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
                   <span className="text-xs font-semibold uppercase tracking-wider text-white/55">{MONEDA}</span>
                 </p>
                 <p className="mt-2 text-xs text-white/55">
-                  {test.people > 1 ? 'Incluye a los dos' : test.grupo ? 'Un solo pago para todo el grupo' : `o ${formatPrecio(getCheapestPerTest())} por test en el paquete Equipo`}
+                  {test.juego ? 'Un solo pago. Juega todo el grupo durante 3 días.' : test.people > 1 ? 'Incluye a los dos' : test.grupo ? 'Un solo pago para todo el grupo' : `o ${formatPrecio(getCheapestPerTest())} por test en el paquete Equipo`}
                 </p>
                 <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
                   {[
                     { k: 'Duración', v: test.duration },
-                    { k: test.taller ? 'Momentos' : test.people > 1 ? 'Preguntas c/u' : 'Preguntas', v: String(test.questions) },
+                    test.juego
+                      ? { k: 'Jugadores', v: `Desde ${test.juego.desde}` }
+                      : { k: test.taller ? 'Momentos' : test.people > 1 ? 'Preguntas c/u' : 'Preguntas', v: String(test.questions) },
                   ].map((s) => (
                     <div key={s.k}>
                       <dt className="text-xs uppercase tracking-wider text-white/50">{s.k}</dt>
@@ -166,14 +171,19 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
                   className="mt-6 flex w-full items-center justify-center rounded-full bg-white px-6 py-4 text-base font-semibold transition hover:bg-white/90"
                   style={{ color: marca.profundo }}
                 >
-                  {aLaVenta ? (test.taller ? 'Empezar el taller' : 'Hacer el test') : `Llega el ${fechaLarga(test)}`}
+                  {aLaVenta ? (test.juego ? 'Activar el juego completo' : test.taller ? 'Empezar el taller' : 'Hacer el test') : `Llega el ${fechaLarga(test)}`}
                 </a>
+                {test.juego && (
+                  <a href="#demo" className="mt-3 flex w-full items-center justify-center rounded-full bg-white/10 px-6 py-4 text-base font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/15">
+                    Probar la demostración gratis
+                  </a>
+                )}
               </div>
             </div>
           </div>
         </section>
 
-        <FichaHistoria test={test} />
+        {test.juego ? <JuegoVitrina test={test} /> : <FichaHistoria test={test} />}
 
         <MuestraInforme id={test.id} aLaVenta={aLaVenta} />
 
@@ -223,7 +233,7 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
             ) : (
             <>
             <ul className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-400">
-              {['Pago único', 'Sin suscripción', 'Resultado al terminar'].map((t) => (
+              {(test.juego ? ['Pago único', 'Sin suscripción', 'Los jugadores no pagan'] : ['Pago único', 'Sin suscripción', 'Resultado al terminar']).map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span aria-hidden="true" className="h-1 w-1 rounded-full bg-brand" />
                   {t}
@@ -234,7 +244,7 @@ export default async function TestPage(props: { params: Promise<{ id: string }> 
             </>
             )}
             <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-ink-500">
-              {fuenteDe(test.id)} {AVISO_USO}{' '}
+              {fuenteDe(test.id)} {test.juego ? 'Juego original de Hostify.' : AVISO_USO}{' '}
               <Link href="/legal/fuentes" className="underline underline-offset-2">Fuentes y reconocimientos</Link>
             </p>
           </div>

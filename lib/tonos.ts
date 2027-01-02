@@ -42,6 +42,8 @@ const POR_TEST: Record<string, keyof typeof TONOS> = {
   'lenguajes-amor-pareja': 'amor',
   'nuestro-2027': 'amor',
   'cierre-ano-familia': 'familia',
+  'stop-en-vivo': 'liderazgo',
+  'sancocho-en-vivo': 'liderazgo',
   'eneagrama-pareja': 'amor',
   'estilo-crianza': 'familia',
   'inteligencias-hijo': 'familia',

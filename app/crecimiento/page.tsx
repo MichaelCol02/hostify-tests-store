@@ -7,10 +7,9 @@ import { publicados } from '@/lib/catalog'
 
 export const revalidate = 600
 export const metadata: Metadata = {
-  title: 'Crecimiento gratis — Hostify Tests',
+  title: 'Declaro con confianza, gratis — Hostify Tests',
   description: 'Una declaración para tu día, inspirada en la Biblia. Elige un área de tu vida y recibe la tuya, gratis y sin registro.',
-  // Zona de prueba: todavía no sale en buscadores.
-  robots: { index: false, follow: true },
+  alternates: { canonical: '/crecimiento' },
 }
 
 export default function CrecimientoPage() {

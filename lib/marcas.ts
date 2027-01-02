@@ -374,6 +374,30 @@ export const MARCAS: Record<string, Marca> = {
     ],
     rota: ['una noche para reír y agradecer', 'un sueño por cada persona', 'del más pequeño al más grande'],
   },
+  'stop-en-vivo': {
+    fondo: ['#2A0A12', '#E5383B'],
+    tinta: '#FFF4EC',
+    acento: '#FFD166',
+    motivo: 'rayos',
+    profundo: '#1C060C',
+    lineas: [
+      { t: 'STOP', f: 'anton', s: 30 },
+      { t: 'EN VIVO', f: 'archivo', s: 6, ls: 0.32 },
+    ],
+    rota: ['el rompehielo de cualquier reunión', 'todos juegan desde su celular', 'el sistema califica solo'],
+  },
+  'sancocho-en-vivo': {
+    fondo: ['#06302E', '#14A098'],
+    tinta: '#F2FFFB',
+    acento: '#FFC857',
+    motivo: 'cuadrantes',
+    profundo: '#042321',
+    lineas: [
+      { t: 'SANCOCHO', f: 'anton', s: 17 },
+      { t: 'letras revueltas', f: 'script', s: 12 },
+    ],
+    rota: ['dos equipos, una olla de letras', 'sirve para 10 o para 300', 'la pantalla lleva el marcador'],
+  },
   'areas-vida': {
     fondo: ['#0C2818', '#2F9E5B'],
     tinta: '#F1FBF4',

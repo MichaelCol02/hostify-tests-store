@@ -8,10 +8,11 @@ import { useAuth } from './AuthProvider'
 
 const NAV = [
   { href: '/tests', label: 'Tests' },
+  { href: '/recursos', label: 'Juegos' },
   { href: '/#equipos', label: 'Para equipos' },
   { href: '/guias', label: 'Guías gratis' },
   { href: '/precios', label: 'Precios' },
-  { href: '/crecimiento', label: 'Crecimiento' },
+  { href: '/crecimiento', label: 'Declaro gratis' },
 ]
 
 export default function Header({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
